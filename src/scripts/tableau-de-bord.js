@@ -7,10 +7,11 @@
 
   var K_LUS = 'mes-cours-lus';          /* { cours: { idSection: 'AAAA-MM-JJ' } } */
   var K_CARTES = 'mes-cours-cartes';    /* { idCarte: { n, ef, i, d, l } } : cartes déjà travaillées */
+  var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   var K_REGL = 'mes-cours-reglages';    /* { nouvelles, tout: { cours: true }, intro: { d, n } } */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL];
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ];
   var NOUVELLES_PAR_JOUR = 10;
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand son intervalle atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre de leçons dans public/solfege.html */
@@ -50,7 +51,7 @@
     var lus = lire(K_LUS, {}), H = window.innerHeight, change = false, t = aujourdhui();
     for (var i = 0; i < pe.children.length; i++) {
       var s = pe.children[i];
-      if (s.tagName !== 'SECTION' || !s.id) continue;
+      if (s.tagName !== 'SECTION' || !s.id || s.classList.contains('quiz')) continue;
       var r = s.getBoundingClientRect();
       if (r.bottom > 0 && r.bottom <= H + 40 && r.top < H) {
         if (!lus[page]) lus[page] = {};
@@ -227,7 +228,7 @@
   function sectionsDe(c) {
     var pe = $('p-' + c), out = [];
     if (!pe) return out;
-    for (var i = 0; i < pe.children.length; i++) if (pe.children[i].tagName === 'SECTION' && pe.children[i].id) out.push(pe.children[i].id);
+    for (var i = 0; i < pe.children.length; i++) if (pe.children[i].tagName === 'SECTION' && pe.children[i].id && !pe.children[i].classList.contains('quiz')) out.push(pe.children[i].id);
     return out;
   }
   function compte(obj, cond) { var n = 0; for (var k in obj) if (cond(obj[k], k)) n++; return n; }
@@ -236,7 +237,13 @@
   function statsCours(c, e) {
     var secs = sectionsDe(c), lus = e.lus[c] || {}, lu = 0;
     secs.forEach(function (id) { if (lus[id]) lu++; });
-    var res = { lu: lu, total: secs.length, extra: null };
+    var res = { lu: lu, total: secs.length, extra: null, quiz: null };
+    var qs = D.querySelectorAll('#p-' + c + ' section.quiz');
+    if (qs.length) {
+      var sq = lire(K_QUIZ, {}), reussis = 0;
+      Array.prototype.forEach.call(qs, function (q) { var r = sq[q.getAttribute('data-quiz')]; if (r && r.total && r.best / r.total >= 0.8) reussis++; });
+      res.quiz = { t: 'Quiz réussis (80 % ou plus) : ' + reussis + '/' + qs.length, n: reussis, total: qs.length };
+    }
     if (c === 'majorsystem') {
       var t1 = compte(lire('ms-progress-v2', {}), function (p) { return p && p.c >= 7; });
       var t2 = compte(lire('ms-ck-progress-v1', {}), function (p) { return p && p.c >= 5; });
@@ -265,6 +272,7 @@
       var s = statsCours(c, e);
       var h = '<span class="db-prog"><span class="db-ligne"><span>Parcouru : ' + s.lu + '/' + s.total + '</span>' + barre(pctDe(s.lu, s.total)) + '</span>';
       if (s.extra) h += '<span class="db-ligne"><span>' + esc(s.extra.t) + '</span>' + barre(pctDe(s.extra.n, s.extra.total)) + '</span>';
+      if (s.quiz) h += '<span class="db-ligne"><span>' + esc(s.quiz.t) + '</span>' + barre(pctDe(s.quiz.n, s.quiz.total)) + '</span>';
       h += '</span>';
       a.insertAdjacentHTML('beforeend', h);
     });

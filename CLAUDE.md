@@ -22,6 +22,8 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
+| `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
+| `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours, scripts. |
@@ -38,6 +40,15 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - Calcul des dates de révision : `suite()` dans `tableau-de-bord.js` (4 réponses : à revoir, difficile, bien, facile). Une carte est « maîtrisée » à partir de 21 jours d'intervalle.
 - La **sauvegarde** exporte les clés listées dans `CLES` (haut de `tableau-de-bord.js`). Toute nouvelle clé `localStorage` qui contient de la progression doit y être ajoutée.
 - Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre de leçons de solfège est écrit en dur (`SOLFEGE_LECONS`).
+
+## Quiz
+
+- Un fichier par cours : `src/quiz/<cours>.json`, de la forme `{ "cours": "moto", "quiz": [ { "id": "moto-1", "titre": "…", "apres": "<id de section>", "questions": [ { "q": "…", "choix": ["…", "…", "…", "…"], "bonne": 0, "explication": "…", "source": "<id de section>" } ] } ] }`.
+- `apres` : le quiz s'affiche juste après cette section et se range dans la même partie du sommaire. `source` : la section à relire quand la question est ratée. Les deux doivent exister dans `src/cours/<cours>.html`.
+- Quatre choix par question, `bonne` est l'indice de la bonne réponse. Les choix sont mélangés à l'affichage.
+- Les questions viennent du texte du cours, rien d'inventé. Un nouveau quiz est montré à l'auteur avant d'être gardé (`docs/quiz-a-valider.md` en est la liste de relecture, produite à partir des fichiers JSON).
+- Pour un nouveau cours : écrire le JSON, puis l'importer et l'ajouter à la liste `COURS` en haut de `quiz.js`.
+- Les scores sont dans `mes-cours-quiz` ; un quiz compte comme réussi à 80 % ou plus.
 
 ## Ajouter un cours
 
@@ -62,4 +73,4 @@ Cette liste est longue parce que le site vient d'être repris tel quel. Elle ser
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

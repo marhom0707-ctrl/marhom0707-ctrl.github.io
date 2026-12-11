@@ -91,7 +91,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'"); }
-  function isRev(sec) { return /revis|reviser/.test(sec.id || ''); }
+  function isRev(sec) { return /revis|reviser|^quiz-/.test(sec.id || ''); }
   function titleOf(sec) {
     var h = sec.querySelector('h2');
     return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Suite';
@@ -115,7 +115,11 @@
       var list = [];
       g[1].forEach(function (sid) {
         if (sid.slice(-1) === '*') { all.forEach(function (s) { if (s.id.indexOf(sid.slice(0, -1)) === 0 && !used[s.id]) { list.push(s); used[s.id] = true; } }); }
-        else if (byId[sid]) { list.push(byId[sid]); used[sid] = true; }
+        else if (byId[sid]) {
+          list.push(byId[sid]); used[sid] = true;
+          /* un quiz se range juste après la section qu'il suit */
+          all.forEach(function (q) { if (q.getAttribute('data-apres') === sid && !used[q.id]) { list.push(q); used[q.id] = true; } });
+        }
       });
       if (list.length) out.push({ label: g[0], hue: gi % 5, secs: list });
     });
@@ -166,6 +170,7 @@
     PAGES.forEach(function (p) {
       prepare(p.id);
       sectionsOf(p.id).forEach(function (s) {
+        if (s.classList.contains('quiz')) return; /* les choix du quiz ne doivent pas sortir dans la recherche */
         var t = titleOf(s), txt = s.textContent.replace(/\s+/g, ' ').trim();
         if (txt.indexOf(t) >= 0 && txt.indexOf(t) < 80) txt = txt.slice(txt.indexOf(t) + t.length).trim();
         IDX.push({ p: p, id: s.id, title: t, tn: norm(t), txt: txt, n: norm(txt) });

@@ -1,0 +1,19 @@
+/* Quiz de fin de partie */
+.qz{margin-top:12px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.qz-intro{margin:0 0 12px;color:var(--muted)}
+.qz-n{margin:0 0 6px;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qz-bar{display:block;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.qz-bar i{display:block;height:100%;border-radius:99px;background:var(--sa,var(--ctl))}
+.qz-q{margin:14px 0;font:600 18px/1.35 var(--f-head);max-width:none}
+.qz-choix{display:grid;gap:8px}
+.qz-c{display:block;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px/1.4 var(--f-body);text-align:left;cursor:pointer}
+.qz-c:hover:not(:disabled),.qz-c:focus-visible{background:var(--surface2)}
+.qz-c:disabled{cursor:default;color:var(--ink)}
+.qz-c.ok{border-color:var(--intake);background:var(--surface2)}
+.qz-c.ko{border-color:var(--power)}
+.qz-m{font-weight:700}
+.qz-fb{margin-top:12px}
+.qz-fb p{margin:0 0 12px;max-width:none}
+.qz-score{margin:0 0 8px;font:500 20px var(--f-head)}
+.qz-score b{font-size:40px;font-weight:600}
+.qz-rev{margin:0 0 14px;padding-left:20px}
