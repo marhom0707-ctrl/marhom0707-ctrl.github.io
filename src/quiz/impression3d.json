@@ -1,0 +1,340 @@
+{
+  "cours": "impression3d",
+  "quiz": [
+    {
+      "id": "i3-1",
+      "titre": "Séance 1 · Comprendre",
+      "apres": "i3-revision1",
+      "questions": [
+        {
+          "q": "Quel est le terme officiel de l’impression 3D ?",
+          "choix": [
+            "La stéréolithographie",
+            "La modélisation numérique",
+            "La fabrication soustractive",
+            "La fabrication additive"
+          ],
+          "bonne": 3,
+          "explication": "L’impression 3D ajoute de la matière par fines couches empilées, à partir d’un modèle numérique. Le terme officiel est fabrication additive.",
+          "source": "i3-intro"
+        },
+        {
+          "q": "Que décrit un fichier STL ?",
+          "choix": [
+            "Le volume plein de l’objet, avec son remplissage",
+            "Le matériau et la température à utiliser",
+            "La liste des mouvements de la machine",
+            "Seulement la surface de l’objet, avec une multitude de petits triangles"
+          ],
+          "bonne": 3,
+          "explication": "Un STL ne décrit que la surface. Le G-code, produit par le slicer, est la liste des mouvements.",
+          "source": "i3-chaine"
+        },
+        {
+          "q": "Dans l’analogie du gâteau, que représente le G-code ?",
+          "choix": [
+            "Le four",
+            "La photo du gâteau",
+            "Le moule",
+            "La recette pas à pas que la machine suit sans réfléchir"
+          ],
+          "bonne": 3,
+          "explication": "Le STL est la photo du gâteau, le G-code est la recette. Si la recette est mauvaise, la machine l’exécute quand même.",
+          "source": "i3-chaine"
+        },
+        {
+          "q": "Avec une buse de 0,4 mm, quelle épaisseur de couche est un bon réglage de départ ?",
+          "choix": [
+            "0,2 mm",
+            "0,02 mm",
+            "1 mm",
+            "0,4 mm"
+          ],
+          "bonne": 0,
+          "explication": "Avec une buse de 0,4 mm, 0,2 mm est un bon réglage de départ.",
+          "source": "i3-couches"
+        },
+        {
+          "q": "Pourquoi imprime-t-on un crochet couché plutôt que debout ?",
+          "choix": [
+            "Pour que le crochet refroidisse plus vite",
+            "La liaison entre couches est plus faible : l’effort ne doit pas les séparer",
+            "Pour économiser du fil",
+            "Parce que la machine ne sait pas imprimer en hauteur"
+          ],
+          "bonne": 1,
+          "explication": "La pièce est anisotrope : elle casse plus facilement entre les couches, comme du bois qui se fend dans le sens des fibres.",
+          "source": "i3-couches"
+        }
+      ]
+    },
+    {
+      "id": "i3-2",
+      "titre": "Séance 2 · Choisir",
+      "apres": "i3-revision2",
+      "questions": [
+        {
+          "q": "Quelles sont les deux familles de machines qu’on croise surtout à la maison ?",
+          "choix": [
+            "Le fil fondu et le jet de liant",
+            "Le fil fondu (FDM) et la résine",
+            "Le frittage laser et la résine",
+            "Le dépôt d’énergie et le fil fondu"
+          ],
+          "bonne": 1,
+          "explication": "Toutes les machines se rangent en sept catégories, mais à la maison on croise surtout le fil fondu (1) et la résine (2).",
+          "source": "i3-familles"
+        },
+        {
+          "q": "Pourquoi la résine demande-t-elle plus de précautions que le fil ?",
+          "choix": [
+            "Parce qu’elle ne peut pas être lavée",
+            "Non durcie, elle contient des monomères dangereux par contact et inhalation",
+            "Parce qu’elle produit des pièces plus fragiles",
+            "Parce qu’elle chauffe à plus de 400 °C"
+          ],
+          "bonne": 1,
+          "explication": "Tant qu’elle n’est pas complètement durcie, la résine contient des monomères dangereux. L’INRS recommande un poste ventilé ou fermé et des gants.",
+          "source": "i3-resine"
+        },
+        {
+          "q": "Quel critère d’achat supprime « la principale galère des débutants » ?",
+          "choix": [
+            "La calibration automatique du plateau",
+            "Un volume d’impression de 25 cm",
+            "Un écran couleur",
+            "Un prix inférieur à 200 €"
+          ],
+          "bonne": 0,
+          "explication": "La calibration automatique du plateau est le premier critère de la liste.",
+          "source": "i3-achat"
+        },
+        {
+          "q": "Que provoque un fil qui a pris l’humidité ?",
+          "choix": [
+            "Une impression plus rapide",
+            "Des crépitements, des bulles, des fils et une surface granuleuse",
+            "Une pièce plus solide",
+            "Un changement de couleur uniquement"
+          ],
+          "bonne": 1,
+          "explication": "À la chauffe, l’eau se vaporise : crépitements, bulles, fils, surface granuleuse.",
+          "source": "i3-materiaux"
+        },
+        {
+          "q": "Comment protéger les bobines de l’humidité ?",
+          "choix": [
+            "Les chauffer avant chaque rangement",
+            "Les laisser sur l’imprimante en permanence",
+            "Les ranger près d’une fenêtre",
+            "Les ranger en boîte hermétique avec un déshydratant"
+          ],
+          "bonne": 3,
+          "explication": "Remède : bobines en boîte hermétique avec déshydratant, et séchage si besoin selon le fabricant.",
+          "source": "i3-materiaux"
+        }
+      ]
+    },
+    {
+      "id": "i3-3",
+      "titre": "Séance 3 · Installer en sécurité",
+      "apres": "i3-revision3",
+      "questions": [
+        {
+          "q": "Parmi ces emplacements, lequel faut-il éviter ?",
+          "choix": [
+            "Un meuble stable et rigide",
+            "Une pièce aérable et peu occupée",
+            "Une surface qui ne brûle pas facilement",
+            "La chambre"
+          ],
+          "bonne": 3,
+          "explication": "À éviter : chambre, juste à côté du bureau, cuisine, près de rideaux ou de papiers, salle de bain humide, dehors, passage des animaux.",
+          "source": "i3-installer"
+        },
+        {
+          "q": "Que dit le cours sur les émissions du PLA ?",
+          "choix": [
+            "Il n’émet rien",
+            "Il n’émet que des gaz, pas de particules",
+            "Il émet plus que l’ABS",
+            "Il en émet, en général moins que l’ABS : il faut quand même aérer"
+          ],
+          "bonne": 3,
+          "explication": "En fondant le plastique, la machine libère des particules ultrafines et des composés organiques volatils, même avec du PLA, qui en émet en général moins que l’ABS.",
+          "source": "i3-securite"
+        },
+        {
+          "q": "Que se passe-t-il lors d’un emballement thermique ?",
+          "choix": [
+            "La buse se bouche et la machine s’arrête",
+            "Le capteur de température lâche : la machine croit être froide et chauffe sans fin",
+            "Le plateau se décolle en pleine impression",
+            "Le ventilateur tourne trop vite"
+          ],
+          "bonne": 1,
+          "explication": "C’est le scénario à connaître : il faut vérifier que la protection correspondante existe.",
+          "source": "i3-securite"
+        },
+        {
+          "q": "Pourquoi les chutes de fil sont-elles dangereuses pour un lapin ?",
+          "choix": [
+            "Elles sont toxiques au simple contact",
+            "Il peut les ronger et les avaler : risque d’obstruction digestive",
+            "Elles lui brûlent les pattes",
+            "Elles attirent les insectes"
+          ],
+          "bonne": 1,
+          "explication": "Un lapin ronge et peut avaler : il faut ramasser tout de suite les chutes, supports et purges.",
+          "source": "i3-animaux"
+        },
+        {
+          "q": "Pourquoi un objet imprimé n’est-il pas de la vaisselle ?",
+          "choix": [
+            "Il rend la nourriture amère",
+            "Les rainures entre les couches retiennent résidus et bactéries et se nettoient mal",
+            "Il est toujours trop lourd",
+            "Le plastique fond au contact de l’eau"
+          ],
+          "bonne": 1,
+          "explication": "Les rainures entre les couches retiennent résidus et bactéries, les additifs sont souvent inconnus, et la buse en laiton n’est pas adaptée au contact alimentaire.",
+          "source": "i3-contact"
+        }
+      ]
+    },
+    {
+      "id": "i3-4",
+      "titre": "Séance 4 · Réussir",
+      "apres": "i3-revision4",
+      "questions": [
+        {
+          "q": "Que signifie « ND » dans une licence Creative Commons ?",
+          "choix": [
+            "Interdit de partager le modèle",
+            "Demande de citer l’auteur",
+            "Interdit les versions modifiées",
+            "Interdit l’usage commercial"
+          ],
+          "bonne": 2,
+          "explication": "« BY » demande de citer l’auteur, « NC » interdit l’usage commercial, « ND » interdit les versions modifiées.",
+          "source": "i3-modeles"
+        },
+        {
+          "q": "Quel remplissage le cours donne-t-il comme réglage de départ ?",
+          "choix": [
+            "10 à 20 %",
+            "50 à 60 %",
+            "0 %",
+            "100 %"
+          ],
+          "bonne": 0,
+          "explication": "Le tableau des réglages donne 10 à 20 % de remplissage, 2 à 3 parois et une hauteur de couche de 0,2 mm.",
+          "source": "i3-slicer"
+        },
+        {
+          "q": "À partir de quel angle par rapport à la verticale un support devient-il utile, en repère courant ?",
+          "choix": [
+            "Environ 15°",
+            "Environ 5°",
+            "Environ 45°",
+            "Environ 90°"
+          ],
+          "bonne": 2,
+          "explication": "Au-delà d’environ 45° par rapport à la verticale, un support devient utile (cela dépend de la machine et du fil).",
+          "source": "i3-supports"
+        },
+        {
+          "q": "Comment doit être le fil sur le plateau pour une bonne première couche ?",
+          "choix": [
+            "Collé avec de la colle",
+            "Posé sans toucher le plateau",
+            "Légèrement écrasé",
+            "Très écrasé, jusqu’à être transparent"
+          ],
+          "bonne": 2,
+          "explication": "Presque tout se joue au début : le fil doit être légèrement écrasé sur le plateau.",
+          "source": "i3-premiere"
+        },
+        {
+          "q": "Quel jeu laisser entre deux pièces qui s’emboîtent, comme point de départ ?",
+          "choix": [
+            "Environ 0,2 à 0,4 mm",
+            "Environ 2 mm",
+            "Environ 5 mm",
+            "0 mm"
+          ],
+          "bonne": 0,
+          "explication": "C’est un point de départ, à ajuster sur ta machine.",
+          "source": "i3-modeles"
+        }
+      ]
+    },
+    {
+      "id": "i3-5",
+      "titre": "Séance 5 · Dépanner et budget",
+      "apres": "i3-revision5",
+      "questions": [
+        {
+          "q": "Quelle méthode de dépannage le cours recommande-t-il ?",
+          "choix": [
+            "Un seul changement à la fois, puis un petit test",
+            "Remplacer d’abord la machine",
+            "Changer tous les réglages d’un coup",
+            "Ne rien toucher et recommencer"
+          ],
+          "bonne": 0,
+          "explication": "Si tu changes trois paramètres, tu ne sauras pas lequel a agi.",
+          "source": "i3-depannage"
+        },
+        {
+          "q": "Quel est le coût de matière d’une pièce de 25 g avec une bobine à 20 €/kg ?",
+          "choix": [
+            "5 €",
+            "0,05 €",
+            "0,50 €",
+            "2,50 €"
+          ],
+          "bonne": 2,
+          "explication": "25 g = 0,025 kg, et 0,025 × 20 = 0,50 €.",
+          "source": "i3-cout"
+        },
+        {
+          "q": "Quel est le coût d’électricité de 5 heures à 100 W, avec un kWh à 0,20 € ?",
+          "choix": [
+            "1 €",
+            "0,10 €",
+            "0,01 €",
+            "0,50 €"
+          ],
+          "bonne": 1,
+          "explication": "5 h × 0,1 kW = 0,5 kWh, et 0,5 × 0,20 = 0,10 €.",
+          "source": "i3-cout"
+        },
+        {
+          "q": "Pour laquelle de ces pièces le cours déconseille-t-il l’impression maison ?",
+          "choix": [
+            "Un porte-clés",
+            "Un patin souple en TPU",
+            "Une pièce de freinage de moto",
+            "Un support de téléphone"
+          ],
+          "bonne": 2,
+          "explication": "Pas de pièce maison pour ce qui engage la sécurité : freinage ou direction de la moto, charge au-dessus de la tête, électricité sur secteur.",
+          "source": "i3-projets"
+        },
+        {
+          "q": "Que vérifie-t-on avant chaque impression, selon le tableau d’entretien ?",
+          "choix": [
+            "Le filtre du caisson",
+            "Le changement de la buse",
+            "Plateau propre, buse sans amas, rien dans les axes",
+            "La tension des courroies et le graissage"
+          ],
+          "bonne": 2,
+          "explication": "Avant chaque impression : plateau propre, buse sans amas, rien dans les axes. Courroies, vis, ventilateurs et graissage se contrôlent régulièrement ; la buse se change au besoin.",
+          "source": "i3-entretien"
+        }
+      ]
+    }
+  ]
+}

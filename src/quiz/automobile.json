@@ -1,0 +1,608 @@
+{
+  "cours": "automobile",
+  "quiz": [
+    {
+      "id": "auto-1",
+      "titre": "Séance 1 · Le moteur d’ensemble",
+      "apres": "revision",
+      "questions": [
+        {
+          "q": "Combien de tours de vilebrequin dure un cycle à quatre temps ?",
+          "choix": [
+            "Deux tours complets, soit 720°",
+            "Un tour, soit 360°",
+            "Quatre tours",
+            "Un demi-tour"
+          ],
+          "bonne": 0,
+          "explication": "Un temps est une course du piston, donc un demi-tour de vilebrequin. Quatre temps font deux tours.",
+          "source": "cycle"
+        },
+        {
+          "q": "Que désigne le chiffre dans « V6 » ?",
+          "choix": [
+            "Le nombre de pistons par rangée",
+            "Le nombre de cylindres",
+            "Le nombre de soupapes",
+            "Le nombre de bougies"
+          ],
+          "bonne": 1,
+          "explication": "Le chiffre compte des cylindres, pas des pistons. Un V6 a deux rangées de trois cylindres.",
+          "source": "configs"
+        },
+        {
+          "q": "Pourquoi un 4 cylindres tourne-t-il rond ?",
+          "choix": [
+            "Parce que tous les cylindres poussent en même temps",
+            "Parce que ses pistons sont plus lourds",
+            "Parce qu’il a quatre volants moteur",
+            "Les cycles sont décalés d’un demi-tour : à tout moment, un cylindre pousse"
+          ],
+          "bonne": 3,
+          "explication": "Un seul temps sur quatre produit de l’énergie, mais sur un 4 cylindres il n’y a jamais de trou.",
+          "source": "decalage"
+        },
+        {
+          "q": "Pourquoi un monocylindre a-t-il un volant plus lourd qu’un 4 cylindres ?",
+          "choix": [
+            "Parce qu’il tourne plus vite",
+            "Une seule poussée tous les deux tours : le creux d’énergie à traverser est énorme",
+            "Parce qu’il a moins de pistons à refroidir",
+            "Parce qu’il a un embrayage plus gros"
+          ],
+          "bonne": 1,
+          "explication": "Le volant stocke l’excédent quand la poussée dépasse la consommation, et le rend quand elle manque.",
+          "source": "volant"
+        },
+        {
+          "q": "On double le régime d’un volant. Par combien l’énergie stockée est-elle multipliée ?",
+          "choix": [
+            "Par 16",
+            "Par 2",
+            "Par 8",
+            "Par 4"
+          ],
+          "bonne": 3,
+          "explication": "L’énergie vaut ½ · J · ω² : ω est au carré, donc doubler le régime multiplie l’énergie par 4.",
+          "source": "physique"
+        }
+      ]
+    },
+    {
+      "id": "auto-2",
+      "titre": "Séance 2 · La distribution et le jeu aux soupapes",
+      "apres": "revision2",
+      "questions": [
+        {
+          "q": "Qu’est-ce qui ouvre les soupapes, et qu’est-ce qui les referme ?",
+          "choix": [
+            "La came les ouvre, un ressort les referme",
+            "Le piston les ouvre, un ressort les referme",
+            "La bougie les ouvre, la came les referme",
+            "Un ressort les ouvre, la came les referme"
+          ],
+          "bonne": 0,
+          "explication": "Une came est une bosse sur un axe qui tourne, l’arbre à cames.",
+          "source": "distribution"
+        },
+        {
+          "q": "Pourquoi l’arbre à cames tourne-t-il deux fois moins vite que le vilebrequin ?",
+          "choix": [
+            "Parce que l’arbre à cames est plus lourd",
+            "Chaque soupape ne s’ouvre qu’une fois par cycle de 720°, soit tous les deux tours",
+            "Parce que les soupapes sont plus lentes que les pistons",
+            "Parce que la courroie patine volontairement"
+          ],
+          "bonne": 1,
+          "explication": "Roue de came de 40 dents ÷ roue de vilebrequin de 20 dents = 2.",
+          "source": "distribution"
+        },
+        {
+          "q": "Avec une roue de came de 40 dents, de combien une dent sautée décale-t-elle la distribution du vilebrequin ?",
+          "choix": [
+            "36°",
+            "40°",
+            "9°",
+            "18°"
+          ],
+          "bonne": 3,
+          "explication": "360° ÷ 40 = 9° d’arbre à cames, donc 9° × 2 = 18° de vilebrequin.",
+          "source": "distribution"
+        },
+        {
+          "q": "Que risque-t-on si la courroie casse sur un moteur interférent ?",
+          "choix": [
+            "Rien, le moteur s’arrête sans dégât",
+            "Le moteur tourne mais sans puissance",
+            "Les pistons heurtent les soupapes restées ouvertes",
+            "Seul le démarreur est abîmé"
+          ],
+          "bonne": 2,
+          "explication": "Soupapes tordues, pistons abîmés, parfois la culasse : c’est la grosse facture. Sur un moteur non interférent, la casse est limitée.",
+          "source": "distribution"
+        },
+        {
+          "q": "Quel jeu aux soupapes est le piège dangereux ?",
+          "choix": [
+            "Un jeu nul à chaud",
+            "Aucun : tous les jeux sont sans danger",
+            "Un jeu trop grand : la soupape reste ouverte",
+            "Un jeu trop faible : à chaud, la soupape ne ferme plus, sans aucun bruit"
+          ],
+          "bonne": 3,
+          "explication": "Dans le doute, un peu trop de jeu vaut mieux que pas assez.",
+          "source": "jeu"
+        }
+      ]
+    },
+    {
+      "id": "auto-3",
+      "titre": "Séance 3 · La lubrification",
+      "apres": "revision3",
+      "questions": [
+        {
+          "q": "Quel est le rôle de l’huile, parmi ces propositions ?",
+          "choix": [
+            "Lubrifier et augmenter la compression en brûlant",
+            "Seulement lubrifier",
+            "Lubrifier et remplacer le liquide de refroidissement",
+            "Lubrifier, refroidir, nettoyer, protéger, étanchéifier"
+          ],
+          "bonne": 3,
+          "explication": "L’huile aide le refroidissement sans le remplacer.",
+          "source": "huile"
+        },
+        {
+          "q": "Où va l’huile après avoir lubrifié ?",
+          "choix": [
+            "Elle est brûlée dans les cylindres",
+            "Elle retombe par gravité dans le carter",
+            "Elle est évacuée par l’échappement",
+            "Elle repart vers le réservoir de liquide de refroidissement"
+          ],
+          "bonne": 1,
+          "explication": "La pompe l’envoie sous pression dans les canaux percés dans le bloc et la culasse ; elle retombe ensuite dans le carter.",
+          "source": "huile"
+        },
+        {
+          "q": "Que surveille le voyant rouge d’huile ?",
+          "choix": [
+            "L’âge de l’huile",
+            "La pression d’huile dans le circuit",
+            "Le niveau d’huile dans le carter",
+            "La température de l’huile"
+          ],
+          "bonne": 1,
+          "explication": "Le niveau se lit à la jauge, à l’arrêt et sur sol plat.",
+          "source": "huile"
+        },
+        {
+          "q": "Le voyant rouge d’huile s’allume en roulant. Que fait-on ?",
+          "choix": [
+            "On ajoute de l’huile en roulant",
+            "On s’arrête dès que possible en sécurité et on coupe le moteur, puis on vérifie le niveau",
+            "On continue jusqu’au garage",
+            "On accélère pour faire monter la pression"
+          ],
+          "bonne": 1,
+          "explication": "Quelques dizaines de secondes sans pression peuvent suffire à abîmer le moteur.",
+          "source": "huile"
+        },
+        {
+          "q": "Pourquoi un niveau d’huile trop haut est-il mauvais ?",
+          "choix": [
+            "Le filtre se bouche immédiatement",
+            "La pompe aspire de l’air",
+            "L’huile devient trop froide",
+            "Le vilebrequin fouette l’huile, qui mousse et lubrifie mal"
+          ],
+          "bonne": 3,
+          "explication": "Il y a aussi un risque de surpression : joints qui fuient, huile envoyée dans les cylindres, fumée bleue.",
+          "source": "huile"
+        }
+      ]
+    },
+    {
+      "id": "auto-4",
+      "titre": "Séance 4 · Le refroidissement",
+      "apres": "revision4",
+      "questions": [
+        {
+          "q": "Pourquoi ne cherche-t-on pas à refroidir le plus possible ?",
+          "choix": [
+            "Parce que le liquide gèlerait",
+            "Parce que la culasse se fissurerait",
+            "Un moteur trop froid consomme plus, s’use plus vite et pollue plus",
+            "Parce que le thermostat ne s’ouvrirait plus"
+          ],
+          "bonne": 2,
+          "explication": "On vise environ 90 °C pour le liquide.",
+          "source": "refroidissement"
+        },
+        {
+          "q": "Comment le thermostat s’ouvre-t-il ?",
+          "choix": [
+            "Un moteur électrique commandé par le calculateur",
+            "Une pompe l’ouvre sous pression",
+            "Le conducteur l’ouvre depuis le tableau de bord",
+            "Une cire dans une capsule fond et se dilate à chaud, et pousse sur une tige"
+          ],
+          "bonne": 3,
+          "explication": "C’est de la dilatation, la même idée que le jeu aux soupapes. L’ouverture commence vers 85 à 90 °C.",
+          "source": "refroidissement"
+        },
+        {
+          "q": "Aiguille de température très haute, radiateur froid au toucher. Quelle est la cause probable ?",
+          "choix": [
+            "Un thermostat bloqué ouvert",
+            "Un niveau d’huile trop haut",
+            "Un thermostat bloqué fermé",
+            "Un motoventilateur trop puissant"
+          ],
+          "bonne": 2,
+          "explication": "Le liquide ne va pas au radiateur.",
+          "source": "refroidissement"
+        },
+        {
+          "q": "À quoi sert le motoventilateur ?",
+          "choix": [
+            "À aspirer l’air à travers le radiateur quand la voiture roule trop lentement",
+            "À chauffer l’habitacle",
+            "À refroidir l’huile",
+            "À faire circuler le liquide dans le bloc"
+          ],
+          "bonne": 0,
+          "explication": "Il est commandé par un capteur de température. Une surchauffe seulement à l’arrêt ou dans les bouchons le met en cause.",
+          "source": "refroidissement"
+        },
+        {
+          "q": "Pourquoi ne faut-il jamais ouvrir le bouchon à chaud ?",
+          "choix": [
+            "Le vase d’expansion se vide",
+            "Le thermostat se bloque",
+            "Le liquide s’évapore immédiatement",
+            "Le circuit est sous pression : le liquide peut jaillir brûlant"
+          ],
+          "bonne": 3,
+          "explication": "Le niveau se lit sur le vase d’expansion, moteur froid, entre les repères mini et maxi.",
+          "source": "refroidissement"
+        }
+      ]
+    },
+    {
+      "id": "auto-5",
+      "titre": "Séance 5 · La transmission",
+      "apres": "revision5",
+      "questions": [
+        {
+          "q": "Pourquoi le disque d’embrayage doit-il patiner au démarrage ?",
+          "choix": [
+            "Le moteur tourne déjà et les roues sont à l’arrêt : le couple doit monter progressivement",
+            "Pour changer de rapport sans effort",
+            "Pour refroidir le volant moteur",
+            "Pour aligner les pignons de la boîte"
+          ],
+          "bonne": 0,
+          "explication": "Serrer d’un coup forcerait le moteur à passer de 1 000 tr/min à presque zéro : il cale, ou la voiture bondit.",
+          "source": "transmission"
+        },
+        {
+          "q": "Au repos, sans toucher à la pédale, l’embrayage est-il serré ou desserré ?",
+          "choix": [
+            "Desserré : un ressort écarte le disque",
+            "Serré : un ressort pousse en permanence le plateau contre le disque",
+            "Serré uniquement quand le moteur tourne",
+            "Desserré tant que le contact est coupé"
+          ],
+          "bonne": 1,
+          "explication": "Si la commande lâche, la voiture reste entraînée au lieu de perdre soudain toute transmission.",
+          "source": "transmission"
+        },
+        {
+          "q": "La boîte multiplie le couple par 3 avec un moteur à 3 000 tr/min. À quelle vitesse tourne la sortie ?",
+          "choix": [
+            "1 000 tr/min",
+            "9 000 tr/min",
+            "300 tr/min",
+            "3 000 tr/min"
+          ],
+          "bonne": 0,
+          "explication": "La puissance (couple × vitesse de rotation) se conserve aux pertes près : couple × 3, vitesse ÷ 3.",
+          "source": "transmission"
+        },
+        {
+          "q": "Quel est le rôle du synchro ?",
+          "choix": [
+            "Égaliser la vitesse du baladeur et celle du pignon avant que les griffes s’emboîtent",
+            "Multiplier le couple",
+            "Relier le moteur aux roues",
+            "Répartir la puissance entre les deux roues"
+          ],
+          "bonne": 0,
+          "explication": "Une bague conique frotte comme un petit embrayage. Un synchro usé se reconnaît au grattement au passage d’un rapport.",
+          "source": "transmission"
+        },
+        {
+          "q": "Pourquoi un différentiel est-il nécessaire dans un virage ?",
+          "choix": [
+            "Pour bloquer la roue intérieure",
+            "Pour augmenter le couple",
+            "Pour freiner la roue extérieure",
+            "Les deux roues parcourent des distances différentes et doivent tourner à des vitesses différentes"
+          ],
+          "bonne": 3,
+          "explication": "Vitesse gauche + vitesse droite = 2 × vitesse de la cage.",
+          "source": "transmission"
+        }
+      ]
+    },
+    {
+      "id": "auto-6",
+      "titre": "Séance 6 · Les freins",
+      "apres": "revision6",
+      "questions": [
+        {
+          "q": "Pourquoi transmet-on la force du frein par un liquide plutôt que par de l’air ?",
+          "choix": [
+            "L’air ne peut pas circuler dans les tuyaux",
+            "Un liquide chauffe moins",
+            "Un liquide est plus léger",
+            "Un liquide ne se comprime pas : la pression passe tout de suite jusqu’aux étriers"
+          ],
+          "bonne": 3,
+          "explication": "La pression, c’est la force divisée par la surface : P = F ÷ S.",
+          "source": "freins"
+        },
+        {
+          "q": "Un piston de sortie a une surface dix fois plus grande que celui d’entrée, avec 100 N à l’entrée. Quelle force en sortie, et que perd-on ?",
+          "choix": [
+            "1 000 N, sans rien perdre",
+            "1 000 N, et on perd en course : le grand piston avance dix fois moins",
+            "100 N, et on perd en pression",
+            "10 N, et on gagne en course"
+          ],
+          "bonne": 1,
+          "explication": "On gagne en force ce qu’on perd en distance, et le travail reste le même.",
+          "source": "freins"
+        },
+        {
+          "q": "À 100 km/h au lieu de 50, que devient l’énergie à dissiper au freinage ?",
+          "choix": [
+            "Elle est multipliée par 4",
+            "Elle est multipliée par 8",
+            "Elle est multipliée par 2",
+            "Elle ne change pas"
+          ],
+          "bonne": 0,
+          "explication": "L’énergie cinétique vaut ½ m v² : la vitesse est au carré.",
+          "source": "freins"
+        },
+        {
+          "q": "Pourquoi la vapeur dans le liquide de frein est-elle dangereuse ?",
+          "choix": [
+            "Le disque se déforme",
+            "Le liquide fuit par les joints",
+            "Les plaquettes s’usent plus vite",
+            "Les bulles se compriment : la pédale devient molle et le freinage s’effondre d’un coup"
+          ],
+          "bonne": 3,
+          "explication": "Rien ne fuit : ce sont les bulles qui bloquent le transfert de pression.",
+          "source": "freins"
+        },
+        {
+          "q": "Quelles sont les trois phases du cycle ABS ?",
+          "choix": [
+            "Ouverture, fermeture, attente",
+            "Maintien, relâchement, remontée",
+            "Aspiration, compression, détente",
+            "Freinage, blocage, déblocage"
+          ],
+          "bonne": 1,
+          "explication": "Sur une vraie voiture, le cycle se répète 10 à 20 fois par seconde environ. La pédale vibre, il faut continuer d’appuyer à fond.",
+          "source": "freins"
+        }
+      ]
+    },
+    {
+      "id": "auto-7",
+      "titre": "Séance 7 · L’alimentation et le calculateur",
+      "apres": "revision7",
+      "questions": [
+        {
+          "q": "Quand on appuie sur l’accélérateur, que commande directement la pédale ?",
+          "choix": [
+            "L’essence",
+            "Le régime du ventilateur",
+            "La température du liquide",
+            "L’air : elle ouvre le papillon, et l’essence suit"
+          ],
+          "bonne": 3,
+          "explication": "Le calculateur calcule l’essence à partir de l’air entré.",
+          "source": "alimentation"
+        },
+        {
+          "q": "Quelle masse d’air faut-il pour brûler 1 kg d’essence, au mélange stœchiométrique ?",
+          "choix": [
+            "Environ 1,47 kg",
+            "Environ 147 kg",
+            "Environ 5 kg",
+            "Environ 14,7 kg"
+          ],
+          "bonne": 3,
+          "explication": "C’est le mélange stœchiométrique, ou lambda = 1.",
+          "source": "alimentation"
+        },
+        {
+          "q": "Un cylindre a avalé 300 mg d’air. Quelle masse d’essence faut-il ?",
+          "choix": [
+            "Environ 20,4 mg",
+            "Environ 300 mg",
+            "Environ 2 mg",
+            "Environ 4 410 mg"
+          ],
+          "bonne": 0,
+          "explication": "300 ÷ 14,7 ≈ 20,4 mg, soit environ 8,2 ms avec un injecteur de 2,5 mg/ms.",
+          "source": "alimentation"
+        },
+        {
+          "q": "À quoi sert la sonde lambda ?",
+          "choix": [
+            "À mesurer la température du catalyseur",
+            "À mesurer la pression d’huile",
+            "À mesurer le débit d’air entrant",
+            "À mesurer l’oxygène dans l’échappement pour corriger le mélange"
+          ],
+          "bonne": 3,
+          "explication": "Si elle voit trop d’oxygène, le mélange est trop pauvre : le calculateur allonge l’injection. C’est la boucle fermée.",
+          "source": "alimentation"
+        },
+        {
+          "q": "Un capteur donne 2,5 V à un convertisseur 10 bits sur 5 V. Quelle valeur lit le calculateur ?",
+          "choix": [
+            "512",
+            "2 500",
+            "1 024",
+            "250"
+          ],
+          "bonne": 0,
+          "explication": "2,5 ÷ 5 × 1 024 = 512, soit 1000000000 en binaire.",
+          "source": "alimentation"
+        }
+      ]
+    },
+    {
+      "id": "auto-8",
+      "titre": "Séance 8 · La direction et la suspension",
+      "apres": "revision8",
+      "questions": [
+        {
+          "q": "Comment le pignon et la crémaillère transforment-ils le mouvement ?",
+          "choix": [
+            "Le pignon pousse directement les roues",
+            "La crémaillère tourne et fait avancer le pignon",
+            "Le pignon tourne avec le volant et fait coulisser la crémaillère de gauche à droite",
+            "Le volant déplace un câble relié aux roues"
+          ],
+          "bonne": 2,
+          "explication": "Les biellettes poussent ou tirent un bras fixé sur la fusée.",
+          "source": "direction"
+        },
+        {
+          "q": "Le volant fait 500° d’un côté et les roues braquent de 35°. Quel est le rapport de démultiplication environ ?",
+          "choix": [
+            "500",
+            "35",
+            "14",
+            "5"
+          ],
+          "bonne": 2,
+          "explication": "500 ÷ 35 ≈ 14.",
+          "source": "direction"
+        },
+        {
+          "q": "Pourquoi la direction est-elle plus lourde à l’arrêt qu’en roulant ?",
+          "choix": [
+            "Parce que les roues sont plus lourdes",
+            "Parce que l’assistance est coupée",
+            "Parce que la crémaillère est bloquée",
+            "À l’arrêt, le pneu doit glisser sur le sol pour pivoter"
+          ],
+          "bonne": 3,
+          "explication": "En roulant, le pneu roule déjà et le braquage est beaucoup plus facile.",
+          "source": "direction"
+        },
+        {
+          "q": "Quel est le rôle de l’amortisseur ?",
+          "choix": [
+            "Porter la voiture",
+            "Limiter le roulis en virage",
+            "Dissiper l’énergie du rebond en chaleur ; il ne porte rien",
+            "Guider la roue vers le haut et le bas"
+          ],
+          "bonne": 2,
+          "explication": "La force qu’il oppose est proportionnelle à la vitesse du mouvement : F = c × v.",
+          "source": "suspension"
+        },
+        {
+          "q": "À quoi sert la barre antiroulis ?",
+          "choix": [
+            "À guider la roue sans avancer ni reculer",
+            "À porter le poids de la voiture",
+            "À amortir les bosses",
+            "À limiter l’inclinaison de la caisse en virage"
+          ],
+          "bonne": 3,
+          "explication": "Elle relie les deux roues d’un même essieu. Plus rigide, elle réduit le roulis mais relie les deux roues : c’est le compromis entre tenue de route et confort.",
+          "source": "suspension"
+        }
+      ]
+    },
+    {
+      "id": "auto-9",
+      "titre": "Séance 9 · L’échappement et l’électricité",
+      "apres": "revision9",
+      "questions": [
+        {
+          "q": "Que deviennent les NOx dans le catalyseur ?",
+          "choix": [
+            "De l’azote N₂, par réduction",
+            "De l’eau et du CO₂",
+            "Du CO₂, par oxydation",
+            "Ils traversent sans changement"
+          ],
+          "bonne": 0,
+          "explication": "Le CO devient du CO₂ et les HC du CO₂ et de l’eau, par oxydation.",
+          "source": "echappement"
+        },
+        {
+          "q": "Pourquoi un trajet très court pollue-t-il proportionnellement plus ?",
+          "choix": [
+            "Le moteur consomme plus d’huile",
+            "Le silencieux n’a pas eu le temps de chauffer",
+            "Le catalyseur n’agit qu’une fois assez chaud, vers 270 °C pour le traitement de la moitié des polluants",
+            "Le filtre à particules est plein"
+          ],
+          "bonne": 2,
+          "explication": "Froid, il laisse tout passer. C’est pourquoi on le place près du moteur.",
+          "source": "echappement"
+        },
+        {
+          "q": "Comment un silencieux atténue-t-il le bruit ?",
+          "choix": [
+            "Par réduction de la température des gaz seulement",
+            "Par détente, absorption et réflexion",
+            "Par catalyse et oxydation",
+            "Par refroidissement et filtration"
+          ],
+          "bonne": 1,
+          "explication": "Le compromis : plus on éteint le bruit, plus on oppose de résistance au passage des gaz.",
+          "source": "echappement"
+        },
+        {
+          "q": "Le démarreur tire 250 A sous 10 V. Quelle puissance est-ce ?",
+          "choix": [
+            "2,5 kW",
+            "25 kW",
+            "25 W",
+            "260 W"
+          ],
+          "bonne": 0,
+          "explication": "P = U × I = 10 × 250 = 2 500 W.",
+          "source": "electricite"
+        },
+        {
+          "q": "Pourquoi l’alternateur délivre-t-il environ 14 V alors que la batterie en fait 12,6 ?",
+          "choix": [
+            "Parce que la batterie est en série avec l’alternateur",
+            "Parce que la tension baisse dans les câbles",
+            "Parce que les phares consomment 14 V",
+            "Pour recharger une batterie, il faut lui imposer une tension plus haute que la sienne"
+          ],
+          "bonne": 3,
+          "explication": "Le régulateur garde la tension entre 14 et 14,4 V quel que soit le régime.",
+          "source": "electricite"
+        }
+      ]
+    }
+  ]
+}

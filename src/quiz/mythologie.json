@@ -1,0 +1,297 @@
+{
+  "cours": "mythologie",
+  "quiz": [
+    {
+      "id": "myth-1",
+      "titre": "Les origines",
+      "apres": "my-guerre",
+      "questions": [
+        {
+          "q": "Que veut dire « Chaos » chez les Grecs ?",
+          "choix": [
+            "Le premier dieu, créateur du monde",
+            "Un grand vide béant, où rien n’existe encore",
+            "Le royaume des morts",
+            "Un grand désordre où tout se mélange"
+          ],
+          "bonne": 1,
+          "explication": "Le mot ne veut pas dire « désordre » : c’est un grand vide béant, où rien n’existe encore.",
+          "source": "my-origines"
+        },
+        {
+          "q": "Qui Ouranos enferme-t-il dans le Tartare dès leur naissance ?",
+          "choix": [
+            "Les Titans et les Cyclopes",
+            "Les Cyclopes et les Hécatonchires",
+            "Seulement Cronos",
+            "Les douze Titans"
+          ],
+          "bonne": 1,
+          "explication": "Ouranos trouve les Cyclopes et les Hécatonchires monstrueux et les jette dans le Tartare. Il ne touche pas aux Titans.",
+          "source": "my-origines"
+        },
+        {
+          "q": "Qui détrône Ouranos, avec une faucille fabriquée par Gaïa ?",
+          "choix": [
+            "Cronos, le plus jeune des Titans",
+            "Zeus",
+            "Océan",
+            "Japet"
+          ],
+          "bonne": 0,
+          "explication": "Cronos tend une embuscade à son père, le mutile et prend le pouvoir à sa place.",
+          "source": "my-origines"
+        },
+        {
+          "q": "Comment Zeus échappe-t-il à Cronos, qui avale ses enfants ?",
+          "choix": [
+            "Rhéa donne à Cronos une pierre emmaillotée à la place du bébé",
+            "Gaïa le fait disparaître sous la terre",
+            "Hadès le sauve en le déguisant",
+            "Zeus se cache dans le Tartare"
+          ],
+          "bonne": 0,
+          "explication": "Rhéa accouche en cachette en Crète. Cronos avale la pierre sans vérifier, et Zeus grandit caché.",
+          "source": "my-cronos"
+        },
+        {
+          "q": "Combien de temps dure la Titanomachie, la guerre entre les jeunes dieux et les Titans ?",
+          "choix": [
+            "Cent ans",
+            "Un an",
+            "Dix ans",
+            "Trois ans"
+          ],
+          "bonne": 2,
+          "explication": "La libération des enfants de Cronos déclenche une guerre de dix ans. Les Titans perdent et sont enfermés dans le Tartare.",
+          "source": "my-guerre"
+        }
+      ]
+    },
+    {
+      "id": "myth-2",
+      "titre": "Les dieux et les Enfers",
+      "apres": "my-persephone",
+      "questions": [
+        {
+          "q": "Pourquoi Hadès n’est-il pas compté parmi les douze dieux de l’Olympe ?",
+          "choix": [
+            "Il vit aux Enfers",
+            "Il refuse de siéger au conseil",
+            "Il n’est pas le frère de Zeus",
+            "Il est mort dans la guerre contre les Titans"
+          ],
+          "bonne": 0,
+          "explication": "Hadès est frère de Zeus, mais il vit aux Enfers, donc on ne le compte pas parmi les douze.",
+          "source": "my-olympe"
+        },
+        {
+          "q": "Quelle déesse naît toute armée de la tête de Zeus ?",
+          "choix": [
+            "Athéna",
+            "Héra",
+            "Artémis",
+            "Aphrodite"
+          ],
+          "bonne": 0,
+          "explication": "Athéna, déesse de la sagesse et de la stratégie militaire, est née tout armée de la tête de Zeus.",
+          "source": "my-olympe"
+        },
+        {
+          "q": "Quel est le rôle de Charon aux Enfers ?",
+          "choix": [
+            "Juge des âmes",
+            "Roi des Enfers",
+            "Passeur : il se fait payer par une pièce posée sur la bouche du défunt",
+            "Gardien de l’entrée : il empêche les morts de ressortir"
+          ],
+          "bonne": 2,
+          "explication": "Charon est le passeur. Le gardien de l’entrée est Cerbère, le chien à trois têtes.",
+          "source": "my-enfers"
+        },
+        {
+          "q": "Qui sont les trois juges des Enfers ?",
+          "choix": [
+            "Hadès, Perséphone et Minos",
+            "Minos, Rhadamanthe et Éaque",
+            "Rhadamanthe, Sisyphe et Tantale",
+            "Minos, Charon et Cerbère"
+          ],
+          "bonne": 1,
+          "explication": "Trois juges examinent les âmes : Minos, Rhadamanthe et Éaque.",
+          "source": "my-enfers"
+        },
+        {
+          "q": "Où finit la grande majorité des morts, les gens ordinaires ?",
+          "choix": [
+            "Dans les Prairies d’Asphodèles, sans récompense ni punition",
+            "Aux Champs Élysées",
+            "Sur l’Olympe",
+            "Dans le Tartare"
+          ],
+          "bonne": 0,
+          "explication": "Les justes vont aux Champs Élysées, les grands criminels et les Titans au Tartare. Les gens ordinaires finissent dans les Prairies d’Asphodèles.",
+          "source": "my-enfers"
+        },
+        {
+          "q": "Pourquoi Perséphone doit-elle passer une partie de l’année aux Enfers ?",
+          "choix": [
+            "Zeus l’a condamnée pour avoir désobéi",
+            "Déméter l’y envoie pour protéger les récoltes",
+            "Elle a promis à Hadès de revenir chaque hiver",
+            "Elle a mangé des grains de grenade aux Enfers, ce qui la lie à ce monde"
+          ],
+          "bonne": 3,
+          "explication": "Perséphone a mangé des grains de grenade aux Enfers. Le compromis : une partie de l’année chez Hadès (l’hiver), le reste avec sa mère.",
+          "source": "my-persephone"
+        }
+      ]
+    },
+    {
+      "id": "myth-3",
+      "titre": "Les héros",
+      "apres": "my-persee",
+      "questions": [
+        {
+          "q": "Qui est Minos ?",
+          "choix": [
+            "Le constructeur du Labyrinthe",
+            "Le roi d’Athènes, père de Thésée",
+            "Le monstre mi-homme mi-taureau",
+            "Un roi de Crète, fils de Zeus et d’Europe, devenu juge des Enfers"
+          ],
+          "bonne": 3,
+          "explication": "Minos est un roi de Crète. Le Minotaure est le monstre, et c’est Dédale qui construit le Labyrinthe.",
+          "source": "my-minos"
+        },
+        {
+          "q": "Que donne Ariane à Thésée pour sortir du Labyrinthe ?",
+          "choix": [
+            "Une épée et des sandales",
+            "Une carte du Labyrinthe",
+            "Une pelote de fil qu’il déroule derrière lui",
+            "Un bouclier poli"
+          ],
+          "bonne": 2,
+          "explication": "Ariane lui donne une pelote de fil qu’il déroule derrière lui pour retrouver la sortie. L’épée et les sandales, c’est ce qu’Égée a caché sous un rocher.",
+          "source": "my-thesee"
+        },
+        {
+          "q": "Pourquoi la mer Égée porte-t-elle ce nom ?",
+          "choix": [
+            "Égée y a construit la flotte de Thésée",
+            "Égée y a été enterré avec ses richesses",
+            "Thésée y a tué le Minotaure",
+            "Égée s’y jette en voyant des voiles noires, croyant son fils Thésée mort"
+          ],
+          "bonne": 3,
+          "explication": "Thésée oublie de hisser les voiles blanches. Égée voit des voiles noires, croit son fils mort et se jette dans la mer.",
+          "source": "my-thesee"
+        },
+        {
+          "q": "Quelle prophétie pousse Acrisios à enfermer sa fille Danaé ?",
+          "choix": [
+            "Son royaume sera détruit par la mer",
+            "Il sera tué par son petit-fils",
+            "Zeus le punira de son orgueil",
+            "Sa fille épousera un monstre"
+          ],
+          "bonne": 1,
+          "explication": "Un oracle annonce à Acrisios, roi d’Argos, qu’il sera tué par son petit-fils. La prophétie se réalise par accident, lors de jeux.",
+          "source": "my-persee"
+        },
+        {
+          "q": "Comment Persée évite-t-il de croiser le regard de Méduse ?",
+          "choix": [
+            "Il l’approche les yeux fermés",
+            "Il ne la regarde que dans le reflet de son bouclier",
+            "Il porte un casque sans fente",
+            "Il attend qu’elle dorme"
+          ],
+          "bonne": 1,
+          "explication": "Persée approche en ne la regardant que dans le reflet de son bouclier poli, offert par Athéna.",
+          "source": "my-persee"
+        },
+        {
+          "q": "Qu’a de particulier Méduse parmi les trois Gorgones ?",
+          "choix": [
+            "Elle est la seule à avoir des serpents à la place des cheveux",
+            "Elle est la seule à pétrifier du regard",
+            "Elle est la fille de Zeus",
+            "Elle est la seule des trois à être mortelle"
+          ],
+          "bonne": 3,
+          "explication": "Les Gorgones ont toutes des serpents à la place des cheveux et un regard qui change en pierre, mais Méduse est la seule mortelle.",
+          "source": "my-persee"
+        }
+      ]
+    },
+    {
+      "id": "myth-4",
+      "titre": "Pour réviser",
+      "apres": "my-reviser",
+      "questions": [
+        {
+          "q": "Quel est le nom romain de Zeus ?",
+          "choix": [
+            "Jupiter",
+            "Neptune",
+            "Mars",
+            "Saturne"
+          ],
+          "bonne": 0,
+          "explication": "Zeus devient Jupiter chez les Romains.",
+          "source": "my-romains"
+        },
+        {
+          "q": "Quel dieu grec s’appelle Mars chez les Romains ?",
+          "choix": [
+            "Hermès",
+            "Apollon",
+            "Arès",
+            "Héphaïstos"
+          ],
+          "bonne": 2,
+          "explication": "Arès, dieu de la guerre brute, devient Mars.",
+          "source": "my-romains"
+        },
+        {
+          "q": "Quel est le nom romain d’Aphrodite ?",
+          "choix": [
+            "Vénus",
+            "Diane",
+            "Cérès",
+            "Junon"
+          ],
+          "bonne": 0,
+          "explication": "Aphrodite, déesse de l’amour, devient Vénus.",
+          "source": "my-romains"
+        },
+        {
+          "q": "Quel dieu garde le même nom chez les Grecs et chez les Romains ?",
+          "choix": [
+            "Éros",
+            "Apollon",
+            "Hermès",
+            "Hadès"
+          ],
+          "bonne": 1,
+          "explication": "Dans la table, Apollon s’appelle Apollon dans les deux langues.",
+          "source": "my-romains"
+        },
+        {
+          "q": "Quel est le nom romain de Cronos ?",
+          "choix": [
+            "Neptune",
+            "Pluton",
+            "Saturne",
+            "Jupiter"
+          ],
+          "bonne": 2,
+          "explication": "Cronos devient Saturne. Hadès devient Pluton, Poséidon devient Neptune.",
+          "source": "my-romains"
+        }
+      ]
+    }
+  ]
+}

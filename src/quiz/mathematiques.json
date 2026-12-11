@@ -1,0 +1,194 @@
+{
+  "cours": "mathematiques",
+  "quiz": [
+    {
+      "id": "maths-1",
+      "titre": "Les bases",
+      "apres": "m-calcul",
+      "questions": [
+        {
+          "q": "Comment le nombre i est-il défini ?",
+          "choix": [
+            "Comme la racine carrée de tout nombre négatif, sans règle de départ",
+            "Par la seule règle i² = −1",
+            "Par la règle i = √2",
+            "Par la règle i² = 1"
+          ],
+          "bonne": 1,
+          "explication": "x² = −1 n’a aucune solution réelle. On invente donc un nombre i défini par une seule règle : i² = −1.",
+          "source": "m-pourquoi"
+        },
+        {
+          "q": "Quelle est la partie imaginaire du nombre 3 + 4i ?",
+          "choix": [
+            "7",
+            "4i",
+            "4",
+            "3"
+          ],
+          "bonne": 2,
+          "explication": "Pour a + bi, la partie imaginaire est b, pas bi. Ici b = 4.",
+          "source": "m-pourquoi"
+        },
+        {
+          "q": "Que vaut i³ ?",
+          "choix": [
+            "−i",
+            "1",
+            "i",
+            "−1"
+          ],
+          "bonne": 0,
+          "explication": "i³ = i² × i = −1 × i = −i.",
+          "source": "m-pourquoi"
+        },
+        {
+          "q": "Que vaut (2 + i)(1 + 3i) ?",
+          "choix": [
+            "3 + 4i",
+            "2 + 3i",
+            "5 + 7i",
+            "−1 + 7i"
+          ],
+          "bonne": 3,
+          "explication": "On développe : 2 + 6i + i + 3i², et i² = −1. Cela donne 2 + 7i − 3 = −1 + 7i.",
+          "source": "m-calcul"
+        },
+        {
+          "q": "Que vaut le produit de 1 + 2i par son conjugué ?",
+          "choix": [
+            "5i",
+            "1 − 4i",
+            "−3",
+            "5"
+          ],
+          "bonne": 3,
+          "explication": "Le conjugué est 1 − 2i. Le produit est a² + b² = 1 + 4 = 5, un réel positif.",
+          "source": "m-calcul"
+        }
+      ]
+    },
+    {
+      "id": "maths-2",
+      "titre": "La géométrie des complexes",
+      "apres": "m-fleches",
+      "questions": [
+        {
+          "q": "Quel est le module de 6 + 8i ?",
+          "choix": [
+            "10",
+            "14",
+            "48",
+            "2"
+          ],
+          "bonne": 0,
+          "explication": "Le module est √(a² + b²) = √(36 + 64) = √100 = 10.",
+          "source": "m-plan"
+        },
+        {
+          "q": "Que devient e^(iθ) pour θ = 180° ?",
+          "choix": [
+            "−1",
+            "1",
+            "i",
+            "−i"
+          ],
+          "bonne": 0,
+          "explication": "Aux quatre quarts de tour : 0° donne 1, 90° donne i, 180° donne −1, 270° donne −i.",
+          "source": "m-polaire"
+        },
+        {
+          "q": "Que fait la multiplication par i dans le plan complexe ?",
+          "choix": [
+            "Une rotation de 180°",
+            "Une symétrie par rapport à l’axe réel",
+            "Un agrandissement par 2",
+            "Une rotation de 90°"
+          ],
+          "bonne": 3,
+          "explication": "Multiplier par i fait tourner de 90°, ce qui explique que les puissances de i se répètent tous les 4 pas.",
+          "source": "m-polaire"
+        },
+        {
+          "q": "Quand on multiplie deux nombres complexes, que deviennent leurs modules et leurs angles ?",
+          "choix": [
+            "Les modules et les angles s’additionnent",
+            "Les modules et les angles se multiplient",
+            "Les modules se multiplient, les angles s’additionnent",
+            "Les modules s’additionnent, les angles se multiplient"
+          ],
+          "bonne": 2,
+          "explication": "C’est la règle d’or : modules multipliés, angles additionnés. Multiplier par un nombre de module 1 est donc une simple rotation.",
+          "source": "m-polaire"
+        },
+        {
+          "q": "Deux flèches de taille 0,5 sont alignées. Quelle est la probabilité, sachant qu’elle vaut le carré de la taille de la somme ?",
+          "choix": [
+            "25 %",
+            "100 %",
+            "50 %",
+            "0 %"
+          ],
+          "bonne": 1,
+          "explication": "Alignées, la somme a pour taille 1, et 1² = 1, soit 100 %. Opposées, la somme est nulle : 0 %.",
+          "source": "m-fleches"
+        }
+      ]
+    },
+    {
+      "id": "maths-3",
+      "titre": "Aller plus loin",
+      "apres": "m-revision",
+      "questions": [
+        {
+          "q": "Pourquoi écrit-on |α|² et non α² pour la probabilité d’une amplitude ?",
+          "choix": [
+            "Parce que α est toujours un nombre réel",
+            "Parce que |α|² est toujours égal à 1",
+            "Parce que α² peut être négatif ou complexe, alors que |α|² est toujours un réel positif",
+            "Parce que α² est toujours supérieur à 1"
+          ],
+          "bonne": 2,
+          "explication": "Si α est complexe, α² peut valoir par exemple −1, ce qui ne peut pas être une probabilité. Le carré du module est toujours un réel positif.",
+          "source": "m-usages"
+        },
+        {
+          "q": "Pour l’amplitude d’un qubit, à quoi sert la phase ?",
+          "choix": [
+            "Elle ne change pas la mesure directe, mais décide des interférences",
+            "Elle fixe directement la probabilité de mesurer 0",
+            "Elle donne le nombre de qubits utilisés",
+            "Elle ne sert à rien tant qu’on ne mesure pas"
+          ],
+          "bonne": 0,
+          "explication": "Le module donne la probabilité. La phase ne change rien à la mesure directe, mais décide des interférences.",
+          "source": "m-usages"
+        },
+        {
+          "q": "Deux nombres complexes de même module et d’angles opposés, à 180° d’écart : que vaut leur somme ?",
+          "choix": [
+            "0",
+            "Le double de leur module",
+            "1",
+            "Leur module"
+          ],
+          "bonne": 0,
+          "explication": "Ils s’annulent : c’est l’interférence destructive.",
+          "source": "m-fleches"
+        },
+        {
+          "q": "En dehors du quantique, où le cours dit-il qu’on retrouve les nombres complexes ?",
+          "choix": [
+            "En électricité et dans l’étude des ondes",
+            "En cuisine et en couture",
+            "Dans le seul calcul de la cylindrée",
+            "En mécanique automobile uniquement"
+          ],
+          "bonne": 0,
+          "explication": "On retrouve aussi les nombres complexes en électricité et dans l’étude des ondes, où la phase décrit un décalage.",
+          "source": "m-usages"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "cours": "cryptographie",
+  "quiz": [
+    {
+      "id": "crypto-1",
+      "titre": "Les chiffres historiques",
+      "apres": "c-vigenere",
+      "questions": [
+        {
+          "q": "Qu’appelle-t-on un crib ?",
+          "choix": [
+            "Un réglage des rotors d’Enigma",
+            "Une erreur de câblage de la machine",
+            "Une clé de chiffrement partagée en secret",
+            "Un bout de texte probable d’un message, comme un bulletin météo ou « rien à signaler »"
+          ],
+          "bonne": 3,
+          "explication": "Les messages allemands contenaient des formules prévisibles. On appelle ces bouts de texte probables des cribs.",
+          "source": "c-enigma"
+        },
+        {
+          "q": "Quel défaut d’Enigma aide à éliminer des positions du crib ?",
+          "choix": [
+            "Elle ne chiffre jamais une lettre en elle-même",
+            "Elle ne chiffre que les voyelles",
+            "Ses rotors ne tournent qu’une fois par message",
+            "Elle chiffre toujours une lettre de la même façon"
+          ],
+          "bonne": 0,
+          "explication": "Si une lettre du crib tombe sur la même lettre du message codé, cet alignement est impossible.",
+          "source": "c-enigma"
+        },
+        {
+          "q": "Combien de décalages utiles le chiffre de César offre-t-il ?",
+          "choix": [
+            "25",
+            "3",
+            "26",
+            "100"
+          ],
+          "bonne": 0,
+          "explication": "Il n’y a que 25 décalages utiles : n’importe qui peut tous les essayer en quelques minutes.",
+          "source": "c-cesar"
+        },
+        {
+          "q": "La lettre la plus fréquente d’un texte français codé par un César est K. On pense que c’est un E. Quel est le décalage ?",
+          "choix": [
+            "7",
+            "5",
+            "6",
+            "4"
+          ],
+          "bonne": 2,
+          "explication": "De E à K : E, F, G, H, I, J, K, soit 6 crans.",
+          "source": "c-cesar"
+        },
+        {
+          "q": "Pourquoi le chiffre de Vigenère résiste-t-il à l’analyse de fréquence simple ?",
+          "choix": [
+            "Il supprime les lettres les plus fréquentes",
+            "Sa clé change à chaque message sans jamais se répéter",
+            "Il utilise un alphabet de 52 lettres",
+            "Un même E est codé différemment selon la lettre de la clé qui tombe dessus"
+          ],
+          "bonne": 3,
+          "explication": "La clé est un mot : chaque lettre donne un décalage, appliqués l’un après l’autre. Aucune lettre codée ne sort plus du lot.",
+          "source": "c-vigenere"
+        }
+      ]
+    },
+    {
+      "id": "crypto-2",
+      "titre": "La cryptographie moderne",
+      "apres": "c-qubit",
+      "questions": [
+        {
+          "q": "Avec quelle clé chiffre-t-on un message destiné à quelqu’un, dans la cryptographie à clé publique ?",
+          "choix": [
+            "Sa propre clé privée",
+            "La clé privée du destinataire",
+            "La clé publique du destinataire",
+            "Une clé secrète partagée avec lui à l’avance"
+          ],
+          "bonne": 2,
+          "explication": "On chiffre avec la clé publique du destinataire, il déchiffre avec sa clé privée.",
+          "source": "c-rsa"
+        },
+        {
+          "q": "Sur quelle difficulté repose la sécurité de RSA ?",
+          "choix": [
+            "Trouver la lettre la plus fréquente d’un texte",
+            "Deviner un mot de passe court",
+            "Retrouver deux grands nombres premiers à partir de leur produit",
+            "Retrouver la clé du jour parmi quelques milliers de réglages"
+          ],
+          "bonne": 2,
+          "explication": "Multiplier deux très grands nombres premiers est instantané ; retrouver ces deux nombres à partir du produit est hors de portée.",
+          "source": "c-rsa"
+        },
+        {
+          "q": "Dans l’algorithme de Shor, quelle étape confie-t-on à la partie quantique ?",
+          "choix": [
+            "Trouver la période de la suite",
+            "Multiplier les deux nombres premiers",
+            "Choisir le nombre a au hasard",
+            "Calculer le pgcd final"
+          ],
+          "bonne": 0,
+          "explication": "La partie quantique trouve la période par interférence. Choisir a et calculer le pgcd restent des étapes classiques.",
+          "source": "c-quantique"
+        },
+        {
+          "q": "Un qubit a pour amplitudes α = 0,6 et β = 0,8. Quelle est la probabilité de mesurer 1 ?",
+          "choix": [
+            "80 %",
+            "64 %",
+            "36 %",
+            "14 %"
+          ],
+          "bonne": 1,
+          "explication": "On met l’amplitude au carré : 0,8² = 0,64. Pour 0, on a 0,6² = 0,36, et 0,36 + 0,64 = 1.",
+          "source": "c-qubit"
+        },
+        {
+          "q": "Que signifie « récolter maintenant, déchiffrer plus tard » ?",
+          "choix": [
+            "Récolter les clés privées des utilisateurs",
+            "Chiffrer les messages en deux fois, le soir",
+            "Stocker aujourd’hui des messages chiffrés pour les lire quand l’ordinateur quantique existera",
+            "Changer de clé tous les jours"
+          ],
+          "bonne": 2,
+          "explication": "Des acteurs stockent des messages chiffrés aujourd’hui pour les lire le jour où la machine existera.",
+          "source": "c-quantique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "cours": "moto",
+  "quiz": [
+    {
+      "id": "moto-1",
+      "titre": "Séance 1 · La moto d’ensemble",
+      "apres": "mo-revision1",
+      "questions": [
+        {
+          "q": "Par rapport à la voiture, comment le moteur est-il souvent monté sur une moto ?",
+          "choix": [
+            "Posé sur des supports souples, la caisse porte tout",
+            "Boulonné au cadre, dont il fait partie : c’est un élément porteur",
+            "Suspendu au bras de la roue arrière",
+            "Monté sur un berceau séparé, comme un bloc indépendant"
+          ],
+          "bonne": 1,
+          "explication": "Le tableau « Moto et voiture » donne : moteur souvent boulonné au cadre, dont il fait partie ; sur la voiture, il est posé sur des supports souples.",
+          "source": "mo-compare"
+        },
+        {
+          "q": "Où se trouve la boîte de vitesses sur la plupart des motos ?",
+          "choix": [
+            "Dans un bloc séparé, avec son propre lubrifiant",
+            "Dans la roue arrière",
+            "Dans le même carter que le moteur, souvent avec la même huile",
+            "Sous la selle, reliée au moteur par un arbre"
+          ],
+          "bonne": 2,
+          "explication": "Sur la moto, la boîte est dans le même carter que le moteur, souvent avec la même huile. C’est la voiture qui a un bloc séparé avec son propre lubrifiant.",
+          "source": "mo-compare"
+        },
+        {
+          "q": "Comment est commandé l’embrayage d’une moto, en général ?",
+          "choix": [
+            "À la main gauche, multidisque dans un bain d’huile",
+            "À la pédale, monodisque à sec",
+            "À la main droite, monodisque à sec",
+            "Au pied gauche, multidisque à sec"
+          ],
+          "bonne": 0,
+          "explication": "Moto : main gauche, en général multidisque dans un bain d’huile. Voiture : pédale, en général monodisque à sec.",
+          "source": "mo-compare"
+        },
+        {
+          "q": "Quelle est la transmission finale la plus courante sur une moto ?",
+          "choix": [
+            "Le cardan",
+            "La chaîne",
+            "La courroie",
+            "L’arbre de transmission avec différentiel"
+          ],
+          "bonne": 1,
+          "explication": "La chaîne est le choix courant, surtout sur les petites cylindrées : légère, simple, pas chère. Courroie et cardan existent aussi.",
+          "source": "mo-transmission"
+        },
+        {
+          "q": "Pourquoi une moto n’a-t-elle pas besoin de différentiel ?",
+          "choix": [
+            "Elle est trop légère pour que ça serve",
+            "Sa chaîne absorbe la différence de vitesse",
+            "Elle n’a qu’une roue motrice",
+            "Elle ne prend jamais de virage serré"
+          ],
+          "bonne": 2,
+          "explication": "Le différentiel laisse les deux roues d’un essieu tourner à des vitesses différentes dans un virage. Une moto n’a qu’une roue motrice.",
+          "source": "mo-transmission"
+        }
+      ]
+    },
+    {
+      "id": "moto-2",
+      "titre": "Séance 2 · Le moteur quatre-temps",
+      "apres": "mo-revision2",
+      "questions": [
+        {
+          "q": "Combien de tours de vilebrequin faut-il pour un cycle quatre-temps complet ?",
+          "choix": [
+            "Un tour (360°)",
+            "Deux tours (720°)",
+            "Quatre tours (1 440°)",
+            "Une demi-tour (180°)"
+          ],
+          "bonne": 1,
+          "explication": "Un temps est une course du piston. Le cycle en compte quatre, donc deux tours de vilebrequin, soit 720°.",
+          "source": "mo-moteur"
+        },
+        {
+          "q": "Que désigne l’alésage ?",
+          "choix": [
+            "La distance parcourue par le piston entre le PMH et le PMB",
+            "Le volume balayé par le piston",
+            "Le diamètre du cylindre",
+            "Le nombre de cylindres"
+          ],
+          "bonne": 2,
+          "explication": "L’alésage est le diamètre du cylindre. La course est la distance entre le PMH et le PMB. La cylindrée est le volume balayé.",
+          "source": "mo-cycle"
+        },
+        {
+          "q": "Avec un alésage de 52 mm, une course de 58,6 mm et un seul cylindre, quelle est la cylindrée, environ ?",
+          "choix": [
+            "62 cm³",
+            "124 cm³",
+            "248 cm³",
+            "500 cm³"
+          ],
+          "bonne": 1,
+          "explication": "π ÷ 4 × 5,2² × 5,86 ≈ 124,4 cm³. La fiche constructeur donne 124,7 cm³ : l’écart vient de l’arrondi des cotes.",
+          "source": "mo-cycle"
+        },
+        {
+          "q": "Sur un cycle de 720°, que fait un monocylindre ?",
+          "choix": [
+            "Il a quatre temps moteur de 180°",
+            "Il a deux temps moteur de 360°",
+            "Il n’a qu’un seul temps moteur, de 180°",
+            "Il n’en a aucun : le volant moteur fournit tout"
+          ],
+          "bonne": 2,
+          "explication": "Un monocylindre n’a qu’un seul temps moteur de 180°. Le reste du temps, c’est le volant moteur qui garde l’élan.",
+          "source": "mo-mono"
+        },
+        {
+          "q": "À quel moment du cycle tombe l’étincelle inutile d’un monocylindre à étincelle perdue ?",
+          "choix": [
+            "En fin d’admission",
+            "En début de compression",
+            "En fin de combustion",
+            "En fin d’échappement"
+          ],
+          "bonne": 3,
+          "explication": "La bougie étincelle à chaque tour. Une seule étincelle est utile, celle de la fin de compression. L’autre tombe en fin d’échappement et ne sert à rien.",
+          "source": "mo-mono"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "cours": "electronique",
+  "quiz": [
+    {
+      "id": "el-1",
+      "titre": "Séance 1 · Le circuit et la loi d’Ohm",
+      "apres": "el-revision1",
+      "questions": [
+        {
+          "q": "Quelle est la différence entre l’électricité et l’électronique, selon le cours ?",
+          "choix": [
+            "L’électricité est dangereuse, l’électronique ne l’est jamais",
+            "L’électricité transporte surtout de l’énergie ; l’électronique traite de l’information avec des courants souvent faibles",
+            "L’électricité est en continu, l’électronique en alternatif",
+            "L’électronique n’utilise pas de pile"
+          ],
+          "bonne": 1,
+          "explication": "Un grille-pain, c’est de l’électricité ; le circuit qui règle un tensiomètre, c’est de l’électronique.",
+          "source": "el-intro"
+        },
+        {
+          "q": "Qu’est-ce qu’un court-circuit ?",
+          "choix": [
+            "Une résistance trop forte",
+            "Relier directement le + au − sans récepteur",
+            "Un interrupteur ouvert",
+            "Une pile déchargée"
+          ],
+          "bonne": 1,
+          "explication": "Plus rien ne freine le courant : le fil et la pile chauffent, avec un risque de brûlure ou de feu.",
+          "source": "el-intro"
+        },
+        {
+          "q": "Quelle grandeur se mesure en ohms ?",
+          "choix": [
+            "Le courant",
+            "La tension",
+            "La puissance",
+            "La résistance"
+          ],
+          "bonne": 3,
+          "explication": "Tension : volt. Courant : ampère. Résistance : ohm. La puissance se mesure en watts.",
+          "source": "el-grandeurs"
+        },
+        {
+          "q": "5 V aux bornes de 330 Ω : quel courant ?",
+          "choix": [
+            "Environ 1,5 A",
+            "Environ 15 mA",
+            "Environ 66 mA",
+            "Environ 1,5 mA"
+          ],
+          "bonne": 1,
+          "explication": "I = U ÷ R = 5 ÷ 330 = 0,015 A, soit 15 mA.",
+          "source": "el-ohm"
+        },
+        {
+          "q": "Deux résistances de 1 kΩ en parallèle : quelle résistance totale ?",
+          "choix": [
+            "500 Ω",
+            "2 kΩ",
+            "250 Ω",
+            "1 kΩ"
+          ],
+          "bonne": 0,
+          "explication": "En parallèle, (R1 × R2) ÷ (R1 + R2) = 1 000 000 ÷ 2 000 = 500 Ω, plus petite que la plus petite des deux.",
+          "source": "el-serie"
+        }
+      ]
+    },
+    {
+      "id": "el-2",
+      "titre": "Séance 2 · Les composants",
+      "apres": "el-revision2",
+      "questions": [
+        {
+          "q": "Quel symbole désigne une diode qui émet de la lumière ?",
+          "choix": [
+            "La LED",
+            "Le condensateur",
+            "Le transistor NPN",
+            "La masse"
+          ],
+          "bonne": 0,
+          "explication": "Une LED est une diode qui émet de la lumière.",
+          "source": "el-symboles"
+        },
+        {
+          "q": "Une résistance porte les anneaux marron, noir, rouge, or. Quelle est sa valeur ?",
+          "choix": [
+            "10 Ω à ± 5 %",
+            "1 kΩ à ± 5 %",
+            "100 Ω à ± 5 %",
+            "10 kΩ à ± 5 %"
+          ],
+          "bonne": 1,
+          "explication": "1, 0, puis × 100 : 1 000 Ω. L’anneau or indique ± 5 %.",
+          "source": "el-code"
+        },
+        {
+          "q": "Quelle est la constante de temps d’un condensateur de 100 µF à travers 10 kΩ ?",
+          "choix": [
+            "1 seconde",
+            "1 000 secondes",
+            "10 secondes",
+            "0,1 seconde"
+          ],
+          "bonne": 0,
+          "explication": "τ = R × C = 10 000 × 0,0001 = 1 seconde.",
+          "source": "el-condo"
+        },
+        {
+          "q": "Pourquoi faut-il toujours une résistance en série avec une LED ?",
+          "choix": [
+            "Parce qu’une LED n’a pas de sens de montage",
+            "Pour qu’elle brille moins longtemps",
+            "Pour changer sa couleur",
+            "Une fois sa tension de seuil atteinte, son courant grimpe très vite"
+          ],
+          "bonne": 3,
+          "explication": "Une LED ne se comporte pas comme une résistance : sans limitation, le courant la détruit.",
+          "source": "el-led"
+        },
+        {
+          "q": "Quelle patte d’une LED est l’anode ?",
+          "choix": [
+            "La patte longue, vers le −",
+            "La patte courte, vers le +",
+            "La patte longue, vers le +",
+            "Les deux pattes sont équivalentes"
+          ],
+          "bonne": 2,
+          "explication": "Patte longue = anode (vers le +) ; patte courte et méplat = cathode (vers le −).",
+          "source": "el-led"
+        }
+      ]
+    },
+    {
+      "id": "el-3",
+      "titre": "Séance 3 · Transistor, logique et capteurs",
+      "apres": "el-revision3",
+      "questions": [
+        {
+          "q": "Comment appelle-t-on la patte de commande d’un transistor NPN ?",
+          "choix": [
+            "L’émetteur",
+            "Le collecteur",
+            "La base",
+            "L’anode"
+          ],
+          "bonne": 2,
+          "explication": "Un petit courant dans la base autorise un courant bien plus grand entre collecteur et émetteur.",
+          "source": "el-transistor"
+        },
+        {
+          "q": "Pourquoi place-t-on une diode de roue libre aux bornes d’un moteur ?",
+          "choix": [
+            "Pour limiter le courant de démarrage",
+            "Pour absorber le pic de tension qui apparaît à la coupure",
+            "Pour faire tourner le moteur plus vite",
+            "Pour remplacer la résistance"
+          ],
+          "bonne": 1,
+          "explication": "Un moteur, un relais ou une électrovanne renvoie un pic de tension à la coupure ; la diode est montée à l’envers par rapport à l’alimentation.",
+          "source": "el-transistor"
+        },
+        {
+          "q": "Une porte ET reçoit A = 1 et B = 0. Quelle est la sortie ?",
+          "choix": [
+            "0",
+            "Elle est indéterminée",
+            "Elle dépend de la tension",
+            "1"
+          ],
+          "bonne": 0,
+          "explication": "Il faut les deux entrées à 1 pour que la sortie d’un ET soit à 1.",
+          "source": "el-logique"
+        },
+        {
+          "q": "Que donne un pont diviseur sous 5 V avec deux résistances égales ?",
+          "choix": [
+            "0 V",
+            "2,5 V",
+            "10 V",
+            "5 V"
+          ],
+          "bonne": 1,
+          "explication": "U sortie = U alim × R bas ÷ (R haut + R bas) : avec deux résistances égales, la moitié.",
+          "source": "el-capteurs"
+        },
+        {
+          "q": "Quand la lumière augmente, que fait la tension de sortie du montage à photorésistance ?",
+          "choix": [
+            "Elle ne change pas",
+            "Elle baisse, car la photorésistance augmente",
+            "Elle s’inverse",
+            "Elle monte, car la photorésistance diminue"
+          ],
+          "bonne": 3,
+          "explication": "Plus il y a de lumière, plus la photorésistance diminue, et plus la tension de sortie monte.",
+          "source": "el-capteurs"
+        }
+      ]
+    },
+    {
+      "id": "el-4",
+      "titre": "Séance 4 · Monter chez soi en sécurité",
+      "apres": "el-revision4",
+      "questions": [
+        {
+          "q": "Que se passe-t-il si les deux pattes d’une résistance sont dans la même demi-rangée de la platine ?",
+          "choix": [
+            "La résistance fonctionne normalement",
+            "Le courant est divisé par deux",
+            "La résistance chauffe plus",
+            "Elles sont reliées entre elles : la résistance est court-circuitée"
+          ],
+          "bonne": 3,
+          "explication": "Sous les trous, des lamelles métalliques relient les trous d’une demi-rangée.",
+          "source": "el-bread"
+        },
+        {
+          "q": "Comment branche-t-on le multimètre pour mesurer une tension ?",
+          "choix": [
+            "Sur le secteur",
+            "Directement aux bornes de la pile, sans composant",
+            "En parallèle, aux bornes",
+            "En série, en ouvrant le circuit"
+          ],
+          "bonne": 2,
+          "explication": "Tension : en parallèle. Courant : en série, en ouvrant le circuit.",
+          "source": "el-multi"
+        },
+        {
+          "q": "Au-delà de quelle tension une tension est-elle potentiellement mortelle, selon l’INRS cité dans le cours ?",
+          "choix": [
+            "50 V",
+            "5 V",
+            "500 V",
+            "12 V"
+          ],
+          "bonne": 0,
+          "explication": "L’INRS rappelle qu’au-delà de 50 V une tension est potentiellement mortelle, et qu’un courant de 40 mA peut tuer.",
+          "source": "el-securite"
+        },
+        {
+          "q": "Que fait-on d’une batterie lithium gonflée ?",
+          "choix": [
+            "On la perce pour laisser sortir le gaz",
+            "On la jette à la poubelle",
+            "On ne la recharge pas, et on l’apporte en point de collecte",
+            "On la recharge lentement"
+          ],
+          "bonne": 2,
+          "explication": "Ne jamais recharger une batterie lithium gonflée, déformée, percée ou qui fuit ; en fin de vie : point de collecte, jamais la poubelle.",
+          "source": "el-securite"
+        },
+        {
+          "q": "Pourquoi éviter de respirer les fumées de soudure ?",
+          "choix": [
+            "Elles viennent surtout de l’étain, qui est toxique à froid",
+            "Elles viennent surtout du flux ; la colophane peut provoquer un asthme allergique",
+            "Elles sont sans danger avec un fer à 250 °C",
+            "Elles ne sont dangereuses que pour les animaux"
+          ],
+          "bonne": 1,
+          "explication": "Les fumées viennent surtout du flux. L’INRS conseille l’alliage sans plomb, le captage des fumées, et ni nourriture ni boisson au poste.",
+          "source": "el-souder"
+        }
+      ]
+    },
+    {
+      "id": "el-5",
+      "titre": "Séance 5 · Programmer un microcontrôleur",
+      "apres": "el-revision5",
+      "questions": [
+        {
+          "q": "Quelle est la différence entre setup() et loop() ?",
+          "choix": [
+            "setup lit les capteurs, loop commande les sorties",
+            "setup s’exécute une fois au démarrage ; loop se répète sans fin",
+            "Les deux s’exécutent une seule fois",
+            "setup se répète sans fin ; loop s’exécute une fois"
+          ],
+          "bonne": 1,
+          "explication": "Dans le programme de clignotement, pinMode est dans setup, et allumer puis éteindre est dans loop.",
+          "source": "el-programme"
+        },
+        {
+          "q": "Quel courant maximal le cours donne-t-il par broche d’un Uno R3 ?",
+          "choix": [
+            "2 A",
+            "2 mA",
+            "20 mA",
+            "200 mA"
+          ],
+          "bonne": 2,
+          "explication": "Au-delà, passer par un transistor.",
+          "source": "el-micro"
+        },
+        {
+          "q": "Avec analogWrite(9, 64), quel est environ le rapport cyclique ?",
+          "choix": [
+            "50 %",
+            "75 %",
+            "25 %",
+            "64 %"
+          ],
+          "bonne": 2,
+          "explication": "analogWrite accepte de 0 à 255 : 64 ÷ 255, soit environ 25 %.",
+          "source": "el-pwm"
+        },
+        {
+          "q": "analogRead renvoie 512 sur un Uno R3. Quelle tension cela représente-t-il ?",
+          "choix": [
+            "Environ 0,5 V",
+            "Environ 2,5 V",
+            "Environ 5 V",
+            "Environ 512 V"
+          ],
+          "bonne": 1,
+          "explication": "analogRead donne une valeur de 0 à 1023 : 512 correspond à environ la moitié de 5 V.",
+          "source": "el-pwm"
+        },
+        {
+          "q": "Peut-on brancher directement un petit moteur sur une broche de la carte ?",
+          "choix": [
+            "Oui, avec une LED en série",
+            "Non : il demande trop de courant",
+            "Oui, avec un condensateur",
+            "Oui, si la tension est de 5 V"
+          ],
+          "bonne": 1,
+          "explication": "Il faut un transistor, une diode de roue libre et une alimentation adaptée.",
+          "source": "el-micro"
+        }
+      ]
+    }
+  ]
+}
