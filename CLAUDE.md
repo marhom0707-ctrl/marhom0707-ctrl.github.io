@@ -27,10 +27,19 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours, scripts. |
+| `src/sw.template.js` | Modèle du service worker (usage hors ligne). `astro.config.mjs` en fait `dist/sw.js` à chaque build, avec la liste des fichiers et une version. |
+| `public/manifest.webmanifest`, `public/icons/`, `public/icon.svg` | Installation sur téléphone ou ordinateur (nom, couleurs, icônes). |
 | `public/img/` | Images du Major System (`00.jpg` à `99.jpg`). |
 | `docs/` | Notes de travail (images à vérifier). |
 
 Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">` affiché ou caché selon le `#` de l'adresse (`#automobile`, `#moto`, `#echecs`…).
+
+## Installation et hors ligne
+
+- Le site s'installe (« Ajouter à l'écran d'accueil ») et s'ouvre sans réseau après une première visite : tous les fichiers sont gardés par le service worker. Les polices sont dans le site (`@fontsource`), pas chargées depuis Internet.
+- Aucune liste à tenir à jour : un fichier ajouté dans `src/` ou `public/` est repris au prochain build. Chaque déploiement change la version du cache, la page se met à jour à la visite suivante.
+- Le service worker n'existe que dans le build (`npm run build`, puis `npm run preview`), pas avec `npm run dev`.
+- Les icônes sont dessinées dans `public/icon.svg` ; les PNG de `public/icons/` en sont tirés.
 
 ## Révisions et tableau de bord
 
