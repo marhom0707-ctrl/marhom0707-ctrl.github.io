@@ -1,0 +1,79 @@
+/* ===== Page Major System =====
+   Même vocabulaire que les autres pages : bleu = bonne réponse, rouge = à revoir, ambre = point fragile. */
+
+.ms-code{width:100%;border-collapse:collapse;font-size:15px}
+.ms-code th,.ms-code td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.ms-code th{font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ms-code td:first-child{font:600 20px var(--f-head);width:44px}
+.ms-code td.s{font:600 15px var(--f-mono)}
+
+.ms-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ms-chip{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:500 14px var(--f-body);cursor:pointer}
+.ms-chip[aria-pressed=true]{background:var(--ctl);color:var(--bg);border-color:var(--ctl)}
+.ms-hide{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;margin-top:8px}
+.ms-hide input{width:20px;height:20px;accent-color:var(--ctl)}
+
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:12px}
+.ms-card{position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;text-align:left;color:var(--ink);font:inherit;cursor:default;display:block;width:100%}
+.ms-card .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ms-card .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ms-card .ph.none{background:var(--surface2);color:var(--muted);font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.ms-card .cap2{display:flex;align-items:baseline;gap:8px;padding:8px 10px}
+.ms-card .num{font:600 22px/1 var(--f-head)}
+.ms-card .wd{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.ms-card.frag{box-shadow:inset 0 0 0 2px var(--compress)}
+.ms-cover .ms-card.hid{cursor:pointer}
+.ms-cover .ms-card.hid .ph{visibility:hidden}
+.ms-cover .ms-card.hid .wd{visibility:hidden}
+
+.ms-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ms-stage{margin-top:14px;padding:18px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
+.ms-q{font:600 clamp(56px,20vw,92px)/1 var(--f-head);letter-spacing:-.02em;margin:6px 0 10px}
+.ms-q.w{font-size:clamp(34px,11vw,52px)}
+.ms-hint{font-size:14px;color:var(--muted);margin:0 auto 10px}
+.ms-reveal{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 12px}
+.ms-reveal .ph{width:min(260px,80%);aspect-ratio:4/3;background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ms-reveal .ph img{width:100%;height:100%;object-fit:contain}
+.ms-reveal .ph.none{background:var(--surface2);color:var(--muted);font:500 12px var(--f-mono);text-transform:uppercase}
+.ms-reveal b{font:600 26px var(--f-head)}
+.ms-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ms-row .btn{flex:1 1 130px;max-width:220px}
+.ms-ok{border-color:var(--intake)!important;color:var(--intake)}
+.ms-ko{border-color:var(--power)!important;color:var(--power)}
+.ms-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.ms-opt{position:relative;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);overflow:hidden;cursor:pointer;font:inherit}
+.ms-opt .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ms-opt .ph img{width:100%;height:100%;object-fit:contain}
+.ms-opt .lb{display:block;padding:6px 8px;font-size:13px;color:var(--muted);min-height:30px}
+.ms-opt.good{border-color:var(--intake);box-shadow:inset 0 0 0 2px var(--intake)}
+.ms-opt.bad{border-color:var(--power);box-shadow:inset 0 0 0 2px var(--power)}
+.ms-in{width:140px;min-height:56px;text-align:center;font:600 30px var(--f-mono);border:1px solid var(--ctl);border-radius:10px;background:var(--surface);color:var(--ink);letter-spacing:.1em}
+.ms-fb{min-height:24px;margin:10px 0 4px;font-weight:500;font-size:16px}
+.ms-fb.ok{color:var(--intake)}
+.ms-fb.ko{color:var(--power)}
+.ms-stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.ms-qimg{width:min(280px,86%);aspect-ratio:4/3;margin:6px auto 10px;background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ms-qimg img{width:100%;height:100%;object-fit:contain}
+
+/* suivi et synchronisation */
+.ms-card .bd{margin-left:auto;font:500 12px var(--f-mono);color:var(--muted);white-space:nowrap}
+.ms-card .bd.ok{color:var(--intake);font-weight:600}
+.ms-sync{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--surface2);font-size:13px;color:var(--muted);max-width:none}
+.ms-sync.ok{color:var(--intake)}
+.ms-sync.wait{color:var(--muted)}
+.ms-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ms-kpis>div{padding:10px 12px;border-radius:10px;background:var(--surface2);min-width:0}
+.ms-kpis small{display:block;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ms-kpis b{display:block;font:600 20px/1.2 var(--f-head)}
+.ms-heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.ms-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:2px 0;border:0;border-radius:6px;background:var(--surface2);color:var(--ink);font:inherit;cursor:pointer}
+.ms-cell b{font:600 12px var(--f-mono)}
+.ms-cell small{font:500 10px var(--f-mono);opacity:.8}
+.ms-cell.k0,.ms-k0{background:color-mix(in srgb,var(--power) 45%,var(--surface2))}
+.ms-cell.k1,.ms-k1{background:color-mix(in srgb,var(--compress) 55%,var(--surface2))}
+.ms-cell.k2,.ms-k2{background:color-mix(in srgb,var(--intake) 40%,var(--surface2))}
+.ms-cell.k3,.ms-k3{background:var(--intake);color:var(--on-intake)}
+.ms-detail{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:15px}
+@media (max-width:420px){.ms-cell b{font-size:11px}}
+.ms-row3 .btn{flex:1 1 0;min-width:0;padding:0 6px;font-size:15px}
+.ms-mid{border-color:var(--compress)!important;color:var(--ink)}

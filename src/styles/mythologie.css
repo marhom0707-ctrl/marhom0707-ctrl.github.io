@@ -1,0 +1,42 @@
+/* ===== Page Mythologie =====
+   Même vocabulaire que les autres pages. Couleur = génération :
+   gris = forces primordiales, ambre = Titans, bleu = Olympiens, rouge = monstres et Enfers. */
+
+/* barre à quatre onglets : défile si l'écran est trop étroit, sans rogner le premier onglet */
+.sitebar{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+.sitebar::-webkit-scrollbar{display:none}
+.sitebar a{flex:1 0 auto}
+.sitebar a:first-child{margin-left:auto}
+.sitebar a:last-child{margin-right:auto}
+@media (max-width:479px){.sitebar a{font-size:12.5px;padding:0 9px}}
+
+svg .my-pr{fill:var(--surface2);stroke:var(--metal-edge);stroke-width:1.5}
+svg .my-ti{fill:var(--compress)}
+svg .my-ol{fill:var(--intake)}
+svg .my-dk{fill:var(--power)}
+svg .my-dash{stroke-dasharray:5 3}
+svg text.mt-pr{fill:var(--ink)}
+svg text.mt-ti{fill:var(--on-compress)}
+svg text.mt-ol{fill:var(--on-intake)}
+svg text.mt-dk{fill:var(--on-power)}
+svg .my-ar{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .my-river{fill:var(--intake);opacity:.16}
+svg .my-wave{fill:none;stroke:var(--intake);stroke-width:2;stroke-linecap:round}
+svg text.my-halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+
+.my-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:12px 0 4px}
+.my-grid>*{min-width:0}
+.my-card{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.my-card h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:4px}
+.my-card h3 small{font:500 12px var(--f-mono);color:var(--muted)}
+.my-card .dom{font-weight:500;font-size:15px;margin:0 0 4px}
+.my-card p{font-size:14px;color:var(--muted);margin:0}
+.my-group{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+.my-who td:first-child{font-weight:600;white-space:nowrap}
+.my-who td{min-width:0}
+.my-who{min-width:520px}
+.my-tbl2{min-width:300px}
+.my-tbl2 td:first-child,.my-tbl2 td:nth-child(2){font-weight:600}
+.my-keep{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px}
+.my-keep b{font-family:var(--f-head)}
+.my-keep p{margin:0;max-width:none}

@@ -1,0 +1,94 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import '../styles/mythologie.css';
+import '../styles/majorsystem.css';
+import '../styles/majorsystem2.css';
+import '../styles/solfege.css';
+import '../styles/theme.css';
+import '../styles/moto.css';
+import '../styles/imp3d.css';
+import '../styles/elec.css';
+import '../styles/echecs.css';
+import '../styles/parties.css';
+
+import entete from '../cours/_entete.html?raw';
+import automobile from '../cours/automobile.html?raw';
+import moto from '../cours/moto.html?raw';
+import cryptographie from '../cours/cryptographie.html?raw';
+import mathematiques from '../cours/mathematiques.html?raw';
+import mythologie from '../cours/mythologie.html?raw';
+import majorsystem from '../cours/majorsystem.html?raw';
+import impression3d from '../cours/impression3d.html?raw';
+import electronique from '../cours/electronique.html?raw';
+import echecs from '../cours/echecs.html?raw';
+
+// Ordre d'origine des pages. Le solfège et l'accueil sont remplis par leurs scripts.
+const pages = [
+  { id: 'accueil', html: '', cache: true },
+  { id: 'automobile', html: automobile, cache: false },
+  { id: 'cryptographie', html: cryptographie, cache: true },
+  { id: 'mathematiques', html: mathematiques, cache: true },
+  { id: 'mythologie', html: mythologie, cache: true },
+  { id: 'moto', html: moto, cache: true },
+  { id: 'majorsystem', html: majorsystem, cache: true },
+  { id: 'solfege', html: '', cache: true },
+  { id: 'impression3d', html: impression3d, cache: true },
+  { id: 'electronique', html: electronique, cache: true },
+  { id: 'echecs', html: echecs, cache: true },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mes cours</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600&display=swap" />
+  </head>
+  <body>
+    <Fragment set:html={entete} />
+    {pages.map((p) => (
+      <div class="wrap page" id={`p-${p.id}`} hidden={p.cache} set:html={p.html}></div>
+    ))}
+    <script>
+      import '../scripts/automobile.js';
+    </script>
+    <script>
+      import '../scripts/cryptographie.js';
+    </script>
+    <script>
+      import '../scripts/mathematiques.js';
+    </script>
+    <script>
+      import '../scripts/aiguillage.js';
+    </script>
+    <script>
+      import '../scripts/majorsystem.js';
+    </script>
+    <script>
+      import '../scripts/majorsystem2.js';
+    </script>
+    <script>
+      import '../scripts/solfege.js';
+    </script>
+    <script>
+      import '../scripts/moto.js';
+    </script>
+    <script>
+      import '../scripts/impression3d.js';
+    </script>
+    <script>
+      import '../scripts/electronique.js';
+    </script>
+    <script>
+      import '../scripts/echecs.js';
+    </script>
+    <script>
+      import '../scripts/parties.js';
+    </script>
+    <script>
+      import '../scripts/nav.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+
+  <header>
+    <p class="eyebrow">Cryptographie</p>
+    <h1>Coder, décoder, casser</h1>
+    <p class="lede">D’Enigma aux ordinateurs quantiques : tout ce qu’on a vu, avec des schémas à manipuler et des questions de révision.</p>
+    <nav class="chips" aria-label="Sommaire de la page cryptographie">
+      <a href="#c-enigma">Enigma</a><a href="#c-cesar">César</a><a href="#c-vigenere">Vigenère</a><a href="#c-rsa">RSA</a><a href="#c-quantique">Quantique</a><a href="#c-qubit">Qubit</a><a href="#mathematiques" data-go="mathematiques:m-top">Maths : complexes</a><a href="#c-revision">Révision</a>
+    </nav>
+  </header>
+
+  <!-- ENIGMA -->
+  <section id="c-enigma">
+    <h2>Enigma, la machine « indéchiffrable »</h2>
+    <p>Dans les années 1930, l’armée allemande chiffre ses messages avec Enigma, une machine à rotors qui transforme chaque lettre différemment à chaque frappe. Le nombre de réglages possibles est énorme : les Allemands la croient indéchiffrable.</p>
+    <ol class="flow">
+      <li><b>1932, Pologne.</b> Marian Rejewski reconstitue le câblage interne d’Enigma avec des maths (la théorie des permutations), à partir de quelques documents fournis par le renseignement français, sans avoir la machine sous les yeux.</li>
+      <li><b>1938.</b> Les Polonais construisent une machine pour tester les réglages : la Bomba.</li>
+      <li><b>Été 1939.</b> Ils transmettent leurs travaux aux Français et aux Britanniques.</li>
+      <li><b>Fin 1939, début 1940, Bletchley Park.</b> Alan Turing, avec Gordon Welchman, conçoit la Bombe, une machine électromécanique qui élimine les réglages impossibles pour retrouver la clé du jour.</li>
+    </ol>
+    <div class="note blue"><p><b>Se prononce :</b> Marian Rejewski se dit « Mar-yan Rè-YÈF-ski ». Le « j » polonais sonne comme un « y », et le « w » final sonne comme un « f ». Marian est un prénom d’homme en polonais, pas « Marianne ».</p></div>
+    <p>Selon de nombreux historiens, casser Enigma a raccourci la guerre de deux à trois ans.</p>
+
+    <h3 class="sub">Les cribs, et pourquoi un A ne devenait jamais un A</h3>
+    <p>Les messages allemands contenaient des formules prévisibles : « Keine besonderen Ereignisse » (rien à signaler), des bulletins météo, des formules de salut en fin de message. On appelle ces bouts de texte probables des <b>cribs</b>. Reste à savoir où ils tombent dans le message codé.</p>
+    <p>C’est là qu’un défaut de la machine aide : <b>Enigma ne chiffre jamais une lettre en elle-même</b>. Si, à un alignement donné, une lettre du crib tombe sur la même lettre du message codé, cet alignement est impossible. Fais glisser le crib :</p>
+    <figure class="fig">
+      <p class="muted" style="font-size:13px;margin:0 0 8px">Rangée du haut : message codé (exemple inventé). Rangée du bas : le crib « WETTERBERICHT » (bulletin météo).</p>
+      <div class="scroll" id="c-escroll"><div class="lrow" id="c-ect"></div><div class="lrow" id="c-ecr" style="margin-top:4px"></div></div>
+      <div class="lab"><label for="c-eoff">Position du crib</label><output id="c-eoffv">2</output></div>
+      <input type="range" id="c-eoff" min="0" max="17" step="1" value="2">
+      <div class="status"><p id="c-estat"></p></div>
+      <div class="offs" id="c-eoffs" role="group" aria-label="Toutes les positions du crib"></div>
+      <p class="muted" style="font-size:14px;margin:10px 0 0" id="c-ecount"></p>
+      <figcaption class="cap">Rouge : même lettre au même endroit, donc position impossible. Cadre bleu : position possible, à tester ensuite avec la Bombe.</figcaption>
+    </figure>
+  </section>
+
+  <!-- CESAR -->
+  <section id="c-cesar">
+    <h2>César : décaler l’alphabet</h2>
+    <p>La clé est un nombre : on décale chaque lettre d’autant de crans. Avec un décalage de 3, A devient D, B devient E, et ainsi de suite. César utilisait ce décalage de 3 pour ses messages militaires. Il n’y a que 25 décalages utiles, donc n’importe qui peut tous les essayer en quelques minutes.</p>
+    <figure class="fig">
+      <label class="flab" for="c-in" style="margin-top:0">Message</label>
+      <input class="field" id="c-in" type="text" value="BONJOUR" maxlength="40" autocomplete="off" spellcheck="false">
+      <div class="lab"><label for="c-k">Clé : décalage</label><output id="c-kv">3</output></div>
+      <input type="range" id="c-k" min="0" max="25" step="1" value="3">
+      <div class="alpha" id="c-a1" aria-hidden="true"></div>
+      <div class="alpha sh" id="c-a2" aria-hidden="true"></div>
+      <p class="muted" style="font-size:14px;margin:8px 0 0" id="c-kt"></p>
+      <div class="out" id="c-out" aria-live="polite"></div>
+      <figcaption class="cap">Rangée du haut : l’alphabet normal. Rangée du bas : l’alphabet décalé, c’est-à-dire la lettre codée.</figcaption>
+    </figure>
+
+    <h3 class="sub">Le casser sans tout essayer : l’analyse de fréquence</h3>
+    <p>Au IXe siècle, le savant arabe Al-Kindi remarque que les lettres d’une langue ne sont pas à égalité : certaines reviennent sans cesse. En français, la plus fréquente est le <b>E</b> (environ 17 % des lettres). Un décalage ne change pas ces fréquences, il les déplace : la lettre la plus fréquente du message codé est donc un E décalé.</p>
+    <div class="note"><p><b>Exemple.</b> La lettre la plus fréquente du texte codé est K. On soupçonne que c’est un E. De E à K : E, F, G, H, I, J, K, soit 6 crans. Le décalage est 6.</p></div>
+    <p>Essaie : change le décalage secret, et retrouve-le à partir de la lettre la plus fréquente.</p>
+    <figure class="fig">
+      <div class="lab"><label for="c-sk">Décalage secret</label><output id="c-skv">6</output></div>
+      <input type="range" id="c-sk" min="0" max="25" step="1" value="6">
+      <div id="c-fq"></div>
+      <div class="status"><p id="c-fres"></p></div>
+      <p style="font-size:14px;margin:12px 0 4px"><span class="muted">Texte codé :</span> <span class="mono" id="c-fcipher"></span></p>
+      <p style="font-size:14px;margin:0"><span class="muted">Texte retrouvé :</span> <span class="mono" id="c-fplain"></span></p>
+      <figcaption class="cap">Barres : combien de fois chaque lettre apparaît dans le texte codé. La barre rouge est la plus haute. Ça marche bien sur un texte assez long ; sur un message de trois mots, le E n’est pas forcément en tête.</figcaption>
+    </figure>
+  </section>
+
+  <!-- VIGENERE -->
+  <section id="c-vigenere">
+    <h2>Vigenère : changer de décalage en route</h2>
+    <p>Pour résister à l’analyse de fréquence, il faut qu’une même lettre ne soit pas toujours codée pareil. Dans le chiffre de Vigenère (XVIe siècle), la clé est un <b>mot</b>, par exemple LOUP. Chaque lettre du mot donne un décalage, avec A = 0 : L = 11 crans, O = 14, U = 20, P = 15. On les applique l’un après l’autre, puis on recommence au début du mot.</p>
+    <figure class="fig">
+      <label class="flab" for="v-key" style="margin-top:0">Mot-clé</label>
+      <input class="field" id="v-key" type="text" value="LOUP" maxlength="12" autocomplete="off" spellcheck="false">
+      <label class="flab" for="v-in">Message</label>
+      <input class="field" id="v-in" type="text" value="LES ELEVES ENTENDENT" maxlength="30" autocomplete="off" spellcheck="false">
+      <div class="scroll" style="margin-top:12px" id="v-tbl"></div>
+      <div class="status"><p id="v-sum"></p></div>
+      <figcaption class="cap">Les E du message sont en jaune, ainsi que leur version codée. Les espaces sont ignorés.</figcaption>
+    </figure>
+    <p><b>Pourquoi ça résiste à l’analyse de fréquence simple ?</b> Parce qu’un même E tombe sur des lettres différentes de la clé, donc il est codé différemment à chaque fois. Aucune lettre codée ne sort plus du lot. Compare avec le même texte long :</p>
+    <div class="cmp">
+      <figure class="fig"><div class="card-t"><h3>César, décalage 3</h3><p id="v-c1t"></p></div><div id="v-c1"></div></figure>
+      <figure class="fig"><div class="card-t"><h3 id="v-c2h">Vigenère</h3><p id="v-c2t"></p></div><div id="v-c2"></div></figure>
+    </div>
+    <p>Il a tenu environ trois siècles et on l’appelait « le chiffre indéchiffrable ». Charles Babbage le casse vers 1854 sans rien publier, puis Friedrich Kasiski publie sa méthode en 1863 : repérer des bouts de texte répétés dans le message codé pour deviner la longueur de la clé. Une fois la longueur connue, chaque « tranche » du message est un simple César, qu’on casse par analyse de fréquence.</p>
+  </section>
+
+  <!-- RSA -->
+  <section id="c-rsa">
+    <h2>Clé publique et RSA</h2>
+    <p>Tous les chiffrements vus jusqu’ici ont le même problème : l’expéditeur et le destinataire doivent partager la même clé <b>en secret</b>. Si elle est interceptée, tout s’écroule.</p>
+    <p>Dans les années 1970, la cryptographie à clé publique règle le problème avec deux clés liées : une <b>clé publique</b>, que tout le monde peut voir, et une <b>clé privée</b>, que tu gardes pour toi. L’image : tu distribues plein de cadenas ouverts. N’importe qui peut fermer une boîte avec, mais toi seule as la clé pour l’ouvrir.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 360 172" role="img" aria-label="Chiffrement à clé publique : le destinataire publie son cadenas ouvert, l’expéditeur ferme le message avec, seul le destinataire l’ouvre avec sa clé privée">
+        <defs>
+          <marker id="mk1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--compress)"/></marker>
+          <marker id="mk2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--power)"/></marker>
+        </defs>
+        <rect class="block" x="6" y="14" width="86" height="142" rx="10"/>
+        <text class="t tb" x="49" y="70" text-anchor="middle">Ton ami</text>
+        <text class="t tm ts" x="49" y="86" text-anchor="middle">veut t’écrire</text>
+        <rect class="block" x="268" y="14" width="86" height="142" rx="10"/>
+        <text class="t tb" x="311" y="62" text-anchor="middle">Toi</text>
+        <text class="t tm ts" x="311" y="78" text-anchor="middle">tu gardes</text>
+        <text class="t tm ts" x="311" y="90" text-anchor="middle">ta clé privée</text>
+        <line x1="262" y1="62" x2="98" y2="62" stroke="var(--compress)" stroke-width="3" marker-end="url(#mk1)"/>
+        <text class="t tb" x="180" y="44" text-anchor="middle">① clé publique</text>
+        <text class="t tm ts" x="180" y="80" text-anchor="middle">cadenas ouvert, visible de tous</text>
+        <line x1="98" y1="124" x2="262" y2="124" stroke="var(--power)" stroke-width="3" marker-end="url(#mk2)"/>
+        <text class="t tb" x="180" y="106" text-anchor="middle">② message chiffré</text>
+        <text class="t tm ts" x="180" y="142" text-anchor="middle">fermé avec ta clé publique</text>
+      </svg>
+      <figcaption class="cap">③ Toi seule ouvres le message, avec ta clé privée, qui n’a jamais circulé.</figcaption>
+    </figure>
+    <div class="note red"><p><b>À retenir :</b> on chiffre avec la clé <b>publique</b> du destinataire, il déchiffre avec sa clé <b>privée</b>.</p></div>
+    <p><b>Mais comment une clé différente peut-elle déchiffrer ?</b> Parce que les deux clés sont liées par des calculs faciles dans un sens et quasi impossibles à inverser sans une information cachée. Exemple : multiplier deux très grands nombres premiers est instantané ; retrouver ces deux nombres à partir du produit est hors de portée. La clé publique contient le produit, et la clé privée repose sur les deux nombres de départ. Tu peux le sentir ici :</p>
+    <figure class="fig">
+      <div class="lab"><label for="r-d">Chiffres par nombre premier</label><output id="r-dv">3</output></div>
+      <input type="range" id="r-d" min="2" max="7" step="1" value="3">
+      <div class="kv"><span>Deux nombres premiers tirés au hasard</span><b id="r-pq"></b><span>Leur produit (instantané)</span><b id="r-n"></b></div>
+      <div class="ctrl"><button class="btn" id="r-fact" type="button">Retrouver p et q</button><button class="btn ghost" id="r-new" type="button">Autres nombres</button></div>
+      <div class="status"><p id="r-res"></p></div>
+      <figcaption class="cap">Ici on teste les diviseurs un par un. Chaque chiffre de plus multiplie le travail par environ 10. Il existe des méthodes plus malignes, mais aucune assez rapide sur un ordinateur classique pour des nombres de 300 chiffres.</figcaption>
+    </figure>
+    <p>RSA porte les initiales de ses inventeurs, Rivest, Shamir et Adleman (1977, publié en 1978). Une clé de 2048 bits est un nombre d’environ 617 chiffres, produit de deux nombres premiers d’environ 300 chiffres chacun. Ce n’est donc pas strictement impossible à casser : c’est hors de portée des ordinateurs actuels.</p>
+    <div class="note"><p><b>Petit piège :</b> pour <i>signer</i> un message, c’est l’inverse (clé privée pour signer, clé publique pour vérifier). On n’en a pas encore parlé : ici, il s’agit seulement de chiffrer pour que personne d’autre ne lise.</p></div>
+  </section>
+
+  <!-- QUANTIQUE -->
+  <section id="c-quantique">
+    <h2>La menace quantique et l’algorithme de Shor</h2>
+    <p>Un ordinateur normal travaille avec des <b>bits</b>, qui valent 0 ou 1. Un ordinateur quantique utilise des <b>qubits</b>, qui peuvent être dans un mélange des deux états. En 1994, le mathématicien Peter Shor a montré qu’un ordinateur quantique assez puissant pourrait factoriser de très grands nombres en un temps raisonnable, donc retrouver les deux nombres premiers de RSA.</p>
+    <h3 class="sub">L’algorithme de Shor en trois temps</h3>
+    <ol class="flow">
+      <li><b>Transformer le problème (partie classique).</b> Factoriser N directement est dur. On prend un nombre a au hasard et on cherche la <b>période</b> r de la suite a, a², a³… modulo N : au bout de combien d’étapes elle se met à se répéter.</li>
+      <li><b>Trouver la période (partie quantique).</b> Les qubits en superposition passent par une transformée de Fourier quantique. Par interférence, les mauvaises réponses s’annulent et la bonne période ressort avec une forte probabilité (<a class="xlink" href="#mathematiques" data-go="mathematiques:m-fleches">l’interférence en image</a>).</li>
+      <li><b>Retrouver les facteurs (partie classique).</b> Avec la période, un simple calcul de pgcd (plus grand diviseur commun) donne les deux nombres premiers.</li>
+    </ol>
+    <p>Essayons avec N = 15, le plus petit cas intéressant. Choisis un a :</p>
+    <figure class="fig">
+      <div class="seg" id="s-btns" role="group" aria-label="Choix de a"></div>
+      <p class="muted" style="font-size:14px;margin:12px 0 0">Suite a<sup>k</sup> modulo 15, pour k = 1, 2, 3… :</p>
+      <div class="chips2" id="s-seq"></div>
+      <div class="status"><p id="s-res"></p></div>
+      <figcaption class="cap">Ici on repère la période à l’œil, parce que 15 est minuscule. Pour un vrai N de 600 chiffres, c’est cette étape, trouver la période, que les ordinateurs classiques ne savent pas faire, et que le quantique accélère.</figcaption>
+    </figure>
+    <div class="note blue"><p><b>Attention :</b> les qubits ne rendent pas « tout plus rapide ». Shor exploite leurs propriétés pour un problème précis, la recherche de période, et ne menace que les chiffrements fondés sur la factorisation (et sur des problèmes proches).</p></div>
+    <h3 class="sub">Où en est-on ?</h3>
+    <p>Les machines actuelles sont trop petites et trop instables : les plus gros processeurs dépassent à peine le millier de qubits, alors que casser RSA-2048 en demanderait des millions, fiables. En 2001, une machine à 7 qubits a factorisé… 15 = 3 × 5.</p>
+    <p>Mais une stratégie existe déjà : <b>récolter maintenant, déchiffrer plus tard</b> (« harvest now, decrypt later »). Des acteurs stockent des messages chiffrés aujourd’hui pour les lire le jour où la machine existera. D’où la course à la cryptographie <b>post-quantique</b> : en août 2024, le NIST a publié ses premiers standards (dont ML-KEM, ex-Kyber, pour échanger des clés).</p>
+  </section>
+
+  <!-- QUBIT -->
+  <section id="c-qubit">
+    <h2>Le qubit, pas à pas</h2>
+    <p>Un bit est un interrupteur : 0 ou 1. Un qubit est un objet quantique à deux états de base, notés 0 et 1 (deux niveaux d’énergie d’un atome, ou deux états d’un petit circuit supraconducteur refroidi près du zéro absolu). Sa particularité : son état peut être une <b>combinaison</b> des deux.</p>
+    <div class="math">
+      <div>état = α · (état 0) + β · (état 1)</div>
+      <div>α, β : les <b>amplitudes</b> (nombres complexes)</div>
+      <div>probabilité de mesurer 0 = |α|²</div>
+      <div>probabilité de mesurer 1 = |β|²</div>
+      <div>|α|² + |β|² = 1  (100 %)</div>
+    </div>
+    <p>Le sens de lecture : <b>amplitude → on met sa taille au carré → probabilité</b>. Exemple : si α = 0,6 et β = 0,8, les probabilités valent 0,36 et 0,64, soit 36 % de chances de mesurer 0 et 64 % de mesurer 1. Et 0,36 + 0,64 = 1.</p>
+    <div class="note blue"><p><b>Les nombres complexes, c’est loin ?</b> Il y a un cours dédié : calculs, plan complexe, module, phase et rotation. <a class="xlink" href="#mathematiques" data-go="mathematiques:m-top">Ouvrir le cours Mathématiques</a>.</p></div>
+    <p>On visualise un qubit comme un point sur une sphère, la <b>sphère de Bloch</b>. Le pôle nord est l’état 0, le pôle sud est l’état 1. Entre les deux, la <b>latitude</b> fixe les probabilités, et la <b>longitude</b> est la <b>phase</b>, un angle qui ne change rien à la mesure directe mais décide des interférences (<a class="xlink" href="#mathematiques" data-go="mathematiques:m-plan">module et phase</a>).</p>
+    <figure class="fig">
+      <svg viewBox="0 0 320 250" role="img" aria-label="Sphère de Bloch : un point sur la sphère représente l’état du qubit, pôle nord = 0, pôle sud = 1">
+        <circle class="bl-s" cx="160" cy="125" r="95"/>
+        <ellipse class="bl-eq" cx="160" cy="125" rx="95" ry="40"/>
+        <line class="axis" x1="160" y1="30" x2="160" y2="220"/>
+        <text class="t tb" x="160" y="20" text-anchor="middle">0 (pôle nord)</text>
+        <text class="t tb" x="160" y="242" text-anchor="middle">1 (pôle sud)</text>
+        <text class="t tm ts" x="6" y="128">équateur : 50 % / 50 %</text>
+        <line id="bl-proj" class="dsh" x1="160" y1="125" x2="160" y2="125"/>
+        <line id="bl-drop" class="dsh" x1="160" y1="125" x2="160" y2="125"/>
+        <circle id="bl-ptp" r="3" cx="160" cy="125" fill="var(--muted)"/>
+        <line id="bl-vec" class="vec0" x1="160" y1="125" x2="160" y2="30"/>
+        <circle id="bl-pt" r="6" cx="160" cy="30" fill="var(--power)"/>
+      </svg>
+      <div class="lab"><label for="q-th">Latitude : de 0 vers 1</label><output id="q-thv">0°</output></div>
+      <input type="range" id="q-th" min="0" max="180" step="1" value="106">
+      <div class="lab"><label for="q-ph">Longitude : la phase</label><output id="q-phv">0°</output></div>
+      <input type="range" id="q-ph" min="0" max="359" step="1" value="0">
+      <div class="kv">
+        <span>Amplitude du 0 (α)</span><b id="q-a0"></b>
+        <span>Amplitude du 1 (β)</span><b id="q-a1"></b>
+      </div>
+      <div class="kv"><span>Probabilité de mesurer 0</span><b id="q-p0"></b></div>
+      <div class="pbar"><i id="q-b0" style="background:var(--intake)"></i></div>
+      <div class="kv"><span>Probabilité de mesurer 1</span><b id="q-p1"></b></div>
+      <div class="pbar"><i id="q-b1" style="background:var(--compress)"></i></div>
+      <div class="seg" role="group" aria-label="États prédéfinis">
+        <button class="btn ghost" type="button" data-th="0" data-ph="0">État 0</button>
+        <button class="btn ghost" type="button" data-th="90" data-ph="0">Équateur</button>
+        <button class="btn ghost" type="button" data-th="106" data-ph="0">0,6 / 0,8</button>
+        <button class="btn" type="button" id="q-meas">Mesurer 100 fois</button>
+      </div>
+      <div class="status"><p id="q-mres">Clique sur « Mesurer 100 fois » : chaque mesure donne 0 ou 1, jamais un mélange.</p></div>
+      <figcaption class="cap">Le préréglage « 0,6 / 0,8 » donne environ 36 % / 64 %. La phase (longitude) ne change pas les probabilités ici : elle ne compte que quand deux amplitudes se rencontrent.</figcaption>
+    </figure>
+    <h3 class="sub">Trois idées à garder</h3>
+    <ul>
+      <li><b>La mesure efface la superposition.</b> Tu obtiens 0 ou 1, avec les probabilités fixées par les amplitudes. On ne voit jamais les amplitudes directement : on les devine en répétant l’expérience.</li>
+      <li><b>L’intrication.</b> Avec plusieurs qubits, leurs états peuvent être liés au point qu’on ne puisse plus les décrire séparément. Pour n qubits, il faut 2<sup>n</sup> amplitudes : ça explose très vite, et c’est de là que vient la puissance potentielle.</li>
+      <li><b>Le moteur des algorithmes quantiques :</b> manipuler les amplitudes avant la mesure pour que les mauvaises réponses s’annulent et que la bonne ressorte.</li>
+    </ul>
+    <div class="note red"><p><b>Une amplitude peut-elle valoir 5 ?</b> Non. Son carré est une probabilité, qui ne peut pas dépasser 1 (100 %) : 5 donnerait 25, soit 2 500 %. Donc la <b>taille</b> d’une amplitude reste entre 0 et 1. Ce qui est libre, c’est son signe, et plus généralement son angle (la phase).</p></div>
+  </section>
+
+  <!-- REVISION -->
+  <section id="c-revision">
+    <h2>Questions de révision</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Qui a cassé Enigma en premier, et en quelle année ?</summary><p class="ans">Marian Rejewski, mathématicien polonais, en 1932. Prononciation : « Mar-yan Rè-YÈF-ski ».</p></details>
+    <details><summary>Comment s’appelle la machine de Turing à Bletchley Park, et à quoi sert-elle ?</summary><p class="ans">La Bombe. Elle teste des milliers de réglages d’Enigma et élimine les impossibles pour retrouver la clé du jour.</p></details>
+    <details><summary>C’est quoi un crib, et pourquoi aide-t-il ?</summary><p class="ans">Un bout de texte probable (« rien à signaler », bulletin météo…). On l’aligne sur le message codé pour tester des réglages.</p></details>
+    <details><summary>Quel défaut d’Enigma aide les décodeurs ?</summary><p class="ans">Une lettre n’est jamais chiffrée en elle-même. Si crib et message codé ont la même lettre au même endroit, cet alignement est impossible, ce qui élimine des positions.</p></details>
+    <details><summary>César : c’est quoi la clé, et combien de clés utiles y a-t-il ?</summary><p class="ans">La clé est un décalage. Il y en a 25 d’utiles : on peut tous les essayer très vite.</p></details>
+    <details><summary>Qui a inventé l’analyse de fréquence, et comment ça marche ?</summary><p class="ans">Al-Kindi, au IXe siècle. En français, la lettre la plus fréquente est E : celle qui domine dans le message codé est un E décalé.</p></details>
+    <details><summary>La lettre la plus fréquente d’un texte codé en César est K. Quel est le décalage ?</summary><p class="ans">6 : de E à K, il y a 6 crans (E, F, G, H, I, J, K).</p></details>
+    <details><summary>Pourquoi Vigenère résiste-t-il à l’analyse de fréquence simple ?</summary><p class="ans">Un même E tombe sur des lettres différentes de la clé : il est codé différemment à chaque fois, donc aucune lettre ne domine.</p></details>
+    <details><summary>Comment a-t-on cassé Vigenère ?</summary><p class="ans">Babbage (vers 1854, non publié) puis Kasiski (1863) : repérer des motifs répétés pour deviner la longueur de la clé, puis faire une analyse de fréquence sur chaque tranche.</p></details>
+    <details><summary>Quel problème pose tout chiffrement à clé secrète partagée ?</summary><p class="ans">Il faut se transmettre la clé en secret. Si elle est interceptée, tout s’écroule.</p></details>
+    <details><summary>Avec quelle clé chiffre-t-on, avec laquelle déchiffre-t-on ?</summary><p class="ans">On chiffre avec la clé publique du destinataire, il déchiffre avec sa clé privée (l’image du cadenas ouvert).</p></details>
+    <details><summary>Pourquoi ne peut-on pas retrouver la clé privée à partir de la clé publique en RSA ?</summary><p class="ans">La clé publique contient le produit de deux très grands nombres premiers (des centaines de chiffres). Les retrouver à partir du produit est hors de portée des ordinateurs actuels.</p></details>
+    <details><summary>Que fait l’algorithme de Shor, et pourquoi menace-t-il RSA ?</summary><p class="ans">Il trouve la période d’une fonction grâce à l’interférence quantique, ce qui permet de factoriser vite. Or la sécurité de RSA repose sur la difficulté de factoriser.</p></details>
+    <details><summary>Qu’est-ce que « récolter maintenant, déchiffrer plus tard » ?</summary><p class="ans">Stocker aujourd’hui des messages chiffrés pour les déchiffrer quand un ordinateur quantique assez puissant existera.</p></details>
+    <details><summary>Comment passe-t-on de l’amplitude à la probabilité ?</summary><p class="ans">On met la taille de l’amplitude au carré. Exemple : amplitude 0,6, probabilité 0,36 (36 %).</p></details>
+    <details><summary>Une amplitude peut-elle valoir 5 ? Peut-elle être négative ?</summary><p class="ans">Pas 5 : sa taille reste entre 0 et 1, car son carré est une probabilité. Négative ou complexe : oui, c’est la phase, qui sert aux interférences.</p></details>
+    <details><summary>Quel est le module de 3 + 4i, et à quoi sert la phase ?</summary><p class="ans">Le module vaut 5 (Pythagore). La phase est l’angle : elle décide si deux amplitudes s’additionnent ou s’annulent. Cours complet : <a class="xlink" href="#mathematiques" data-go="mathematiques:m-revision">page Mathématiques</a>.</p></details>
+    <div class="note"><p><b>Les pièges à éviter :</b> Rejewski se dit « Rè-YÈF-ski » et Marian s’écrit sans « ne » ; on chiffre avec la clé publique ; ce sont des <i>nombres</i> premiers de plusieurs centaines de chiffres ; l’ordre est amplitude → carré → probabilité ; et les qubits ne rendent pas tout plus rapide, seulement certains problèmes précis.</p></div>
+  </section>
+
+  <section>
+    <h2>Prochaine étape</h2>
+    <p>La cryptographie post-quantique : sur quels problèmes mathématiques elle s’appuie, et pourquoi les ordinateurs quantiques ne savent pas les casser.</p>
+    <h3 style="margin-top:24px">Sources</h3>
+    <ul class="src">
+      <li><a href="https://www.universalis.fr/encyclopedie/alan-mathison-turing/2-decryptage/" target="_blank" rel="noopener">Alan Turing : décryptage (Encyclopædia Universalis)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Marian_Rejewski" target="_blank" rel="noopener">Marian Rejewski (Wikipedia, en anglais, avec la prononciation)</a></li>
+      <li><a href="https://cryptomuseum.com/crypto/bombe" target="_blank" rel="noopener">Bombe (Crypto Museum)</a></li>
+      <li><a href="https://franco.wiki/fr/Cryptanalyse_d'Enigma.html" target="_blank" rel="noopener">Cryptanalyse d’Enigma</a></li>
+      <li><a href="https://www.polskieradio.pl/395/7784/Artykul/3566335,remembering-polish-codebreaker-marian-rejewski" target="_blank" rel="noopener">Remembering Polish codebreaker Marian Rejewski (Polskie Radio)</a></li>
+      <li><a href="https://fondation-lamap.org/sites/default/files/upload/media/minisites/projet_info/fiches/Fiche_B08.pdf" target="_blank" rel="noopener">César et Al-Kindi (Fondation La main à la pâte)</a></li>
+      <li><a href="https://members.loria.fr/CPierrot/papers/mines_td2.pdf" target="_blank" rel="noopener">Fréquences des lettres en français, Vigenère (TD, Cécile Pierrot, Loria)</a></li>
+      <li><a href="https://franco.wiki/fr/Cryptanalyse_du_chiffre_de_Vigen%C3%A8re.html" target="_blank" rel="noopener">Cryptanalyse du chiffre de Vigenère</a></li>
+      <li><a href="https://www.futura-sciences.com/tech/definitions/tech-rsa-1787/" target="_blank" rel="noopener">RSA (Futura Sciences)</a></li>
+      <li><a href="https://www.techno-science.net/fr/definitions/algorithme-de-shor" target="_blank" rel="noopener">Algorithme de Shor (Techno-Science)</a></li>
+      <li><a href="https://www.futura-sciences.com/tech/actualites/technologie-ordinateurs-quantiques-pourraient-bientot-casser-chiffrement-internet-grace-nouvel-algorithme-mit-115653/" target="_blank" rel="noopener">Ordinateurs quantiques et chiffrement d’Internet (Futura Sciences)</a></li>
+      <li><a href="https://www.futura-sciences.com/tech/actualites/informatique-premier-calcul-ordinateur-quantique-341/" target="_blank" rel="noopener">Premier calcul d’un ordinateur quantique : 15 = 3 × 5 (Futura Sciences)</a></li>
+      <li><a href="https://cpl.thalesgroup.com/insights/data-security/top-strategies-transitioning-quantum-resistant-encryption-organization" target="_blank" rel="noopener">Standards post-quantiques du NIST et « harvest now, decrypt later » (Thales)</a></li>
+      <li><a href="https://arxiv.org/pdf/2201.10574" target="_blank" rel="noopener">Basic Quantum Algorithms : qubit, amplitudes, probabilités (arXiv)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/explore-superposition/3-superposition-quantum-computing" target="_blank" rel="noopener">Superposition et sphère de Bloch (Microsoft Learn)</a></li>
+    </ul>
+  </section>
+  

@@ -1,0 +1,56 @@
+# Mes cours
+
+Site de cours personnel, fait avec Astro et publié sur GitHub Pages (`https://marhom0707-ctrl.github.io/`).
+Tout le texte est en français. Le contenu des cours appartient à l'auteur du site : on ne le reformule pas, on ne le résume pas, on ne le « corrige » pas. Une erreur repérée se signale, elle ne se corrige pas sans accord.
+
+## Commandes
+
+```bash
+npm install        # une seule fois
+npm run dev        # serveur local, http://localhost:4321
+npm run build      # fabrique le dossier dist/
+```
+
+Le déploiement est automatique : tout ce qui arrive sur la branche `main` est publié par `.github/workflows/deploy.yml`.
+
+## Organisation
+
+| Dossier | Rôle |
+|---|---|
+| `src/cours/<cours>.html` | **Un fichier par cours** : le texte et les schémas (HTML, SVG). C'est là qu'on écrit. |
+| `src/cours/_entete.html` | La barre du haut (un lien par cours) et la barre de chapitres. |
+| `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
+| `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
+| `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
+| `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
+| `src/pages/index.astro` | Assemble la page : styles, cours, scripts. |
+| `public/img/` | Images du Major System (`00.jpg` à `99.jpg`). |
+| `public/solfege.html` | Le solfège, application à part chargée dans la page Solfège. |
+| `docs/` | Notes de travail (images à vérifier). |
+
+Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">` affiché ou caché selon le `#` de l'adresse (`#automobile`, `#moto`, `#echecs`…).
+
+## Ajouter un cours
+
+Exemple : un cours « astronomie ».
+
+1. **Écrire le cours** dans `src/cours/astronomie.html`. Reprendre la structure des autres cours :
+   un `<header>` (avec `<p class="eyebrow">`, `<h1>`, `<p class="lede">`), puis des `<section id="as-…">` qui commencent chacune par un `<h2>`.
+   Les identifiants de section commencent par un préfixe propre au cours (`as-`), sinon ils entrent en conflit avec ceux des autres cours.
+   Les questions de révision s'écrivent `<details><summary>Question</summary><p class="ans">Réponse</p></details>`.
+2. **Déclarer la page** dans `src/pages/index.astro` : importer le fichier (`import astronomie from '../cours/astronomie.html?raw'`) et ajouter `{ id: 'astronomie', html: astronomie, cache: true }` à la liste `pages`.
+3. **Ajouter le lien** dans `src/cours/_entete.html`, sur le modèle des autres liens de la barre (`data-page="astronomie"`).
+4. **Déclarer le cours dans `src/scripts/aiguillage.js`** : ajouter `'astronomie'` à la liste `names`.
+5. **Déclarer le cours dans `src/scripts/nav.js`** : une entrée dans `PAGES` (nom, icône, unité, phrase d'accroche) et une dans `GROUPS` (chapitres regroupés, par `id` de section).
+6. **Couleur de la page** : ajouter `--k-astronomie` et `--ks-astronomie` dans `src/styles/theme.css`, et les règles `[data-page="astronomie"]` sur le modèle des autres.
+7. **Si le cours est interactif** : écrire `src/scripts/astronomie.js` (une fonction qui s'exécute tout de suite, qui cherche ses éléments par `id` et ignore les éléments absents), puis l'ajouter en bas de `src/pages/index.astro` dans son propre `<script>import '../scripts/astronomie.js';</script>`. Un script par `<script>` : une erreur dans l'un n'arrête pas les autres.
+8. `npm run build` doit passer sans erreur, puis ouvrir la page et regarder la console du navigateur : aucune erreur.
+
+Cette liste est longue parce que le site vient d'être repris tel quel. Elle sera raccourcie quand les cours auront un registre commun.
+
+## Règles de travail
+
+- Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
+- Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
+- Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

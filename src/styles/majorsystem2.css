@@ -1,0 +1,26 @@
+/* ===== Page Major System, partie 2 : centaines et milliers ===== */
+.ck-part{border-top:1px solid var(--line);padding-top:40px}
+
+.ck-ex{margin:14px 0;padding:12px 14px;border-left:3px solid var(--intake);border-radius:0 8px 8px 0;background:var(--surface2);font-size:15px;line-height:1.7}
+
+.ck-table{width:100%;border-collapse:collapse;font-size:15px}
+.ck-table th,.ck-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ck-table th{font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ck-table th,.ck-table td{padding:10px 6px}
+.ck-table td.d{width:64px}
+.ck-table td.d b{display:block;font:600 22px/1.1 var(--f-head)}
+.ck-table td.d small{display:block;font:600 11.5px var(--f-mono);color:var(--muted);white-space:nowrap}
+.ck-table td{overflow-wrap:break-word}
+@media (max-width:360px){.ck-table{font-size:14px}.ck-table th,.ck-table td{padding:10px 4px}.ck-table td.d{width:50px}.ck-table th{letter-spacing:.02em;font-size:10.5px}.ck-emo{margin-right:3px}}
+.ck-emo{display:inline-block;margin-right:6px}
+.ck-hide .ck-cell:not(.on){cursor:pointer;background:var(--surface2)}
+.ck-hide .ck-cell:not(.on) .v{visibility:hidden}
+
+.ck-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.ck-opt{min-height:60px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 16px/1.25 var(--f-body);cursor:pointer;overflow-wrap:anywhere}
+.ck-opt.good,.ck-dig.good{border-color:var(--intake);box-shadow:inset 0 0 0 2px var(--intake)}
+.ck-opt.bad,.ck-dig.bad{border-color:var(--power);box-shadow:inset 0 0 0 2px var(--power)}
+
+.ck-big{font:600 clamp(28px,9vw,42px)/1.15 var(--f-head);letter-spacing:-.01em;margin:6px 0 14px;text-wrap:balance;overflow-wrap:anywhere}
+.ck-digits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.ck-dig{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 24px var(--f-head);cursor:pointer}

@@ -1,0 +1,47 @@
+/* Parties à apprendre (page Échecs) */
+#p-echecs .ep-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 6px; }
+#p-echecs .ep-tags li { font-size: .78rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); }
+#p-echecs .ep-due { font-size: .85rem; color: var(--muted); margin: 4px 0 14px; }
+#p-echecs .ep-lab { font-size: .8rem; color: var(--muted); margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+#p-echecs .ep-seg, #p-echecs .ep-tabs { flex-wrap: wrap; }
+#p-echecs .ep-game { margin-top: 44px; padding-top: 8px; }
+#p-echecs .ep-pane { margin-top: 16px; }
+#p-echecs .ep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 18px; }
+#p-echecs .ep-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; }
+#p-echecs .ep-card:hover { border-color: var(--ink); }
+#p-echecs .ep-card span { font-size: .85rem; color: var(--muted); }
+#p-echecs .ep-card em { font-style: normal; font-size: .8rem; color: var(--muted); }
+
+/* échiquier : couleurs littérales, les mêmes que l'échiquier des repères */
+#p-echecs .ep-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto 12px; border: 3px solid #5C4330; border-radius: 4px; overflow: hidden; touch-action: manipulation; }
+#p-echecs .ep-sq { position: relative; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0; border: 0; border-radius: 0; font: inherit; cursor: pointer; }
+#p-echecs .ep-sq.l { background: #F0E4D0; }
+#p-echecs .ep-sq.d { background: #8A6A4F; }
+#p-echecs .ep-sq.last.l { background: #E6D27A; }
+#p-echecs .ep-sq.last.d { background: #B49A45; }
+#p-echecs .ep-sq.sel { box-shadow: inset 0 0 0 3px #2F6F4F; }
+#p-echecs .ep-sq.hint { box-shadow: inset 0 0 0 3px #C47A1C; }
+#p-echecs .ep-sq.bad { box-shadow: inset 0 0 0 3px #B3382C; }
+#p-echecs .ep-sq:focus-visible { outline: 3px solid #2F6F4F; outline-offset: -3px; }
+#p-echecs .ep-static .ep-sq { cursor: default; }
+#p-echecs .ep-pc { font-size: clamp(22px, 7.4vw, 44px); line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+#p-echecs .ep-pc.ep-w { color: #FFFDF8; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 0 2px #000, 0 1px 1px #000; }
+#p-echecs .ep-pc.ep-b { color: #1E1712; text-shadow: 0 0 1px rgba(255,255,255,.55); }
+#p-echecs .ep-sq i { position: absolute; font: 600 10px/1 var(--f-mono, monospace); font-style: normal; pointer-events: none; }
+#p-echecs .ep-sq .rk { top: 2px; left: 3px; }
+#p-echecs .ep-sq .fl { bottom: 2px; right: 3px; }
+#p-echecs .ep-sq.l i { color: #8A6A4F; }
+#p-echecs .ep-sq.d i { color: #F0E4D0; }
+
+#p-echecs .ep-now { min-height: 4.6em; margin: 4px 0 10px; line-height: 1.5; }
+#p-echecs .ep-mv { font-family: var(--f-mono, monospace); font-weight: 600; }
+#p-echecs .ep-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#p-echecs .ep-moves { display: flex; flex-wrap: wrap; gap: 4px 3px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+#p-echecs .ep-num { color: var(--muted); font: .8rem var(--f-mono, monospace); margin-left: 6px; }
+#p-echecs .ep-mvb { font: .9rem var(--f-mono, monospace); padding: 4px 7px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; }
+#p-echecs .ep-mvb:hover { background: var(--surface2); }
+#p-echecs .ep-mvb[aria-current] { background: var(--ink); color: var(--bg); }
+#p-echecs .ep-story { margin-top: 18px; }
+#p-echecs .ep-qn { font-size: .85rem; color: var(--muted); margin: 0 0 6px; }
+#p-echecs .ep-ch { display: grid; gap: 8px; margin-top: 8px; }
+#p-echecs .ep-ch .btn { text-align: left; white-space: normal; height: auto; padding: 10px 14px; }

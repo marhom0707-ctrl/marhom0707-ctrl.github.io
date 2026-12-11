@@ -1,0 +1,97 @@
+/* ===== Page Moto + catégorie Mécanique (Auto / Moto) =====
+   Thème vert d'eau pour la moto, même vocabulaire que les autres pages.
+   Couleurs des schémas : bleu = admission / suspensions, jaune = compression / chaîne,
+   rouge = combustion / moteur, gris = échappement / freins. */
+
+:root{--k-moto:#D5F0EB;--ks-moto:#98D8CC}
+:root[data-page="moto"]{--bg:#E9F6F4;--surface2:#D6EEEA;--line:#BADFD8;--tint:#C2E8E1;--tint2:#DAF2EE;--ctl:#1B6B63;--emoji:"🏍️"}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--k-moto:#183A36;--ks-moto:#2C6A62}
+  :root:not([data-theme="light"])[data-page="moto"]{--bg:#0D1A19;--surface2:#1A2F2D;--line:#2A4744;--tint:#1E4540;--tint2:#17332F;--ctl:#D4F1EC;--emoji:"🏍️"}
+}
+:root[data-theme="dark"]{--k-moto:#183A36;--ks-moto:#2C6A62}
+:root[data-theme="dark"][data-page="moto"]{--bg:#0D1A19;--surface2:#1A2F2D;--line:#2A4744;--tint:#1E4540;--tint2:#17332F;--ctl:#D4F1EC;--emoji:"🏍️"}
+[data-k="moto"]{--k:var(--k-moto);--ks:var(--ks-moto)}
+
+/* sélecteur 1 · Auto / 2 · Moto, dans l'en-tête des deux pages */
+.mec-sw{display:flex;gap:8px;margin-top:16px;max-width:420px}
+.mec-sw a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font:500 15px var(--f-body);white-space:nowrap}
+.mec-sw a[aria-current=page]{background:var(--ctl);color:var(--bg);border-color:var(--ctl);font-weight:600}
+
+/* schéma 1 : la moto */
+.mo-bike{max-width:420px;margin-inline:auto}
+.mo-decor path{fill:var(--surface2);stroke:var(--metal-edge);stroke-width:1.2;opacity:.8}
+.mo-z{transition:opacity .15s}
+.mo-bike[data-sel] .mo-z{opacity:.2}
+.mo-bike[data-sel="1"] .mo-z1,.mo-bike[data-sel="2"] .mo-z2,.mo-bike[data-sel="3"] .mo-z3,.mo-bike[data-sel="4"] .mo-z4,.mo-bike[data-sel="5"] .mo-z5{opacity:1}
+.mo-bike[data-sel] .mo-decor{opacity:.35}
+.mo-tube{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mo-bolt{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.mo-tire{fill:none;stroke:var(--ink);stroke-width:6}
+.mo-rim{fill:var(--surface);stroke:var(--metal-edge);stroke-width:1.5}
+.mo-hub{fill:var(--metal-edge)}
+.mo-susp{fill:none;stroke:var(--intake);stroke-width:5;stroke-linecap:round}
+.mo-eng{fill:var(--power);fill-opacity:.28;stroke:var(--power);stroke-width:2}
+.mo-fin{fill:none;stroke:var(--power);stroke-width:1.5}
+.mo-spk{fill:none;stroke:var(--compress);stroke-width:3;stroke-dasharray:2.5 2}
+.mo-chain{fill:none;stroke:var(--compress);stroke-width:3;stroke-dasharray:5 2}
+.mo-disc{fill:none;stroke:var(--exhaust);stroke-width:3}
+.mo-cal{fill:var(--exhaust);stroke:var(--ink);stroke-width:1}
+.mo-bat{fill:var(--surface);stroke:var(--exhaust);stroke-width:2}
+.mo-wire{fill:none;stroke:var(--exhaust);stroke-width:2;stroke-dasharray:3 3}
+.mo-mk circle{fill:var(--ctl);stroke:var(--bg);stroke-width:2}
+.mo-mk text{fill:var(--bg);font:600 12px var(--f-head)}
+.mo-bike[data-sel="1"] [data-m="1"] circle,.mo-bike[data-sel="2"] [data-m="2"] circle,.mo-bike[data-sel="3"] [data-m="3"] circle,.mo-bike[data-sel="4"] [data-m="4"] circle,.mo-bike[data-sel="5"] [data-m="5"] circle{r:12}
+.mo-zb{--c:var(--ctl)}
+.mo-zb span{font-weight:500}
+
+/* schéma 2 : transmission */
+svg .mo-out{fill:var(--compress);stroke:var(--metal-edge);stroke-width:1.5}
+svg .mo-sub{fill:var(--muted)}
+svg text.mo-ont{fill:var(--on-compress)}
+svg .mo-ar{stroke:var(--muted);stroke-width:2;fill:none}
+svg .mo-brace{fill:none;stroke:var(--muted);stroke-width:1.5}
+.mo-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:14px 0}
+.mo-row{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mo-row h3{margin:0 0 8px;font-size:16px}
+.mo-row p{margin:0 0 8px;max-width:none;font-size:14.5px;line-height:1.45}
+.mo-row p:last-child{margin-bottom:0}
+.mo-row span{display:block;font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+.mo-m{padding-left:10px;border-left:4px solid var(--power)}
+.mo-v{padding-left:10px;border-left:4px solid var(--intake)}
+
+/* schéma 3 : le cycle */
+svg .mo-gas{fill:var(--intake);opacity:.32}
+svg .mo-plug{fill:none;stroke:var(--metal-edge);stroke-width:4;stroke-linecap:round}
+svg .mo-sp{fill:none;stroke:var(--compress);stroke-width:3;stroke-linejoin:round}
+svg .mo-stem{fill:var(--metal-edge)}
+svg .mo-vhead{fill:var(--metal);stroke:var(--metal-edge);stroke-width:1.5}
+svg .mo-ring{fill:none;stroke:var(--metal-edge);stroke-width:1.2}
+svg .mo-web{stroke:var(--metal-edge);stroke-width:6;stroke-linecap:round}
+svg .mo-ar-in{stroke:var(--intake);stroke-width:3}
+svg .mo-ar-ex{stroke:var(--exhaust);stroke-width:3}
+#mo-cyc .rodl{stroke-width:6}
+
+/* schémas 4 et 5 : explosions, étincelles */
+svg .mo-track{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+svg .mo-pow{fill:var(--power)}
+svg .mo-ph-in{fill:var(--intake)}
+svg .mo-ph-co{fill:var(--compress)}
+svg .mo-ph-po{fill:var(--power)}
+svg .mo-ph-ex{fill:var(--exhaust)}
+svg text.mo-onin{fill:var(--on-intake)}
+svg text.mo-onco{fill:var(--on-compress)}
+svg text.mo-onpo{fill:var(--on-power)}
+svg text.mo-onex{fill:var(--on-exhaust)}
+svg .mo-spk-ok line{stroke:var(--ink);stroke-width:2}
+svg .mo-spk-ok circle{fill:var(--compress);stroke:var(--ink);stroke-width:2}
+svg .mo-spk-lost line{stroke:var(--muted);stroke-width:2;stroke-dasharray:3 2}
+svg .mo-spk-lost circle{fill:none;stroke:var(--muted);stroke-width:2}
+
+/* schéma 6 : régimes */
+svg .mo-r-car{fill:var(--exhaust)}
+svg .mo-r-125{fill:var(--intake)}
+svg .mo-r-sb{fill:var(--power)}
+
+/* formules : on laisse le texte passer à la ligne sur téléphone */
+#p-moto .math div{white-space:normal}

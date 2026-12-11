@@ -1,0 +1,225 @@
+
+  <header id="m-top">
+    <p class="eyebrow">Mathématiques</p>
+    <h1>Les nombres complexes</h1>
+    <p class="lede">Un cours pour tout reprendre depuis zéro : du nombre i jusqu’à la phase d’une amplitude quantique.</p>
+    <nav class="chips" aria-label="Sommaire de la page mathématiques">
+      <a href="#m-pourquoi">Pourquoi i</a><a href="#m-calcul">Calculer</a><a href="#m-plan">Le plan</a><a href="#m-polaire">Forme polaire</a><a href="#m-fleches">Flèches</a><a href="#m-usages">Usages</a><a href="#m-revision">Révision</a>
+    </nav>
+    <div class="note blue"><p><b>Où on s’en sert :</b> les amplitudes d’un qubit sont des nombres complexes. Voir <a class="xlink" href="#cryptographie" data-go="cryptographie:c-qubit">Le qubit (page Cryptographie)</a> et <a class="xlink" href="#cryptographie" data-go="cryptographie:c-quantique">L’algorithme de Shor</a>.</p></div>
+  </header>
+
+  <!-- POURQUOI -->
+  <section id="m-pourquoi">
+    <h2>Pourquoi inventer le nombre i ?</h2>
+    <p>Le carré d’un nombre réel est toujours positif ou nul : 2² = 4 et (−2)² = 4. Donc l’équation x² = −1 n’a aucune solution parmi les nombres réels. Pour la résoudre, on <b>invente</b> un nombre, noté <b>i</b>, défini par une seule règle :</p>
+    <div class="math"><div>i² = −1</div></div>
+    <p>Un <b>nombre complexe</b> s’écrit alors <b>a + bi</b>, où a et b sont deux nombres réels ordinaires :</p>
+    <ul>
+      <li>a est la <b>partie réelle</b>,</li>
+      <li>b est la <b>partie imaginaire</b> (c’est b, pas bi).</li>
+    </ul>
+    <p>Exemples : 3 + 4i (a = 3, b = 4) ; −2i (a = 0, b = −2) ; 5 (a = 5, b = 0). Les nombres réels sont donc des complexes particuliers, ceux dont la partie imaginaire est nulle. Le mot « imaginaire » est historique : ces nombres sont de vrais outils de calcul.</p>
+    <h3 class="sub">Les puissances de i</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Puissance</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td class="m">i¹</td><td class="m">i</td><td>par définition</td></tr>
+          <tr><td class="m">i²</td><td class="m">−1</td><td>la règle de départ</td></tr>
+          <tr><td class="m">i³</td><td class="m">−i</td><td>i² × i = −1 × i</td></tr>
+          <tr><td class="m">i⁴</td><td class="m">1</td><td>i² × i² = (−1) × (−1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Ensuite ça recommence : i⁵ = i, i⁶ = −1, etc. La suite se répète tous les 4 pas. Garde ça en tête, on va voir que ce sont quatre quarts de tour.</p>
+  </section>
+
+  <!-- CALCUL -->
+  <section id="m-calcul">
+    <h2>Calculer avec des complexes</h2>
+    <p><b>Addition :</b> on additionne les parties réelles entre elles, et les parties imaginaires entre elles.</p>
+    <div class="math"><div>(a + bi) + (c + di) = (a + c) + (b + d)i</div><div>Exemple : (3 + 4i) + (1 − 2i) = 4 + 2i</div></div>
+    <p><b>Multiplication :</b> on développe comme d’habitude, puis on remplace i² par −1.</p>
+    <div class="math"><div>(1 + 2i)(3 − i) = 3 − i + 6i − 2i²</div><div>= 3 + 5i + 2</div><div>= 5 + 5i</div></div>
+    <p>En général : (a + bi)(c + di) = (ac − bd) + (ad + bc)i.</p>
+    <p><b>Conjugué :</b> le conjugué de z = a + bi est z̄ = a − bi (on change le signe de la partie imaginaire). Le produit d’un nombre par son conjugué est toujours un réel positif :</p>
+    <div class="math"><div>z × z̄ = (a + bi)(a − bi) = a² + b²</div><div>Exemple : (3 + 4i)(3 − 4i) = 9 + 16 = 25</div></div>
+    <p>Cette quantité a² + b² est le carré du module (on le voit juste après). À toi de jouer : choisis deux nombres et regarde la somme et le produit.</p>
+    <figure class="fig">
+      <div class="lab"><label for="k-a">z₁ : partie réelle</label><output id="k-av">1</output></div>
+      <input type="range" id="k-a" min="-5" max="5" step="1" value="1">
+      <div class="lab"><label for="k-b">z₁ : partie imaginaire</label><output id="k-bv">2</output></div>
+      <input type="range" id="k-b" min="-5" max="5" step="1" value="2">
+      <div class="lab"><label for="k-c">z₂ : partie réelle</label><output id="k-cv">3</output></div>
+      <input type="range" id="k-c" min="-5" max="5" step="1" value="3">
+      <div class="lab"><label for="k-d">z₂ : partie imaginaire</label><output id="k-dv">-1</output></div>
+      <input type="range" id="k-d" min="-5" max="5" step="1" value="-1">
+      <div class="kv">
+        <span>z₁</span><b id="k-z1"></b>
+        <span>z₂</span><b id="k-z2"></b>
+        <span>Somme z₁ + z₂</span><b id="k-sum"></b>
+        <span>Produit z₁ × z₂</span><b id="k-prod"></b>
+      </div>
+      <div class="status"><p id="k-expl"></p></div>
+      <figcaption class="cap">Le produit suit la formule (ac − bd) + (ad + bc)i. Garde ces valeurs de départ : elles servent d’exemple plus bas, dans la forme polaire.</figcaption>
+    </figure>
+  </section>
+
+  <!-- PLAN -->
+  <section id="m-plan">
+    <h2>Le plan complexe : module et phase</h2>
+    <p>Pour visualiser un nombre complexe, oublie la droite des nombres : pense à un <b>plan</b>. La partie réelle est la position vers la droite, la partie imaginaire est la position vers le haut. Donc 3 + 4i est le point à 3 vers la droite et 4 vers le haut.</p>
+    <ul>
+      <li>Le <b>module</b>, noté |z|, est la taille du nombre : la distance entre le point et le centre. Pour a + bi, c’est √(a² + b²) (Pythagore). Pour 3 + 4i : √(9 + 16) = 5.</li>
+      <li>La <b>phase</b> (ou argument) est l’angle du point, mesuré depuis l’axe réel vers la droite, dans le sens inverse des aiguilles d’une montre.</li>
+    </ul>
+    <div class="note"><p><b>Lien avec le conjugué :</b> z × z̄ = a² + b² = |z|². Le carré du module, c’est donc « z fois son conjugué », et c’est toujours un nombre réel positif.</p></div>
+    <figure class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Plan complexe : le point z a une partie réelle sur l’axe horizontal et une partie imaginaire sur l’axe vertical ; sa distance au centre est le module et son angle est la phase">
+        <defs><marker id="mk3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--power)"/></marker></defs>
+        <line class="axis" x1="10" y1="150" x2="290" y2="150"/>
+        <line class="axis" x1="150" y1="10" x2="150" y2="290"/>
+        <text class="t tm ts" x="288" y="143" text-anchor="end">réel</text>
+        <text class="t tm ts" x="156" y="20">imaginaire</text>
+        <line id="z-opp" class="dsh" x1="150" y1="150" x2="150" y2="150" opacity="0"/>
+        <circle id="z-oppt" r="5" cx="150" cy="150" fill="var(--intake)" opacity="0"/>
+        <line id="z-dx" class="dsh" x1="150" y1="150" x2="150" y2="150"/>
+        <line id="z-dy" class="dsh" x1="150" y1="150" x2="150" y2="150"/>
+        <path id="z-arc" d="" fill="none" stroke="var(--compress)" stroke-width="3"/>
+        <line id="z-vec" x1="150" y1="150" x2="150" y2="150" stroke="var(--power)" stroke-width="3" marker-end="url(#mk3)"/>
+        <circle id="z-pt" r="5" cx="150" cy="150" fill="var(--power)"/>
+      </svg>
+      <div class="lab"><label for="z-a">Partie réelle</label><output id="z-av">3</output></div>
+      <input type="range" id="z-a" min="-5" max="5" step="1" value="3">
+      <div class="lab"><label for="z-b">Partie imaginaire</label><output id="z-bv">4</output></div>
+      <input type="range" id="z-b" min="-5" max="5" step="1" value="4">
+      <div class="kv"><span>Nombre</span><b id="z-t1"></b><span>Module (taille)</span><b id="z-t2"></b><span>Phase (angle)</span><b id="z-t3"></b></div>
+      <div class="seg"><button class="btn ghost" type="button" id="z-opbtn" aria-pressed="false">Montrer l’opposé −z</button></div>
+      <div class="status"><p id="z-t4">Jaune : l’angle (la phase).</p></div>
+      <figcaption class="cap">Deux nombres de même taille mais d’angles opposés (à 180°) s’annulent : z + (−z) = 0.</figcaption>
+    </figure>
+  </section>
+
+  <!-- POLAIRE -->
+  <section id="m-polaire">
+    <h2>La forme polaire : multiplier, c’est tourner</h2>
+    <p>Un point du plan peut aussi se repérer par sa distance au centre r (le module) et son angle θ (la phase). En trigonométrie, cela donne la <b>forme polaire</b> :</p>
+    <div class="math"><div>z = r × (cos θ + i sin θ)</div><div>et on note e<sup>iθ</sup> = cos θ + i sin θ</div><div>donc z = r · e<sup>iθ</sup></div></div>
+    <p>e<sup>iθ</sup> est le nombre de module 1 et d’angle θ. Quelques cas à connaître :</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Angle</th><th>Nombre</th><th>Position</th></tr></thead>
+        <tbody>
+          <tr><td class="m">0°</td><td class="m">1</td><td>à droite</td></tr>
+          <tr><td class="m">90°</td><td class="m">i</td><td>en haut</td></tr>
+          <tr><td class="m">180°</td><td class="m">−1</td><td>à gauche</td></tr>
+          <tr><td class="m">270°</td><td class="m">−i</td><td>en bas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Ce sont les quatre quarts de tour : multiplier par i fait tourner de 90°, ce qui explique que les puissances de i se répètent tous les 4 pas.</p>
+    <div class="note red"><p><b>La règle d’or :</b> quand on multiplie deux complexes, les <b>modules se multiplient</b> et les <b>angles s’additionnent</b>. Multiplier par un nombre de module 1 est donc une simple <b>rotation</b>.</p></div>
+    <p><b>Vérification sur l’exemple du calcul :</b> (1 + 2i)(3 − i) = 5 + 5i. Modules : √5 × √10 = √50, et |5 + 5i| = √50. Angles : environ 63,4° + (−18,4°) = 45°, et 5 + 5i est bien à 45°.</p>
+    <p>Essaie la rotation : choisis un nombre z (module et angle), puis fais-le tourner en le multipliant par e<sup>iφ</sup>.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Plan complexe : un point z en rouge et son image après multiplication par e puissance i phi en bleu, sur le même cercle">
+        <defs>
+          <marker id="mk7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--power)"/></marker>
+          <marker id="mk8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--intake)"/></marker>
+        </defs>
+        <line class="axis" x1="10" y1="150" x2="290" y2="150"/>
+        <line class="axis" x1="150" y1="10" x2="150" y2="290"/>
+        <circle id="w-circ" class="dsh" cx="150" cy="150" r="104"/>
+        <path id="w-arc" d="" fill="none" stroke="var(--compress)" stroke-width="3"/>
+        <line id="w-v1" x1="150" y1="150" x2="150" y2="150" stroke="var(--power)" stroke-width="3" marker-end="url(#mk7)"/>
+        <line id="w-v2" x1="150" y1="150" x2="150" y2="150" stroke="var(--intake)" stroke-width="3" marker-end="url(#mk8)"/>
+        <text id="w-l1" class="t tb" x="150" y="150" fill="var(--power)">z</text>
+        <text id="w-l2" class="t tb" x="150" y="150" fill="var(--intake)">z′</text>
+      </svg>
+      <div class="lab"><label for="w-r">Module de z</label><output id="w-rv">4</output></div>
+      <input type="range" id="w-r" min="1" max="5" step="0.5" value="4">
+      <div class="lab"><label for="w-t">Angle de z</label><output id="w-tv">30°</output></div>
+      <input type="range" id="w-t" min="0" max="359" step="1" value="30">
+      <div class="lab"><label for="w-f">Rotation φ (multiplier par e^iφ)</label><output id="w-fv">90°</output></div>
+      <input type="range" id="w-f" min="0" max="360" step="1" value="90">
+      <div class="seg" role="group" aria-label="Rotations classiques">
+        <button class="btn ghost" type="button" data-f="90">× i</button>
+        <button class="btn ghost" type="button" data-f="180">× (−1)</button>
+        <button class="btn ghost" type="button" data-f="270">× (−i)</button>
+        <button class="btn ghost" type="button" data-f="0">× 1</button>
+      </div>
+      <div class="kv"><span>z (rouge)</span><b id="w-z1"></b><span>z′ = z × e^iφ (bleu)</span><b id="w-z2"></b></div>
+      <div class="status"><p id="w-expl"></p></div>
+      <figcaption class="cap">Le module ne change pas, l’angle augmente de φ : la flèche bleue reste sur le même cercle. L’arc jaune montre la rotation.</figcaption>
+    </figure>
+  </section>
+
+  <!-- FLECHES -->
+  <section id="m-fleches">
+    <h2>Additionner des flèches : l’interférence</h2>
+    <p>Un nombre complexe, c’est une flèche dans le plan. <b>Additionner</b> deux complexes revient à mettre les flèches <b>bout à bout</b> : la somme va du début de la première à la fin de la seconde.</p>
+    <p>Prenons deux flèches de même taille (0,5) : la deuxième est tournée d’un angle δ par rapport à la première. Alignées, la somme est deux fois plus longue. Opposées, elles s’annulent. Entre les deux, c’est intermédiaire. Et la <b>probabilité</b> vaut le carré de la taille de la somme.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 320 170" role="img" aria-label="Deux flèches d’amplitude 0,5 mises bout à bout ; la flèche somme est plus ou moins longue selon l’angle de la deuxième">
+        <defs>
+          <marker id="mk4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--intake)"/></marker>
+          <marker id="mk5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--compress)"/></marker>
+          <marker id="mk6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--power)"/></marker>
+        </defs>
+        <line class="axis" x1="20" y1="130" x2="300" y2="130"/>
+        <line id="i-s1" x1="30" y1="130" x2="160" y2="130" stroke="var(--intake)" stroke-width="3" marker-end="url(#mk4)"/>
+        <line id="i-s2" x1="160" y1="130" x2="290" y2="130" stroke="var(--compress)" stroke-width="3" marker-end="url(#mk5)"/>
+        <line id="i-sum" x1="30" y1="140" x2="290" y2="140" stroke="var(--power)" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#mk6)"/>
+        <text class="t ts" x="95" y="122" text-anchor="middle" fill="var(--intake)">chemin 1 : 0,5</text>
+        <text class="t ts tm" x="6" y="164">somme (pointillés rouges)</text>
+      </svg>
+      <div class="lab"><label for="i-d">Angle δ du chemin 2</label><output id="i-dv">0°</output></div>
+      <input type="range" id="i-d" min="0" max="180" step="1" value="0">
+      <div class="kv"><span>Probabilité = (taille de la somme)²</span><b id="i-p"></b></div>
+      <div class="status"><p id="i-t"></p></div>
+      <figcaption class="cap">Avec de simples probabilités, on aurait toujours 25 % + 25 % = 50 %. Avec des amplitudes, la réponse va de 100 % (flèches alignées) à 0 % (flèches opposées).</figcaption>
+    </figure>
+  </section>
+
+  <!-- USAGES -->
+  <section id="m-usages">
+    <h2>À quoi ça sert : le lien avec le quantique</h2>
+    <ul>
+      <li>L’<b>amplitude</b> d’un qubit est un nombre complexe. Son <b>module</b> donne la probabilité, sa <b>phase</b> ne change rien à la mesure directe mais décide des interférences. <a class="xlink" href="#cryptographie" data-go="cryptographie:c-qubit">Voir le qubit.</a></li>
+      <li>Sur la <b>sphère de Bloch</b>, la longitude d’un point est la phase de l’amplitude. <a class="xlink" href="#cryptographie" data-go="cryptographie:c-qubit">Voir la sphère.</a></li>
+      <li>L’<b>algorithme de Shor</b> fait interférer des amplitudes pour que les mauvaises périodes s’annulent et que la bonne ressorte. <a class="xlink" href="#cryptographie" data-go="cryptographie:c-quantique">Voir Shor.</a></li>
+      <li>On retrouve aussi les nombres complexes en électricité et dans l’étude des ondes, où la phase décrit un décalage.</li>
+    </ul>
+    <div class="note red"><p><b>Pourquoi |α|² et pas α² ?</b> Si α est complexe, α² peut être négatif ou complexe (par exemple i² = −1), ce qui ne peut pas être une probabilité. La bonne quantité est le carré du <b>module</b> : α × (son conjugué) = |α|², toujours un réel positif. C’est ce qu’on a vu dans la partie « Calculer ».</p></div>
+  </section>
+
+  <!-- REVISION -->
+  <section id="m-revision">
+    <h2>Questions de révision</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Que vaut i², et comment définit-on i ?</summary><p class="ans">i² = −1. C’est la seule règle qui définit i.</p></details>
+    <details><summary>Que valent i³ et i⁴ ?</summary><p class="ans">i³ = −i et i⁴ = 1. Ensuite la suite se répète tous les 4 pas.</p></details>
+    <details><summary>Calcule (3 + 4i) + (1 − 2i).</summary><p class="ans">4 + 2i : on additionne les parties réelles (3 + 1) et les parties imaginaires (4 − 2).</p></details>
+    <details><summary>Calcule (1 + 2i)(3 − i).</summary><p class="ans">3 − i + 6i − 2i² = 3 + 5i + 2 = 5 + 5i.</p></details>
+    <details><summary>Quel est le conjugué de 3 + 4i, et que vaut leur produit ?</summary><p class="ans">Le conjugué est 3 − 4i. Leur produit vaut 9 + 16 = 25, c’est le carré du module.</p></details>
+    <details><summary>Quel est le module de 3 + 4i ? Et de −2 − 3i ?</summary><p class="ans">5 (Pythagore, √25). Pour −2 − 3i : √13, soit environ 3,61.</p></details>
+    <details><summary>Que fait la phase d’un nombre complexe ?</summary><p class="ans">C’est son angle depuis l’axe réel. Elle ne change pas le module, mais elle décide si deux nombres s’additionnent ou s’annulent.</p></details>
+    <details><summary>Comment se multiplient deux complexes en forme polaire ?</summary><p class="ans">On multiplie les modules et on additionne les angles.</p></details>
+    <details><summary>Que fait la multiplication par i ? Par −1 ?</summary><p class="ans">Par i : une rotation de 90°. Par −1 : une rotation de 180° (demi-tour).</p></details>
+    <details><summary>Deux nombres de même module et d’angles opposés (180° d’écart) : que vaut leur somme ?</summary><p class="ans">0. Ils s’annulent : c’est l’interférence destructive.</p></details>
+    <details><summary>Pourquoi écrit-on |α|² et non α² pour une probabilité quantique ?</summary><p class="ans">Parce que α² peut être négatif ou complexe. Le carré du module, α × conjugué de α, est toujours un réel positif.</p></details>
+  </section>
+
+  <section>
+    <h2>Prochaine étape</h2>
+    <p>On peut aller vers la forme exponentielle en détail (formule d’Euler), les racines de l’unité, ou les matrices qui servent aux portes quantiques.</p>
+    <h3 style="margin-top:24px">Sources</h3>
+    <ul class="src">
+      <li><a href="https://kartable.fr/ressources/mathematiques/cours/les-nombres-complexes/4484" target="_blank" rel="noopener">Les nombres complexes (Kartable)</a></li>
+      <li><a href="https://www.schoolmouv.fr/cours/nombres-complexes-point-de-vue-geometrique/" target="_blank" rel="noopener">Le point de vue géométrique des nombres complexes (SchoolMouv)</a></li>
+      <li><a href="https://www.techno-science.net/fr/definitions/nombre-complexe" target="_blank" rel="noopener">Nombre complexe (Techno-Science)</a></li>
+      <li><a href="https://moodlearchive.epfl.ch/2022-2023/pluginfile.php/3152799/mod_resource/content/0/M3%20C1%20Nombres%20complexes.pdf" target="_blank" rel="noopener">Nombres complexes : module, argument, forme polaire (EPFL)</a></li>
+    </ul>
+  </section>
+  
