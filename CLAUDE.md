@@ -28,7 +28,6 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours, scripts. |
 | `public/img/` | Images du Major System (`00.jpg` à `99.jpg`). |
-| `public/solfege.html` | Le solfège, application à part chargée dans la page Solfège. |
 | `docs/` | Notes de travail (images à vérifier). |
 
 Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">` affiché ou caché selon le `#` de l'adresse (`#automobile`, `#moto`, `#echecs`…).
@@ -39,7 +38,15 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - Une carte devient **active** quand son chapitre a été parcouru (le bas du chapitre est passé à l'écran), ou quand le cours est coché dans le tableau de bord. 10 nouvelles cartes par jour au plus.
 - Calcul des dates de révision : `suite()` dans `tableau-de-bord.js` (4 réponses : à revoir, difficile, bien, facile). Une carte est « maîtrisée » à partir de 21 jours d'intervalle.
 - La **sauvegarde** exporte les clés listées dans `CLES` (haut de `tableau-de-bord.js`). Toute nouvelle clé `localStorage` qui contient de la progression doit y être ajoutée.
-- Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre de leçons de solfège est écrit en dur (`SOLFEGE_LECONS`).
+- Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre d'exercices de solfège est écrit en dur (`SOLFEGE_LECONS`, égal au nombre d'éléments de `LESSONS` dans `solfege.js`).
+
+## Solfège
+
+Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege.html` (sections `so-…`), les schémas et exercices sont branchés par `src/scripts/solfege.js`.
+
+- Chaque chapitre a un bloc `<div class="so-exo" data-lecon="…">` : `solfege.js` y met les exercices (étapes de `LESSONS`, qui reprennent les leçons d'origine sans leur texte, déjà dans la page). Le texte d'un chapitre se modifie dans `solfege.html`, ses questions dans `LESSONS`.
+- `so-lecture` (lecture de partitions en entraînement libre) et `so-suivi` (niveau, badges, maîtrise par clé, réinitialisation) sont aussi montés par `solfege.js`.
+- La progression est dans `solfege-progress-v1` (`completed`, `scores`, `xp`, `badges`…). Les chapitres ne sont plus verrouillés. `solfege-last-page` n'est plus écrite : elle reste dans la sauvegarde pour lire les anciennes sauvegardes.
 
 ## Quiz
 

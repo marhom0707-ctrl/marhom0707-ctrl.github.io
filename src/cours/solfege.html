@@ -1,0 +1,87 @@
+<header>
+  <p class="eyebrow">Musique · solfège</p>
+  <h1>Apprendre à lire la musique</h1>
+  <p class="lede">Cercle des notes (do, ré, mi, fa, sol, la, si), piano, lecture de partitions en clé de sol et de fa, leçons avec quiz, XP et badges. Mets le son : des exercices se font à l’oreille.</p>
+  <div class="so-tools"><div class="xp-widget" id="xp-widget"></div><button type="button" class="btn ghost" id="so-son" aria-pressed="true">🔊 Son activé</button></div>
+</header>
+
+  <section id="so-couleurs">
+    <h2>Les 7 notes et leurs couleurs</h2>
+    <p class="so-sum">Découvre Do Ré Mi Fa Sol La Si, trois par trois.</p>
+    <p>Un son musical, c'est une <b>vibration</b> : plus elle est rapide, plus le son est <b>aigu</b> ; plus elle est lente, plus le son est <b>grave</b>.</p><p>Pour se repérer parmi tous les sons possibles, la musique utilise <b>7 noms de notes</b> : <b>Do, Ré, Mi, Fa, Sol, La, Si</b>. Après Si, la série recommence à Do, un peu plus aigu — et ainsi de suite.</p><p>Dans cette application, chaque note a sa propre couleur pour t'aider à la reconnaître partout : sur le cercle, sur le piano et sur la portée. Écoute, associe, mémorise !</p>
+    <p>Clique sur une note pour l’écouter. Chaque note a sa propre couleur, toujours la même partout dans l’application.</p>
+    <div class="so-card so-cercle"><div class="circle-svg-box" id="so-circle-box"></div><button type="button" class="btn ghost" id="so-sharps">Voir les 12 notes (avec dièses)</button><div class="legend" id="so-legend"></div></div>
+    <div class="so-exo" data-lecon="couleurs"></div>
+  </section>
+
+  <section id="so-clavier">
+    <h2>Le clavier du piano</h2>
+    <p class="so-sum">Repère les notes sur les touches blanches et noires.</p>
+    <p>Le piano est composé de touches blanches et de touches noires. Les touches noires sont regroupées en alternance : un groupe de <b>2</b>, puis un groupe de <b>3</b>, et ça recommence tout le long du clavier.</p><p>Ces groupes sont tes <b>points de repère</b> :</p><p>🔴 <b style="color:#ef4444">Do</b> est toujours la touche blanche juste <b>avant le groupe de 2</b> touches noires.<br>🟢 <b style="color:#22c55e">Fa</b> est toujours la touche blanche juste <b>avant le groupe de 3</b> touches noires.</p><p>Une fois Do et Fa repérés, toutes les autres notes se trouvent en comptant à partir d'eux !</p>
+    <p>Clique sur les touches ou joue avec ton clavier d’ordinateur.</p>
+    <p class="so-mut">🖱️ Clique sur une touche pour jouer une note. ⌨️ Touches A S D F G H J K L (blanches) &amp; W E T Y U O P (noires), Z / X pour changer d’octave. <span id="so-octave">Octave clavier : 4</span></p>
+    <div class="so-card"><div class="piano-scroll"><div id="so-piano"></div></div></div>
+    <div class="so-exo" data-lecon="clavier"></div>
+  </section>
+
+  <section id="so-gamme">
+    <h2>La gamme et l'octave</h2>
+    <p class="so-sum">La montée Do → Do et la notion d'octave.</p>
+    <p>Quand on joue les 7 notes dans l'ordre puis qu'on revient à Do, on obtient une <b>gamme</b> : Do, Ré, Mi, Fa, Sol, La, Si, Do. C'est l'escalier musical de base !</p><button type="button" class="btn ghost" data-so-demo="gamme">▶️ Écouter la gamme de Do</button><p style="margin-top:.8rem">La distance entre un Do et le Do suivant s'appelle une <b>octave</b>. Les deux notes portent le même nom et « sonnent pareil », mais l'une est plus aiguë que l'autre.</p><button type="button" class="btn ghost" data-so-demo="octave">▶️ Écouter deux Do à une octave d'écart</button>
+    <div class="so-exo" data-lecon="gamme"></div>
+  </section>
+
+  <section id="so-portee">
+    <h2>La portée musicale</h2>
+    <p class="so-sum">Les 5 lignes et 4 espaces où se placent les notes.</p>
+    <p>Les notes s'écrivent sur une <b>portée</b> : <b>5 lignes</b> horizontales qui délimitent <b>4 espaces</b>. Lignes et espaces se comptent toujours <b>de bas en haut</b> : la 1<sup>re</sup> ligne est la plus basse.</p><p>Chaque position correspond à une note : une note peut être posée <b>sur une ligne</b> (la ligne traverse la note) ou <b>dans un espace</b> (entre deux lignes). Monter d'une position = monter d'une note.</p>
+    <p>Quand une note est trop grave ou trop aiguë pour tenir sur la portée, on lui dessine de petites <b>lignes supplémentaires</b>. C'est le cas du Do du milieu, juste en dessous de la portée en clé de Sol :</p><div class="staff-box" data-so-staff="gamme"></div><p>Ci-dessus : la gamme Do-Ré-Mi-Fa-Sol-La-Si-Do qui grimpe sur la portée, chaque note dans sa couleur. Observe l'alternance ligne / espace / ligne / espace…</p><p>Dernier détail : le symbole au début de la portée est une <b>clé</b>. C'est elle qui donne le nom des lignes — tu vas les découvrir dans les prochaines leçons !</p>
+    <div class="so-exo" data-lecon="portee"></div>
+  </section>
+
+  <section id="so-sol">
+    <h2>La clé de Sol</h2>
+    <p class="so-sum">Apprends à lire les notes en clé de Sol, étape par étape.</p>
+    <p>La <b>clé de Sol</b> 𝄞 est la clé la plus utilisée : violon, flûte, main droite du piano, voix aiguës…</p><p>Elle s'enroule autour de la 2<sup>e</sup> ligne en partant du bas, qui représente toujours la note <b style="color:#14b8a6">Sol</b>. C'est d'ailleurs pour ça qu'elle s'appelle « clé de Sol » !</p><p>💡 Moyen mnémotechnique : les notes <b>sur les lignes</b> (de bas en haut) sont <b>Mi - Sol - Si - Ré - Fa</b>, et celles <b>dans les espaces</b> sont <b>Fa - La - Do - Mi</b>. Retiens surtout le Sol de la 2<sup>e</sup> ligne : tout le reste se compte à partir de lui.</p>
+    <div class="so-exo" data-lecon="cle-sol"></div>
+  </section>
+
+  <section id="so-fa">
+    <h2>La clé de Fa</h2>
+    <p class="so-sum">Apprends à lire les notes en clé de Fa, étape par étape.</p>
+    <p>La <b>clé de Fa</b> 𝄢 sert pour les sons graves : violoncelle, basse, main gauche du piano, voix graves…</p><p>Ses <b>deux points</b> encadrent la 4<sup>e</sup> ligne en partant du bas, qui représente toujours la note <b style="color:#22c55e">Fa</b> — d'où son nom !</p><p>💡 Attention : une même position sur la portée ne donne <b>pas la même note</b> qu'en clé de Sol. C'est la clé qui décide ! En clé de Fa, les lignes portent <b>Sol - Si - Ré - Fa - La</b> (de bas en haut).</p>
+    <div class="so-exo" data-lecon="cle-fa"></div>
+  </section>
+
+  <section id="so-ut">
+    <h2>La clé d'Ut (bonus)</h2>
+    <p class="so-sum">La clé de l'alto, centrée sur le Do du milieu.</p>
+    <p>La <b>clé d'Ut</b> 𝄡 est utilisée par l'alto et parfois le violoncelle ou le basson. « Ut » est l'ancien nom de la note <b style="color:#ef4444">Do</b> !</p><p>Son centre pointe toujours vers le Do du milieu (Do4), placé ici sur la <b>3<sup>e</sup> ligne</b>. Elle est à mi-chemin entre la clé de Sol (aigus) et la clé de Fa (graves) : pratique pour les instruments au registre moyen.</p><p>C'est une leçon bonus pour les curieux !</p>
+    <div class="so-exo" data-lecon="cle-ut"></div>
+  </section>
+
+  <section id="so-rythme">
+    <h2>Rythme, durées et silences</h2>
+    <p class="so-sum">Ronde, blanche, noire, croche… et leurs silences.</p>
+    <p>En plus de la hauteur (quelle note), chaque note a une <b>durée</b>. On la mesure en <b>temps</b> — imagine un métronome qui bat régulièrement.</p><p>𝅝 la <b>ronde</b> = 4 temps<br>𝅗𝅥 la <b>blanche</b> = 2 temps<br>♩ la <b>noire</b> = 1 temps<br>♪ la <b>croche</b> = ½ temps</p><p>Astuce : chaque figure vaut la <b>moitié</b> de la précédente. Plus la note est « remplie » et décorée de crochets, plus elle est courte !</p>
+    <p>La musique, c'est aussi… du silence ! Chaque durée de note a son <b>silence</b> équivalent :</p><p>𝄻 la <b>pause</b> = 4 temps (comme la ronde)<br>𝄼 la <b>demi-pause</b> = 2 temps (comme la blanche)<br>𝄽 le <b>soupir</b> = 1 temps (comme la noire)<br>𝄾 le <b>demi-soupir</b> = ½ temps (comme la croche)</p><p>Un silence se « joue » aussi : on compte les temps sans produire de son.</p>
+    <div class="so-exo" data-lecon="rythme"></div>
+  </section>
+
+  <section id="so-lecture">
+    <h2>Lecture de partitions</h2>
+    <p>Entraîne-toi à lire les notes sur la portée, dans la clé et au niveau de ton choix.</p>
+    <div class="so-card" id="so-lecture-box"></div>
+  </section>
+
+  <section id="so-final">
+    <h2>Quiz final</h2>
+    <p class="so-sum">Le grand examen : tout ce que tu as appris !</p>
+    <div class="so-exo" data-lecon="final"></div>
+  </section>
+
+  <section id="so-suivi">
+    <h2>Ta progression</h2>
+    <p>Suis ton avancement dans le parcours. Elle est enregistrée dans ce navigateur.</p>
+    <div id="so-suivi-box"></div>
+  </section>

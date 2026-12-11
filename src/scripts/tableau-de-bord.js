@@ -14,7 +14,7 @@
     'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ];
   var NOUVELLES_PAR_JOUR = 10;
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand son intervalle atteint 21 jours */
-  var SOLFEGE_LECONS = 9;               /* nombre de leçons dans public/solfege.html */
+  var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
 
   /* ---------- stockage ---------- */
   function lire(cle, defaut) {
@@ -253,7 +253,7 @@
       res.extra = { t: 'Cases réussies : ' + n + '/64', n: n, total: 64 };
     } else if (c === 'solfege') {
       var s = lire('solfege-progress-v1', {}), l = compte(s.completed || {}, function (v) { return !!v; });
-      res.extra = { t: 'Leçons terminées : ' + Math.min(l, SOLFEGE_LECONS) + '/' + SOLFEGE_LECONS, n: Math.min(l, SOLFEGE_LECONS), total: SOLFEGE_LECONS };
+      res.extra = { t: 'Exercices terminés : ' + Math.min(l, SOLFEGE_LECONS) + '/' + SOLFEGE_LECONS, n: Math.min(l, SOLFEGE_LECONS), total: SOLFEGE_LECONS };
     } else {
       var mine = cartes.filter(function (x) { return x.c === c; });
       if (mine.length) {

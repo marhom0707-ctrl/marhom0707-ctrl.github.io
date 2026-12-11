@@ -1,7 +1,148 @@
-/* ===== Page Solfège : le site de solfège est intégré dans un cadre (solfege.html) ===== */
-.so-frame{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
-.so-frame iframe{display:block;width:100%;height:calc(100vh - var(--bar-h) - 24px);height:calc(100dvh - var(--bar-h) - 24px);min-height:520px;border:0}
-.so-hint{font-size:13.5px;color:var(--muted);margin:8px 0 0;max-width:none}
-#p-solfege .toc{display:none}
-#p-solfege>header{padding-bottom:10px}
-.so-intro{font-size:14.5px;color:var(--muted);margin:4px 0 0;max-width:none}
+/* Solfège : cercle des notes, piano, portée, exercices, lecture de partitions, suivi.
+   Les couleurs d'interface viennent du thème du site ; seules les 7 couleurs des notes sont propres au cours. */
+:root{--so-ok:#15803d;--so-ko:#b91c1c;--so-gold:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--so-ok:#4ade80;--so-ko:#f87171;--so-gold:#fbbf24}}
+:root[data-theme="dark"]{--so-ok:#4ade80;--so-ko:#f87171;--so-gold:#fbbf24}
+
+#p-solfege .so-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+#p-solfege .so-sum{color:var(--muted);margin:0 0 12px}
+#p-solfege .so-mut{color:var(--muted);font-size:14px;max-width:none}
+#p-solfege .so-card{margin:14px 0;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+#p-solfege .so-card h4{margin:0 0 10px;font:600 16px var(--f-head)}
+#p-solfege .so-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+#p-solfege .so-head h3{margin:0}
+#p-solfege .so-dot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
+
+/* texte des étapes et schémas */
+#p-solfege .staff-box{display:flex;justify-content:center;overflow-x:auto;padding:8px 0 12px}
+#p-solfege .circle-svg-box svg,#p-solfege .staff-box svg{max-width:100%;height:auto}
+#p-solfege .circle-svg-box,#p-solfege .piano{touch-action:manipulation}
+#p-solfege .swatch-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#p-solfege .swatch{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface2);font:600 13px var(--f-body)}
+
+/* cercle des notes */
+#p-solfege .so-cercle{display:flex;flex-direction:column;align-items:center;gap:16px}
+#p-solfege .circle-svg-box{display:flex;justify-content:center;position:relative}
+#p-solfege .note-arc{transition:filter .15s,opacity .15s;opacity:.95}
+#p-solfege .note-arc-label{pointer-events:none}
+#p-solfege .note-node:hover .note-arc{opacity:1;filter:brightness(1.12)}
+#p-solfege .note-node.sel .note-arc{opacity:1;filter:brightness(1.1) drop-shadow(0 0 6px rgba(0,0,0,.45))}
+#p-solfege .note-node.note-dim .note-arc{opacity:.25}
+#p-solfege .note-node.note-dim .note-arc-label{opacity:.5}
+#p-solfege .note-node.note-correct .note-arc{opacity:1;filter:drop-shadow(0 0 10px var(--so-ok))}
+#p-solfege .note-node.note-wrong .note-arc{opacity:.3;filter:none}
+#p-solfege .circle-center-note{transition:fill .15s}
+#p-solfege .ring-answer{margin:0 auto 12px}
+#p-solfege .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#p-solfege .legend-item{display:flex;align-items:center;gap:6px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+/* piano */
+#p-solfege .piano-scroll{overflow-x:auto;padding-bottom:6px}
+#p-solfege .piano{position:relative;display:flex;height:190px;min-width:640px;user-select:none}
+#p-solfege .key{border:0;outline:0;-webkit-tap-highlight-color:transparent}
+#p-solfege .key.white{flex:1;position:relative;border:1px solid rgba(0,0,0,.45);border-left:0;border-radius:0 0 8px 8px;background:var(--kc);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:800 11.5px var(--f-body);cursor:pointer;transition:transform .05s,filter .1s;color:#14121c}
+#p-solfege .piano .key.white:first-child{border-left:1px solid rgba(0,0,0,.45)}
+#p-solfege .key.white.pressed{transform:translateY(4px);filter:brightness(1.25)}
+#p-solfege .key.black{position:absolute;top:0;height:60%;background:var(--kc);border-radius:0 0 6px 6px;z-index:2;box-shadow:0 4px 8px rgba(0,0,0,.5);cursor:pointer;transition:transform .05s,filter .1s}
+#p-solfege .key.black.pressed{transform:translateY(4px);filter:brightness(1.35)}
+#p-solfege .key-label{pointer-events:none}
+#p-solfege .mini-piano-wrap .piano{min-width:420px;height:150px}
+
+/* exercices d'un chapitre */
+#p-solfege .so-exo{margin:18px 0 0;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+#p-solfege .so-exo h3{margin:0 0 4px}
+#p-solfege .so-exo .so-go{margin-top:4px}
+#p-solfege .step-progress{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+#p-solfege .step-progress .so-dot{width:10px;height:10px;background:var(--surface2);border:1px solid var(--line)}
+#p-solfege .step-progress .so-dot.cur{background:var(--ctl);border-color:var(--ctl)}
+#p-solfege .step-progress .so-dot.done{background:var(--so-ok);border-color:var(--so-ok)}
+#p-solfege .step-count{margin-left:auto;font:500 12px var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+#p-solfege .step-body{min-height:200px}
+#p-solfege .lesson-info{margin-bottom:16px}
+#p-solfege .quiz-prompt{margin:0 0 14px;text-align:center;font:600 16px/1.4 var(--f-head)}
+#p-solfege .answer-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+#p-solfege .mc-choice{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 15px var(--f-body);cursor:pointer}
+#p-solfege .mc-choice:hover:not(:disabled){background:var(--surface2)}
+#p-solfege .mc-choice.correct{border-color:var(--so-ok);background:var(--surface2)}
+#p-solfege .mc-choice.wrong{opacity:.45}
+#p-solfege .feedback{min-height:24px;margin-bottom:10px;text-align:center;font-weight:600}
+#p-solfege .feedback .ok{color:var(--so-ok)}
+#p-solfege .feedback .ko{color:var(--so-ko)}
+#p-solfege .replay-btn{display:block;margin:0 auto 12px}
+#p-solfege .step-nav{display:flex;justify-content:flex-end}
+#p-solfege .recap{text-align:center;padding:8px 0}
+#p-solfege .recap .score{font:600 44px var(--f-head);color:var(--ctl)}
+#p-solfege .recap .recap-actions,#p-solfege .session-end .recap-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+#p-solfege .stars{color:var(--so-gold);letter-spacing:.08em}
+#p-solfege .recap .stars{display:block;font-size:28px}
+#p-solfege .stars .off{color:var(--line)}
+#p-solfege .xp-gain{margin-top:6px;font-weight:600;color:var(--so-gold)}
+
+/* lecture de partitions */
+#p-solfege .clef-picker,#p-solfege .level-picker{display:flex;gap:12px;flex-wrap:wrap}
+#p-solfege .clef-btn,#p-solfege .level-btn{flex:1;min-width:140px;padding:16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:500 15px var(--f-body)}
+#p-solfege .clef-btn:hover,#p-solfege .level-btn:hover{background:var(--surface2)}
+#p-solfege .clef-glyph{font:37px serif}
+#p-solfege .clef-btn .clef-name{font-weight:600}
+#p-solfege .level-num{font:600 16px var(--f-head)}
+#p-solfege .level-range{font-size:13px;color:var(--muted)}
+#p-solfege .level-best{font-size:13px;font-weight:600;color:var(--so-gold)}
+#p-solfege .drill-stats{display:flex;justify-content:center;gap:26px;margin:14px 0;flex-wrap:wrap}
+#p-solfege .drill-stat{text-align:center}
+#p-solfege .drill-stat .num{font:600 24px var(--f-head)}
+#p-solfege .drill-stat .lbl{font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#p-solfege .drill-stat .num.lives{color:var(--so-ko)}
+#p-solfege .opt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+#p-solfege .opt-row:last-child{border-bottom:0}
+#p-solfege .opt-label{font-weight:500}
+#p-solfege .so-seg{display:flex;gap:6px;flex-wrap:wrap}
+#p-solfege .so-seg-btn{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font:500 14px var(--f-body);cursor:pointer}
+#p-solfege .so-seg-btn:hover{color:var(--ink)}
+#p-solfege .so-seg-btn.active{background:var(--ctl);border-color:var(--ctl);color:var(--bg)}
+#p-solfege .session-end{text-align:center;padding:8px 0}
+#p-solfege .session-end .big{font-size:48px}
+#p-solfege .session-end h4{margin:6px 0 4px;font:600 22px var(--f-head)}
+#p-solfege .session-end p{color:var(--muted);margin-left:auto;margin-right:auto}
+
+/* suivi */
+#p-solfege .xp-widget{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px var(--f-body)}
+#p-solfege .xp-widget .lvl{white-space:nowrap}
+#p-solfege .xp-widget .xp-bar{width:90px;height:7px;border-radius:999px;background:var(--surface2);overflow:hidden}
+#p-solfege .xp-widget .xp-fill{display:block;height:100%;border-radius:999px;background:var(--ctl);transition:width .4s}
+#p-solfege .xp-widget .xp-num{color:var(--muted);font-weight:500;white-space:nowrap}
+#p-solfege .so-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+#p-solfege .so-stat{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:center}
+#p-solfege .so-stat .num{font:600 26px var(--f-head)}
+#p-solfege .so-stat .lbl{margin-top:2px;font-size:13px;color:var(--muted)}
+#p-solfege #so-suivi-box h3{margin:18px 0 8px}
+#p-solfege .badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#p-solfege .badge-tile{padding:12px 8px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:center}
+#p-solfege .badge-tile.locked{opacity:.4;filter:grayscale(1)}
+#p-solfege .b-icon{font-size:28px}
+#p-solfege .b-name{margin-top:4px;font:600 14px var(--f-head)}
+#p-solfege .b-desc{margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+#p-solfege .clef-mastery{display:flex;flex-direction:column;gap:10px}
+#p-solfege .clef-row{display:flex;align-items:center;gap:12px}
+#p-solfege .clef-row .clef-name{width:120px;flex:none;font-weight:500}
+#p-solfege .bar-track{flex:1;height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+#p-solfege .bar-fill{height:100%;border-radius:999px;background:var(--ctl)}
+#p-solfege .clef-row .pct{width:48px;text-align:right;font-size:13.5px;color:var(--muted)}
+
+/* messages et confettis (hors de la page) */
+.so-toasts{position:fixed;bottom:16px;right:16px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.so-toast{display:flex;align-items:center;gap:12px;max-width:320px;padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:so-toast-in .3s ease-out}
+.so-toast.fade-out{opacity:0;transform:translateX(20px);transition:all .4s}
+.so-toast .t-icon{font-size:26px}
+.so-toast .t-title{font:600 14px var(--f-head)}
+.so-toast .t-desc{font-size:12.5px;color:var(--muted)}
+@keyframes so-toast-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.so-confetti-box{position:fixed;inset:0;pointer-events:none;z-index:600;overflow:hidden}
+.so-confetti-piece{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;opacity:.95;animation:so-confetti-fall 1.8s linear forwards}
+@keyframes so-confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.5}}
+
+@media (max-width:640px){
+  #p-solfege .drill-stats{gap:14px}
+  #p-solfege .xp-widget .xp-num{display:none}
+  #p-solfege .xp-widget .xp-bar{width:50px}
+  #p-solfege .clef-row .clef-name{width:90px}
+}

@@ -66,7 +66,11 @@
       ['Partie 2 · Centaines et milliers', ['ms-ck-code', 'ms-ck-exo', 'ms-ck-suivi']]
     ],
     solfege: [
-      ['Apprendre la musique', ['so-app']]
+      ['Les notes', ['so-couleurs', 'so-clavier', 'so-gamme']],
+      ['Lire une partition', ['so-portee', 'so-sol', 'so-fa', 'so-ut']],
+      ['Le rythme', ['so-rythme']],
+      ['S’entraîner', ['so-lecture', 'so-final']],
+      ['Suivi', ['so-suivi']]
     ],
     electronique: [
       ['Séance 1 · Les bases', ['el-intro', 'el-grandeurs', 'el-ohm', 'el-serie', 'el-revision1']],
