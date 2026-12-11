@@ -4,7 +4,7 @@
   var host = document.getElementById('p-echecs');
   if (!host) return;
   var $ = function (id) { return document.getElementById(id); };
-  var F = 'abcdefgh', KEY = 'ec-progress-v1', DOCPATH = 'echecs/progress';
+  var F = 'abcdefgh', KEY = 'ec-progress-v1';
 
   /* ---------- géométrie (f et r de 0 à 7) ---------- */
   function nm(s) { return F[s.f] + (s.r + 1); }
@@ -34,17 +34,11 @@
   function parse(n) { return { f: F.indexOf(n[0]), r: +n[1] - 1 }; }
 
   /* ---------- progression par case : {c: bonnes, v: vues} ---------- */
-  var prog = {}, ref = null, timer = null;
+  var prog = {};
   try { prog = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { prog = {}; }
   function P(n) { return prog[n] || { c: 0, v: 0 }; }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* ignore */ } }
-  function push() {
-    if (!ref) return;
-    clearTimeout(timer);
-    timer = setTimeout(function () { ref.set(prog).then(function () {}, function () { sync('Synchronisation interrompue : suivi gardé sur cet appareil.'); }); }, 800);
-  }
-  function sync(t) { var e = $('ec-sync'); if (e) e.textContent = t; }
-  function record(n, ok) { var p = P(n); prog[n] = { c: p.c + (ok ? 1 : 0), v: p.v + 1 }; saveLocal(); push(); heat(); }
+  function record(n, ok) { var p = P(n); prog[n] = { c: p.c + (ok ? 1 : 0), v: p.v + 1 }; saveLocal(); heat(); }
   function pick(last) {
     var w = ALL.map(function (s) { var p = P(nm(s)); return nm(s) === last ? 0 : 1 + 3 * (p.v - p.c) / (p.v + 1) + (p.v ? 0 : 1); });
     var t = w.reduce(function (a, b) { return a + b; }, 0), x = Math.random() * t, i = 0;
@@ -138,18 +132,4 @@
   /* le chrono repart quand on ouvre la page */
   document.addEventListener('cours:page', function (e) { if (e.detail === 'echecs') t0 = Date.now(); });
   heat(); ask();
-
-  /* ---------- synchronisation entre appareils ---------- */
-  if (window.claude && claude.use) {
-    claude.use('db').then(function (d) {
-      if (!d) return;
-      var doc = d.doc(DOCPATH), first = true;
-      doc.onSnapshot(function (snap) {
-        var data = snap.exists ? snap.data() || {} : {};
-        Object.keys(data).forEach(function (n) { if (data[n] && data[n].v > P(n).v) prog[n] = { c: data[n].c, v: data[n].v }; });
-        saveLocal(); heat();
-        if (!snap.metadata.fromCache) { ref = doc; sync('Suivi synchronisé entre tes appareils.'); if (first) { first = false; if (Object.keys(prog).length) push(); } }
-      }, function () { sync('Synchronisation impossible : suivi gardé sur cet appareil.'); });
-    }, function () {});
-  }
 })();

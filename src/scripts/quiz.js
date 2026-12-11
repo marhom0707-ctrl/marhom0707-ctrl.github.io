@@ -1,19 +1,14 @@
 /* Quiz de fin de partie. Les questions sont dans src/quiz/<cours>.json.
    Chaque quiz devient une section de la page, insérée juste après la section « apres ».
    Ce script doit s'exécuter avant nav.js (qui range les sections en chapitres). */
-import automobile from '../quiz/automobile.json';
-import moto from '../quiz/moto.json';
-import cryptographie from '../quiz/cryptographie.json';
-import mathematiques from '../quiz/mathematiques.json';
-import mythologie from '../quiz/mythologie.json';
-import impression3d from '../quiz/impression3d.json';
-import electronique from '../quiz/electronique.json';
+/* Tous les fichiers de src/quiz/ sont pris : rien à déclarer pour un nouveau cours. */
+var FICHIERS = import.meta.glob('../quiz/*.json', { eager: true, import: 'default' });
 
 (function () {
   'use strict';
   var D = document;
   var K = 'mes-cours-quiz'; /* { idQuiz: { best, last, total, essais, d } } */
-  var COURS = [automobile, moto, cryptographie, mathematiques, mythologie, impression3d, electronique];
+  var COURS = Object.keys(FICHIERS).sort().map(function (k) { return FICHIERS[k]; });
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lire() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }

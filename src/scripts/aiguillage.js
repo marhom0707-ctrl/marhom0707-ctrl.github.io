@@ -8,7 +8,7 @@
   /* Navigation entre les pages                                         */
   /* ------------------------------------------------------------------ */
   safe('router', function () {
-    var names = ['accueil', 'automobile', 'moto', 'cryptographie', 'mathematiques', 'mythologie', 'majorsystem', 'solfege', 'impression3d', 'electronique', 'echecs', 'glossaire'], tabs = document.querySelectorAll('.sitebar a'), pausedByRouter = false, current = null;
+    var names = ['accueil'].concat((window.SITE && window.SITE.cours || []).map(function (c) { return c.id; })), tabs = document.querySelectorAll('.sitebar a'), pausedByRouter = false, current = null;
     function show(name) {
       if (names.indexOf(name) < 0) name = 'accueil';
       current = name;

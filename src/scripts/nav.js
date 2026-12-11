@@ -6,91 +6,14 @@
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LS = 'mes-cours-reprise';
 
-  var PAGES = [
-    { id: 'automobile', label: 'Mécanique auto', ico: '🚗', unit: 'séances', tag: 'Comprendre le moteur et la voiture, séance par séance.' },
-    { id: 'moto', label: 'Mécanique moto', ico: '🏍️', unit: 'séances', tag: 'La moto reprise de zéro, avec des parallèles avec la voiture.' },
-    { id: 'cryptographie', label: 'Cryptographie', ico: '🔐', unit: 'parties', tag: 'D’Enigma à l’ordinateur quantique : coder, décoder, casser.' },
-    { id: 'mathematiques', label: 'Mathématiques', ico: '➗', unit: 'parties', tag: 'Les nombres complexes, repris depuis zéro.' },
-    { id: 'mythologie', label: 'Mythologie', ico: '🏛️', unit: 'parties', tag: 'Des origines du monde aux grands héros grecs.' },
-    { id: 'majorsystem', label: 'Major System', ico: '🧠', unit: null, tag: 'Ma table de rappel : 100 images de 0 à 99, des personnages pour les centaines, des lieux pour les milliers.' },
-    { id: 'solfege', label: 'Solfège', ico: '🎹', unit: null, tag: 'Les notes en couleurs, le piano, la lecture de partitions, des leçons avec quiz.' },
-    { id: 'impression3d', label: 'Impression 3D', ico: '🖨️', unit: 'séances', tag: 'À la maison : choisir, installer, réussir ses pièces, dépanner.' },
-    { id: 'electronique', label: 'Électronique', ico: '⚡', unit: 'séances', tag: 'Depuis zéro : circuits, composants, montages sûrs et Arduino.' },
-    { id: 'echecs', label: 'Échecs', ico: '♟️', unit: null, tag: 'Les 64 cases dans la tête, et des parties à apprendre.' },
-    { id: 'glossaire', label: 'Glossaire', ico: '📖', unit: null, hors: true, tag: 'Les mots des cours, chacun avec une phrase du cours et le chapitre où le relire.' }
-  ];
+  /* Les cours, leurs accroches et leurs regroupements de chapitres : src/cours.json, transmis par index.astro (window.SITE). */
+  var PAGES = (window.SITE && window.SITE.cours) || [];
   var BYID = {};
   PAGES.forEach(function (p) { BYID[p.id] = p; });
 
   /* regroupement des chapitres (par id de section) */
-  var GROUPS = {
-    echecs: [
-      ['L’échiquier', ['ec-reperes', 'ec-couleur', 'ec-quarts', 'ec-diag', 'ec-cavalier']],
-      ['S’entraîner', ['ec-exo', 'ec-suivi']],
-      ['Parties à apprendre', ['ec-parties', 'ec-p-*']],
-      ['Sources', ['ec-sources']]
-    ],
-    automobile: [
-      ['Séance 1 · Le moteur à 4 temps', ['configs', 'cycle', 'decalage', 'volant', 'physique', 'revision']],
-      ['Séance 2 · La distribution', ['distribution', 'jeu', 'revision2']],
-      ['Séance 3 · L’huile', ['huile', 'revision3']],
-      ['Séance 4 · Le refroidissement', ['refroidissement', 'revision4']],
-      ['Séance 5 · La transmission', ['transmission', 'revision5']],
-      ['Séance 6 · Les freins', ['freins', 'revision6']],
-      ['Séance 7 · L’alimentation', ['alimentation', 'revision7']],
-      ['Séance 8 · Direction et suspension', ['direction', 'suspension', 'revision8']],
-      ['Séance 9 · Échappement et électricité', ['echappement', 'electricite', 'revision9']]
-    ],
-    moto: [
-      ['Séance 1 · La moto d’ensemble', ['mo-vue', 'mo-compare', 'mo-transmission', 'mo-revision1']],
-      ['Séance 2 · Le moteur quatre-temps', ['mo-moteur', 'mo-cycle', 'mo-regime', 'mo-mono', 'mo-revision2']],
-      ['Pour la suite', ['mo-sources']]
-    ],
-    cryptographie: [
-      ['Les chiffres historiques', ['c-enigma', 'c-cesar', 'c-vigenere']],
-      ['La cryptographie moderne', ['c-rsa', 'c-quantique', 'c-qubit']],
-      ['Réviser', ['c-revision']]
-    ],
-    mathematiques: [
-      ['Les bases', ['m-pourquoi', 'm-calcul']],
-      ['La géométrie des complexes', ['m-plan', 'm-polaire', 'm-fleches']],
-      ['Aller plus loin', ['m-usages', 'm-revision']]
-    ],
-    mythologie: [
-      ['Les origines', ['my-origines', 'my-titans', 'my-cronos', 'my-guerre']],
-      ['Les dieux et les Enfers', ['my-olympe', 'my-enfers', 'my-persephone']],
-      ['Les héros', ['my-minos', 'my-thesee', 'my-persee']],
-      ['Pour réviser', ['my-romains', 'my-reviser', 'my-sources']]
-    ],
-    majorsystem: [
-      ['Partie 1 · Table de 0 à 99', ['ms-code', 'ms-table', 'ms-exo', 'ms-suivi']],
-      ['Partie 2 · Centaines et milliers', ['ms-ck-code', 'ms-ck-exo', 'ms-ck-suivi']]
-    ],
-    solfege: [
-      ['Les notes', ['so-couleurs', 'so-clavier', 'so-gamme']],
-      ['Lire une partition', ['so-portee', 'so-sol', 'so-fa', 'so-ut']],
-      ['Le rythme', ['so-rythme']],
-      ['S’entraîner', ['so-lecture', 'so-final']],
-      ['Suivi', ['so-suivi']]
-    ],
-    glossaire: [
-      ['De A à Z', ['gl-*']]
-    ],
-    electronique: [
-      ['Séance 1 · Les bases', ['el-intro', 'el-grandeurs', 'el-ohm', 'el-serie', 'el-revision1']],
-      ['Séance 2 · Les composants', ['el-symboles', 'el-code', 'el-condo', 'el-led', 'el-revision2']],
-      ['Séance 3 · Commander et mesurer', ['el-transistor', 'el-logique', 'el-capteurs', 'el-revision3']],
-      ['Séance 4 · Pratiquer chez toi', ['el-materiel', 'el-bread', 'el-multi', 'el-securite', 'el-souder', 'el-revision4']],
-      ['Séance 5 · Programmer', ['el-micro', 'el-programme', 'el-pwm', 'el-depannage', 'el-projets', 'el-revision5', 'el-sources']]
-    ],
-    impression3d: [
-      ['Séance 1 · Comprendre', ['i3-intro', 'i3-machine', 'i3-chaine', 'i3-couches', 'i3-revision1']],
-      ['Séance 2 · Choisir', ['i3-familles', 'i3-resine', 'i3-achat', 'i3-materiaux', 'i3-revision2']],
-      ['Séance 3 · Installer en sécurité', ['i3-installer', 'i3-securite', 'i3-animaux', 'i3-contact', 'i3-revision3']],
-      ['Séance 4 · Réussir', ['i3-modeles', 'i3-slicer', 'i3-supports', 'i3-premiere', 'i3-revision4']],
-      ['Séance 5 · Dépanner et budget', ['i3-depannage', 'i3-entretien', 'i3-cout', 'i3-projets', 'i3-revision5', 'i3-sources']]
-    ]
-  };
+  var GROUPS = {};
+  PAGES.forEach(function (p) { GROUPS[p.id] = p.groupes || []; });
 
   var current = 'accueil';
   var idx = -2;           // chapitre en cours (-1 = avant le premier)

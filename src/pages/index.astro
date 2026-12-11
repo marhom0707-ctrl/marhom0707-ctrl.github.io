@@ -23,36 +23,38 @@ import '../styles/schemas.css';
 import '../styles/glossaire.css';
 
 import entete from '../cours/_entete.html?raw';
-import automobile from '../cours/automobile.html?raw';
-import moto from '../cours/moto.html?raw';
-import cryptographie from '../cours/cryptographie.html?raw';
-import mathematiques from '../cours/mathematiques.html?raw';
-import mythologie from '../cours/mythologie.html?raw';
-import majorsystem from '../cours/majorsystem.html?raw';
-import impression3d from '../cours/impression3d.html?raw';
-import electronique from '../cours/electronique.html?raw';
-import echecs from '../cours/echecs.html?raw';
-import solfege from '../cours/solfege.html?raw';
 import glossaireDonnees from '../glossaire.json';
 import { pageGlossaire } from '../glossaire.mjs';
+import registre from '../cours.json';
 
-const glossaire = pageGlossaire(glossaireDonnees, { automobile, moto, cryptographie, mathematiques, mythologie, impression3d, electronique });
+// Le texte de chaque cours : src/cours/<id>.html (voir src/cours.json pour la liste et l'ordre).
+const textes = import.meta.glob('../cours/*.html', { query: '?raw', import: 'default', eager: true });
+const texte = (id) => textes[`../cours/${id}.html`] ?? '';
+const noms = Object.fromEntries(registre.map((c) => [c.id, c.label]));
+const sources = Object.fromEntries(registre.map((c) => [c.id, texte(c.id)]));
+const glossaire = pageGlossaire(glossaireDonnees, sources, noms);
 
-// Ordre d'origine des pages. Le solfège et l'accueil sont remplis par leurs scripts.
+// Ordre des pages : celui de src/cours.json. Le solfège, le glossaire et l'accueil sont remplis par leurs scripts ou au build.
 const pages = [
   { id: 'accueil', html: '', cache: true },
-  { id: 'automobile', html: automobile, cache: false },
-  { id: 'cryptographie', html: cryptographie, cache: true },
-  { id: 'mathematiques', html: mathematiques, cache: true },
-  { id: 'mythologie', html: mythologie, cache: true },
-  { id: 'moto', html: moto, cache: true },
-  { id: 'majorsystem', html: majorsystem, cache: true },
-  { id: 'solfege', html: solfege, cache: true },
-  { id: 'impression3d', html: impression3d, cache: true },
-  { id: 'electronique', html: electronique, cache: true },
-  { id: 'echecs', html: echecs, cache: true },
-  { id: 'glossaire', html: glossaire, cache: true },
+  ...registre.map((c) => ({ id: c.id, html: c.id === 'glossaire' ? glossaire : texte(c.id), cache: c.id !== 'automobile' })),
 ];
+
+// Barre du haut : un onglet par cours qui en a un ; un cours « dans » un autre allume l'onglet de celui-ci.
+const onglet = (id, ico, court, long, also) =>
+  `<a href="#${id}" data-page="${id}"${also ? ` data-also="${also}"` : ''} data-k="${id}"><span class="ic" aria-hidden="true">${ico}</span><span class="lb"><span class="s">${court}</span><span class="f">${long}</span></span></a>`;
+const onglets =
+  onglet('accueil', '🏠', 'Accueil', 'Accueil') +
+  registre
+    .filter((c) => c.onglet)
+    .map((c) => onglet(c.id, c.onglet.ico, c.onglet.court, c.onglet.long, registre.filter((x) => x.dans === c.id).map((x) => x.id).join(' ')))
+    .join('');
+const enteteHtml = entete.replace('<!--onglets-->', onglets);
+
+// Données du site pour les scripts (aiguillage.js, nav.js).
+const site = JSON.stringify({
+  cours: registre.map((c) => ({ id: c.id, label: c.label, ico: c.ico, unit: c.unit ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="fr">
@@ -67,10 +69,11 @@ const pages = [
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   </head>
   <body>
-    <Fragment set:html={entete} />
+    <Fragment set:html={enteteHtml} />
     {pages.map((p) => (
       <div class="wrap page" id={`p-${p.id}`} hidden={p.cache} set:html={p.html}></div>
     ))}
+    <script is:inline set:html={'window.SITE = ' + site + ';'}></script>
     <script is:inline>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });

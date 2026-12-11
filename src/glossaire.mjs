@@ -1,13 +1,10 @@
 /* Construit la page « Glossaire » à partir de src/glossaire.json.
    Les définitions sont des phrases des cours, copiées telles quelles ; chaque terme renvoie à sa section. */
-const NOMS = {
-  automobile: 'Mécanique auto', moto: 'Mécanique moto', cryptographie: 'Cryptographie', mathematiques: 'Mathématiques',
-  mythologie: 'Mythologie', impression3d: 'Impression 3D', electronique: 'Électronique',
-};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sansTags = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-export function pageGlossaire(entrees, sources) {
+/* sources : { id du cours: texte HTML } ; noms : { id du cours: nom affiché } (voir src/cours.json) */
+export function pageGlossaire(entrees, sources, noms) {
   const titre = (cours, sid) => {
     const m = new RegExp('<section id="' + sid + '"[^>]*>[\\s\\S]*?<h2[^>]*>([\\s\\S]*?)</h2>').exec(sources[cours] || '');
     if (!m) throw new Error('glossaire : section introuvable ' + cours + ':' + sid);
@@ -36,7 +33,7 @@ export function pageGlossaire(entrees, sources) {
     liste.forEach((e) => {
       const cible = e.cours + ':' + e.section;
       h += '<div class="gl-t"><dt>' + esc(e.terme) + '</dt><dd><span class="gl-d">' + esc(e.def) + '</span> ' +
-        '<a class="xlink gl-s" href="#' + e.cours + '" data-go="' + cible + '">' + esc(NOMS[e.cours]) + ' · ' + esc(titre(e.cours, e.section)) + '</a></dd></div>';
+        '<a class="xlink gl-s" href="#' + e.cours + '" data-go="' + cible + '">' + esc(noms[e.cours]) + ' · ' + esc(titre(e.cours, e.section)) + '</a></dd></div>';
     });
     h += '</dl></section>';
   }

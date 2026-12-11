@@ -59,8 +59,6 @@
 .ms-card .bd{margin-left:auto;font:500 12px var(--f-mono);color:var(--muted);white-space:nowrap}
 .ms-card .bd.ok{color:var(--intake);font-weight:600}
 .ms-sync{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--surface2);font-size:13px;color:var(--muted);max-width:none}
-.ms-sync.ok{color:var(--intake)}
-.ms-sync.wait{color:var(--muted)}
 .ms-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .ms-kpis>div{padding:10px 12px;border-radius:10px;background:var(--surface2);min-width:0}
 .ms-kpis small{display:block;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}

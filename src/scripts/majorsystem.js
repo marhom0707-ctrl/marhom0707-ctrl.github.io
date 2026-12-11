@@ -19,7 +19,6 @@
   var FRAG0 = [71, 99, 66, 88, 97];
   var TARGET = 7;               /* bonnes réponses visées par nombre */
   var KEY = 'ms-progress-v2';
-  var DOCPATH = 'ms/progress';  /* document partagé : n0…n99 = {c: bonnes, v: vues} */
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function src(n) { return 'img/' + pad(n) + '.jpg'; }
@@ -33,7 +32,7 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---------- progression : {c: bonnes, v: vues} par nombre ---------- */
-  var prog = {}, db = null, ref = null, docExists = false, dirty = {}, writing = false, syncState = 'local';
+  var prog = {};
   try { prog = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { prog = {}; }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* ignore */ } }
   function P(n) { return prog[n] || { c: 0, v: 0 }; }
@@ -41,54 +40,6 @@
   function isFrag(n) { var p = P(n); return wrong(n) > p.c || (FRAG0.indexOf(n) >= 0 && p.c < 2); }
   function done(n) { return P(n).c >= TARGET; }
   function weight(n) { var p = P(n); return Math.max(0.15, TARGET - p.c) + (wrong(n) > p.c ? 2 : 0); }
-
-  /* ---------- synchronisation (document partagé) ---------- */
-  function setSync(s, msg) {
-    syncState = s;
-    var el = $('ms-sync'); if (!el) return;
-    el.textContent = msg;
-    el.className = 'ms-sync ' + s;
-  }
-  function flush() {
-    if (!ref || writing) return;
-    var keys = Object.keys(dirty); if (!keys.length) return;
-    var body = {}, snapKeys = keys.slice();
-    snapKeys.forEach(function (n) { body['n' + n] = { c: P(Number(n)).c, v: P(Number(n)).v }; delete dirty[n]; });
-    body.source = 'page';
-    writing = true;
-    var p = docExists ? ref.update(body) : ref.set(allBody());
-    p.then(function () { docExists = true; }, function () {
-      snapKeys.forEach(function (n) { dirty[n] = 1; });
-      setSync('local', 'Synchronisation interrompue : tes réponses restent sur cet appareil');
-    }).then(function () { writing = false; if (Object.keys(dirty).length) flush(); });
-  }
-  function allBody() {
-    var b = {}, n; for (n = 0; n < 100; n++) if (prog[n]) b['n' + n] = { c: prog[n].c, v: prog[n].v };
-    b.source = 'page'; return b;
-  }
-  function fromDoc(data) {
-    var out = {}, k, m;
-    for (k in data) { m = /^n(\d+)$/.exec(k); if (m && data[k] && typeof data[k] === 'object') out[Number(m[1])] = { c: Number(data[k].c) || 0, v: Number(data[k].v) || 0 }; }
-    return out;
-  }
-  function startSync() {
-    if (!window.claude || !claude.use) return;
-    var timer = setTimeout(function () { if (syncState === 'wait') setSync('local', 'Synchronisation impossible pour l’instant : cet appareil garde ses réponses'); }, 10000);
-    setSync('wait', 'Synchronisation en cours…');
-    claude.use('db').then(function (d) {
-      if (!d) { clearTimeout(timer); setSync('local', 'Suivi enregistré seulement sur cet appareil'); return; }
-      db = d; ref = db.doc(DOCPATH);
-      ref.onSnapshot(function (snap) {
-        docExists = snap.exists;
-        if (!snap.metadata.fromCache) clearTimeout(timer);
-        if (writing || Object.keys(dirty).length) return;
-        if (snap.exists) { prog = fromDoc(snap.data() || {}); saveLocal(); }
-        else if (Object.keys(prog).length) { dirty = {}; Object.keys(prog).forEach(function (n) { dirty[n] = 1; }); flush(); }
-        if (!snap.metadata.fromCache) setSync('ok', 'Synchronisé : les révisions à l’oral et sur la page sont au même endroit');
-        refreshAll();
-      }, function () { clearTimeout(timer); setSync('local', 'Synchronisation impossible : cet appareil garde ses réponses'); });
-    }, function () { clearTimeout(timer); setSync('local', 'Suivi enregistré seulement sur cet appareil'); });
-  }
 
   /* ---------- état ---------- */
   var range = 'all', mode = 'recall', cur = null, last = -1, sOk = 0, sMid = 0, sKo = 0, answered = false, resetArmed = false;
@@ -196,7 +147,7 @@
   function refreshAll() { drawGrid(); drawSuivi(); renderStats(); }
   function record(n, pts) {
     var p = prog[n] || { c: 0, v: 0 }; p.v++; p.c += pts; prog[n] = p;
-    saveLocal(); dirty[n] = 1; flush();
+    saveLocal();
     if (pts === 1) sOk++; else if (pts > 0) sMid++; else sKo++;
     refreshAll();
   }
@@ -299,10 +250,8 @@
     }
     resetArmed = false; b.textContent = 'Remettre à zéro';
     prog = {}; saveLocal(); sOk = 0; sMid = 0; sKo = 0;
-    if (ref) { docExists = false; dirty = {}; writing = true; ref.set({ source: 'reset' }).then(function () { docExists = true; }, function () {}).then(function () { writing = false; }); }
     refreshAll(); next();
   });
   $('ms-modes').querySelector('[data-m="recall"]').setAttribute('aria-pressed', 'true');
   syncChips(); drawGrid(); drawSuivi(); next();
-  startSync();
 })();

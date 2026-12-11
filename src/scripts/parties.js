@@ -335,7 +335,7 @@
   if (!GAMES.length) return;
 
   /* ================= affichage ================= */
-  var NOTKEY = 'ec-notation', PROGKEY = 'ec-parties-v1', DOCPATH = 'echecs/parties';
+  var NOTKEY = 'ec-notation', PROGKEY = 'ec-parties-v1';
   var notation = 'fr';
   try { notation = localStorage.getItem(NOTKEY) === 'en' ? 'en' : 'fr'; } catch (e) { /* ignore */ }
   var FR = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
@@ -375,19 +375,14 @@
 
   /* ---------- progression et révision espacée ---------- */
   var INTERVALS = [0, 1, 3, 7, 14, 30];
-  var prog = {}, ref = null, timer = null;
+  var prog = {};
   try { prog = JSON.parse(localStorage.getItem(PROGKEY) || '{}') || {}; } catch (e) { prog = {}; }
   function saveLocal() { try { localStorage.setItem(PROGKEY, JSON.stringify(prog)); } catch (e) { /* ignore */ } }
-  function push() {
-    if (!ref) return;
-    clearTimeout(timer);
-    timer = setTimeout(function () { ref.set(prog).then(function () {}, function () {}); }, 800);
-  }
   function record(id, errs) {
     var p = prog[id] || { n: 0, p: 0, bx: 0, t: 0, e: 0 };
     p.n++; p.t = Date.now(); p.e = errs;
     if (errs === 0) { p.p++; p.bx = Math.min(5, p.bx + 1); } else p.bx = Math.max(0, p.bx - 1);
-    prog[id] = p; saveLocal(); push(); refreshDue();
+    prog[id] = p; saveLocal(); refreshDue();
   }
   function dueText(id) {
     var p = prog[id];
@@ -689,18 +684,4 @@
       '<li><a href="https://en.wikipedia.org/wiki/Opera_Game" target="_blank" rel="noopener">Wikipedia, Opera Game : coups et contexte</a></li>');
   }
   refreshDue();
-
-  /* synchronisation entre appareils, comme le suivi par case */
-  if (window.claude && window.claude.use) {
-    window.claude.use('db').then(function (d) {
-      if (!d) return;
-      var doc = d.doc(DOCPATH), first = true;
-      doc.onSnapshot(function (snap) {
-        var data = snap.exists ? snap.data() || {} : {};
-        Object.keys(data).forEach(function (id) { var x = data[id], y = prog[id]; if (x && x.t && (!y || x.t > y.t)) prog[id] = { n: x.n, p: x.p, bx: x.bx, t: x.t, e: x.e }; });
-        saveLocal(); refreshDue();
-        if (!snap.metadata.fromCache) { ref = doc; if (first) { first = false; if (Object.keys(prog).length) push(); } }
-      }, function () { /* suivi gardé sur cet appareil */ });
-    }, function () {});
-  }
 })();
