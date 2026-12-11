@@ -16,7 +16,8 @@
     { id: 'solfege', label: 'Solfège', ico: '🎹', unit: null, tag: 'Les notes en couleurs, le piano, la lecture de partitions, des leçons avec quiz.' },
     { id: 'impression3d', label: 'Impression 3D', ico: '🖨️', unit: 'séances', tag: 'À la maison : choisir, installer, réussir ses pièces, dépanner.' },
     { id: 'electronique', label: 'Électronique', ico: '⚡', unit: 'séances', tag: 'Depuis zéro : circuits, composants, montages sûrs et Arduino.' },
-    { id: 'echecs', label: 'Échecs', ico: '♟️', unit: null, tag: 'Les 64 cases dans la tête, et des parties à apprendre.' }
+    { id: 'echecs', label: 'Échecs', ico: '♟️', unit: null, tag: 'Les 64 cases dans la tête, et des parties à apprendre.' },
+    { id: 'glossaire', label: 'Glossaire', ico: '📖', unit: null, hors: true, tag: 'Les mots des cours, chacun avec une phrase du cours et le chapitre où le relire.' }
   ];
   var BYID = {};
   PAGES.forEach(function (p) { BYID[p.id] = p; });
@@ -71,6 +72,9 @@
       ['Le rythme', ['so-rythme']],
       ['S’entraîner', ['so-lecture', 'so-final']],
       ['Suivi', ['so-suivi']]
+    ],
+    glossaire: [
+      ['De A à Z', ['gl-*']]
     ],
     electronique: [
       ['Séance 1 · Les bases', ['el-intro', 'el-grandeurs', 'el-ohm', 'el-serie', 'el-revision1']],
@@ -220,6 +224,11 @@
       gs.forEach(function (g) { n += g.secs.length; });
       var real = (GROUPS[p.id] || []).length;
       var meta = (p.unit && real > 1 ? real + ' ' + p.unit + ' · ' : '') + n + ' chapitre' + (n > 1 ? 's' : '');
+      if (p.hors) {
+        var mots = D.querySelectorAll('#p-' + p.id + ' dt').length;
+        h += '<a class="hm-card" data-g="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + p.ico + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + mots + ' mots</span></a>';
+        return;
+      }
       h += '<a class="hm-card" data-k="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + p.ico + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + meta + '</span></a>';
     });
     h += '</div>';

@@ -1,0 +1,11 @@
+/* Page Glossaire */
+#p-glossaire .gl-q{display:block;width:100%;min-height:48px;margin-top:14px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body);text-transform:none;letter-spacing:normal}
+#p-glossaire dl.gl{margin:0;display:grid;gap:0}
+#p-glossaire .gl-t{padding:12px 0;border-bottom:1px solid var(--line)}
+#p-glossaire .gl-t[hidden]{display:none}
+#p-glossaire .gl-t dt{font:600 17px var(--f-head);margin:0 0 4px}
+#p-glossaire .gl-t dd{margin:0;max-width:65ch}
+#p-glossaire .gl-s{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+#p-glossaire section[hidden]{display:none}
+#p-glossaire section{margin-top:36px}
+#p-glossaire .toc{display:none}

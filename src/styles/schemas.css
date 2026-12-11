@@ -1,0 +1,53 @@
+/* Schémas interactifs ajoutés (voir src/scripts/schemas.js) */
+.nd{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.nd-t{margin:0 0 10px}
+.nd-q{margin:0 0 8px;font-weight:600}
+.nd-opts{display:flex;flex-wrap:wrap;gap:8px}
+.nd-opts.nd-col{flex-direction:column;align-items:stretch}
+.nd-b{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:500 14.5px/1.3 var(--f-body);cursor:pointer;text-align:left}
+.nd-opts.nd-col .nd-b{border-radius:12px}
+.nd-b:hover:not(:disabled):not([aria-pressed=true]){background:var(--surface2)}
+.nd-b[aria-pressed=true]{background:var(--ctl);border-color:var(--ctl);color:var(--bg)}
+.nd-b.nd-ok{border-color:var(--intake);box-shadow:inset 0 0 0 2px var(--intake);color:var(--ink)}
+.nd-b.nd-ko{border-color:var(--power);box-shadow:inset 0 0 0 2px var(--power);color:var(--ink)}
+.nd-b:disabled{cursor:default;opacity:1}
+.nd-out{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--surface2)}
+.nd-ph{margin:0 0 8px;max-width:none}
+.nd-ph:last-child{margin-bottom:0}
+.nd-lk{margin:0;font-size:14px}
+.nd-n{margin:0 0 6px;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nd-aide{margin:6px 2px 0;font-size:13px;color:var(--muted)}
+.nd-voit{margin:0 0 12px}
+.nd-vstrip{display:flex;flex-wrap:wrap;gap:6px}
+.nd-vl{display:inline-flex;flex-direction:column;align-items:center;min-width:26px;padding:4px 2px;border-radius:8px;font:500 14px/1.3 var(--f-mono);border:1px solid transparent}
+.nd-vl i{font-style:normal}
+.nd-vl u{text-decoration:none;color:var(--muted);font-size:12px}
+.nd-vl b{font-weight:600}
+.nd-vl.nd-cur{background:var(--surface2);border-color:var(--ctl)}
+.nd .ctrl{flex-wrap:wrap}
+.nd-arbre{display:flex;flex-direction:column;gap:4px}
+.nd-rang{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.nd-rang .nd-opts{justify-content:center}
+.nd-rl{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nd-fl{text-align:center;color:var(--muted);line-height:1}
+.nd-annee{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:12px;min-height:26px}
+.nd-annee i,.nd-lg i{display:block;height:26px;border-radius:5px}
+.nd-lg i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin:0 4px 0 8px}
+.nd-lg i:first-child{margin-left:0}
+.nd-lg{margin:0 0 8px}
+.nd-h{background:var(--ctl)}
+.nd-d{background:var(--compress)}
+/* liste des pièces du moteur et ligne de tableau mises en évidence */
+dl.parts dt.nd-dt{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+dl.parts dt.nd-on,dl.parts dd.nd-on{background:var(--surface2);border-radius:6px}
+dl.parts dt.nd-on{box-shadow:-4px 0 0 var(--surface2)}
+#eng .nd-sel{filter:drop-shadow(0 0 2px var(--power)) drop-shadow(0 0 5px var(--power))}
+tr.nd-hl td{background:var(--surface2);font-weight:600}
+/* voiture vue de dessus */
+.nd-caisse{fill:var(--surface2);stroke:var(--metal-edge);stroke-width:1.5}
+.nd-roue rect{fill:var(--metal);stroke:var(--metal-edge);stroke-width:1.2}
+.nd-z{fill:none;stroke:var(--metal-edge);stroke-width:1.2;stroke-dasharray:3 3}
+.nd-z.nd-l{stroke-width:4;stroke-dasharray:none;stroke:var(--line)}
+svg line.nd-ax{stroke:var(--metal-edge);stroke-width:3}
+.nd-z.nd-on,.nd-roue.nd-on rect{fill:var(--compress);stroke:var(--power);stroke-width:2;stroke-dasharray:none}
+.nd-z.nd-l.nd-on{fill:none;stroke:var(--power);stroke-width:5}

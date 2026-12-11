@@ -24,6 +24,8 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
+| `src/glossaire.json`, `src/glossaire.mjs`, `src/scripts/glossaire.js` | Glossaire (voir « Glossaire » plus bas) : données, construction de la page au build, filtre. |
+| `src/scripts/schemas.js`, `src/styles/schemas.css` | Schémas interactifs ajoutés aux cours (voir « Schémas interactifs » plus bas). |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours, scripts. |
@@ -65,6 +67,19 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Les questions viennent du texte du cours, rien d'inventé. Un nouveau quiz est montré à l'auteur avant d'être gardé (`docs/quiz-a-valider.md` en est la liste de relecture, produite à partir des fichiers JSON).
 - Pour un nouveau cours : écrire le JSON, puis l'importer et l'ajouter à la liste `COURS` en haut de `quiz.js`.
 - Les scores sont dans `mes-cours-quiz` ; un quiz compte comme réussi à 80 % ou plus.
+
+## Glossaire
+
+- Une entrée de `src/glossaire.json` : `{ "terme": "…", "cours": "moto", "section": "mo-cycle", "def": "<phrase du cours, copiée telle quelle>" }`. La définition est toujours une phrase du cours, jamais une reformulation.
+- `src/glossaire.mjs` fabrique la page (`#glossaire`, une section par lettre) au build et vérifie que chaque définition est bien dans sa section : sinon le build écrit `[glossaire] définition absente du cours`. Si le texte d'un cours change, mettre l'entrée à jour (avec accord).
+- Les mots sont dans la recherche de l'accueil. La page n'est pas un cours : pas de barre de progression ni de cartes de révision (carte d'accueil marquée `data-g`, et non `data-k`).
+- Pour un nouveau cours : ajouter son nom dans `NOMS` (haut de `glossaire.mjs`) et son texte dans l'appel de `pageGlossaire` (`index.astro`).
+
+## Schémas interactifs
+
+- `src/scripts/schemas.js` ajoute des schémas à des cours existants : pièces du moteur cliquables, vue d'ensemble de la voiture, symptôme → cause (lu dans les tableaux des chapitres refroidissement et électricité), Vigenère pas à pas, frise des dates de cryptographie, arbre des dieux, noms grecs et romains, Perséphone.
+- Aucun texte de cours n'y est recopié : les phrases sont relues dans la page à partir de leur début (fonction `phrase`). Si un début n'est plus trouvé, la phrase est omise et la console avertit (`schemas.js : début introuvable`). Après une modification d'un cours, ouvrir la page et regarder la console.
+- Les blocs sont insérés dans la page au chargement (`.nd`), en fin d'en-tête ou de section. Ils n'ajoutent pas de chapitre.
 
 ## Ajouter un cours
 

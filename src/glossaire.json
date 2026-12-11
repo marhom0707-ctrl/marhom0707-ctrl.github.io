@@ -1,0 +1,518 @@
+[
+ {
+  "terme": "Cylindre",
+  "cours": "automobile",
+  "section": "configs",
+  "def": "Le cylindre est le tube fixe, le piston est la pièce qui coulisse dedans."
+ },
+ {
+  "terme": "Temps (cycle à quatre temps)",
+  "cours": "automobile",
+  "section": "cycle",
+  "def": "Un temps, c’est une course du piston, de haut en bas ou de bas en haut."
+ },
+ {
+  "terme": "Volant moteur",
+  "cours": "automobile",
+  "section": "volant",
+  "def": "C’est un disque lourd fixé au bout du vilebrequin."
+ },
+ {
+  "terme": "Moment d’inertie",
+  "cours": "automobile",
+  "section": "physique",
+  "def": "J est le moment d’inertie : il dit comment la masse est répartie autour de l’axe. ω est la vitesse angulaire : tr/min ÷ 60 × 2π."
+ },
+ {
+  "terme": "Vitesse angulaire",
+  "cours": "automobile",
+  "section": "physique",
+  "def": "J est le moment d’inertie : il dit comment la masse est répartie autour de l’axe. ω est la vitesse angulaire : tr/min ÷ 60 × 2π."
+ },
+ {
+  "terme": "Distribution",
+  "cours": "automobile",
+  "section": "distribution",
+  "def": "L’ensemble, avec la courroie ou la chaîne qui le fait tourner, s’appelle la distribution."
+ },
+ {
+  "terme": "Came",
+  "cours": "automobile",
+  "section": "distribution",
+  "def": "Une came, c’est une bosse sur un axe qui tourne : elle pousse la soupape au bon moment, et un ressort la referme."
+ },
+ {
+  "terme": "Arbre à cames",
+  "cours": "automobile",
+  "section": "distribution",
+  "def": "L’axe s’appelle l’arbre à cames."
+ },
+ {
+  "terme": "Jeu aux soupapes",
+  "cours": "automobile",
+  "section": "jeu",
+  "def": "Cette réserve est un petit espace laissé à froid entre la came et la tige : le jeu aux soupapes."
+ },
+ {
+  "terme": "Pompe à huile",
+  "cours": "automobile",
+  "section": "huile",
+  "def": "C’est une pompe à huile, entraînée par le vilebrequin ou par la chaîne, qui la fait monter."
+ },
+ {
+  "terme": "Thermostat",
+  "cours": "automobile",
+  "section": "refroidissement",
+  "def": "C’est une vanne qui contient de la cire, scellée dans une petite capsule."
+ },
+ {
+  "terme": "Radiateur",
+  "cours": "automobile",
+  "section": "refroidissement",
+  "def": "De fines ailettes laissent passer l’air, qui emporte la chaleur du liquide."
+ },
+ {
+  "terme": "Motoventilateur",
+  "cours": "automobile",
+  "section": "refroidissement",
+  "def": "Aspire l’air à travers le radiateur quand la voiture roule trop lentement pour qu’il passe seul."
+ },
+ {
+  "terme": "Embrayage",
+  "cours": "automobile",
+  "section": "transmission",
+  "def": "Sans embrayage, le moteur serait relié en permanence aux roues."
+ },
+ {
+  "terme": "Synchro",
+  "cours": "automobile",
+  "section": "transmission",
+  "def": "Entre les deux, une bague conique, le synchro, frotte comme un petit embrayage et amène les deux pièces à la même vitesse."
+ },
+ {
+  "terme": "Baladeur",
+  "cours": "automobile",
+  "section": "transmission",
+  "def": "Quand tu bouges le levier, une pièce appelée le baladeur, qui glisse sur l’arbre mais tourne avec lui, vient s’accrocher au pignon choisi et le solidarise avec l’arbre."
+ },
+ {
+  "terme": "Différentiel",
+  "cours": "automobile",
+  "section": "transmission",
+  "def": "Le différentiel répartit la puissance entre les roues tout en les laissant tourner chacune à son rythme."
+ },
+ {
+  "terme": "Différentiel autobloquant",
+  "cours": "automobile",
+  "section": "transmission",
+  "def": "Pour y remédier, un différentiel autobloquant (ou à glissement limité) utilise le même principe que l’embrayage : des disques qui frottent relient les deux côtés, d’autant plus fort que les roues tournent à des vitesses différentes."
+ },
+ {
+  "terme": "Servofrein",
+  "cours": "automobile",
+  "section": "freins",
+  "def": "Le servofrein est le boîtier rond derrière la pédale."
+ },
+ {
+  "terme": "Fading",
+  "cours": "automobile",
+  "section": "freins",
+  "def": "Si les freins surchauffent, par exemple dans une longue descente, les plaquettes perdent de leur efficacité : c’est le fading."
+ },
+ {
+  "terme": "Frein moteur",
+  "cours": "automobile",
+  "section": "freins",
+  "def": "On rétrograde pour que le moteur retienne la voiture."
+ },
+ {
+  "terme": "ABS",
+  "cours": "automobile",
+  "section": "freins",
+  "def": "L’ABS relâche très brièvement la pression d’une roue sur le point de se bloquer, puis la reprend, plusieurs fois par seconde."
+ },
+ {
+  "terme": "Papillon",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "Le volet s’appelle le papillon."
+ },
+ {
+  "terme": "Mélange stœchiométrique",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "On l’appelle le mélange stœchiométrique, ou lambda = 1."
+ },
+ {
+  "terme": "Sonde lambda",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "La sonde lambda, placée dans l’échappement, mesure l’oxygène qui reste après la combustion."
+ },
+ {
+  "terme": "Calculateur (ECU)",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "Le calculateur (ou ECU) est un petit ordinateur."
+ },
+ {
+  "terme": "PWM (voiture)",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "Il utilise donc la modulation de largeur d’impulsion (PWM) : il ouvre et ferme l’interrupteur très vite, et c’est la proportion de temps passée « allumé » qui règle la puissance moyenne."
+ },
+ {
+  "terme": "Bus CAN",
+  "cours": "automobile",
+  "section": "alimentation",
+  "def": "Plutôt que de tirer un fil entre chaque paire, ils sont tous branchés sur la même paire de fils torsadés, le bus CAN."
+ },
+ {
+  "terme": "Crémaillère",
+  "cours": "automobile",
+  "section": "direction",
+  "def": "Le volant fait tourner une colonne, au bout de laquelle un petit pignon engrène avec une barre dentée, la crémaillère."
+ },
+ {
+  "terme": "Parallélisme",
+  "cours": "automobile",
+  "section": "direction",
+  "def": "Le parallélisme : si les deux roues ne sont pas parfaitement réglées l’une par rapport à l’autre, elles se « battent » et les pneus s’usent de façon anormale sur un bord."
+ },
+ {
+  "terme": "Barre antiroulis",
+  "cours": "automobile",
+  "section": "suspension",
+  "def": "La barre antiroulis est une barre de métal en U qui relie les deux roues d’un même essieu à travers la caisse."
+ },
+ {
+  "terme": "Catalyseur",
+  "cours": "automobile",
+  "section": "echappement",
+  "def": "Le catalyseur est un bloc en céramique traversé de milliers de petits canaux en nid d’abeille, recouverts d’une fine couche de métaux précieux (platine, palladium, rhodium)."
+ },
+ {
+  "terme": "Filtre à particules",
+  "cours": "automobile",
+  "section": "echappement",
+  "def": "Le filtre à particules (FAP, ou DPF) l’arrête."
+ },
+ {
+  "terme": "Alternateur",
+  "cours": "automobile",
+  "section": "electricite",
+  "def": "Quand le moteur tourne, la courroie entraîne l’alternateur, dont la poulie est plus petite que celle du vilebrequin (rapport de l’ordre de 2,5) : à 800 tr/min moteur, il tourne déjà à environ 2 000 tr/min."
+ },
+ {
+  "terme": "Démarreur",
+  "cours": "automobile",
+  "section": "electricite",
+  "def": "Le démarreur, un moteur électrique, lance le moteur thermique jusqu’à ce qu’il tourne seul."
+ },
+ {
+  "terme": "Pont de diodes",
+  "cours": "automobile",
+  "section": "electricite",
+  "def": "Un pont de diodes (des composants qui ne laissent passer le courant que dans un sens) « redresse » les trois phases : à chaque instant, la tension continue suit la plus haute des différences entre phases."
+ },
+ {
+  "terme": "Transmission primaire",
+  "cours": "moto",
+  "section": "mo-transmission",
+  "def": "La transmission primaire est cachée dans le moteur : elle relie le vilebrequin à l’embrayage et à la boîte."
+ },
+ {
+  "terme": "Alésage",
+  "cours": "moto",
+  "section": "mo-cycle",
+  "def": "L’alésage est le diamètre du cylindre."
+ },
+ {
+  "terme": "Course",
+  "cours": "moto",
+  "section": "mo-cycle",
+  "def": "La course est la distance parcourue par le piston entre le PMH et le PMB."
+ },
+ {
+  "terme": "Cylindrée",
+  "cours": "moto",
+  "section": "mo-cycle",
+  "def": "La cylindrée est le volume balayé par le piston :"
+ },
+ {
+  "terme": "Court-circuit",
+  "cours": "electronique",
+  "section": "el-intro",
+  "def": "Court-circuit : relier directement le + au − sans récepteur."
+ },
+ {
+  "terme": "Courant continu (DC)",
+  "cours": "electronique",
+  "section": "el-grandeurs",
+  "def": "Continu (DC) : toujours le même sens (pile, USB, batterie)."
+ },
+ {
+  "terme": "Constante de temps",
+  "cours": "electronique",
+  "section": "el-condo",
+  "def": "À travers une résistance, cela prend du temps : la constante de temps τ = R × C."
+ },
+ {
+  "terme": "Diode",
+  "cours": "electronique",
+  "section": "el-led",
+  "def": "Une diode est une valve anti-retour."
+ },
+ {
+  "terme": "LED",
+  "cours": "electronique",
+  "section": "el-led",
+  "def": "Une LED est une diode qui émet de la lumière."
+ },
+ {
+  "terme": "Transistor",
+  "cours": "electronique",
+  "section": "el-transistor",
+  "def": "Un transistor NPN a trois pattes : base (la commande), collecteur et émetteur (le chemin commandé)."
+ },
+ {
+  "terme": "Diode de roue libre",
+  "cours": "electronique",
+  "section": "el-transistor",
+  "def": "Un moteur, un relais ou une électrovanne renvoie un pic de tension à la coupure : on place une diode de roue libre à ses bornes, montée à l’envers par rapport à l’alimentation."
+ },
+ {
+  "terme": "Circuit intégré",
+  "cours": "electronique",
+  "section": "el-transistor",
+  "def": "Et un circuit intégré, la petite puce noire, en rassemble de quelques-uns à des milliards sur un morceau de silicium."
+ },
+ {
+  "terme": "Pont diviseur",
+  "cours": "electronique",
+  "section": "el-capteurs",
+  "def": "Pour transformer ce changement en tension, on met deux résistances en série : c’est le pont diviseur."
+ },
+ {
+  "terme": "Microcontrôleur",
+  "cours": "electronique",
+  "section": "el-micro",
+  "def": "C’est un ordinateur minuscule sur une puce, qui répète en boucle : lire des entrées → décider → agir sur des sorties."
+ },
+ {
+  "terme": "PWM (électronique)",
+  "cours": "electronique",
+  "section": "el-pwm",
+  "def": "Pour faire « à moitié » avec une sortie numérique, on l’allume et l’éteint très vite : c’est la PWM (modulation de largeur d’impulsion)."
+ },
+ {
+  "terme": "Très basse tension",
+  "cours": "electronique",
+  "section": "el-securite",
+  "def": "La très basse tension va jusqu’à 50 V en alternatif et 120 V en continu."
+ },
+ {
+  "terme": "Fabrication additive",
+  "cours": "impression3d",
+  "section": "i3-intro",
+  "def": "Le terme officiel est fabrication additive."
+ },
+ {
+  "terme": "G-code",
+  "cours": "impression3d",
+  "section": "i3-chaine",
+  "def": "Il produit le G-code, la liste des mouvements, et estime durée et grammes."
+ },
+ {
+  "terme": "Anisotrope",
+  "cours": "impression3d",
+  "section": "i3-couches",
+  "def": "La pièce est anisotrope : elle casse plus facilement entre les couches, comme du bois qui se fend dans le sens des fibres."
+ },
+ {
+  "terme": "Emballement thermique",
+  "cours": "impression3d",
+  "section": "i3-securite",
+  "def": "Le scénario à connaître est l’emballement thermique : le capteur de température lâche, la machine croit être froide et chauffe sans fin."
+ },
+ {
+  "terme": "Particules ultrafines",
+  "cours": "impression3d",
+  "section": "i3-securite",
+  "def": "En fondant le plastique, la machine libère des particules ultrafines (moins de 100 nanomètres) et des composés organiques volatils, même avec du PLA."
+ },
+ {
+  "terme": "Calibration automatique du plateau",
+  "cours": "impression3d",
+  "section": "i3-achat",
+  "def": "Calibration automatique du plateau : elle supprime la principale galère des débutants."
+ },
+ {
+  "terme": "Crib",
+  "cours": "cryptographie",
+  "section": "c-enigma",
+  "def": "On appelle ces bouts de texte probables des cribs."
+ },
+ {
+  "terme": "Clé publique",
+  "cours": "cryptographie",
+  "section": "c-rsa",
+  "def": "Dans les années 1970, la cryptographie à clé publique règle le problème avec deux clés liées : une clé publique, que tout le monde peut voir, et une clé privée, que tu gardes pour toi."
+ },
+ {
+  "terme": "Clé privée",
+  "cours": "cryptographie",
+  "section": "c-rsa",
+  "def": "Dans les années 1970, la cryptographie à clé publique règle le problème avec deux clés liées : une clé publique, que tout le monde peut voir, et une clé privée, que tu gardes pour toi."
+ },
+ {
+  "terme": "RSA",
+  "cours": "cryptographie",
+  "section": "c-rsa",
+  "def": "RSA porte les initiales de ses inventeurs, Rivest, Shamir et Adleman (1977, publié en 1978)."
+ },
+ {
+  "terme": "Qubit",
+  "cours": "cryptographie",
+  "section": "c-quantique",
+  "def": "Un ordinateur quantique utilise des qubits, qui peuvent être dans un mélange des deux états."
+ },
+ {
+  "terme": "Sphère de Bloch",
+  "cours": "cryptographie",
+  "section": "c-qubit",
+  "def": "On visualise un qubit comme un point sur une sphère, la sphère de Bloch."
+ },
+ {
+  "terme": "Intrication",
+  "cours": "cryptographie",
+  "section": "c-qubit",
+  "def": "Avec plusieurs qubits, leurs états peuvent être liés au point qu’on ne puisse plus les décrire séparément."
+ },
+ {
+  "terme": "Algorithme de Shor",
+  "cours": "cryptographie",
+  "section": "c-quantique",
+  "def": "En 1994, le mathématicien Peter Shor a montré qu’un ordinateur quantique assez puissant pourrait factoriser de très grands nombres en un temps raisonnable, donc retrouver les deux nombres premiers de RSA."
+ },
+ {
+  "terme": "Cryptographie post-quantique",
+  "cours": "cryptographie",
+  "section": "c-quantique",
+  "def": "D’où la course à la cryptographie post-quantique : en août 2024, le NIST a publié ses premiers standards (dont ML-KEM, ex-Kyber, pour échanger des clés)."
+ },
+ {
+  "terme": "Chiffre de Vigenère",
+  "cours": "cryptographie",
+  "section": "c-vigenere",
+  "def": "Dans le chiffre de Vigenère (XVIe siècle), la clé est un mot, par exemple LOUP."
+ },
+ {
+  "terme": "Nombre complexe",
+  "cours": "mathematiques",
+  "section": "m-pourquoi",
+  "def": "Un nombre complexe s’écrit alors a + bi, où a et b sont deux nombres réels ordinaires :"
+ },
+ {
+  "terme": "Partie réelle",
+  "cours": "mathematiques",
+  "section": "m-plan",
+  "def": "La partie réelle est la position vers la droite, la partie imaginaire est la position vers le haut."
+ },
+ {
+  "terme": "Partie imaginaire",
+  "cours": "mathematiques",
+  "section": "m-plan",
+  "def": "La partie réelle est la position vers la droite, la partie imaginaire est la position vers le haut."
+ },
+ {
+  "terme": "Conjugué",
+  "cours": "mathematiques",
+  "section": "m-calcul",
+  "def": "Conjugué : le conjugué de z = a + bi est z̄ = a − bi (on change le signe de la partie imaginaire)."
+ },
+ {
+  "terme": "Phase (argument)",
+  "cours": "mathematiques",
+  "section": "m-plan",
+  "def": "La phase (ou argument) est l’angle du point, mesuré depuis l’axe réel vers la droite, dans le sens inverse des aiguilles d’une montre."
+ },
+ {
+  "terme": "Module",
+  "cours": "mathematiques",
+  "section": "m-polaire",
+  "def": "Un point du plan peut aussi se repérer par sa distance au centre r (le module) et son angle θ (la phase)."
+ },
+ {
+  "terme": "Forme polaire",
+  "cours": "mathematiques",
+  "section": "m-polaire",
+  "def": "Un point du plan peut aussi se repérer par sa distance au centre r (le module) et son angle θ (la phase)."
+ },
+ {
+  "terme": "Chaos",
+  "cours": "mythologie",
+  "section": "my-origines",
+  "def": "Au départ, il y a le Chaos, et ce mot ne veut pas dire « désordre » : c’est un grand vide béant, où rien n’existe encore."
+ },
+ {
+  "terme": "Cyclopes",
+  "cours": "mythologie",
+  "section": "my-origines",
+  "def": "…les trois Cyclopes, des géants avec un seul œil rond au milieu du front ; les trois Hécatonchires, des géants à cent bras et cinquante têtes chacun."
+ },
+ {
+  "terme": "Hécatonchires",
+  "cours": "mythologie",
+  "section": "my-origines",
+  "def": "…les trois Cyclopes, des géants avec un seul œil rond au milieu du front ; les trois Hécatonchires, des géants à cent bras et cinquante têtes chacun."
+ },
+ {
+  "terme": "Titanomachie",
+  "cours": "mythologie",
+  "section": "my-guerre",
+  "def": "La libération des enfants de Cronos déclenche la Titanomachie, une guerre de dix ans entre les jeunes dieux et les Titans."
+ },
+ {
+  "terme": "Styx",
+  "cours": "mythologie",
+  "section": "my-enfers",
+  "def": "Pour y entrer, les morts traversent le Styx, le fleuve qui sépare les vivants des morts."
+ },
+ {
+  "terme": "Charon",
+  "cours": "mythologie",
+  "section": "my-enfers",
+  "def": "Le passeur Charon se fait payer par une pièce posée sur la bouche du défunt."
+ },
+ {
+  "terme": "Cerbère",
+  "cours": "mythologie",
+  "section": "my-enfers",
+  "def": "À l’entrée, Cerbère, un chien à trois têtes, empêche les morts de ressortir."
+ },
+ {
+  "terme": "Champs Élysées",
+  "cours": "mythologie",
+  "section": "my-enfers",
+  "def": "Les justes vont aux Champs Élysées."
+ },
+ {
+  "terme": "Prairies d’Asphodèles",
+  "cours": "mythologie",
+  "section": "my-enfers",
+  "def": "La grande majorité, les gens ordinaires, finit dans les Prairies d’Asphodèles, sans récompense ni punition."
+ },
+ {
+  "terme": "Labyrinthe",
+  "cours": "mythologie",
+  "section": "my-minos",
+  "def": "Il fait construire par Dédale le Labyrinthe pour y enfermer le Minotaure, un monstre mi-homme mi-taureau."
+ },
+ {
+  "terme": "Minotaure",
+  "cours": "mythologie",
+  "section": "my-minos",
+  "def": "Il fait construire par Dédale le Labyrinthe pour y enfermer le Minotaure, un monstre mi-homme mi-taureau."
+ }
+]

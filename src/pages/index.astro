@@ -19,6 +19,8 @@ import '../styles/echecs.css';
 import '../styles/parties.css';
 import '../styles/tableau.css';
 import '../styles/quiz.css';
+import '../styles/schemas.css';
+import '../styles/glossaire.css';
 
 import entete from '../cours/_entete.html?raw';
 import automobile from '../cours/automobile.html?raw';
@@ -31,6 +33,10 @@ import impression3d from '../cours/impression3d.html?raw';
 import electronique from '../cours/electronique.html?raw';
 import echecs from '../cours/echecs.html?raw';
 import solfege from '../cours/solfege.html?raw';
+import glossaireDonnees from '../glossaire.json';
+import { pageGlossaire } from '../glossaire.mjs';
+
+const glossaire = pageGlossaire(glossaireDonnees, { automobile, moto, cryptographie, mathematiques, mythologie, impression3d, electronique });
 
 // Ordre d'origine des pages. Le solfège et l'accueil sont remplis par leurs scripts.
 const pages = [
@@ -45,6 +51,7 @@ const pages = [
   { id: 'impression3d', html: impression3d, cache: true },
   { id: 'electronique', html: electronique, cache: true },
   { id: 'echecs', html: echecs, cache: true },
+  { id: 'glossaire', html: glossaire, cache: true },
 ];
 ---
 <!doctype html>
@@ -104,6 +111,12 @@ const pages = [
     </script>
     <script>
       import '../scripts/parties.js';
+    </script>
+    <script>
+      import '../scripts/schemas.js';
+    </script>
+    <script>
+      import '../scripts/glossaire.js';
     </script>
     <script>
       import '../scripts/quiz.js';
