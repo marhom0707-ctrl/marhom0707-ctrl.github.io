@@ -330,3 +330,7 @@ html.sh-open{overflow:hidden}
 .page>section.x-first{padding:22px 22px 14px}
 .page>section>.eyebrow{color:color-mix(in srgb,var(--g) 75%,var(--ink));margin:0 0 4px}
 @media (max-width:640px){.page>section.x-first{padding:18px 14px 10px}}
+/* tableaux larges : barre de défilement visible pour montrer qu'ils glissent */
+.scroll{scrollbar-width:thin;scrollbar-color:var(--acc) transparent;padding-bottom:6px}
+.scroll::-webkit-scrollbar{height:6px}
+.scroll::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}
