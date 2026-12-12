@@ -92,7 +92,7 @@ h3{font:600 16px/1.3 var(--f-head);letter-spacing:-.008em;margin:0 0 4px}
 .eyebrow{color:var(--acc)}
 .page>header{margin:0;padding:4px 0 18px}
 .page>header nav.chips{display:none}
-.page>section,.page>section.x-first{margin-top:0;padding:26px 0 10px;border-top:1px solid var(--line);border-radius:0;background:none}
+.page>section{margin-top:0;padding:26px 0 10px;border-top:1px solid var(--line);border-radius:0;background:none}
 .page>header+.toc+section,.page>header+section{border-top:0}
 .page>section>h2:first-child,.page>section>.eyebrow+h2{position:relative}
 .page>section>h2:first-child::before,.page>section>.eyebrow+h2::before{content:"";position:absolute;left:-14px;top:.2em;bottom:.2em;width:3px;border-radius:2px;background:var(--acc)}
@@ -326,3 +326,7 @@ html.sh-open{overflow:hidden}
 .toc-g a,.sh-g a{justify-content:flex-start}
 .toc-g a::after{margin-left:auto}
 .page>header .eyebrow{border-radius:10px}
+/* première section d'une séance : même panneau que les autres, avec son étiquette de séance */
+.page>section.x-first{padding:22px 22px 14px}
+.page>section>.eyebrow{color:color-mix(in srgb,var(--g) 75%,var(--ink));margin:0 0 4px}
+@media (max-width:640px){.page>section.x-first{padding:18px 14px 10px}}
