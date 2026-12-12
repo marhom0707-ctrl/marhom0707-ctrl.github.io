@@ -17,9 +17,19 @@
 | Impression 3D, 5 séances | Repris : 26 sections, 21 questions. |
 | Électronique, 5 séances | Repris : 27 sections, 23 questions. |
 | Échecs : 64 cases, 3 parties, notation FR/EN, carte de chaleur | Repris. |
-| Mode sombre, thème par page, sommaire en tiroir, recherche, reprise de lecture, bouton Auto/Moto, `prefers-reduced-motion` | Repris. |
+| Mode sombre, couleur par page, sommaire en tiroir, recherche, reprise de lecture, bouton Auto/Moto, `prefers-reduced-motion` | Repris. Le bouton Auto/Moto du texte est masqué sur ordinateur (la barre latérale le remplace) et gardé sur téléphone. |
 
 Les seuls changements de texte depuis la reprise à l'identique : la section « Prochaine étape » de la cryptographie et des mathématiques (et « Prochaine séance » de l'auto) est devenue « Sources », comme tu l'as demandé. Les points repérés sont dans `docs/points-a-verifier.md` ; rien n'a été corrigé dans le texte.
+
+### Refonte du design et de l'ergonomie
+
+| Point | Réalisation |
+|---|---|
+| Navigation | Ordinateur : barre latérale fixe (les cours, puis les chapitres du cours ouvert). Téléphone : barre du bas (Accueil, Cours, Chercher, Réviser) et sommaire en tiroir. |
+| Recherche | Partout : touche `/` ou Ctrl/Cmd+K sur ordinateur, bouton « Chercher » sur téléphone. |
+| Couleurs | Un accent par cours (clair et sombre), défini dans `theme.css`. En-têtes, cartes, barres et panneaux de section en prennent la teinte ; une teinte par partie de cours. |
+| Accueil et tableau de bord | Cartes de cours compactes avec leurs barres de progression ; icônes au trait (`src/icons.mjs`), plus d'emoji dans l'interface. |
+| Texte des cours | Non modifié. |
 
 ### Ce qui ne marche pas comme avant (signalé dès l'inventaire)
 
