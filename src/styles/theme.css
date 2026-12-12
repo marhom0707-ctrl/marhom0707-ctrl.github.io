@@ -3,7 +3,7 @@
    la barre latérale (ordinateur), la barre du bas (téléphone), l'accueil et les pages. */
 
 /* ---------- Accent par cours (clair / sombre) ---------- */
-[data-k="accueil"],:root[data-page="accueil"]{--acc-l:#3A4A5E;--acc-d:#C5D0DE}
+[data-k="accueil"],:root[data-page="accueil"]{--acc-l:#3B4FD8;--acc-d:#9DB0FF}
 [data-k="automobile"],:root[data-page="automobile"]{--acc-l:#1D5FBF;--acc-d:#7DB2F5}
 [data-k="moto"],:root[data-page="moto"]{--acc-l:#0F766E;--acc-d:#5FD3C6}
 [data-k="cryptographie"],:root[data-page="cryptographie"]{--acc-l:#6D3FC9;--acc-d:#B79BF5}
@@ -15,11 +15,11 @@
 [data-k="electronique"],:root[data-page="electronique"]{--acc-l:#A16207;--acc-d:#F2C94C}
 [data-k="echecs"],:root[data-page="echecs"]{--acc-l:#6B4A2E;--acc-d:#D2B48C}
 [data-k="glossaire"],[data-g="glossaire"],:root[data-page="glossaire"]{--acc-l:#3A4A5E;--acc-d:#C5D0DE}
-[data-k],:root{--acc:var(--acc-l,#3A4A5E)}
+[data-k],:root{--acc:var(--acc-l,#3B4FD8);--acc-on:#fff}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) [data-k],:root:not([data-theme="light"]){--acc:var(--acc-d,#C5D0DE)}
+  :root:not([data-theme="light"]) [data-k],:root:not([data-theme="light"]){--acc:var(--acc-d,#9DB0FF);--acc-on:#0E1013}
 }
-:root[data-theme="dark"] [data-k],:root[data-theme="dark"]{--acc:var(--acc-d,#C5D0DE)}
+:root[data-theme="dark"] [data-k],:root[data-theme="dark"]{--acc:var(--acc-d,#9DB0FF);--acc-on:#0E1013}
 :root{
   --ctl:var(--acc);
   --tint:color-mix(in srgb,var(--acc) 12%,var(--surface));
@@ -195,3 +195,58 @@ html.sh-open{overflow:hidden}
 .fab.on{opacity:1;pointer-events:auto;transform:none}
 @media (min-width:1024px){.fab{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.sheet,.sh-ov,.fab,.sb-prog i{transition:none}}
+
+/* ---------- Plus de couleur : pastilles pleines, en-têtes teintés, panneaux colorés ---------- */
+:root{--tint:color-mix(in srgb,var(--acc) 16%,var(--surface));--tint2:color-mix(in srgb,var(--acc) 8%,var(--surface))}
+/* barre latérale */
+.sitebar a .ico{box-sizing:content-box;width:16px;height:16px;padding:5px;border-radius:8px;background:var(--acc);color:var(--acc-on)}
+.sitebar a{gap:10px;min-height:40px;padding:0 8px}
+.sitebar a[aria-current=page]{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc)}
+.side-chap a[aria-current=true]{background:var(--acc);color:var(--acc-on)}
+.side-chap a[aria-current=true]::before{display:none}
+.side-chap h4{color:var(--acc)}
+.brand{display:flex;align-items:center;gap:9px}
+.brand::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--acc)}
+/* barre du chapitre */
+.subbar{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-bottom:2px solid var(--acc)}
+.sb-crs{padding:3px 7px;border-radius:6px;background:var(--acc);color:var(--acc-on)}
+.sb-prog{bottom:-2px}
+/* en-tête de page : bandeau de la couleur du cours */
+.page>header{margin:0 0 6px;padding:20px 22px 18px;border-radius:14px;background:var(--tint);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-top:5px solid var(--acc)}
+#p-accueil>header{background:none;border:0;border-radius:0;padding:4px 0 14px}
+.page>header .eyebrow{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--acc);color:var(--acc-on);margin:0 0 8px}
+.page>header .lede{margin-bottom:0}
+/* sections : barre et titre de la couleur du cours */
+.page>section>h2:first-child::before,.page>section>.eyebrow+h2::before{width:5px;left:-16px}
+.page>section>h2:first-child,.page>section>.eyebrow+h2{color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
+.page>section[data-hue="5"]{background:color-mix(in srgb,var(--compress) 8%,var(--surface));border-color:color-mix(in srgb,var(--compress) 35%,var(--line))}
+.page>section[data-hue="5"]>h2:first-child{color:var(--ink)}
+.page>section[data-hue="5"]>h2:first-child::before{background:var(--compress)}
+/* sommaire de page */
+.toc-g{border-top:3px solid var(--acc)}
+.toc-g h3{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--tint);margin-bottom:4px}
+/* accueil */
+.hm-card{border-top:4px solid var(--acc)}
+.hm-card .ic{background:var(--acc);color:var(--acc-on)}
+.hm-card:hover,.hm-card:focus-visible{background:var(--tint)}
+.hm-card .meta{color:var(--ink);opacity:.7}
+.hm-resume .ic{background:var(--acc);color:var(--acc-on)}
+.hm-resume{background:var(--tint2)}
+.hm-h{color:var(--ink)}
+.db-jour{background:var(--tint)!important;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))!important}
+.db-jour .btn:not([disabled]){background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+.db-n b{color:var(--acc)}
+.hm-res a,.srch-out a{border-left:4px solid var(--acc)}
+.pg{padding:2px 8px;border-radius:6px;background:var(--acc);color:var(--acc-on)!important}
+/* tiroirs */
+.sh-courses a .ico{box-sizing:content-box;width:18px;height:18px;padding:6px;border-radius:9px;background:var(--acc);color:var(--acc-on)}
+.sh-g{border-top:3px solid var(--acc)}
+.sh-g h3{color:var(--ink)}
+.sh-courses a{border-left:4px solid var(--acc)}
+.sh-courses a[aria-current=page]{background:var(--tint)}
+/* barre du bas */
+.tabbar [aria-current=page] .ico{background:var(--tint);border-radius:12px;box-sizing:content-box;padding:3px 14px;width:22px}
+.tabbar{border-top:2px solid var(--acc)}
+.fab{background:var(--acc);color:var(--acc-on);border-color:var(--acc)}
+.rv{display:inline-flex;vertical-align:middle;margin-right:6px;color:var(--compress)}
+.rv .ico{width:15px;height:15px}
