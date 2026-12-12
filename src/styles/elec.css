@@ -1,13 +1,4 @@
 /* ===== Page Électronique : thème jaune ambre ===== */
-:root{--k-electronique:#FDF0B8;--ks-electronique:#EFD56A}
-:root[data-page="electronique"]{--bg:#FDF9E8;--surface2:#F8EFC9;--line:#E9DA9E;--tint:#F6E49A;--tint2:#FAF0C4;--ctl:#735600;--emoji:"⚡"}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--k-electronique:#352C0C;--ks-electronique:#6E5A14}
-  :root:not([data-theme="light"])[data-page="electronique"]{--bg:#18150A;--surface2:#2C2612;--line:#443B1B;--tint:#463A10;--tint2:#332B0E;--ctl:#F5EAC0;--emoji:"⚡"}
-}
-:root[data-theme="dark"]{--k-electronique:#352C0C;--ks-electronique:#6E5A14}
-:root[data-theme="dark"][data-page="electronique"]{--bg:#18150A;--surface2:#2C2612;--line:#443B1B;--tint:#463A10;--tint2:#332B0E;--ctl:#F5EAC0;--emoji:"⚡"}
-[data-k="electronique"]{--k:var(--k-electronique);--ks:var(--ks-electronique)}
 .el-tbl{font-size:14px}
 .el-tbl th,.el-tbl td{padding:8px 5px;overflow-wrap:break-word;hyphens:auto}
 .el-tbl td:first-child{font-weight:600}

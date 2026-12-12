@@ -3,15 +3,6 @@
    Couleurs des schémas : bleu = admission / suspensions, jaune = compression / chaîne,
    rouge = combustion / moteur, gris = échappement / freins. */
 
-:root{--k-moto:#D5F0EB;--ks-moto:#98D8CC}
-:root[data-page="moto"]{--bg:#E9F6F4;--surface2:#D6EEEA;--line:#BADFD8;--tint:#C2E8E1;--tint2:#DAF2EE;--ctl:#1B6B63;--emoji:"🏍️"}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--k-moto:#183A36;--ks-moto:#2C6A62}
-  :root:not([data-theme="light"])[data-page="moto"]{--bg:#0D1A19;--surface2:#1A2F2D;--line:#2A4744;--tint:#1E4540;--tint2:#17332F;--ctl:#D4F1EC;--emoji:"🏍️"}
-}
-:root[data-theme="dark"]{--k-moto:#183A36;--ks-moto:#2C6A62}
-:root[data-theme="dark"][data-page="moto"]{--bg:#0D1A19;--surface2:#1A2F2D;--line:#2A4744;--tint:#1E4540;--tint2:#17332F;--ctl:#D4F1EC;--emoji:"🏍️"}
-[data-k="moto"]{--k:var(--k-moto);--ks:var(--ks-moto)}
 
 /* sélecteur 1 · Auto / 2 · Moto, dans l'en-tête des deux pages */
 .mec-sw{display:flex;gap:8px;margin-top:16px;max-width:420px}

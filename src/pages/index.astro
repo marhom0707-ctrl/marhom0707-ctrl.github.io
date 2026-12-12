@@ -3,8 +3,6 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/space-grotesk/latin-500.css';
-import '@fontsource/space-grotesk/latin-600.css';
 import '../styles/base.css';
 import '../styles/site.css';
 import '../styles/mythologie.css';
@@ -26,6 +24,7 @@ import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
 import { pageGlossaire } from '../glossaire.mjs';
 import registre from '../cours.json';
+import { sprite, ico } from '../icons.mjs';
 
 // Le texte de chaque cours : src/cours/<id>.html (voir src/cours.json pour la liste et l'ordre).
 const textes = import.meta.glob('../cours/*.html', { query: '?raw', import: 'default', eager: true });
@@ -40,20 +39,25 @@ const pages = [
   ...registre.map((c) => ({ id: c.id, html: c.id === 'glossaire' ? glossaire : texte(c.id), cache: c.id !== 'automobile' })),
 ];
 
-// Barre du haut : un onglet par cours qui en a un ; un cours « dans » un autre allume l'onglet de celui-ci.
-const onglet = (id, ico, court, long, also) =>
-  `<a href="#${id}" data-page="${id}"${also ? ` data-also="${also}"` : ''} data-k="${id}"><span class="ic" aria-hidden="true">${ico}</span><span class="lb"><span class="s">${court}</span><span class="f">${long}</span></span></a>`;
+// Barre latérale : Accueil, un lien par cours, puis le glossaire à part.
+const lien = (id, icone, label, sep) =>
+  `<a href="#${id}" data-page="${id}" data-k="${id}"${sep ? ' class="side-sep"' : ''}>${ico(icone)}<span>${label}</span></a>`;
 const onglets =
-  onglet('accueil', '🏠', 'Accueil', 'Accueil') +
-  registre
-    .filter((c) => c.onglet)
-    .map((c) => onglet(c.id, c.onglet.ico, c.onglet.court, c.onglet.long, registre.filter((x) => x.dans === c.id).map((x) => x.id).join(' ')))
-    .join('');
-const enteteHtml = entete.replace('<!--onglets-->', onglets);
+  lien('accueil', 'home', 'Accueil') +
+  registre.filter((c) => !c.hors).map((c) => lien(c.id, c.icone, c.label)).join('') +
+  registre.filter((c) => c.hors).map((c) => lien(c.id, c.icone, c.label, true)).join('');
+const pagesHtml = pages
+  .map((p) => `<div class="wrap page" id="p-${p.id}"${p.cache ? ' hidden' : ''}>${p.html}</div>`)
+  .join('\n');
+const enteteHtml = entete
+  .replace('<!--sprite-->', sprite())
+  .replace('<!--onglets-->', onglets)
+  .replace('<!--pages-->', pagesHtml)
+  .replace(/<!--i:([a-z]+)-->/g, (_, n) => ico(n));
 
 // Données du site pour les scripts (aiguillage.js, nav.js).
 const site = JSON.stringify({
-  cours: registre.map((c) => ({ id: c.id, label: c.label, ico: c.ico, unit: c.unit ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
+  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -62,7 +66,8 @@ const site = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Mes cours</title>
-    <meta name="theme-color" content="#1B2A38" />
+    <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Mes cours : mécanique, cryptographie, mathématiques, mythologie, Major System, solfège, impression 3D, électronique, échecs." />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -70,9 +75,6 @@ const site = JSON.stringify({
   </head>
   <body>
     <Fragment set:html={enteteHtml} />
-    {pages.map((p) => (
-      <div class="wrap page" id={`p-${p.id}`} hidden={p.cache} set:html={p.html}></div>
-    ))}
     <script is:inline set:html={'window.SITE = ' + site + ';'}></script>
     <script is:inline>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

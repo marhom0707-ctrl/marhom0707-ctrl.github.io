@@ -1,2 +1,14 @@
-<div class="topbar"><nav class="sitebar" aria-label="Pages du site"><!--onglets--></nav>
-<div class="subbar" id="subbar" hidden><button type="button" class="sb-step" id="sb-prev" aria-label="Chapitre précédent">‹</button><button type="button" class="sb-title" id="sb-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet"><span aria-hidden="true">📖</span><span class="sb-txt" id="sb-txt">Sommaire</span><span class="sb-chev" aria-hidden="true">▾</span></button><button type="button" class="sb-step" id="sb-next" aria-label="Chapitre suivant">›</button><div class="sb-prog" aria-hidden="true"><i></i></div></div></div>
+<!--sprite-->
+<div class="app">
+<aside class="side" id="side" aria-label="Navigation du site">
+<a class="brand" href="#accueil" data-go="accueil">Mes cours</a>
+<button type="button" class="side-search" id="side-search" aria-label="Chercher dans tous les cours"><!--i:search--><span>Chercher</span><kbd>/</kbd></button>
+<nav class="sitebar" aria-label="Pages du site"><!--onglets--></nav>
+<div class="side-chap" id="side-chap" hidden></div>
+</aside>
+<div class="main">
+<div class="subbar" id="subbar" hidden><button type="button" class="sb-step" id="sb-prev" aria-label="Chapitre précédent"><!--i:left--></button><button type="button" class="sb-title" id="sb-title" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet"><span class="sb-ct"><!--i:list--></span><span class="sb-crs" id="sb-crs"></span><span class="sb-txt" id="sb-txt">Sommaire</span><span class="sb-chev"><!--i:down--></span></button><button type="button" class="sb-step" id="sb-next" aria-label="Chapitre suivant"><span style="display:inline-flex;transform:scaleX(-1)"><!--i:left--></span></button><div class="sb-prog" aria-hidden="true"><i></i></div></div>
+<!--pages-->
+</div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale"><a href="#accueil" data-go="accueil" data-tab="accueil"><!--i:home--><span>Accueil</span></a><button type="button" data-tab="cours" aria-haspopup="dialog"><!--i:grid--><span>Cours</span></button><button type="button" data-tab="search" aria-haspopup="dialog"><!--i:search--><span>Chercher</span></button><button type="button" data-tab="revise"><!--i:cards--><span>Réviser</span></button></nav>

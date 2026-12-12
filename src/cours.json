@@ -2,10 +2,9 @@
  {
   "id": "automobile",
   "label": "Mécanique auto",
-  "ico": "🚗",
+  "icone": "auto",
   "unit": "séances",
   "tag": "Comprendre le moteur et la voiture, séance par séance.",
-  "onglet": {"ico":"🔧","court":"Méca","long":"Mécanique"},
   "groupes": [
     ["Séance 1 · Le moteur à 4 temps",["configs","cycle","decalage","volant","physique","revision"]],
     ["Séance 2 · La distribution",["distribution","jeu","revision2"]],
@@ -21,10 +20,9 @@
  {
   "id": "moto",
   "label": "Mécanique moto",
-  "ico": "🏍️",
+  "icone": "moto",
   "unit": "séances",
   "tag": "La moto reprise de zéro, avec des parallèles avec la voiture.",
-  "dans": "automobile",
   "groupes": [
     ["Séance 1 · La moto d’ensemble",["mo-vue","mo-compare","mo-transmission","mo-revision1"]],
     ["Séance 2 · Le moteur quatre-temps",["mo-moteur","mo-cycle","mo-regime","mo-mono","mo-revision2"]],
@@ -34,10 +32,9 @@
  {
   "id": "cryptographie",
   "label": "Cryptographie",
-  "ico": "🔐",
+  "icone": "lock",
   "unit": "parties",
   "tag": "D’Enigma à l’ordinateur quantique : coder, décoder, casser.",
-  "onglet": {"ico":"🔐","court":"Crypto","long":"Cryptographie"},
   "groupes": [
     ["Les chiffres historiques",["c-enigma","c-cesar","c-vigenere"]],
     ["La cryptographie moderne",["c-rsa","c-quantique","c-qubit"]],
@@ -47,10 +44,9 @@
  {
   "id": "mathematiques",
   "label": "Mathématiques",
-  "ico": "➗",
+  "icone": "sigma",
   "unit": "parties",
   "tag": "Les nombres complexes, repris depuis zéro.",
-  "onglet": {"ico":"➗","court":"Maths","long":"Mathématiques"},
   "groupes": [
     ["Les bases",["m-pourquoi","m-calcul"]],
     ["La géométrie des complexes",["m-plan","m-polaire","m-fleches"]],
@@ -60,10 +56,9 @@
  {
   "id": "mythologie",
   "label": "Mythologie",
-  "ico": "🏛️",
+  "icone": "temple",
   "unit": "parties",
   "tag": "Des origines du monde aux grands héros grecs.",
-  "onglet": {"ico":"🏛️","court":"Mythologie","long":"Mythologie"},
   "groupes": [
     ["Les origines",["my-origines","my-titans","my-cronos","my-guerre"]],
     ["Les dieux et les Enfers",["my-olympe","my-enfers","my-persephone"]],
@@ -74,9 +69,8 @@
  {
   "id": "majorsystem",
   "label": "Major System",
-  "ico": "🧠",
+  "icone": "hash",
   "tag": "Ma table de rappel : 100 images de 0 à 99, des personnages pour les centaines, des lieux pour les milliers.",
-  "onglet": {"ico":"🧠","court":"Mémoire","long":"Major System"},
   "groupes": [
     ["Partie 1 · Table de 0 à 99",["ms-code","ms-table","ms-exo","ms-suivi"]],
     ["Partie 2 · Centaines et milliers",["ms-ck-code","ms-ck-exo","ms-ck-suivi"]]
@@ -85,9 +79,8 @@
  {
   "id": "solfege",
   "label": "Solfège",
-  "ico": "🎹",
+  "icone": "note",
   "tag": "Les notes en couleurs, le piano, la lecture de partitions, des leçons avec quiz.",
-  "onglet": {"ico":"🎹","court":"Solfège","long":"Solfège"},
   "groupes": [
     ["Les notes",["so-couleurs","so-clavier","so-gamme"]],
     ["Lire une partition",["so-portee","so-sol","so-fa","so-ut"]],
@@ -99,10 +92,9 @@
  {
   "id": "impression3d",
   "label": "Impression 3D",
-  "ico": "🖨️",
+  "icone": "cube",
   "unit": "séances",
   "tag": "À la maison : choisir, installer, réussir ses pièces, dépanner.",
-  "onglet": {"ico":"🖨️","court":"3D","long":"Impression 3D"},
   "groupes": [
     ["Séance 1 · Comprendre",["i3-intro","i3-machine","i3-chaine","i3-couches","i3-revision1"]],
     ["Séance 2 · Choisir",["i3-familles","i3-resine","i3-achat","i3-materiaux","i3-revision2"]],
@@ -114,10 +106,9 @@
  {
   "id": "electronique",
   "label": "Électronique",
-  "ico": "⚡",
+  "icone": "bolt",
   "unit": "séances",
   "tag": "Depuis zéro : circuits, composants, montages sûrs et Arduino.",
-  "onglet": {"ico":"⚡","court":"Élec","long":"Électronique"},
   "groupes": [
     ["Séance 1 · Les bases",["el-intro","el-grandeurs","el-ohm","el-serie","el-revision1"]],
     ["Séance 2 · Les composants",["el-symboles","el-code","el-condo","el-led","el-revision2"]],
@@ -129,9 +120,8 @@
  {
   "id": "echecs",
   "label": "Échecs",
-  "ico": "♟️",
+  "icone": "pawn",
   "tag": "Les 64 cases dans la tête, et des parties à apprendre.",
-  "onglet": {"ico":"♟️","court":"Échecs","long":"Échecs"},
   "groupes": [
     ["L’échiquier",["ec-reperes","ec-couleur","ec-quarts","ec-diag","ec-cavalier"]],
     ["S’entraîner",["ec-exo","ec-suivi"]],
@@ -142,10 +132,9 @@
  {
   "id": "glossaire",
   "label": "Glossaire",
-  "ico": "📖",
+  "icone": "book",
   "tag": "Les mots des cours, chacun avec une phrase du cours et le chapitre où le relire.",
   "hors": true,
-  "onglet": {"ico":"📖","court":"Mots","long":"Glossaire"},
   "groupes": [
     ["De A à Z",["gl-*"]]
   ]

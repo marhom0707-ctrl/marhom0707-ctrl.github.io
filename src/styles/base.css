@@ -2,28 +2,28 @@
    Couleurs: quatre teintes réservées aux quatre temps (admission, compression, combustion, échappement),
    le reste est neutre bleu-gris. */
 :root{
-  --bg:#EDF0F3; --surface:#FFFFFF; --surface2:#E3E8ED; --ink:#13202C; --muted:#52627A; --line:#C7D0D9;
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface2:#EDEFF3; --ink:#12161C; --muted:#586374; --line:#DADFE6;
   --intake:#1F6BC4; --compress:#E3A21A; --power:#C73E22; --exhaust:#6B7885;
   --on-intake:#FFFFFF; --on-compress:#2A1A00; --on-power:#FFFFFF; --on-exhaust:#FFFFFF;
-  --metal:#C5CED7; --metal-edge:#5E6C7A; --ctl:#1B2A38;
-  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --metal:#C5CED7; --metal-edge:#5E6C7A;
+  --f-head:'Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0E141A; --surface:#161E26; --surface2:#202B36; --ink:#E4ECF3; --muted:#93A4B5; --line:#2C3947;
+    --bg:#0E1013; --surface:#16191E; --surface2:#1F2329; --ink:#E7EAEE; --muted:#9AA3AF; --line:#2B3038;
     --intake:#5AA5F0; --compress:#F0B93E; --power:#FF7A55; --exhaust:#A5B1BC;
     --on-intake:#0B1218; --on-compress:#0B1218; --on-power:#0B1218; --on-exhaust:#0B1218;
-    --metal:#3A4958; --metal-edge:#9AAABA; --ctl:#DCE6EF; color-scheme:dark;
+    --metal:#3A4958; --metal-edge:#9AAABA; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0E141A; --surface:#161E26; --surface2:#202B36; --ink:#E4ECF3; --muted:#93A4B5; --line:#2C3947;
+  --bg:#0E1013; --surface:#16191E; --surface2:#1F2329; --ink:#E7EAEE; --muted:#9AA3AF; --line:#2B3038;
   --intake:#5AA5F0; --compress:#F0B93E; --power:#FF7A55; --exhaust:#A5B1BC;
   --on-intake:#0B1218; --on-compress:#0B1218; --on-power:#0B1218; --on-exhaust:#0B1218;
-  --metal:#3A4958; --metal-edge:#9AAABA; --ctl:#DCE6EF; color-scheme:dark;
+  --metal:#3A4958; --metal-edge:#9AAABA; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
 .wrap{max-width:760px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .eyebrow{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}

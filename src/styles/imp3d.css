@@ -1,13 +1,4 @@
 /* ===== Page Impression 3D : thème vert anis ===== */
-:root{--k-impression3d:#EAF3D3;--ks-impression3d:#C5DB8C}
-:root[data-page="impression3d"]{--bg:#F5F9EA;--surface2:#E9F1D5;--line:#D5E2B4;--tint:#DDEBB8;--tint2:#ECF4D8;--ctl:#4F6B16;--emoji:"🖨️"}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--k-impression3d:#2C3817;--ks-impression3d:#566C2A}
-  :root:not([data-theme="light"])[data-page="impression3d"]{--bg:#141A0C;--surface2:#252F17;--line:#3A4825;--tint:#34451A;--tint2:#273414;--ctl:#E6F1CB;--emoji:"🖨️"}
-}
-:root[data-theme="dark"]{--k-impression3d:#2C3817;--ks-impression3d:#566C2A}
-:root[data-theme="dark"][data-page="impression3d"]{--bg:#141A0C;--surface2:#252F17;--line:#3A4825;--tint:#34451A;--tint2:#273414;--ctl:#E6F1CB;--emoji:"🖨️"}
-[data-k="impression3d"]{--k:var(--k-impression3d);--ks:var(--ks-impression3d)}
 .i3-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
 .i3-card{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .i3-card h3{margin:0 0 4px;font-size:16px}

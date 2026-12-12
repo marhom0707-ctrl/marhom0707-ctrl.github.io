@@ -1,13 +1,4 @@
 /* ===== Page Échecs : thème noisette ===== */
-:root{--k-echecs:#EFE6D9;--ks-echecs:#D3BC9C}
-:root[data-page="echecs"]{--bg:#F8F4EE;--surface2:#EFE7DA;--line:#DFD1BC;--tint:#E8D9C2;--tint2:#F1E8DA;--ctl:#6B4A2E;--emoji:"♞"}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--k-echecs:#33291E;--ks-echecs:#66513A}
-  :root:not([data-theme="light"])[data-page="echecs"]{--bg:#17130E;--surface2:#2B241B;--line:#433829;--tint:#43331F;--tint2:#322718;--ctl:#EFE0CA;--emoji:"♞"}
-}
-:root[data-theme="dark"]{--k-echecs:#33291E;--ks-echecs:#66513A}
-:root[data-theme="dark"][data-page="echecs"]{--bg:#17130E;--surface2:#2B241B;--line:#433829;--tint:#43331F;--tint2:#322718;--ctl:#EFE0CA;--emoji:"♞"}
-[data-k="echecs"]{--k:var(--k-echecs);--ks:var(--ks-echecs)}
 .ec-board,.ec-heat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:380px;margin:12px auto;border:2px solid #5C4330;border-radius:6px;overflow:hidden}
 .ec-sq{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:0;cursor:pointer}
 .ec-sq.l{background:#F0E4D0}.ec-sq.d{background:#8A6A4F}

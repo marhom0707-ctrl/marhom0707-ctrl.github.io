@@ -2,14 +2,6 @@
    Même vocabulaire que les autres pages. Couleur = génération :
    gris = forces primordiales, ambre = Titans, bleu = Olympiens, rouge = monstres et Enfers. */
 
-/* barre à quatre onglets : défile si l'écran est trop étroit, sans rogner le premier onglet */
-.sitebar{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
-.sitebar::-webkit-scrollbar{display:none}
-.sitebar a{flex:1 0 auto}
-.sitebar a:first-child{margin-left:auto}
-.sitebar a:last-child{margin-right:auto}
-@media (max-width:479px){.sitebar a{font-size:12.5px;padding:0 9px}}
-
 svg .my-pr{fill:var(--surface2);stroke:var(--metal-edge);stroke-width:1.5}
 svg .my-ti{fill:var(--compress)}
 svg .my-ol{fill:var(--intake)}

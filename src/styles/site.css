@@ -1,9 +1,3 @@
-/* ===== Navigation entre les pages ===== */
-.sitebar{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-.sitebar a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font:500 15px var(--f-body)}
-.sitebar a[aria-current=page]{background:var(--ctl);color:var(--bg);border-color:var(--ctl)}
-section{scroll-margin-top:76px}
-
 /* ===== Page cryptographie ===== */
 .field{display:block;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
 .flab{display:block;font-weight:500;font-size:15px;margin:14px 0 6px}
@@ -54,8 +48,5 @@ h3.sub{margin-top:28px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .cmp>*{min-width:0}
 
-/* liens entre les pages + barre à trois onglets */
+/* liens entre les pages */
 .xlink{color:var(--ink);font-weight:500;text-underline-offset:3px}
-.sitebar{gap:6px;padding:10px 8px}
-.sitebar a{flex:1 1 0;max-width:200px;justify-content:center;padding:0 6px;font-size:13.5px;white-space:nowrap}
-@media (min-width:480px){.sitebar a{font-size:15px;padding:0 14px}}

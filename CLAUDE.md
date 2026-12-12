@@ -18,8 +18,9 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | Dossier | Rôle |
 |---|---|
 | `src/cours/<cours>.html` | **Un fichier par cours** : le texte et les schémas (HTML, SVG). C'est là qu'on écrit. |
-| `src/cours.json` | **Le registre des cours** : ordre, nom, icône, accroche, onglet de la barre du haut, regroupement des chapitres. Lu par `index.astro`, `aiguillage.js` et `nav.js`. |
-| `src/cours/_entete.html` | Squelette de la barre du haut (les onglets sont fabriqués d'après `cours.json`) et de la barre de chapitres. |
+| `src/cours.json` | **Le registre des cours** : ordre, nom, icône, accroche, regroupement des chapitres. Lu par `index.astro`, `aiguillage.js` et `nav.js`. |
+| `src/cours/_entete.html` | Squelette de l'application : barre latérale (ordinateur), barre du chapitre en cours, barre du bas (téléphone). Les liens des cours sont fabriqués d'après `cours.json`. |
+| `src/icons.mjs` | Les icônes du site (dessins au trait). Le nom d'un cours dans `cours.json` (`icone`) est un nom de cette liste. |
 | `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
@@ -28,7 +29,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/glossaire.json`, `src/glossaire.mjs`, `src/scripts/glossaire.js` | Glossaire (voir « Glossaire » plus bas) : données, construction de la page au build, filtre. |
 | `src/scripts/schemas.js`, `src/styles/schemas.css` | Schémas interactifs ajoutés aux cours (voir « Schémas interactifs » plus bas). |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
-| `src/styles/` | `base.css` (palette, composants communs), `theme.css` (couleur par page), un fichier par cours si besoin. |
+| `src/styles/` | `base.css` (palette, composants communs), `theme.css` (accent de chaque cours, barre latérale, barre du bas, accueil), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours (tous les `src/cours/*.html` listés dans `cours.json`), scripts. |
 | `src/sw.template.js` | Modèle du service worker (usage hors ligne). `astro.config.mjs` en fait `dist/sw.js` à chaque build, avec la liste des fichiers et une version. |
 | `public/manifest.webmanifest`, `public/icons/`, `public/icon.svg` | Installation sur téléphone ou ordinateur (nom, couleurs, icônes). |
@@ -90,8 +91,8 @@ Exemple : un cours « astronomie ».
    un `<header>` (avec `<p class="eyebrow">`, `<h1>`, `<p class="lede">`), puis des `<section id="as-…">` qui commencent chacune par un `<h2>`.
    Les identifiants de section commencent par un préfixe propre au cours (`as-`), sinon ils entrent en conflit avec ceux des autres cours.
    Les questions de révision s'écrivent `<details><summary>Question</summary><p class="ans">Réponse</p></details>`.
-2. **Déclarer le cours** dans `src/cours.json` : une entrée avec `id` (le nom du fichier), `label`, `ico`, `unit` (« séances », « parties » ou absent), `tag` (la phrase d'accroche de l'accueil), `onglet` (`ico`, `court`, `long` : le lien de la barre du haut) et `groupes` (les chapitres regroupés, par `id` de section). L'ordre du fichier est l'ordre de l'accueil et de la barre. Cela remplace l'ancienne liste d'étapes : la page, l'onglet, l'aiguillage, l'accueil, le sommaire, la recherche, le glossaire et les quiz s'en servent.
-3. **Couleur de la page** : copier dans `src/styles/theme.css` les règles `[data-page="…"]` d'un cours existant et changer les couleurs (`--k-astronomie`, `--ks-astronomie`, `[data-k="astronomie"]`).
+2. **Déclarer le cours** dans `src/cours.json` : une entrée avec `id` (le nom du fichier), `label`, `icone` (un nom de `src/icons.mjs`), `unit` (« séances », « parties » ou absent), `tag` (la phrase d'accroche de l'accueil), et `groupes` (les chapitres regroupés, par `id` de section). L'ordre du fichier est l'ordre de l'accueil et de la barre latérale. Cela remplace l'ancienne liste d'étapes : la page, le lien de la barre latérale, l'aiguillage, l'accueil, le sommaire, la recherche, le glossaire et les quiz s'en servent.
+3. **Couleur de la page** : ajouter dans `src/styles/theme.css`, avec les autres, une ligne `[data-k="astronomie"],:root[data-page="astronomie"]{--acc-l:#…;--acc-d:#…}` : la couleur d'accent du cours en thème clair (`--acc-l`) et en thème sombre (`--acc-d`). Tout le reste (icône, onglet, cartes, titres) s'en déduit.
 4. **Si le cours est interactif** : écrire `src/scripts/astronomie.js` (une fonction qui s'exécute tout de suite, qui cherche ses éléments par `id` et ignore les éléments absents), puis l'ajouter en bas de `src/pages/index.astro` dans son propre `<script>import '../scripts/astronomie.js';</script>`. Un script par `<script>` : une erreur dans l'un n'arrête pas les autres.
 5. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz ») et des entrées dans `src/glossaire.json` (voir « Glossaire »).
 6. `npm run build` doit passer sans erreur, puis ouvrir la page et regarder la console du navigateur : aucune erreur.
