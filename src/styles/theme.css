@@ -250,3 +250,79 @@ html.sh-open{overflow:hidden}
 .fab{background:var(--acc);color:var(--acc-on);border-color:var(--acc)}
 .rv{display:inline-flex;vertical-align:middle;margin-right:6px;color:var(--compress)}
 .rv .ico{width:15px;height:15px}
+
+/* ---------- Encore plus de couleur : fonds teintés, en-têtes pleins, une teinte par partie ---------- */
+/* une teinte par partie du cours (data-hue posé par nav.js) : l'accent du cours, décalé vers d'autres couleurs */
+:root{--g:var(--acc)}
+[data-hue="0"]{--g:var(--acc)}
+[data-hue="1"]{--g:color-mix(in srgb,var(--acc) 38%,#D6336C)}
+[data-hue="2"]{--g:color-mix(in srgb,var(--acc) 38%,#F08C00)}
+[data-hue="3"]{--g:color-mix(in srgb,var(--acc) 38%,#12A594)}
+[data-hue="4"]{--g:color-mix(in srgb,var(--acc) 38%,#4C6EF5)}
+[data-hue="5"]{--g:var(--compress)}
+/* fonds de page et de barre latérale */
+.app{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.side{background:color-mix(in srgb,var(--acc) 9%,var(--surface))}
+@media (min-width:1024px){.side{border-right-color:color-mix(in srgb,var(--acc) 30%,var(--line))}}
+.sitebar a[aria-current=page]{background:var(--acc);color:var(--acc-on);box-shadow:none}
+.sitebar a[aria-current=page] .ico{background:var(--acc-on);color:var(--acc)}
+.side-search{background:var(--surface)}
+.side-chap a:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+/* barre du chapitre pleine */
+.subbar{background:var(--acc);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sb-prog i{background:var(--acc-on)}
+.sb-prog{bottom:0;background:color-mix(in srgb,var(--acc-on) 25%,transparent)}
+.sb-crs{background:var(--acc-on);color:var(--acc)}
+/* en-tête de page plein */
+.page>header{background:var(--acc);border:0;color:var(--acc-on)}
+.page>header h1,.page>header .lede{color:var(--acc-on)}
+.page>header .lede{opacity:.9}
+.page>header .eyebrow{background:var(--acc-on);color:var(--acc)}
+#p-accueil>header h1{color:var(--ink)}
+#p-accueil>header .lede{color:var(--muted)}
+/* sections : panneaux teintés avec une barre épaisse à gauche */
+.page>section{margin-top:14px;padding:22px 22px 14px;border:1px solid color-mix(in srgb,var(--g) 28%,var(--line));border-left:6px solid var(--g);border-radius:14px;background:color-mix(in srgb,var(--g) 7%,var(--surface))}
+.page>header+.toc+section,.page>header+section{border-top:1px solid color-mix(in srgb,var(--g) 28%,var(--line))}
+.page>section[data-hue="5"]+section{border-top:1px solid color-mix(in srgb,var(--g) 28%,var(--line))}
+.page>section>h2:first-child::before,.page>section>.eyebrow+h2::before{display:none}
+.page>section>h2:first-child,.page>section>.eyebrow+h2{color:color-mix(in srgb,var(--g) 72%,var(--ink))}
+.page>section[data-hue="5"]{border:1px solid color-mix(in srgb,var(--compress) 40%,var(--line));border-left:6px solid var(--compress);background:color-mix(in srgb,var(--compress) 9%,var(--surface))}
+.page>section[data-hue="5"]>h2:first-child{color:var(--ink)}
+@media (max-width:640px){.page>section{padding:18px 14px 10px;border-left-width:5px}}
+/* sommaires */
+.toc-g{border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));border-top:4px solid var(--g);background:color-mix(in srgb,var(--g) 8%,var(--surface))}
+.toc-g h3{background:var(--g);color:var(--acc-on)}
+.sh-g{border-top:4px solid var(--g);background:color-mix(in srgb,var(--g) 8%,var(--surface))}
+.sh-g h3{color:color-mix(in srgb,var(--g) 70%,var(--ink))}
+/* accueil : cartes pleines */
+.hm-card{background:var(--acc);border-color:var(--acc);border-top-width:1px;color:var(--acc-on)}
+.hm-card:hover,.hm-card:focus-visible{background:color-mix(in srgb,var(--acc) 88%,var(--ink));border-color:var(--acc)}
+.hm-card p,.hm-card .meta,.hm-card .db-ligne{color:var(--acc-on);opacity:.88}
+.hm-card .ic{background:var(--acc-on);color:var(--acc)}
+.hm-card .db-bar{background:color-mix(in srgb,var(--acc-on) 28%,transparent)}
+.hm-card .db-bar i{background:var(--acc-on)}
+.db-jour{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--acc-on)!important}
+.db-jour .db-mut,.db-jour .db-n,.db-jour .eyebrow{color:var(--acc-on)}
+.db-n b{color:var(--acc-on)}
+.db-jour .btn:not([disabled]){background:var(--acc-on);border-color:var(--acc-on);color:var(--acc)}
+.db-jour .btn[disabled]{background:color-mix(in srgb,var(--acc-on) 30%,transparent);border-color:transparent;color:var(--acc-on);opacity:1}
+.hm-resume{background:var(--acc);color:var(--acc-on);border-color:var(--acc)}
+.hm-resume small{color:var(--acc-on);opacity:.85}
+.hm-resume .ic{background:var(--acc-on);color:var(--acc)}
+.hm-resume:hover{background:color-mix(in srgb,var(--acc) 88%,var(--ink))}
+/* barre du bas pleine */
+.tabbar{background:var(--acc);border-top:0}
+.tabbar a,.tabbar button{color:var(--acc-on);opacity:.8}
+.tabbar [aria-current=page],.tabbar [aria-pressed=true]{opacity:1}
+.tabbar [aria-current=page] .ico{background:color-mix(in srgb,var(--acc-on) 25%,transparent)}
+/* résultats de recherche */
+.hm-res a,.srch-out a{background:color-mix(in srgb,var(--acc) 7%,var(--surface))}
+/* tableau de bord : pas de panneau autour (il a les siens) */
+.page>section.db{padding:0;border:0;border-radius:0;background:none;margin-top:20px}
+/* bascule auto / moto : la barre latérale la remplace sur ordinateur ; sur téléphone, boutons sur fond plein */
+@media (min-width:1024px){.mec-sw{display:none}}
+.page>header .mec-sw a{background:transparent;color:var(--acc-on);border-color:color-mix(in srgb,var(--acc-on) 55%,transparent)}
+.page>header .mec-sw a[aria-current=page]{background:var(--acc-on);color:var(--acc);border-color:var(--acc-on)}
+.toc-g a,.sh-g a{justify-content:flex-start}
+.toc-g a::after{margin-left:auto}
+.page>header .eyebrow{border-radius:10px}
