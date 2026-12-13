@@ -23,6 +23,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/icons.mjs` | Les icônes du site (dessins au trait). Le nom d'un cours dans `cours.json` (`icone`) est un nom de cette liste. |
 | `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
+| `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |

@@ -1,5 +1,7 @@
 /* Tableau de bord de l'accueil : chapitres parcourus, révisions du jour en répétition espacée,
    sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
+import { fusionnerTout } from '../fusion.mjs';
+
 (function () {
   'use strict';
   var D = document;
@@ -313,9 +315,12 @@
       });
       if (!n) { message('La sauvegarde ne contient aucune donnée reconnue.', true); return; }
       var quand_ = obj.date ? new Date(obj.date).toLocaleDateString('fr-FR') : 'date inconnue';
-      if (!window.confirm('Remplacer la progression de cet appareil par celle de la sauvegarde du ' + quand_ + ' (' + n + ' éléments) ? Les éléments absents du fichier ne sont pas touchés.')) return;
-      Object.keys(retenues).forEach(function (k) { try { localStorage.setItem(k, retenues[k]); } catch (e) { /* ignore */ } });
-      message('Progression restaurée. Rechargement…', false);
+      if (!window.confirm('Ajouter la progression de la sauvegarde du ' + quand_ + ' (' + n + ' éléments) à celle de cet appareil ? Rien n’est effacé : pour chaque élément, on garde ce qui est le plus avancé.')) return;
+      var locales = {};
+      CLES.forEach(function (k) { try { var v = localStorage.getItem(k); if (v !== null) locales[k] = v; } catch (e) { /* ignore */ } });
+      var fusion = fusionnerTout(locales, retenues, CLES);
+      Object.keys(fusion).forEach(function (k) { try { localStorage.setItem(k, fusion[k]); } catch (e) { /* ignore */ } });
+      message('Progression fusionnée. Rechargement…', false);
       setTimeout(function () { window.location.reload(); }, 600);
     };
     lect.readAsText(fichier);
@@ -365,9 +370,9 @@
       (e.regl.nouvelles || NOUVELLES_PAR_JOUR) + ' nouvelles cartes par jour.</p>' + lignes + '</details>';
 
     h += '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
-      '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement.</p>' +
+      '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
       '<div class="db-actions"><button type="button" class="btn ghost" id="db-exp">Enregistrer un fichier</button>' +
-      '<label class="btn ghost db-imp">Restaurer un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
+      '<label class="btn ghost db-imp">Fusionner un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
       '<p id="db-msg" class="db-msg" role="status"></p></details>';
     bloc.innerHTML = h;
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; });

@@ -1,0 +1,83 @@
+/* Fusion de deux progressions (celle de cet appareil et celle d'un autre appareil ou d'une sauvegarde).
+   Rien n'est écrasé : on garde, élément par élément, ce qui est le plus avancé.
+   Une valeur est ce que JSON.parse donne pour la clé localStorage correspondante. */
+
+const estObjet = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const num = (x) => (typeof x === 'number' && isFinite(x) ? x : 0);
+const texte = (x) => (typeof x === 'string' ? x : '');
+
+/* garde, pour chaque entrée, celle que `meilleur(a, b)` choisit ; les entrées d'un seul côté sont gardées */
+function parEntree(a, b, meilleur) {
+  const sortie = {};
+  const cles = new Set([...Object.keys(estObjet(a) ? a : {}), ...Object.keys(estObjet(b) ? b : {})]);
+  cles.forEach((k) => {
+    const x = estObjet(a) ? a[k] : undefined, y = estObjet(b) ? b[k] : undefined;
+    if (x === undefined) sortie[k] = y;
+    else if (y === undefined) sortie[k] = x;
+    else sortie[k] = meilleur(x, y);
+  });
+  return sortie;
+}
+const max = (x, y) => Math.max(num(x), num(y));
+const union = (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}) });
+const plusVue = (x, y) => (num(y && y.v) > num(x && x.v) ? y : x);            /* {c, v} : le plus travaillé */
+
+const REGLES = {
+  /* { cours: { idSection: 'AAAA-MM-JJ' } } : tout ce qui a été lu, avec la date la plus ancienne */
+  'mes-cours-lus': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, (d1, d2) => (texte(d2) && texte(d2) < texte(d1) ? d2 : d1))),
+  /* { idCarte: { n, ef, i, d, l } } : l'état le plus récent de chaque carte */
+  'mes-cours-cartes': (a, b) => parEntree(a, b, (x, y) => {
+    const lx = texte(x && x.l), ly = texte(y && y.l);
+    if (lx !== ly) return ly > lx ? y : x;
+    return num(y && y.n) > num(x && x.n) ? y : x;
+  }),
+  /* { idQuiz: { best, last, total, essais, d } } : meilleur score, dernier essai le plus récent */
+  'mes-cours-quiz': (a, b) => parEntree(a, b, (x, y) => {
+    const recent = texte(y && y.d) > texte(x && x.d) ? y : x;
+    return { ...recent, best: max(x && x.best, y && y.best), essais: max(x && x.essais, y && y.essais) };
+  }),
+  /* réglages : ceux de cet appareil, plus les cours cochés ailleurs */
+  'mes-cours-reglages': (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}), tout: union(a && a.tout, b && b.tout) }),
+  /* Major System, centaines et milliers, échiquier : {c: bonnes, v: vues} par élément */
+  'ms-progress-v2': (a, b) => parEntree(a, b, plusVue),
+  'ms-ck-progress-v1': (a, b) => parEntree(a, b, plusVue),
+  'ec-progress-v1': (a, b) => parEntree(a, b, plusVue),
+  /* parties : { n, p, bx, t, e } ; la plus jouée, puis la plus récente */
+  'ec-parties-v1': (a, b) => parEntree(a, b, (x, y) => {
+    if (num(y && y.n) !== num(x && x.n)) return num(y && y.n) > num(x && x.n) ? y : x;
+    return num(y && y.t) > num(x && x.t) ? y : x;
+  }),
+  /* solfège : leçons terminées et badges réunis, meilleurs scores, plus de points */
+  'solfege-progress-v1': (a, b) => {
+    const x = estObjet(a) ? a : {}, y = estObjet(b) ? b : {};
+    const plusRepondu = num(y.stats && y.stats.answered) > num(x.stats && x.stats.answered) ? y : x;
+    return {
+      ...y, ...x,
+      completed: union(x.completed, y.completed),
+      badges: union(x.badges, y.badges),
+      scores: parEntree(x.scores, y.scores, max),
+      bestStreak: parEntree(x.bestStreak, y.bestStreak, max),
+      xp: max(x.xp, y.xp),
+      stats: { ...(plusRepondu.stats || {}) },
+    };
+  },
+};
+
+/* fusionne une clé ; sans règle (réglage, dernière page lue…), la valeur de cet appareil est gardée */
+export function fusionnerCle(cle, locale, distante) {
+  if (locale === undefined || locale === null) return distante;
+  if (distante === undefined || distante === null) return locale;
+  const regle = REGLES[cle];
+  return regle ? regle(locale, distante) : locale;
+}
+
+/* deux ensembles { cle: 'texte JSON' } -> un ensemble { cle: 'texte JSON' } ; une valeur illisible est ignorée */
+export function fusionnerTout(locales, distantes, cles) {
+  const sortie = {};
+  const lire = (t) => { try { return typeof t === 'string' ? JSON.parse(t) : undefined; } catch (e) { return undefined; } };
+  cles.forEach((k) => {
+    const v = fusionnerCle(k, lire(locales[k]), lire(distantes[k]));
+    if (v !== undefined) sortie[k] = JSON.stringify(v);
+  });
+  return sortie;
+}
