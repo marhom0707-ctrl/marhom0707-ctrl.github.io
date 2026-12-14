@@ -45,6 +45,19 @@ function sessionDepuis(rep) {
   return { access_token: rep.access_token, refresh_token: rep.refresh_token, expires_at: expire, user: { id: u.id, email: u.email } };
 }
 
+/* connexion par adresse e-mail et mot de passe (le mot de passe n'est jamais gardé : seule la session l'est) */
+export async function connecterMotDePasse(email, motDePasse) {
+  try {
+    const rep = await appel('/auth/v1/token?grant_type=password', { methode: 'POST', corps: { email: email.trim(), password: motDePasse } });
+    const s = sessionDepuis(rep);
+    ecrireSession(s);
+    return s;
+  } catch (e) {
+    if (e.statut === 400 || e.statut === 401) throw new ErreurSynchro('Adresse e-mail ou mot de passe incorrect.', e.statut);
+    throw e;
+  }
+}
+
 /* demande un e-mail (un code à six chiffres et un lien) */
 export async function envoyerCode(email) {
   const retour = encodeURIComponent(location.origin + '/');

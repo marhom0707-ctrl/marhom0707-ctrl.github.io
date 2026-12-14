@@ -1,6 +1,6 @@
 /* Synchronisation : bloc du tableau de bord (connexion par e-mail) et envoi automatique en arrière-plan.
    La logique réseau est dans synchro.mjs. */
-import { lireSession, deconnecter, envoyerCode, verifierCode, sessionDepuisAdresse, synchroniser, effacerEnLigne } from './synchro.mjs';
+import { lireSession, deconnecter, connecterMotDePasse, envoyerCode, verifierCode, sessionDepuisAdresse, synchroniser, effacerEnLigne } from './synchro.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let attente = null;          /* { email } : code demandé, pas encore saisi */
@@ -22,9 +22,11 @@ export function htmlSynchro() {
       '<div class="db-actions"><input class="db-in" id="sy-code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" aria-label="Code reçu par e-mail">' +
       '<button type="button" class="btn" id="sy-val">Valider</button><button type="button" class="btn ghost" id="sy-ret">Changer d’adresse</button></div>';
   } else {
-    h += '<p class="db-mut">Pour retrouver ta progression sur tous tes appareils : saisis ton adresse e-mail, tu recevras un code. Pas de mot de passe. Sans connexion, rien n’est envoyé et le site marche comme avant.</p>' +
-      '<div class="db-actions"><input class="db-in" id="sy-mail" type="email" autocomplete="email" placeholder="adresse e-mail" aria-label="Adresse e-mail">' +
-      '<button type="button" class="btn" id="sy-env">Recevoir un code</button></div>';
+    h += '<p class="db-mut">Pour retrouver ta progression sur tous tes appareils : connecte-toi avec ton adresse e-mail et ton mot de passe. Sans connexion, rien n’est envoyé et le site marche comme avant.</p>' +
+      '<div class="db-actions"><input class="db-in" id="sy-mail" type="email" autocomplete="username" placeholder="adresse e-mail" aria-label="Adresse e-mail">' +
+      '<input class="db-in" id="sy-mdp" type="password" autocomplete="current-password" placeholder="mot de passe" aria-label="Mot de passe">' +
+      '<button type="button" class="btn" id="sy-mdp-ok">Se connecter</button></div>' +
+      '<div class="db-actions"><button type="button" class="btn ghost" id="sy-env">Recevoir un code par e-mail à la place</button></div>';
   }
   return h + '<p id="sy-msg" class="db-msg' + (message.err ? ' err' : '') + '" role="status">' + esc(message.t) + '</p></details>';
 }
@@ -51,9 +53,26 @@ export function brancherSynchro(racine, cles) {
       occupe = false;
     });
   };
-  agir('sy-env', async () => {
+  const mailSaisi = () => {
     const mail = (sec.querySelector('#sy-mail').value || '').trim();
     if (!/^\S+@\S+\.\S+$/.test(mail)) throw new Error('Cette adresse e-mail n’est pas valide.');
+    return mail;
+  };
+  const apresConnexion = async () => {
+    const r = await synchroniser(cles, { appliquer: true });
+    if (r.change) { msg('Connecté. Progression reprise depuis l’autre appareil. Rechargement…'); setTimeout(() => location.reload(), 700); return; }
+    dire('Connecté. La progression de cet appareil est envoyée.', false); rafraichir();
+  };
+  agir('sy-mdp-ok', async () => {
+    const mail = mailSaisi();
+    const mdp = sec.querySelector('#sy-mdp').value || '';
+    if (!mdp) throw new Error('Tape ton mot de passe.');
+    msg('Connexion…');
+    await connecterMotDePasse(mail, mdp);
+    await apresConnexion();
+  });
+  agir('sy-env', async () => {
+    const mail = mailSaisi();
     msg('Envoi en cours…');
     await envoyerCode(mail);
     attente = { email: mail }; dire('', false); rafraichir();
@@ -65,9 +84,7 @@ export function brancherSynchro(racine, cles) {
     msg('Vérification…');
     await verifierCode(attente.email, code);
     attente = null;
-    const r = await synchroniser(cles, { appliquer: true });
-    if (r.change) { msg('Connecté. Progression reprise depuis l’autre appareil. Rechargement…'); setTimeout(() => location.reload(), 700); return; }
-    dire('Connecté. La progression de cet appareil est envoyée.', false); rafraichir();
+    await apresConnexion();
   });
   agir('sy-now', async () => {
     msg('Synchronisation…');
@@ -81,6 +98,8 @@ export function brancherSynchro(racine, cles) {
     await effacerEnLigne();
     dire('Copie en ligne effacée.', false); rafraichir();
   });
+  const champMdp = sec.querySelector('#sy-mdp');
+  if (champMdp) champMdp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sec.querySelector('#sy-mdp-ok').click(); } });
   if (ouvert) sec.open = true;
 }
 
