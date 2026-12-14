@@ -1,6 +1,7 @@
 /* Tableau de bord de l'accueil : chapitres parcourus, révisions du jour en répétition espacée,
    sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
 import { fusionnerTout } from '../fusion.mjs';
+import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
 
 (function () {
   'use strict';
@@ -369,12 +370,14 @@ import { fusionnerTout } from '../fusion.mjs';
     h += '<details class="db-det"><summary>Choisir les cours à réviser</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup. Au plus ' +
       (e.regl.nouvelles || NOUVELLES_PAR_JOUR) + ' nouvelles cartes par jour.</p>' + lignes + '</details>';
 
+    h += htmlSynchro();
     h += '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
       '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
       '<div class="db-actions"><button type="button" class="btn ghost" id="db-exp">Enregistrer un fichier</button>' +
       '<label class="btn ghost db-imp">Fusionner un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
       '<p id="db-msg" class="db-msg" role="status"></p></details>';
     bloc.innerHTML = h;
+    brancherSynchro(bloc, CLES);
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; });
 
     $('db-go').addEventListener('click', demarrer);
@@ -399,4 +402,5 @@ import { fusionnerTout } from '../fusion.mjs';
   window.addEventListener('scroll', surDefilement, { passive: true });
   /* nav.js construit l'accueil au chargement : on complète juste après */
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { rendre(); }); else rendre();
+  demarrerSynchro(CLES, function () { rendre(); });
 })();

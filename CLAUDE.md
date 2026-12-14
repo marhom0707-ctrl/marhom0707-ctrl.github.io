@@ -24,6 +24,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
 | `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
+| `src/synchro.mjs`, `src/synchro-ui.mjs` | Synchronisation entre appareils par Supabase (voir « Synchronisation » plus bas) : appels réseau, et bloc du tableau de bord. L'adresse du projet et la clé publique sont dans `synchro.mjs`. |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
@@ -77,6 +78,14 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - `src/glossaire.mjs` fabrique la page (`#glossaire`, une section par lettre) au build et vérifie que chaque définition est bien dans sa section : sinon le build écrit `[glossaire] définition absente du cours`. Si le texte d'un cours change, mettre l'entrée à jour (avec accord).
 - Les mots sont dans la recherche de l'accueil. La page n'est pas un cours : pas de barre de progression ni de cartes de révision (carte d'accueil marquée `data-g`, et non `data-k`).
 - Pour un nouveau cours : rien à déclarer, le nom vient de `cours.json` ; il suffit d'écrire les entrées avec son `id` de cours.
+
+## Synchronisation
+
+- Facultative : sans connexion, rien n'est envoyé. Le détail de la mise en place est dans `docs/synchronisation-supabase.md`.
+- Une ligne par personne dans la table `progression` : `donnees` contient, pour chaque clé de `CLES` dont la valeur est du JSON, son texte. Au chargement, `synchroniser(cles, { appliquer: true })` fusionne (`fusion.mjs`), écrit le résultat sur l'appareil et recharge la page si quelque chose a changé ; ensuite les changements sont renvoyés sans toucher la page.
+- La session de connexion est dans la clé `mes-cours-sync`, qui n'est volontairement **pas** dans `CLES` (elle ne doit pas être sauvegardée ni envoyée).
+- La clé publique du projet peut être dans le code : la sécurité vient des règles d'accès de la table. Ne jamais mettre la clé `service_role` ni un mot de passe dans le dépôt.
+- Une nouvelle clé de progression : l'ajouter à `CLES` et lui écrire une règle dans `fusion.mjs`.
 
 ## Schémas interactifs
 
