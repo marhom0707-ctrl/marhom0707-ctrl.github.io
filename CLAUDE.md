@@ -36,6 +36,8 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/sw.template.js` | Modèle du service worker (usage hors ligne). `astro.config.mjs` en fait `dist/sw.js` à chaque build, avec la liste des fichiers et une version. |
 | `public/manifest.webmanifest`, `public/icons/`, `public/icon.svg` | Installation sur téléphone ou ordinateur (nom, couleurs, icônes). |
 | `public/img/` | Images du Major System (`00.jpg` à `99.jpg`). |
+| `tests/unit/`, `tests/e2e/`, `playwright.config.mjs` | Tests automatiques (voir « Tests » plus bas). |
+| `.github/workflows/` | `deploy.yml` (publication), `tests.yml` (tests à chaque envoi). |
 | `docs/` | Notes de travail (images à vérifier). |
 
 Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">` affiché ou caché selon le `#` de l'adresse (`#automobile`, `#moto`, `#echecs`…).
@@ -106,6 +108,20 @@ Exemple : un cours « astronomie ».
 4. **Si le cours est interactif** : écrire `src/scripts/astronomie.js` (une fonction qui s'exécute tout de suite, qui cherche ses éléments par `id` et ignore les éléments absents), puis l'ajouter en bas de `src/pages/index.astro` dans son propre `<script>import '../scripts/astronomie.js';</script>`. Un script par `<script>` : une erreur dans l'un n'arrête pas les autres.
 5. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz ») et des entrées dans `src/glossaire.json` (voir « Glossaire »).
 6. `npm run build` doit passer sans erreur, puis ouvrir la page et regarder la console du navigateur : aucune erreur.
+
+## Tests
+
+```bash
+npm run test:unit   # rapide : fusion des progressions, cohérence du contenu
+npm run test:e2e    # construit le site, l'ouvre dans Chromium et le fait fonctionner
+npm test            # les deux
+```
+
+- `tests/unit/fusion.test.mjs` : une règle de `fusion.mjs` par clé. `tests/unit/contenu.test.mjs` : lit les fichiers sans les modifier (registre `cours.json`, sections, quiz, glossaire) et échoue si un lien est cassé : section de quiz absente, définition du glossaire introuvable, identifiant de section en double, icône ou couleur d'un cours manquante.
+- `tests/e2e/*.spec.mjs` : navigation (ordinateur et téléphone), tableau de bord et révisions, sauvegarde, quiz, schémas, solfège, hors ligne, synchronisation. La synchronisation se teste contre un faux serveur : le vrai Supabase n'est jamais appelé. Un test échoue aussi à la moindre erreur dans la console du navigateur.
+- Première fois en local : `npx playwright install chromium` si le navigateur manque. `npm run test:e2e` lance `npm run build`, puis `tests/serveur.mjs` (serveur de fichiers sur le port 4173). Un serveur déjà ouvert sur ce port est réutilisé tel quel, avec son ancien build : l'arrêter avant de tester une modification.
+- `tests.yml` les lance à chaque envoi sur GitHub, sans bloquer la publication (pour la bloquer : `needs` dans `deploy.yml`).
+- Un cours ajouté est vérifié sans rien écrire (registre, sections, quiz, glossaire, erreurs de console). Une nouvelle clé de progression : ajouter sa règle dans `fusion.mjs` **et** un cas dans `tests/unit/fusion.test.mjs`.
 
 ## Règles de travail
 

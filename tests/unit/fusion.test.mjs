@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fusionnerCle as f, fusionnerTout } from '../../src/fusion.mjs';
+
+test('chapitres lus : union, date la plus ancienne', () => {
+  assert.deepEqual(
+    f('mes-cours-lus', { moto: { a: '2026-12-02', b: '2026-12-05' } }, { moto: { a: '2026-12-01', c: '2026-12-09' }, echecs: { z: '2026-12-03' } }),
+    { moto: { a: '2026-12-01', b: '2026-12-05', c: '2026-12-09' }, echecs: { z: '2026-12-03' } });
+});
+test('cartes de révision : la plus récente', () => {
+  assert.deepEqual(
+    f('mes-cours-cartes', { x: { n: 3, l: '2026-12-10' }, y: { n: 1, l: '2026-12-01' } }, { x: { n: 2, l: '2026-12-12' }, z: { n: 1, l: '2026-12-02' } }),
+    { x: { n: 2, l: '2026-12-12' }, y: { n: 1, l: '2026-12-01' }, z: { n: 1, l: '2026-12-02' } });
+});
+test('quiz : meilleur score, dernier essai le plus récent', () => {
+  assert.deepEqual(
+    f('mes-cours-quiz', { q: { best: 4, last: 4, total: 5, essais: 2, d: '2026-12-01' } }, { q: { best: 3, last: 3, total: 5, essais: 3, d: '2026-12-05' } }),
+    { q: { best: 4, last: 3, total: 5, essais: 3, d: '2026-12-05' } });
+});
+test('Major System : le plus travaillé, sans mélanger bonnes et vues', () => {
+  assert.deepEqual(
+    f('ms-progress-v2', { 47: { c: 5, v: 6 }, 3: { c: 1, v: 1 } }, { 47: { c: 3, v: 9 }, 4: { c: 2, v: 2 } }),
+    { 47: { c: 3, v: 9 }, 3: { c: 1, v: 1 }, 4: { c: 2, v: 2 } });
+});
+test('parties d’échecs : la plus jouée', () => {
+  assert.deepEqual(
+    f('ec-parties-v1', { a: { n: 2, p: 1, bx: 1, t: 10, e: 1 } }, { a: { n: 3, p: 2, bx: 2, t: 5, e: 0 }, b: { n: 1, p: 0, bx: 0, t: 1, e: 2 } }),
+    { a: { n: 3, p: 2, bx: 2, t: 5, e: 0 }, b: { n: 1, p: 0, bx: 0, t: 1, e: 2 } });
+});
+test('solfège : union, maximum, plus de points', () => {
+  const r = f('solfege-progress-v1',
+    { completed: { gamme: true }, scores: { gamme: 14 }, bestStreak: { 'sol-1': 5 }, xp: 100, badges: { a: 1 }, stats: { correct: 5, answered: 9 }, settings: { sound: false } },
+    { completed: { rythme: true }, scores: { gamme: 30, rythme: 38 }, bestStreak: { 'sol-1': 3 }, xp: 150, badges: { b: 1 }, stats: { correct: 20, answered: 30 }, settings: { sound: true } });
+  assert.deepEqual(r.completed, { gamme: true, rythme: true });
+  assert.deepEqual(r.scores, { gamme: 30, rythme: 38 });
+  assert.equal(r.xp, 150);
+  assert.deepEqual(r.badges, { a: 1, b: 1 });
+  assert.deepEqual(r.stats, { correct: 20, answered: 30 });
+  assert.equal(r.settings.sound, false);
+});
+test('réglages : ceux de l’appareil, plus les cours cochés ailleurs', () => {
+  assert.deepEqual(f('mes-cours-reglages', { nouvelles: 5, tout: { moto: true } }, { nouvelles: 10, tout: { echecs: true } }), { nouvelles: 5, tout: { moto: true, echecs: true } });
+});
+test('clé sans règle : la valeur de l’appareil est gardée', () => {
+  assert.equal(f('ec-notation', 'fr', 'en'), 'fr');
+});
+test('absent d’un côté : on garde l’autre', () => {
+  assert.deepEqual(f('mes-cours-lus', undefined, { a: {} }), { a: {} });
+  assert.deepEqual(f('mes-cours-lus', { a: {} }, null), { a: {} });
+});
+test('fusionner deux fois la même chose ne change rien', () => {
+  const a = { x: { c: 2, v: 4 } };
+  assert.deepEqual(f('ms-progress-v2', a, a), a);
+});
+test('fusionnerTout : textes JSON, valeur illisible ignorée', () => {
+  const r = fusionnerTout(
+    { 'mes-cours-lus': '{"m":{"a":"2026-12-02"}}' },
+    { 'mes-cours-lus': '{"m":{"b":"2026-12-03"}}', 'ec-notation': 'pas du json' },
+    ['mes-cours-lus', 'ec-notation']);
+  assert.deepEqual(JSON.parse(r['mes-cours-lus']), { m: { a: '2026-12-02', b: '2026-12-03' } });
+  assert.equal(r['ec-notation'], undefined);
+});

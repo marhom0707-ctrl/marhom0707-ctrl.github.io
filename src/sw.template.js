@@ -31,5 +31,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   /* le reste : la copie gardée d'abord */
-  event.respondWith(caches.match(req, { ignoreSearch: true }).then((r) => r || fetch(req)));
+  event.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((r) => r || fetch(req)));
 });
