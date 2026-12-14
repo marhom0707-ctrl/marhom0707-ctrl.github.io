@@ -43,6 +43,13 @@ create policy "supprimer sa progression" on public.progression
 
 Ces règles font que chaque personne connectée ne voit et ne modifie que sa propre ligne.
 
+Sur les projets Supabase récents, une table créée par SQL n'est pas ouverte automatiquement à l'API : sans les deux lignes suivantes, la connexion marche mais la synchronisation affiche « permission denied for table progression ». À coller aussi, puis **Run** :
+
+```sql
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.progression to authenticated;
+```
+
 ## 3. Autoriser l'adresse du site
 
 1. **Authentication** → **URL Configuration**.
