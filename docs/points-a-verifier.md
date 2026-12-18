@@ -1,8 +1,20 @@
-# Points signalés dans les cours (non corrigés)
+# Points signalés dans les cours
 
-Ces remarques sont des signalements. Le texte des cours n'a pas été modifié.
+## Corrigés le 18 décembre 2026, à la demande de l'auteur
 
-- **Mythologie** : le cours cite Pluton parmi les planètes (Jupiter, Mars, Vénus, Mercure, Saturne, Neptune et Pluton). Pluton n'est plus classée comme planète depuis 2006. Dans un cours de mythologie, la liste renvoie aux dieux romains : à garder ou non selon l'auteur.
-- **Mécanique auto, séance 7** : l'idée que le papillon à moitié ouvert laisse passer « presque tout l'air » est une simplification.
-- **Mécanique auto, séance 8** : la valeur d'environ 1 170 N (bosse de 5 cm) est calculée avec une raideur k arrondie (23 000 N/m).
-- **Major System** : un commentaire du code mentionne les images 20, 83 et 90, qui n'existent pas.
+- **Mythologie** : Pluton n'est plus citée parmi les planètes (planète naine depuis 2006) ; ajout d'Uranus, seule planète au nom grec.
+- **Mythologie** : la pièce de Charon est placée *dans* la bouche du mort (l'obole), et non posée dessus. Cours, schéma, question de révision, glossaire et quiz mis à jour.
+- **Mythologie** : Hestia qui « cède sa place » à Dionysos est une idée moderne (Robert Graves, 1955), signalée comme telle.
+- **Mythologie** : version d'Apollodore (Ouranos n'enferme que Cyclopes et Hécatonchires) distinguée de celle d'Hésiode (il cache tous ses enfants).
+- **Mythologie** : en-tête du tableau des Titanides, « Ce qu'elle représente ».
+- **Mécanique auto, séance 7** : la remarque sur le papillon à moitié ouvert est précisée (vrai à bas et moyen régime, pas à haut régime).
+- **Mécanique auto, séance 8** : 23 000 × 0,05 donne 1 150 N, et non 1 170 N.
+- **Électronique, séance 1** : le calcul de puissance reprend la valeur non arrondie du courant (5 × 0,0152 ≈ 0,076 W).
+- **Cryptographie** : état de l'art quantique mis à jour (estimation de Gidney 2025 : moins d'un million de qubits pour RSA-2048 ; réseau de 6 100 atomes de Caltech, 2025). Sources ajoutées.
+- **Cryptographie** : le chiffre de Vigenère a d'abord été décrit par Bellaso (1553). Source ajoutée.
+
+## Laissés tels quels
+
+- **Major System** : le commentaire du code sur 20, 83 et 90 est juste (images absentes du PDF pour 83 et 90, image du 20 non reprise) ; rien à corriger.
+- **Major System** : « nouille » (25) se prononce sans son L ; image choisie par l'auteur, gardée.
+- **Cryptographie** : la fréquence du E en français (« environ 17 % ») dépend du corpus ; les sources courantes donnent 15 à 17 % en comptant les lettres accentuées.

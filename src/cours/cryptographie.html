@@ -71,6 +71,7 @@
   <section id="c-vigenere">
     <h2>Vigenère : changer de décalage en route</h2>
     <p>Pour résister à l’analyse de fréquence, il faut qu’une même lettre ne soit pas toujours codée pareil. Dans le chiffre de Vigenère (XVIe siècle), la clé est un <b>mot</b>, par exemple LOUP. Chaque lettre du mot donne un décalage, avec A = 0 : L = 11 crans, O = 14, U = 20, P = 15. On les applique l’un après l’autre, puis on recommence au début du mot.</p>
+    <p>Le nom est trompeur : ce chiffre est décrit d’abord par Giovan Battista Bellaso en 1553. Blaise de Vigenère publie en 1586 un chiffre voisin, et c’est son nom qui est resté.</p>
     <figure class="fig">
       <label class="flab" for="v-key" style="margin-top:0">Mot-clé</label>
       <input class="field" id="v-key" type="text" value="LOUP" maxlength="12" autocomplete="off" spellcheck="false">
@@ -149,7 +150,7 @@
     </figure>
     <div class="note blue"><p><b>Attention :</b> les qubits ne rendent pas « tout plus rapide ». Shor exploite leurs propriétés pour un problème précis, la recherche de période, et ne menace que les chiffrements fondés sur la factorisation (et sur des problèmes proches).</p></div>
     <h3 class="sub">Où en est-on ?</h3>
-    <p>Les machines actuelles sont trop petites et trop instables : les plus gros processeurs dépassent à peine le millier de qubits, alors que casser RSA-2048 en demanderait des millions, fiables. En 2001, une machine à 7 qubits a factorisé… 15 = 3 × 5.</p>
+    <p>Les machines actuelles sont trop petites et trop instables : les plus gros processeurs dépassent à peine le millier de qubits (un réseau de 6 100 atomes a été piégé en 2025 à Caltech, mais sans encore calculer), alors que casser RSA-2048 en demanderait encore près d’un million, fonctionnant sans interruption pendant environ une semaine. Cette estimation baisse vite : 20 millions de qubits en 2019, moins d’un million en 2025 (Craig Gidney, Google). En 2001, une machine à 7 qubits a factorisé… 15 = 3 × 5.</p>
     <p>Mais une stratégie existe déjà : <b>récolter maintenant, déchiffrer plus tard</b> (« harvest now, decrypt later »). Des acteurs stockent des messages chiffrés aujourd’hui pour les lire le jour où la machine existera. D’où la course à la cryptographie <b>post-quantique</b> : en août 2024, le NIST a publié ses premiers standards (dont ML-KEM, ex-Kyber, pour échanger des clés).</p>
   </section>
 
@@ -253,6 +254,9 @@
       <li><a href="https://cpl.thalesgroup.com/insights/data-security/top-strategies-transitioning-quantum-resistant-encryption-organization" target="_blank" rel="noopener">Standards post-quantiques du NIST et « harvest now, decrypt later » (Thales)</a></li>
       <li><a href="https://arxiv.org/pdf/2201.10574" target="_blank" rel="noopener">Basic Quantum Algorithms : qubit, amplitudes, probabilités (arXiv)</a></li>
       <li><a href="https://learn.microsoft.com/en-us/training/modules/explore-superposition/3-superposition-quantum-computing" target="_blank" rel="noopener">Superposition et sphère de Bloch (Microsoft Learn)</a></li>
+      <li><a href="https://fr.wikipedia.org/wiki/Chiffre_de_Vigen%C3%A8re" target="_blank" rel="noopener">Chiffre de Vigenère : Bellaso (1553) et Vigenère (1586) (Wikipédia)</a></li>
+      <li><a href="https://research.google/pubs/how-to-factor-2048-bit-rsa-integers-with-less-than-a-million-noisy-qubits/" target="_blank" rel="noopener">Casser RSA-2048 avec moins d’un million de qubits (Craig Gidney, Google, 2025, en anglais)</a></li>
+      <li><a href="https://www.pma.caltech.edu/news/caltech-team-sets-record-with-6100-qubit-array" target="_blank" rel="noopener">Un réseau de 6 100 qubits à atomes neutres (Caltech, 2025, en anglais)</a></li>
     </ul>
   </section>
   
