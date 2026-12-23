@@ -1,0 +1,76 @@
+/* ===== Page Pokémon ===== */
+.pk-ty{--c:#6B6B5E;--t:#fff;display:inline-block;padding:2px 9px;border:0;border-radius:999px;background:var(--c);color:var(--t);font:600 12.5px/1.5 var(--f-body);white-space:nowrap}
+.pk-ty[data-t="Feu"]{--c:#C2410C}.pk-ty[data-t="Eau"]{--c:#2563C9}.pk-ty[data-t="Plante"]{--c:#2F7D32}
+.pk-ty[data-t="Électrik"]{--c:#F2C200;--t:#241C00}.pk-ty[data-t="Glace"]{--c:#8ADCE2;--t:#06282B}.pk-ty[data-t="Combat"]{--c:#A8321F}
+.pk-ty[data-t="Poison"]{--c:#8B3A9B}.pk-ty[data-t="Sol"]{--c:#D0A650;--t:#2A1D00}.pk-ty[data-t="Vol"]{--c:#AFBDF2;--t:#141C3D}
+.pk-ty[data-t="Psy"]{--c:#C92A60}.pk-ty[data-t="Insecte"]{--c:#64700A}.pk-ty[data-t="Roche"]{--c:#7A6728}
+.pk-ty[data-t="Spectre"]{--c:#5B4A86}.pk-ty[data-t="Dragon"]{--c:#5A32D6}.pk-ty[data-t="Ténèbres"]{--c:#4A3B33}
+.pk-ty[data-t="Acier"]{--c:#9FB0C0;--t:#101A24}.pk-ty[data-t="Fée"]{--c:#F2AECB;--t:#3D0B22}
+.pk-tys{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:flex-start}
+.pk-tys button.pk-ty{min-height:40px;padding:0 14px;font-size:14px;cursor:pointer}
+.pk-tys button.pk-ty[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.pk-tys button.pk-ty:disabled{cursor:default}
+.pk-tys button.pk-ty.pk-ok{box-shadow:0 0 0 2px var(--surface),0 0 0 5px #3E9A5F}
+.pk-tys button.pk-ty.pk-non{opacity:.45;text-decoration:line-through}
+.pk-l{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0 0}
+.pk-l>b{font-size:14px}
+.pk-l>span{display:flex;flex-wrap:wrap;gap:5px}
+@media (min-width:640px){.pk-l{grid-template-columns:210px minmax(0,1fr);align-items:start}}
+.pk-seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pk-seg .btn{min-height:44px;font-size:14px;padding:0 12px}
+.pk-seg .btn[aria-pressed="true"]{background:var(--ctl);border-color:var(--ctl);color:var(--acc-on)}
+/* table */
+.pk-grille{border-collapse:separate;border-spacing:1px;font:600 12px var(--f-mono)}
+.pk-grille th{padding:0;text-align:left}
+.pk-grille thead th{height:92px;vertical-align:bottom}
+.pk-grille thead .pk-ty{writing-mode:vertical-rl;transform:rotate(180deg);padding:7px 2px;font-size:11.5px;border-radius:5px}
+.pk-grille tbody th{position:sticky;left:0;z-index:1;background:var(--bg);padding-right:3px}
+.pk-grille tbody .pk-ty{display:block;padding:4px 7px;font-size:11.5px;border-radius:5px}
+.pk-grille td{padding:0}
+.pk-grille td button{width:30px;height:30px;padding:0;border:0;border-radius:4px;background:var(--surface2);color:var(--muted);font:inherit;cursor:pointer}
+.pk-grille td button.x2{background:#2E7D4B;color:#fff}.pk-grille td button.x05{background:#E8955A;color:#1c130b}.pk-grille td button.x0{background:#1B1B1F;color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.pk-grille td button.sel{outline:3px solid var(--acc);outline-offset:-1px;position:relative;z-index:1}
+.pk-lue{margin:10px 0;font-size:15px;color:var(--muted)}
+.pk-duo{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pk-duo label{flex:1;min-width:140px;font-size:14px;color:var(--muted)}
+#p-pokemon select,#pk-cherche,.pk-ecrit input{display:block;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body)}
+/* Pokédex */
+.pk-filtres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.pk-cache{display:flex;gap:8px;align-items:center;min-height:40px;font-size:14.5px;cursor:pointer}
+.pk-cache input{width:20px;height:20px;accent-color:var(--ctl)}
+.pk-dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.pk-dex>button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:8px 4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 14px/1.25 var(--f-body);cursor:pointer}
+.pk-dex>button[hidden]{display:none}
+.pk-dex>button:hover,.pk-dex>button[aria-expanded="true"]{border-color:var(--acc);background:var(--tint2)}
+.pk-dex img{width:80px;height:80px;object-fit:contain}
+.pk-dex small{font:500 11px var(--f-mono);color:var(--muted)}
+.pk-dex .pk-nm{overflow-wrap:anywhere}
+.pk-dex .pk-ts{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.pk-dex .pk-ty{padding:0 7px;font-size:11px}
+.pk-dex.pk-sans .pk-nm{visibility:hidden}
+.pk-dex .pk-fi{grid-column:1/-1;padding:14px;border:1px solid var(--acc);border-radius:12px;background:var(--surface)}
+.pk-fi-h{display:flex;gap:14px;align-items:center}
+.pk-fi-h img{width:120px;height:120px;flex:none}
+.pk-fi-h h3{font-size:20px}.pk-fi-h p{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+#pk-plus{display:block;margin:14px auto}#pk-plus[hidden]{display:none}
+/* exercices */
+.pk-card{padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+.pk-card p{margin-inline:auto}
+.pk-card .pk-tys{justify-content:center}
+.pk-ask{margin:0 auto 10px;font-size:18px}
+.pk-ask .pk-ty{font-size:16px;padding:3px 14px}
+.pk-img{display:block;width:200px;height:200px;margin:0 auto 10px;object-fit:contain}
+.pk-vide{display:flex;align-items:center;justify-content:center;margin:0 auto 10px;padding:8px;border-radius:12px;background:var(--surface2);color:var(--muted);font-size:13px}
+.pk-choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto}
+.pk-choix .btn{min-height:52px;padding:6px 8px;overflow-wrap:anywhere}
+.pk-choix .btn.pk-ok{background:#2E7D4B;border-color:#2E7D4B;color:#fff}
+.pk-choix .btn.pk-non{background:#B83B32;border-color:#B83B32;color:#fff}
+.pk-ecrit{display:grid;gap:8px;max-width:420px;margin:0 auto}
+.pk-ecrit div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pk-fb{min-height:1.6em;margin:12px auto}
+.pk-next[hidden]{display:none}
+.pk-score{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.pk-bl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 10px;font-size:14.5px}
+.pk-bl .db-bar{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pk-bl .db-bar i{display:block;height:100%;background:var(--acc)}
+.pk-bl span:nth-child(2){font:500 13px var(--f-mono);color:var(--muted)}

@@ -14,6 +14,7 @@
 [data-k="impression3d"],:root[data-page="impression3d"]{--acc-l:#4D7C0F;--acc-d:#A9D95A}
 [data-k="electronique"],:root[data-page="electronique"]{--acc-l:#A16207;--acc-d:#F2C94C}
 [data-k="echecs"],:root[data-page="echecs"]{--acc-l:#6B4A2E;--acc-d:#D2B48C}
+[data-k="pokemon"],:root[data-page="pokemon"]{--acc-l:#B91C1C;--acc-d:#FF8F8A}
 [data-k="glossaire"],[data-g="glossaire"],:root[data-page="glossaire"]{--acc-l:#3A4A5E;--acc-d:#C5D0DE}
 [data-k],:root{--acc:var(--acc-l,#3B4FD8);--acc-on:#fff}
 @media (prefers-color-scheme: dark){

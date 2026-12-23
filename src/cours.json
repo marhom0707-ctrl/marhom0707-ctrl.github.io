@@ -130,6 +130,20 @@
   ]
  },
  {
+  "id": "pokemon",
+  "label": "Pokémon",
+  "icone": "ball",
+  "unit": "parties",
+  "tag": "Le Pokédex en français, les types, les points forts et les points faibles.",
+  "groupes": [
+    ["Les bases",["pk-intro","pk-noms"]],
+    ["Les types",["pk-types","pk-efficacite","pk-pourquoi","pk-double","pk-cartes"]],
+    ["Le Pokédex",["pk-dex"]],
+    ["S’entraîner",["pk-exo-noms","pk-exo-types","pk-exo-forces"]],
+    ["Suivre et réviser",["pk-suivi","pk-revision","pk-sources"]]
+  ]
+ },
+ {
   "id": "glossaire",
   "label": "Glossaire",
   "icone": "book",

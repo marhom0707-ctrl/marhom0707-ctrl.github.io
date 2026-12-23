@@ -7,6 +7,8 @@ import path from 'node:path';
 export const registre = JSON.parse(fs.readFileSync(new URL('../../src/cours.json', import.meta.url), 'utf8'));
 export const cours = registre.filter((c) => !c.hors);
 
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
 export const test = base.extend({
   ignorerErreurs: [[], { option: true }],      /* expressions : messages de console à ne pas compter (réponses d'erreur simulées) */
   page: async ({ page, ignorerErreurs }, use) => {
@@ -17,6 +19,8 @@ export const test = base.extend({
       if (ignorerErreurs.some((re) => re.test(m.text()))) return;
       erreurs.push(m.text());
     });
+    /* les images des Pokémon viennent d'un autre site : une image vide les remplace, les tests ne dépendent pas du réseau */
+    await page.context().route('https://raw.githubusercontent.com/**', (r) => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: PIXEL }));
     await use(page);
     expect(erreurs, 'erreurs dans la console du navigateur').toEqual([]);
   },

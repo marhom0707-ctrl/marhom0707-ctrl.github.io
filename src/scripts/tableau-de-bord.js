@@ -13,11 +13,13 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   var K_REGL = 'mes-cours-reglages';    /* { nouvelles, tout: { cours: true }, intro: { d, n } } */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
-  var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation',
+  var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
     'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ];
   var NOUVELLES_PAR_JOUR = 10;
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand son intervalle atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
+
+  var POKEMON = 1025;                   /* nombre de Pokémon dans src/pokemon.json */
 
   /* ---------- stockage ---------- */
   function lire(cle, defaut) {
@@ -254,6 +256,9 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     } else if (c === 'echecs') {
       var n = compte(lire('ec-progress-v1', {}), function (p) { return p && p.v > 0 && p.c / p.v >= 0.75; });
       res.extra = { t: 'Cases réussies : ' + n + '/64', n: n, total: 64 };
+    } else if (c === 'pokemon') {
+      var pk = compte(lire('pk-progress-v1', {}).n || {}, function (p) { return p && p.s >= 2; });
+      res.extra = { t: 'Noms acquis : ' + pk + '/' + POKEMON, n: pk, total: POKEMON };
     } else if (c === 'solfege') {
       var s = lire('solfege-progress-v1', {}), l = compte(s.completed || {}, function (v) { return !!v; });
       res.extra = { t: 'Exercices terminés : ' + Math.min(l, SOLFEGE_LECONS) + '/' + SOLFEGE_LECONS, n: Math.min(l, SOLFEGE_LECONS), total: SOLFEGE_LECONS };
