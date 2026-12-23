@@ -42,6 +42,12 @@ const REGLES = {
   'ms-progress-v2': (a, b) => parEntree(a, b, plusVue),
   'ms-ck-progress-v1': (a, b) => parEntree(a, b, plusVue),
   'ec-progress-v1': (a, b) => parEntree(a, b, plusVue),
+  /* Pokémon : { n, e, t, f } (noms choisis, noms écrits, types, forces), chacun { élément: {c, v, s} } ; g : génération choisie */
+  'pk-progress-v1': (a, b) => {
+    const x = estObjet(a) ? a : {}, y = estObjet(b) ? b : {}, sortie = { ...y, ...x };
+    ['n', 'e', 't', 'f'].forEach((k) => { if (x[k] || y[k]) sortie[k] = parEntree(x[k], y[k], plusVue); });
+    return sortie;
+  },
   /* parties : { n, p, bx, t, e } ; la plus jouée, puis la plus récente */
   'ec-parties-v1': (a, b) => parEntree(a, b, (x, y) => {
     if (num(y && y.n) !== num(x && x.n)) return num(y && y.n) > num(x && x.n) ? y : x;

@@ -26,6 +26,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
 | `src/synchro.mjs`, `src/synchro-ui.mjs` | Synchronisation entre appareils par Supabase (voir « Synchronisation » plus bas) : appels réseau, et bloc du tableau de bord. L'adresse du projet et la clé publique sont dans `synchro.mjs`. |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
+| `src/pokemon.json`, `outils/pokemon-donnees.mjs` | Données du cours Pokémon et le programme qui les fabrique (voir « Pokémon » plus bas). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
 | `src/glossaire.json`, `src/glossaire.mjs`, `src/scripts/glossaire.js` | Glossaire (voir « Glossaire » plus bas) : données, construction de la page au build, filtre. |
@@ -64,6 +65,13 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Chaque chapitre a un bloc `<div class="so-exo" data-lecon="…">` : `solfege.js` y met les exercices (étapes de `LESSONS`, qui reprennent les leçons d'origine sans leur texte, déjà dans la page). Le texte d'un chapitre se modifie dans `solfege.html`, ses questions dans `LESSONS`.
 - `so-lecture` (lecture de partitions en entraînement libre) et `so-suivi` (niveau, badges, maîtrise par clé, réinitialisation) sont aussi montés par `solfege.js`.
 - La progression est dans `solfege-progress-v1` (`completed`, `scores`, `xp`, `badges`…). Les chapitres ne sont plus verrouillés. `solfege-last-page` n'est plus écrite : elle reste dans la sauvegarde pour lire les anciennes sauvegardes.
+
+## Pokémon
+
+- Le texte est dans `src/cours/pokemon.html` (sections `pk-…`), le Pokédex, la table des types et les exercices dans `src/scripts/pokemon.js`.
+- `src/pokemon.json` (noms français, catégories, types, évolutions, formes régionales, table des types) ne s'écrit pas à la main : `node outils/pokemon-donnees.mjs` le refait à partir de PokéAPI. Après une nouvelle génération : mettre aussi à jour `POKEMON` dans `tableau-de-bord.js` (un test le vérifie) et le texte du cours.
+- Les images viennent de `raw.githubusercontent.com/PokeAPI/sprites` (© The Pokémon Company) et ne sont pas dans le dépôt. Elles ne sont demandées qu'à l'ouverture de la page. Hors ligne, seules les vignettes déjà vues s'affichent (cache `images-pokemon` du service worker).
+- La progression est dans `pk-progress-v1` : `n` (noms choisis), `e` (noms écrits), `t` (types), `f` (points forts et faibles), avec `{c, v, s}` par élément (bonnes, vues, bonnes de suite), et `g` (génération choisie). Acquis : `s` ≥ 2.
 
 ## Quiz
 
@@ -128,4 +136,4 @@ npm test            # les deux
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
