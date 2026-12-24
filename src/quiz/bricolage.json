@@ -1,0 +1,462 @@
+{
+  "cours": "bricolage",
+  "quiz": [
+    {
+      "id": "br-1",
+      "titre": "Séance 1 · Avant de commencer",
+      "apres": "br-revision1",
+      "questions": [
+        {
+          "q": "Quelle question sert à classer une réparation en zone verte, orange ou rouge ?",
+          "choix": [
+            "Combien coûte la pièce ?",
+            "Combien de temps cela prend-il ?",
+            "Que se passe-t-il si je me trompe ?",
+            "Est-ce que j’ai le bon outil ?"
+          ],
+          "bonne": 2,
+          "explication": "Le classement dépend du danger en cas d’erreur, pas de la difficulté.",
+          "source": "br-intro"
+        },
+        {
+          "q": "Tu sens une odeur de gaz. Où téléphones-tu ?",
+          "choix": [
+            "Dans la cuisine, près du robinet de gaz",
+            "Dans l’ascenseur, en descendant",
+            "Sur le balcon, en gardant la lumière allumée",
+            "Dehors, après être sortie du logement"
+          ],
+          "bonne": 3,
+          "explication": "Pas de téléphone, d’interrupteur ni de flamme à l’intérieur. On sort sans prendre l’ascenseur, puis on appelle le 0 800 47 33 33.",
+          "source": "br-securite"
+        },
+        {
+          "q": "Avec quoi peut-on mélanger l’eau de Javel ?",
+          "choix": [
+            "Du vinaigre blanc",
+            "De l’eau froide seulement",
+            "Un déboucheur",
+            "Un détartrant"
+          ],
+          "bonne": 1,
+          "explication": "Avec un acide, comme le vinaigre ou un détartrant, la Javel dégage du chlore, un gaz toxique.",
+          "source": "br-securite"
+        },
+        {
+          "q": "À partir de quelle date de construction un logement ne devrait-il plus contenir d’amiante ?",
+          "choix": [
+            "Après 2010",
+            "Après 1975",
+            "Après l’interdiction de 1997",
+            "Après 1949"
+          ],
+          "bonne": 2,
+          "explication": "L’amiante est interdit en France depuis 1997. Un logement construit avant peut en contenir.",
+          "source": "br-securite"
+        },
+        {
+          "q": "Pourquoi changer une seule chose à la fois ?",
+          "choix": [
+            "Pour garder la garantie",
+            "Pour savoir ce qui a marché",
+            "Pour user moins les outils",
+            "Pour éviter de couper l’eau"
+          ],
+          "bonne": 1,
+          "explication": "Si tu changes trois choses ensemble, tu ne sauras pas laquelle était la cause.",
+          "source": "br-methode"
+        }
+      ]
+    },
+    {
+      "id": "br-2",
+      "titre": "Séance 2 · L’eau",
+      "apres": "br-revision2",
+      "questions": [
+        {
+          "q": "Une fuite sous l’évier coule jour et nuit, même sans utiliser d’eau. D’où vient-elle ?",
+          "choix": [
+            "Du siphon",
+            "De la bonde",
+            "De l’arrivée d’eau, qui est sous pression",
+            "De l’évacuation"
+          ],
+          "bonne": 2,
+          "explication": "L’arrivée est toujours sous pression. Une fuite d’évacuation ne coule que quand on utilise l’eau.",
+          "source": "br-eau"
+        },
+        {
+          "q": "Quelle pièce remplace-t-on sur un mitigeur qui goutte ?",
+          "choix": [
+            "Le mousseur",
+            "Le flotteur",
+            "Le siphon",
+            "La cartouche"
+          ],
+          "bonne": 3,
+          "explication": "La cartouche en céramique règle débit et température. Elle ne se répare pas, on la remplace par la même.",
+          "source": "br-robinet"
+        },
+        {
+          "q": "Dans le réservoir des toilettes, l’eau coule dans le trop-plein. Que faire d’abord ?",
+          "choix": [
+            "Passer le furet",
+            "Baisser le flotteur",
+            "Ouvrir davantage l’arrivée d’eau",
+            "Changer le joint du clapet"
+          ],
+          "bonne": 1,
+          "explication": "Le niveau est trop haut : le robinet flotteur ne ferme pas à temps.",
+          "source": "br-wc"
+        },
+        {
+          "q": "Pourquoi boucher le trop-plein du lavabo avant d’utiliser la ventouse ?",
+          "choix": [
+            "Pour garder l’eau propre",
+            "Pour protéger l’émail",
+            "Sinon l’air passe par là et la pression n’agit pas sur le bouchon",
+            "Pour empêcher les odeurs de sortir"
+          ],
+          "bonne": 2,
+          "explication": "La ventouse agit en poussant et en tirant sur l’eau. Une ouverture lui fait perdre sa force.",
+          "source": "br-bouchon"
+        },
+        {
+          "q": "Un ancien joint de silicone est noirci. Que fait-on ?",
+          "choix": [
+            "On pose le neuf par-dessus",
+            "On le recouvre d’enduit",
+            "On le peint",
+            "On le retire en entier avant d’en poser un neuf"
+          ],
+          "bonne": 3,
+          "explication": "Le silicone neuf n’accroche pas sur l’ancien.",
+          "source": "br-silicone"
+        }
+      ]
+    },
+    {
+      "id": "br-3",
+      "titre": "Séance 3 · L’électricité",
+      "apres": "br-revision3",
+      "questions": [
+        {
+          "q": "Quel appareil protège les personnes contre une fuite de courant ?",
+          "choix": [
+            "La multiprise",
+            "L’interrupteur différentiel",
+            "Le disjoncteur d’un circuit",
+            "Le contacteur heures creuses"
+          ],
+          "bonne": 1,
+          "explication": "Le différentiel compare le courant qui part et celui qui revient. Le disjoncteur, lui, protège les fils.",
+          "source": "br-courant"
+        },
+        {
+          "q": "Le différentiel saute. Par quoi commence la recherche ?",
+          "choix": [
+            "Remplacer le différentiel",
+            "Le relever plusieurs fois de suite",
+            "Démonter la prise la plus proche",
+            "Baisser tous les circuits, puis relever le différentiel"
+          ],
+          "bonne": 3,
+          "explication": "On remonte ensuite les circuits un par un : celui qui fait sauter est en défaut.",
+          "source": "br-courant"
+        },
+        {
+          "q": "Dans un logement ancien, un fil est bleu. Que peut-on en conclure sur le danger ?",
+          "choix": [
+            "Il n’est relié à rien",
+            "C’est la terre",
+            "Rien : on coupe et on mesure",
+            "C’est le neutre, on peut le toucher"
+          ],
+          "bonne": 2,
+          "explication": "Les couleurs ne sont pas toujours respectées dans les logements anciens.",
+          "source": "br-courant"
+        },
+        {
+          "q": "Quand contrôle-t-on le vérificateur d’absence de tension ?",
+          "choix": [
+            "Une fois par an",
+            "Seulement s’il signale quelque chose",
+            "Avant et après la mesure",
+            "Seulement avant"
+          ],
+          "bonne": 2,
+          "explication": "Un appareil en panne ne signale rien, comme un fil hors tension. Le second contrôle prouve qu’il fonctionnait encore.",
+          "source": "br-tension"
+        },
+        {
+          "q": "Il n’y a pas de fil de terre dans la boîte. Que fais-tu ?",
+          "choix": [
+            "Je relie la terre au neutre",
+            "Je relie la terre à un tuyau d’eau",
+            "Je pose la prise et j’oublie la broche",
+            "Je ne pose pas de prise avec broche de terre et je demande un avis"
+          ],
+          "bonne": 3,
+          "explication": "Une broche de terre non reliée fait croire à une protection qui n’existe pas.",
+          "source": "br-prise"
+        }
+      ]
+    },
+    {
+      "id": "br-4",
+      "titre": "Séance 4 · Les murs",
+      "apres": "br-revision4",
+      "questions": [
+        {
+          "q": "Le trou d’essai donne une poussière blanche, fine et collante. Quel est le mur ?",
+          "choix": [
+            "Du plâtre",
+            "De la brique",
+            "Du béton",
+            "Du parpaing"
+          ],
+          "bonne": 0,
+          "explication": "Rouge : brique. Grise : béton ou parpaing. Blanche et collante : plâtre.",
+          "source": "br-murs"
+        },
+        {
+          "q": "Quelle cheville pour une charge de 15 kg dans une plaque de plâtre ?",
+          "choix": [
+            "Une cheville métallique à expansion, type Molly",
+            "Une vis seule",
+            "Un goujon d’ancrage",
+            "Une cheville à frapper"
+          ],
+          "bonne": 0,
+          "explication": "Elle s’ouvre derrière la plaque et répartit l’effort.",
+          "source": "br-fixer"
+        },
+        {
+          "q": "Où évite-t-on de percer sans avoir vérifié ?",
+          "choix": [
+            "Près d’une fenêtre fermée",
+            "À la verticale et à l’horizontale d’une prise ou d’un robinet",
+            "Au milieu d’un mur vide",
+            "À hauteur des yeux"
+          ],
+          "bonne": 1,
+          "explication": "Les câbles et les tuyaux suivent souvent ces lignes. Un détecteur permet de les chercher.",
+          "source": "br-fixer"
+        },
+        {
+          "q": "Pourquoi mettre une sous-couche sur une zone enduite ?",
+          "choix": [
+            "Pour cacher une fissure active",
+            "L’enduit boit la peinture et laisserait une tache mate",
+            "Pour éviter de poncer",
+            "Pour que l’enduit sèche plus vite"
+          ],
+          "bonne": 1,
+          "explication": "La sous-couche rend le mur uniforme avant la peinture.",
+          "source": "br-peinture"
+        },
+        {
+          "q": "Une fissure en escalier revient après réparation. Que fait-on ?",
+          "choix": [
+            "On la couvre d’un meuble",
+            "On la rebouche avec plus d’enduit",
+            "On la peint",
+            "On la fait examiner"
+          ],
+          "bonne": 3,
+          "explication": "Une fissure qui revient montre que le mur bouge encore.",
+          "source": "br-trous"
+        }
+      ]
+    },
+    {
+      "id": "br-5",
+      "titre": "Séance 5 · Portes, fenêtres et sols",
+      "apres": "br-revision5",
+      "questions": [
+        {
+          "q": "Une porte frotte en bas, du côté de la poignée. Quelle cause vérifier d’abord ?",
+          "choix": [
+            "Le gond du haut a du jeu",
+            "La gâche est trop haute",
+            "Le gond du bas est trop graissé",
+            "La clé est usée"
+          ],
+          "bonne": 0,
+          "explication": "Quand le gond du haut lâche, la porte bascule vers le bas du côté de la poignée.",
+          "source": "br-porte"
+        },
+        {
+          "q": "Que met-on dans une serrure dont la clé tourne mal ?",
+          "choix": [
+            "De l’huile de cuisine",
+            "Un lubrifiant sec",
+            "Du savon",
+            "De la graisse épaisse"
+          ],
+          "bonne": 1,
+          "explication": "L’huile et la graisse retiennent la poussière et encrassent le cylindre.",
+          "source": "br-serrure"
+        },
+        {
+          "q": "Un cylindre est noté 35/40. Que disent ces nombres ?",
+          "choix": [
+            "Le poids et la longueur",
+            "Le diamètre et la hauteur",
+            "Le nombre de clés et de goupilles",
+            "Les longueurs de chaque côté de la vis de fixation"
+          ],
+          "bonne": 3,
+          "explication": "On mesure depuis le centre de la vis, vers l’extérieur puis vers l’intérieur.",
+          "source": "br-serrure"
+        },
+        {
+          "q": "À quoi servent les petites grilles en haut des fenêtres ?",
+          "choix": [
+            "À régler le battant",
+            "À faire entrer l’air",
+            "À insonoriser",
+            "À évacuer la pluie"
+          ],
+          "bonne": 1,
+          "explication": "On ne les bouche pas : sans elles, l’humidité reste et un appareil à combustion devient dangereux.",
+          "source": "br-fenetre"
+        },
+        {
+          "q": "Pourquoi vérifier le fond d’un meuble qui bouge ?",
+          "choix": [
+            "C’est lui qui règle les charnières",
+            "C’est lui qui empêche le meuble de se déformer",
+            "C’est lui qui porte les tiroirs",
+            "C’est lui qui protège de l’humidité"
+          ],
+          "bonne": 1,
+          "explication": "Un fond mal fixé laisse le cadre se déformer.",
+          "source": "br-sol"
+        }
+      ]
+    },
+    {
+      "id": "br-6",
+      "titre": "Séance 6 · Chauffage, air et appareils",
+      "apres": "br-revision6",
+      "questions": [
+        {
+          "q": "Un radiateur est froid en bas, au milieu. Quelle est la cause probable ?",
+          "choix": [
+            "Un joint de fenêtre",
+            "De l’air",
+            "Une pression trop haute",
+            "Des boues"
+          ],
+          "bonne": 3,
+          "explication": "L’air monte et refroidit le haut. Les boues se déposent en bas.",
+          "source": "br-radiateur"
+        },
+        {
+          "q": "L’axe du robinet thermostatique est bloqué. Quel geste est interdit ?",
+          "choix": [
+            "Tirer dessus avec une pince",
+            "Appuyer dessus",
+            "Mettre un peu de dégrippant",
+            "Le tapoter sur le côté"
+          ],
+          "bonne": 0,
+          "explication": "L’axe peut s’arracher et provoquer une fuite.",
+          "source": "br-radiateur"
+        },
+        {
+          "q": "À quelle fréquence manœuvre-t-on le groupe de sécurité du chauffe-eau ?",
+          "choix": [
+            "Une fois par mois",
+            "Une fois par an",
+            "Tous les cinq ans",
+            "Jamais"
+          ],
+          "bonne": 0,
+          "explication": "Le calcaire n’a pas le temps de le bloquer.",
+          "source": "br-chauffeeau"
+        },
+        {
+          "q": "Quel taux d’humidité vise-t-on dans une pièce ?",
+          "choix": [
+            "Entre 70 et 90 %",
+            "Entre 10 et 20 %",
+            "0 %",
+            "Entre 40 et 60 %"
+          ],
+          "bonne": 3,
+          "explication": "Au-dessus, la condensation et les moisissures s’installent plus facilement.",
+          "source": "br-humidite"
+        },
+        {
+          "q": "Quel appareil ne s’ouvre jamais, même débranché ?",
+          "choix": [
+            "Le lave-linge",
+            "Le micro-ondes",
+            "Le lave-vaisselle",
+            "La hotte"
+          ],
+          "bonne": 1,
+          "explication": "Un de ses composants garde une charge mortelle.",
+          "source": "br-appareils"
+        }
+      ]
+    },
+    {
+      "id": "br-7",
+      "titre": "Séance 7 · Dépanner et entretenir",
+      "apres": "br-revision7",
+      "questions": [
+        {
+          "q": "Deux fois par an, on ferme et on rouvre les robinets d’arrêt. Pourquoi ?",
+          "choix": [
+            "Pour purger les radiateurs",
+            "Pour économiser l’eau",
+            "Pour nettoyer le siphon",
+            "Pour qu’ils ne se grippent pas"
+          ],
+          "bonne": 3,
+          "explication": "Un robinet jamais tourné peut refuser de fermer le jour d’une fuite.",
+          "source": "br-calendrier"
+        },
+        {
+          "q": "Que demande-t-on avant qu’un dépanneur se déplace en urgence ?",
+          "choix": [
+            "Le prix du déplacement, de l’heure et des majorations",
+            "Un acompte en espèces",
+            "La marque de ses outils",
+            "De refaire toute l’installation"
+          ],
+          "bonne": 0,
+          "explication": "On se limite ensuite à la mise en sécurité. Le reste se fait sur devis.",
+          "source": "br-pro"
+        },
+        {
+          "q": "Quand purge-t-on les radiateurs ?",
+          "choix": [
+            "Seulement au déménagement",
+            "En plein été",
+            "En automne",
+            "Tous les mois"
+          ],
+          "bonne": 2,
+          "explication": "L’air est chassé avant la saison où l’on chauffe le plus.",
+          "source": "br-calendrier"
+        },
+        {
+          "q": "De l’eau coule du plafond, près d’un luminaire. Quel geste éviter ?",
+          "choix": [
+            "Prévenir le voisin du dessus",
+            "Prendre des photos",
+            "Appuyer sur l’interrupteur",
+            "Couper le courant au tableau, si on l’atteint au sec"
+          ],
+          "bonne": 2,
+          "explication": "L’eau et l’électricité peuvent se toucher. On coupe au tableau, sans marcher dans l’eau.",
+          "source": "br-eau"
+        }
+      ]
+    }
+  ]
+}

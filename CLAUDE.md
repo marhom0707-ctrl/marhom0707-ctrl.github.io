@@ -73,6 +73,11 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Les images viennent de `raw.githubusercontent.com/PokeAPI/sprites` (© The Pokémon Company) et ne sont pas dans le dépôt. Elles ne sont demandées qu'à l'ouverture de la page. Hors ligne, seules les vignettes déjà vues s'affichent (cache `images-pokemon` du service worker).
 - La progression est dans `pk-progress-v1` : `n` (noms choisis), `e` (noms écrits), `t` (types), `f` (points forts et faibles), avec `{c, v, s}` par élément (bonnes, vues, bonnes de suite), et `g` (génération choisie). Acquis : `s` ≥ 2.
 
+## Bricolage maison
+
+- Le texte est dans `src/cours/bricolage.html` (sections `br-…`), les schémas et exercices dans `src/scripts/bricolage.js` : tri « je m'en occupe ou j'appelle » (`TRI`), chasse d'eau (`WC`), tableau électrique, chevilles (`MUR`), porte (`PORTE`), dépannage (`BUGS`). Aucune progression enregistrée en dehors des quiz et des cartes.
+- Chaque réparation est classée en zone verte, orange ou rouge selon le danger en cas d'erreur. Une réparation ajoutée garde ce classement. Les consignes de sécurité (gaz, électricité, amiante, produits chimiques) viennent des sources citées en bas du cours : les vérifier avant de les modifier.
+
 ## Quiz
 
 - Un fichier par cours : `src/quiz/<cours>.json`, de la forme `{ "cours": "moto", "quiz": [ { "id": "moto-1", "titre": "…", "apres": "<id de section>", "questions": [ { "q": "…", "choix": ["…", "…", "…", "…"], "bonne": 0, "explication": "…", "source": "<id de section>" } ] } ] }`.

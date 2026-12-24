@@ -1,0 +1,45 @@
+/* ===== Page Bricolage maison ===== */
+.br-h{margin-top:24px}
+.br-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.br-card{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.br-card h3{margin:0 0 4px;font-size:16px}
+.br-card p{margin:0;font-size:14.5px;color:var(--muted)}
+.br-tbl{font-size:14px}
+.br-tbl th,.br-tbl td{padding:8px 5px;overflow-wrap:break-word;hyphens:auto}
+.br-tbl td:first-child{font-weight:600}
+/* zones verte, orange, rouge : le nom est toujours écrit, la couleur ne porte pas seule le sens */
+.br-z{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.br-z::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.br-z.v{--c:#2E9E5B}.br-z.o{--c:var(--compress)}.br-z.r{--c:var(--power)}
+.br-ex{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.br-ex p{margin:0 0 10px}
+.br-ex .br-q{font-weight:600;font-size:17px}
+.br-ex .br-n{font:500 12px var(--f-mono);color:var(--muted)}
+.br-ex .x-msg{margin-bottom:12px}
+#p-bricolage .seg .btn{font-size:14px;line-height:1.25}
+.x-msg ol{margin:4px 0 8px;padding-left:22px}
+/* schémas */
+svg .br-metal{fill:var(--surface2);stroke:var(--metal-edge);stroke-width:2;stroke-linejoin:round}
+svg .br-tube{fill:none;stroke:var(--metal-edge);stroke-width:20;stroke-linejoin:round}
+svg .br-eau{fill:none;stroke:var(--intake);stroke-width:14}
+svg .br-niv{fill:var(--intake);fill-opacity:.35}
+svg .br-jet{stroke:var(--intake);stroke-width:4;stroke-linecap:round;fill:none}
+svg .br-piece{fill:var(--metal);stroke:var(--metal-edge);stroke-width:1.5}
+svg .br-ko{fill:var(--power);stroke:var(--power)}
+svg .br-kol{stroke:var(--power);stroke-width:5;stroke-linecap:round;fill:none}
+svg .br-lig{stroke:var(--metal-edge);stroke-width:3;stroke-linecap:round;fill:none}
+svg .br-plein{fill:var(--metal);stroke:var(--metal-edge);stroke-width:1.5}
+svg .br-vide{fill:var(--surface);stroke:var(--metal-edge);stroke-width:1}
+svg .br-chev{fill:var(--ctl);stroke:none}
+svg .br-chl{stroke:var(--ctl);stroke-width:5;stroke-linecap:round;fill:none}
+svg .br-vis{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+/* tableau électrique */
+.br-dif{width:100%;margin-bottom:10px}
+.br-circ{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.br-sw{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font:500 14px/1.25 var(--f-body);text-align:left;cursor:pointer}
+.br-sw i{flex:none;width:18px;height:34px;padding:2px;border-radius:5px;background:var(--line);display:flex;align-items:flex-end}
+.br-sw i::before{content:"";width:14px;height:15px;border-radius:3px;background:var(--muted)}
+.br-sw[aria-pressed=true]{background:var(--tint);border-color:var(--ctl)}
+.br-sw[aria-pressed=true] i{align-items:flex-start}
+.br-sw[aria-pressed=true] i::before{background:var(--ctl)}
+.br-sw small{display:block;font-weight:400;color:var(--muted)}

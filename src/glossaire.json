@@ -514,5 +514,83 @@
   "cours": "mythologie",
   "section": "my-minos",
   "def": "Il fait construire par Dédale le Labyrinthe pour y enfermer le Minotaure, un monstre mi-homme mi-taureau."
+ },
+ {
+  "terme": "Siphon",
+  "cours": "bricolage",
+  "section": "br-bouchon",
+  "def": "Le siphon est le coude sous l’évier."
+ },
+ {
+  "terme": "Clapet (chasse d’eau)",
+  "cours": "bricolage",
+  "section": "br-wc",
+  "def": "Le clapet bouche le fond et se soulève quand tu tires la chasse."
+ },
+ {
+  "terme": "Trop-plein",
+  "cours": "bricolage",
+  "section": "br-wc",
+  "def": "Le trop-plein envoie l’eau dans la cuvette si le niveau monte trop."
+ },
+ {
+  "terme": "Robinet flotteur",
+  "cours": "bricolage",
+  "section": "br-wc",
+  "def": "Dans le réservoir, le robinet flotteur remplit et s’arrête quand l’eau est au bon niveau."
+ },
+ {
+  "terme": "Mousseur",
+  "cours": "bricolage",
+  "section": "br-robinet",
+  "def": "Dévisse le mousseur, la petite grille au bout du robinet, et laisse-la tremper dans du vinaigre blanc."
+ },
+ {
+  "terme": "Cartouche (mitigeur)",
+  "cours": "bricolage",
+  "section": "br-robinet",
+  "def": "Une cartouche en céramique règle le débit et la température."
+ },
+ {
+  "terme": "Disjoncteur",
+  "cours": "bricolage",
+  "section": "br-courant",
+  "def": "Il coupe un circuit quand trop de courant passe : surcharge ou court-circuit."
+ },
+ {
+  "terme": "Interrupteur différentiel",
+  "cours": "bricolage",
+  "section": "br-courant",
+  "def": "Il compare le courant qui part et celui qui revient."
+ },
+ {
+  "terme": "VAT (vérificateur d’absence de tension)",
+  "cours": "bricolage",
+  "section": "br-tension",
+  "def": "Le vérificateur d’absence de tension, ou VAT, est un appareil à deux pointes."
+ },
+ {
+  "terme": "Cheville",
+  "cours": "bricolage",
+  "section": "br-fixer",
+  "def": "La cheville s’accroche au mur, la vis s’accroche à la cheville."
+ },
+ {
+  "terme": "Cylindre (serrure)",
+  "cours": "bricolage",
+  "section": "br-serrure",
+  "def": "Le cylindre est la partie où entre la clé."
+ },
+ {
+  "terme": "Groupe de sécurité",
+  "cours": "bricolage",
+  "section": "br-chauffeeau",
+  "def": "Le groupe de sécurité est la pièce placée sous le ballon, à l’arrivée d’eau froide."
+ },
+ {
+  "terme": "Monoxyde de carbone",
+  "cours": "bricolage",
+  "section": "br-securite",
+  "def": "Le monoxyde de carbone est un gaz sans odeur produit par un appareil à combustion qui fonctionne mal."
  }
 ]
