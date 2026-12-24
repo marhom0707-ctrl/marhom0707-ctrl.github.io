@@ -118,6 +118,22 @@
   ]
  },
  {
+  "id": "bricolage",
+  "label": "Bricolage maison",
+  "icone": "outil",
+  "unit": "séances",
+  "tag": "Tout ce qu’on peut réparer soi-même chez soi, et quand s’arrêter.",
+  "groupes": [
+    ["Séance 1 · Avant de commencer",["br-intro","br-methode","br-outils","br-securite","br-qui","br-revision1"]],
+    ["Séance 2 · L’eau",["br-eau","br-robinet","br-wc","br-bouchon","br-silicone","br-revision2"]],
+    ["Séance 3 · L’électricité",["br-courant","br-tension","br-prise","br-lumiere","br-revision3"]],
+    ["Séance 4 · Les murs",["br-murs","br-fixer","br-trous","br-peinture","br-revision4"]],
+    ["Séance 5 · Portes, fenêtres et sols",["br-porte","br-serrure","br-fenetre","br-sol","br-revision5"]],
+    ["Séance 6 · Chauffage, air et appareils",["br-radiateur","br-chauffeeau","br-humidite","br-appareils","br-revision6"]],
+    ["Séance 7 · Dépanner et entretenir",["br-depannage","br-calendrier","br-pro","br-revision7","br-sources"]]
+  ]
+ },
+ {
   "id": "echecs",
   "label": "Échecs",
   "icone": "pawn",
