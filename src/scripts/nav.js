@@ -104,7 +104,7 @@
       sectionsOf(p.id).forEach(function (s) {
         if (s.classList.contains('quiz')) return; /* les choix du quiz ne doivent pas sortir dans la recherche */
         var c = s.cloneNode(true);
-        Array.prototype.forEach.call(c.querySelectorAll('.ex'), function (x) { x.remove(); }); /* idem pour les exercices */
+        Array.prototype.forEach.call(c.querySelectorAll('.ex, .xp'), function (x) { x.remove(); }); /* idem pour les exercices et « Explique avec tes mots » */
         var t = titleOf(s), txt = c.textContent.replace(/\s+/g, ' ').trim();
         if (txt.indexOf(t) >= 0 && txt.indexOf(t) < 80) txt = txt.slice(txt.indexOf(t) + t.length).trim();
         IDX.push({ p: p, id: s.id, title: t, tn: norm(t), txt: txt, n: norm(txt) });
