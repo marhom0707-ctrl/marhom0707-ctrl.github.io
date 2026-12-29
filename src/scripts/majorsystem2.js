@@ -1,17 +1,13 @@
 /* Page Major System, partie 2 : centaines (personnages) et milliers (lieux).
    Tables, exercices pour identifier un chiffre à partir d'un personnage ou d'un lieu (et l'inverse), suivi local. */
+import { CENT, MILL, EVENEMENT } from '../major.mjs';
+
 (function () {
   'use strict';
   var host = document.getElementById('p-majorsystem');
   if (!host) return;
 
   var SND = ['s · z', 't · d', 'n', 'm', 'r', 'l', 'ch · j', 'k · g', 'f · v', 'p · b'];
-  var CENT = ['Stitch', 'Titi', 'Nemo', 'Mulan', 'Ratatouille', 'Luigi', 'Chat Potté', 'Kirikou', 'Flash McQueen', 'Peter Pan'];
-  var MILL = [
-    { w: 'un supermarché', e: '🛒' }, { w: 'un désert', e: '🏜️' }, { w: 'les nuages', e: '☁️' }, { w: 'une montagne', e: '⛰️' },
-    { w: 'la rue', e: '🛣️' }, { w: 'la Lune', e: '🌙' }, { w: 'la jungle', e: '🌴' }, { w: 'la cuisine', e: '🍳' },
-    { w: 'un volcan', e: '🌋' }, { w: 'la plage', e: '🏖️' }
-  ];
   var TARGET = 5;                       /* bonnes réponses visées par élément */
   var KEY = 'ms-ck-progress-v1';        /* {c0…c9, k0…k9} = {c: points, v: vues} */
   var KIND = { c: { one: 'centaine', many: 'Centaines', what: 'personnage' }, k: { one: 'millier', many: 'Milliers', what: 'lieu' } };
@@ -129,6 +125,14 @@
     if (pts === 1) sOk++; else if (pts > 0) sMid++; else sKo++;
     drawSuivi(); renderStats();
   }
+
+  /* note donnée dans les révisions de l'accueil */
+  document.addEventListener(EVENEMENT, function (e) {
+    var k = e.detail.cle;
+    if (!/^[ck]\d$/.test(k)) return;
+    var p = prog[k] || { c: 0, v: 0 }; p.v++; p.c += e.detail.points; prog[k] = p;
+    save(); drawSuivi(); renderStats();
+  });
 
   /* ---------- exercices ---------- */
   function stage() { return $('ck-stage'); }

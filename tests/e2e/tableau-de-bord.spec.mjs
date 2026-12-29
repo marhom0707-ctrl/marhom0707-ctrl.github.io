@@ -9,7 +9,7 @@ test.beforeEach(({ page }) => { page.on('dialog', (d) => d.accept()); });
 test('séance de révision : cartes, dates de la suite, plafond du jour', async ({ page }) => {
   await ouvrir(page);
   await expect(page.locator('.db-jour')).toContainText('Aucune carte active');
-  await section(page, 'Choisir les cours').locator('summary').click();
+  await section(page, 'Activer un cours').locator('summary').click();
   await page.locator('.db-cours input[data-c="automobile"]').check();
   await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
 
@@ -20,12 +20,14 @@ test('séance de révision : cartes, dates de la suite, plafond du jour', async 
     await page.click(i === 2 ? '.db-r0' : '.db-r2');
   }
   await expect(page.locator('#db-seance')).toContainText('Séance terminée');
-  await expect(page.locator('#db-seance')).toContainText('à revoir demain');
+  await expect(page.locator('#db-seance')).toContainText('1 à revoir bientôt');
 
   const cartes = await page.evaluate(() => JSON.parse(localStorage.getItem('mes-cours-cartes')));
   expect(Object.keys(cartes)).toHaveLength(10);
   const demain = new Date(); demain.setDate(demain.getDate() + 1);
-  expect(Object.values(cartes).filter((c) => c.d === ymd(demain))).toHaveLength(10);
+  const apresDemain = new Date(); apresDemain.setDate(apresDemain.getDate() + 2);
+  expect(Object.values(cartes).filter((c) => c.d === ymd(demain))).toHaveLength(1);
+  expect(Object.values(cartes).filter((c) => c.d === ymd(apresDemain))).toHaveLength(9);
 
   await page.click('#db-ferme');
   await expect(page.locator('.db-jour')).toContainText('Rien à réviser');

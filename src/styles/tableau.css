@@ -48,3 +48,32 @@
 /* synchronisation */
 .db-in{flex:1 1 200px;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body);text-transform:none;letter-spacing:normal}
 .db-etat{margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--acc);color:var(--acc-on);font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+
+/* choix des thèmes et de l'ordre */
+.db-choix{padding:12px 14px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.db-lab{margin:12px 0 8px;font:500 13.5px var(--f-body);color:var(--muted)}
+.db-lab:first-child{margin-top:0}
+.db-puces{display:flex;flex-wrap:wrap;gap:8px}
+.db-puce{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:500 14px/1.25 var(--f-body);text-align:left;cursor:pointer}
+.db-puce small{margin-left:4px;font:500 12px var(--f-mono);opacity:.75}
+.db-puce[aria-pressed=true]{background:var(--ctl);border-color:var(--ctl);color:var(--bg)}
+.db-regl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.db-regl>span{flex:1 1 220px}
+.db-regl b{display:block;font:500 15px var(--f-body)}
+.db-regl small{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
+.db-regl select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body)}
+
+/* « Explique avec tes mots » : bas de chapitre et séance de révision */
+.xp{margin-top:28px;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.xp-t{margin:0 0 4px;font:600 17px/1.3 var(--f-head)}
+.xp-m{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--muted)}
+.xp-in{display:block;width:100%;box-sizing:border-box;margin:10px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--f-body);resize:vertical}
+.xp-moi{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--surface2);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.xp-pts{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.6}
+.xp-cours{margin:0 0 14px}
+.xp-cours summary{min-height:44px;display:flex;align-items:center;font:500 15px var(--f-body);cursor:pointer}
+.xp-cours .db-a{max-height:50vh;overflow:auto}
+.db-exp{margin:16px 0 -10px}
+.db-nb{display:block;font:600 56px/1.1 var(--f-head);text-align:center}
+.db-img{display:grid;justify-items:center;gap:8px;font-size:18px}
+.db-img img{display:block;max-width:100%;height:auto;max-height:220px;border-radius:8px}

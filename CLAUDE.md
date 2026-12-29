@@ -25,6 +25,10 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
 | `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
 | `src/synchro.mjs`, `src/synchro-ui.mjs` | Synchronisation entre appareils par Supabase (voir « Synchronisation » plus bas) : appels réseau, et bloc du tableau de bord. L'adresse du projet et la clé publique sont dans `synchro.mjs`. |
+| `src/memoire.mjs` | Calcul des dates de révision (FSRS) et composition d'une séance. Sans accès à la page, testé dans `tests/unit/memoire.test.mjs`. |
+| `src/revisions-commun.mjs` | Stockage, dates et libellés partagés par le tableau de bord et `explique.js`. |
+| `src/scripts/explique.js`, `src/explication.mjs` | « Explique avec tes mots » : bloc en bas des chapitres, points de comparaison tirés du chapitre. |
+| `src/major.mjs` | Mots et images du Major System, partagés par la page et les révisions. |
 | `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
 | `src/pokemon.json`, `outils/pokemon-donnees.mjs` | Données du cours Pokémon et le programme qui les fabrique (voir « Pokémon » plus bas). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
@@ -54,7 +58,11 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 - Les **cartes de révision** sont les questions `<details><summary>Question</summary><p class="ans">Réponse</p></details>` déjà présentes dans les cours. Le script les lit dans la page : aucun autre fichier à tenir à jour. Une carte est identifiée par son cours et le texte de sa question : changer la question en fait une nouvelle carte.
 - Une carte devient **active** quand son chapitre a été parcouru (le bas du chapitre est passé à l'écran), ou quand le cours est coché dans le tableau de bord. 10 nouvelles cartes par jour au plus.
-- Calcul des dates de révision : `suite()` dans `tableau-de-bord.js` (4 réponses : à revoir, difficile, bien, facile). Une carte est « maîtrisée » à partir de 21 jours d'intervalle.
+- Calcul des dates : FSRS-6 (bibliothèque `ts-fsrs`), par `suites()` dans `memoire.mjs` (4 réponses : à revoir, difficile, moyen, facile). Une carte est `{ s, df, i, d, l, n, ef }` (détail en haut du fichier). Les cartes de l'ancien calcul (sans `s` ni `df`) sont converties à leur prochaine révision, leur date ne bouge pas. Une carte est « maîtrisée » à partir de 21 jours de stabilité (`s`). Intervalle maximal : un an.
+- Seule la première réponse d'une carte dans une séance compte : une carte « à revoir » repasse en fin de séance sans changer sa date.
+- Choix de Marine dans `mes-cours-reglages` : `choix` (thèmes : `{ cours: [] }` pour tout le cours, ou la liste de ses parties ; vide = tous), `ordre` (`hasard` ou `theme`), `retention` (0.85, 0.9 ou 0.95), `nouvelles` (par jour). Renommer une partie dans `cours.json` la décoche dans `choix`.
+- **Explique avec tes mots** : la note donnée en bas d'un chapitre crée la carte `exp:<id de section>`, qui revient ensuite dans les révisions. Le texte tapé n'est jamais enregistré. `seExplique()` décide des chapitres concernés : ceux qui ont au moins 30 mots, hors sources, exercices, suivi et questions de révision.
+- **Major System** : cartes `ms:47`, `ms:c3`, `ms:k3`, actives dès que la page a été travaillée. Une note compte aussi dans le compteur de la page (oubli 0, hésitation ½, su 1), par l'événement `major:note`. Les exercices de la page, eux, ne changent pas les dates de révision.
 - La **sauvegarde** exporte les clés listées dans `CLES` (haut de `tableau-de-bord.js`). Toute nouvelle clé `localStorage` qui contient de la progression doit y être ajoutée.
 - Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre d'exercices de solfège est écrit en dur (`SOLFEGE_LECONS`, égal au nombre d'éléments de `LESSONS` dans `solfege.js`).
 
