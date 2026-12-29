@@ -1,11 +1,11 @@
 
   <header>
-    <p class="eyebrow">Mécanique auto · séances 1 à 9</p>
+    <p class="eyebrow">Mécanique auto · séances 1 à 15</p>
     <h1>Comprendre le moteur</h1>
     <p class="lede">Du piston qui descend jusqu’à la batterie qui relance tout. Les schémas bougent : fais glisser les curseurs, touche les boutons.</p>
     <div class="mec-sw" role="group" aria-label="Choisir la mécanique auto ou moto"><a href="#automobile" data-go="automobile" aria-current="page">🚗 1 · Auto</a><a href="#moto" data-go="moto">🏍️ 2 · Moto</a></div>
     <nav class="chips" aria-label="Sommaire">
-      <a href="#configs">Cylindres</a><a href="#cycle">Cycle</a><a href="#decalage">Décalage</a><a href="#volant">Volant</a><a href="#physique">Calcul</a><a href="#revision">Révision 1</a><a href="#distribution">Distribution</a><a href="#jeu">Jeu</a><a href="#huile">Huile</a><a href="#refroidissement">Refroidissement</a><a href="#transmission">Transmission</a><a href="#freins">Freins</a><a href="#alimentation">Alimentation</a><a href="#direction">Direction</a><a href="#suspension">Suspension</a><a href="#echappement">Échappement</a><a href="#electricite">Électricité</a>
+      <a href="#configs">Cylindres</a><a href="#cycle">Cycle</a><a href="#decalage">Décalage</a><a href="#volant">Volant</a><a href="#physique">Calcul</a><a href="#revision">Révision 1</a><a href="#distribution">Distribution</a><a href="#jeu">Jeu</a><a href="#huile">Huile</a><a href="#refroidissement">Refroidissement</a><a href="#transmission">Transmission</a><a href="#freins">Freins</a><a href="#alimentation">Alimentation</a><a href="#direction">Direction</a><a href="#suspension">Suspension</a><a href="#echappement">Échappement</a><a href="#electricite">Électricité</a><a href="#au-allumage">Allumage</a><a href="#au-diesel">Diesel</a><a href="#au-turbo">Turbo</a><a href="#au-bva">Boîtes auto</a><a href="#au-4x4">4 roues motrices</a><a href="#au-pneus">Pneus</a><a href="#au-geometrie">Géométrie</a><a href="#au-hybride">Hybride</a><a href="#au-electrique">Électrique</a><a href="#au-entretien">Entretien</a><a href="#au-controle">Contrôle technique</a><a href="#au-voyants">Voyants et codes</a><a href="#au-symptomes">Symptômes</a><a href="#au-debats">Idées reçues</a>
     </nav>
   </header>
 
@@ -258,6 +258,63 @@
   </section>
 
   <!-- 6. RÉVISION -->
+  <section id="au-moteur">
+    <h2>Pour aller plus loin : cylindrée, compression, couple et puissance</h2>
+    <div class="note blue"><p><b>Comment lire les compléments.</b> Ils viennent de sources plus ou moins fiables. Une étiquette dit ce que vaut chaque point : <span class="tag open">Établi</span> physique, texte officiel, ou plusieurs sources techniques d’accord ; <span class="tag">Ordre de grandeur</span> vrai en général, mais le chiffre change d’une voiture à l’autre ; <span class="tag warn">Débattu</span> des sources sérieuses se contredisent ; <span class="tag exh">Retour d’usage</span> forums et garages, sans mesure.</p></div>
+    <h3 style="margin-top:28px">La cylindrée</h3>
+    <p><span class="tag open">Établi</span> La cylindrée est le volume balayé par tous les pistons entre leur point bas et leur point haut. L’alésage est le diamètre du cylindre, la course est la distance parcourue par le piston. Un moteur « 1.6 » déplace environ 1,6 litre.</p>
+    <div class="math">
+      <div>cylindrée = π ÷ 4 × alésage² × course × nombre de cylindres</div>
+      <div>8 cm × 8 cm : 0,785 × 64 × 8 ≈ 402 cm³ par cylindre</div>
+      <div>402 × 4 ≈ 1 608 cm³, soit 1,6 L</div>
+    </div>
+    <h3 style="margin-top:28px">Le taux de compression</h3>
+    <p><span class="tag open">Établi</span> Le taux de compression compare le volume au-dessus du piston quand il est en bas et quand il est en haut. Plus il est élevé, plus la détente est longue et plus le moteur tire de travail de la même quantité de carburant. La limite, sur un moteur à essence, est le cliquetis : trop comprimé, le mélange s’enflamme tout seul.</p>
+    <div class="lab"><label for="cyA">Alésage</label><output id="cyAo"></output></div>
+    <input type="range" id="cyA" min="65" max="100" step="1" value="80">
+    <div class="lab"><label for="cyC">Course</label><output id="cyCo"></output></div>
+    <input type="range" id="cyC" min="60" max="110" step="1" value="80">
+    <div class="lab"><label for="cyV">Volume restant en haut (chambre)</label><output id="cyVo"></output></div>
+    <input type="range" id="cyV" min="15" max="70" step="1" value="40">
+    <p class="x-lab" id="cyNLab">Nombre de cylindres</p>
+    <div class="seg" id="cyN" role="group" aria-labelledby="cyNLab">
+      <button class="btn ghost" type="button" data-n="3" aria-pressed="false">3</button>
+      <button class="btn ghost" type="button" data-n="4" aria-pressed="true">4</button>
+      <button class="btn ghost" type="button" data-n="6" aria-pressed="false">6</button>
+    </div>
+    <div class="x-read">
+      <div><small>Un cylindre</small><b id="cyR1"></b></div>
+      <div><small>Cylindrée</small><b id="cyR2"></b></div>
+      <div><small>Taux</small><b id="cyR3"></b></div>
+    </div>
+    <div class="x-msg"><p id="cyTxt" style="margin:0"></p></div>
+    <p style="margin-top:14px"><span class="tag">Ordre de grandeur</span> Les sources ne donnent pas les mêmes chiffres. Pour l’essence, Fiches-auto écrit 9 à 14 et Wikipédia 8 à 12. Pour le diesel, on lit de 14 à 23 selon l’époque et le type d’injection. La frontière n’est pas nette : Mazda a vendu un moteur à essence et un diesel tous les deux proches de 14.</p>
+    <h3 style="margin-top:28px">Couple et puissance : force ou rythme</h3>
+    <p><span class="tag open">Établi</span> Le couple est la force de rotation que le moteur exerce à un instant donné, en newtons mètres (N·m). La puissance dit combien de travail il fournit par seconde : c’est le couple multiplié par la vitesse de rotation. Sur un vélo, le couple est la force de ton coup de pédale, la puissance est cette force multipliée par ta cadence.</p>
+    <div class="lab"><label for="cpC">Couple</label><output id="cpCo"></output></div>
+    <input type="range" id="cpC" min="80" max="400" step="10" value="200">
+    <div class="lab"><label for="cpN">Régime</label><output id="cpNo"></output></div>
+    <input type="range" id="cpN" min="1000" max="7000" step="100" value="3000">
+    <div class="math" id="cpM"><div></div><div></div><div></div></div>
+    <p>À couple égal, un moteur qui tourne deux fois plus vite est deux fois plus puissant. Voilà pourquoi un diesel, fort en couple mais limité en régime, peut avoir la même puissance qu’un moteur à essence moins coupleux qui monte plus haut.</p>
+    <h3 style="margin-top:28px">Pourquoi certains moteurs vibrent plus</h3>
+    <p><span class="tag open">Établi</span> Les pistons qui montent et descendent secouent le bloc. Selon leur nombre et leur disposition, ces secousses s’annulent ou s’ajoutent.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Moteur</th><th>Ce qui s’annule</th><th>Ce qui reste</th></tr></thead>
+        <tbody>
+          <tr><td>3 en ligne</td><td>les forces de haut en bas</td><td>un balancement d’un bout à l’autre du moteur</td></tr>
+          <tr><td>4 en ligne</td><td>les secousses au rythme du vilebrequin</td><td>des secousses deux fois plus rapides, sensibles sur les grosses cylindrées</td></tr>
+          <tr><td>6 en ligne</td><td>à peu près tout</td><td>presque rien : c’est sa réputation de douceur</td></tr>
+          <tr><td>4 à plat (boxer)</td><td>presque toutes les forces, les pistons s’opposent</td><td>un léger balancement, car les pistons opposés sont décalés</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Un arbre d’équilibrage est un arbre lesté qui tourne à contretemps pour annuler les secousses qui restent. On en trouve surtout sur les gros 4 cylindres.</p>
+    <h3 style="margin-top:28px">Quand la compression s’échappe</h3>
+    <p>Un cylindre qui fuit pousse moins fort : le moteur perd de la puissance, consomme plus et peut fumer. Le gaz s’échappe par les segments usés, par une soupape qui ferme mal, ou par le joint de culasse. On le vérifie en mesurant la pression par le trou de la bougie, pendant que le démarreur fait tourner le moteur.</p>
+  </section>
+
   <section id="revision">
     <h2>Questions de révision</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -269,6 +326,8 @@
     <details><summary>La masse double, rien d’autre ne change. Et l’énergie ?</summary><p class="ans">Par 2, parce que m n’apparaît qu’une fois, sans carré.</p></details>
     <details><summary>Quel est le deuxième rôle du volant moteur ?</summary><p class="ans">L’embrayage vient le pincer pour transmettre la puissance du moteur à la boîte de vitesses.</p></details>
     <details><summary>Combien de cylindres par rangée sur un V6 ?</summary><p class="ans">Trois, soit deux rangées de trois cylindres.</p></details>
+    <details><summary>Quelle est la différence entre couple et puissance ?</summary><p class="ans">Le couple est la force de rotation à un instant donné. La puissance est ce couple multiplié par la vitesse de rotation.</p></details>
+    <details><summary>Que mesure le taux de compression ?</summary><p class="ans">De combien de fois le volume du gaz est réduit entre le point mort bas et le point mort haut.</p></details>
   </section>
 
   <!-- ============ SÉANCE 2 : DISTRIBUTION ============ -->
@@ -439,6 +498,42 @@
     <p>Sur beaucoup de moteurs récents, le jeu est rattrapé tout seul par des poussoirs hydrauliques, remplis d’huile. Sur d’autres, on le mesure avec des cales d’épaisseur (des lames calibrées) et on le règle à la main, au centième de millimètre près.</p>
   </section>
 
+  <section id="au-calage">
+    <h2>Pour aller plus loin : une distribution qui s’adapte</h2>
+    <p><span class="tag open">Établi</span> Le cycle du début simplifie : en vrai, les soupapes s’ouvrent un peu avant et se ferment un peu après les points morts. Il existe même un moment où l’admission et l’échappement sont ouvertes ensemble : c’est le croisement des soupapes. À haut régime, les gaz qui sortent aident à aspirer l’air frais. Au ralenti, le même croisement fait tourner le moteur de façon irrégulière.</p>
+    <p>Un calage fixe est donc un compromis. La distribution variable permet de changer ce réglage pendant que le moteur tourne.</p>
+    <figure class="fig">
+      <svg id="vv" viewBox="0 0 360 176" role="img" aria-label="Deux barres montrent l’ouverture de la soupape d’échappement et de la soupape d’admission autour du point mort haut. Leur partie commune est le croisement, dont la largeur change avec le réglage.">
+        <rect x="16" y="30" width="328" height="104" fill="var(--surface2)" rx="6"/>
+        <rect id="vvX" x="170" y="30" width="20" height="104" fill="var(--compress)" opacity=".45"/>
+        <rect id="vvE" x="40" y="46" width="150" height="28" rx="5" fill="var(--exhaust)"/>
+        <rect id="vvA" x="170" y="90" width="150" height="28" rx="5" fill="var(--intake)"/>
+        <line x1="180" y1="24" x2="180" y2="140" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text class="t tb" x="180" y="17" text-anchor="middle">point mort haut</text>
+        <text class="t" x="52" y="64" style="fill:var(--on-exhaust)">échappement ouvert</text>
+        <text class="t" x="308" y="108" text-anchor="end" style="fill:var(--on-intake)">admission ouverte</text>
+        <text class="t tb" id="vvT" x="180" y="160" text-anchor="middle">croisement</text>
+      </svg>
+      <figcaption class="cap">Le temps va de gauche à droite. La zone jaune est le croisement. Schéma qualitatif : les largeurs réelles dépendent du moteur.</figcaption>
+    </figure>
+    <div class="seg" id="vvS" role="group" aria-label="Situation du moteur">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="true">Ralenti</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="false">Régime moyen</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">Haut régime</button>
+    </div>
+    <div class="x-msg"><p id="vvTxt" style="margin:0"></p></div>
+    <h3 style="margin-top:28px">Deux façons de faire varier</h3>
+    <div class="cmp">
+      <div class="x-role"><h3>Changer le moment</h3><p>Un déphaseur, logé dans la poulie de l’arbre à cames, fait pivoter l’arbre de quelques degrés. Il est le plus souvent poussé par la pression d’huile. Noms courants : VVT, VANOS.</p></div>
+      <div class="x-role"><h3>Changer la hauteur</h3><p>Un mécanisme choisit une autre came, ou règle de combien la soupape descend. À faible charge, le moteur lutte moins pour aspirer l’air. Noms courants : VTEC, Valvetronic, MultiAir.</p></div>
+    </div>
+    <p style="margin-top:12px">Le déphaseur hydraulique dépend de l’huile. Une huile sale ou un niveau bas peuvent donc dérégler la distribution, pas seulement user le moteur.</p>
+    <h3 style="margin-top:28px">Le cas PureTech, avec les chiffres</h3>
+    <p><span class="tag open">Établi</span> Sur le 1.2 PureTech à courroie humide, le remplacement était d’abord prévu à 10 ans ou 175 000 km. Il a été ramené à 6 ans ou 100 000 km. En mars 2024, Stellantis a étendu la prise en charge jusqu’à 10 ans et 175 000 km, à condition d’avoir suivi le plan d’entretien. Avant d’acheter une telle voiture d’occasion, les factures d’entretien comptent donc autant que le kilométrage.</p>
+    <h3 style="margin-top:28px">Une chaîne dure-t-elle toute la vie ?</h3>
+    <p><span class="tag warn">Débattu</span> C’est l’argument de vente. Fiches-auto signale pourtant des chaînes qui s’allongent dès 150 000 km. Le signe à écouter est un bruit métallique, surtout au démarrage. Une chaîne n’a pas de date de remplacement, mais elle se surveille.</p>
+  </section>
+
   <section id="revision2">
     <h2>Questions de révision, séance 2</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -450,6 +545,8 @@
     <details><summary>Pourquoi change-t-on la courroie à l’avance ?</summary><p class="ans">Elle vieillit sans prévenir et casse d’un coup. Le coût d’un changement préventif est minuscule comparé à celui d’un moteur cassé.</p></details>
     <details><summary>Pourquoi laisse-t-on un jeu aux soupapes ?</summary><p class="ans">Quand le moteur chauffe, la tige s’allonge. Le jeu laissé à froid absorbe cet allongement, et la soupape peut toujours se refermer complètement.</p></details>
     <details><summary>Que provoque un jeu trop grand ? Et un jeu trop faible ?</summary><p class="ans">Trop grand : la came doit rattraper l’espace avant de pousser, donc la soupape s’ouvre plus tard et moins grand, avec un cliquetis. Trop faible : pas de bruit, mais à chaud la soupape ne ferme plus, ce qui donne des fuites et une soupape qui surchauffe.</p></details>
+    <details><summary>Qu’est-ce que le croisement des soupapes ?</summary><p class="ans">Le moment où les soupapes d’admission et d’échappement sont ouvertes ensemble, autour du point mort haut.</p></details>
+    <details><summary>Pourquoi faire varier le calage de la distribution ?</summary><p class="ans">Un calage fixe est un compromis : peu de croisement est bon au ralenti, un grand croisement est bon à haut régime.</p></details>
   </section>
 
   <!-- ============ SÉANCE 3 : LUBRIFICATION ============ -->
@@ -556,6 +653,48 @@
     </div>
   </section>
 
+  <section id="au-bidon">
+    <h2>Pour aller plus loin : lire un bidon d’huile</h2>
+    <p><span class="tag open">Établi</span> Une huile épaissit au froid et se fluidifie au chaud. Le code « 5W-30 » décrit ces deux situations. Le nombre avant le W (comme « winter », hiver) dit si l’huile reste assez fluide au démarrage par grand froid. Le nombre après le tiret dit si elle reste assez épaisse à 100 °C.</p>
+    <p class="x-lab" id="viWLab">À froid</p>
+    <div class="seg" id="viW" role="group" aria-labelledby="viWLab">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="false">0W</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="true">5W</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">10W</button>
+      <button class="btn ghost" type="button" data-i="3" aria-pressed="false">15W</button>
+    </div>
+    <p class="x-lab" id="viHLab">À chaud</p>
+    <div class="seg" id="viH" role="group" aria-labelledby="viHLab">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="false">20</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="true">30</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">40</button>
+    </div>
+    <div class="x-read">
+      <div><small>Code</small><b id="viR1"></b></div>
+      <div><small>Testée à froid à</small><b id="viR2"></b></div>
+      <div><small>Viscosité à 100 °C</small><b id="viR3"></b></div>
+    </div>
+    <div class="x-msg"><p id="viTxt" style="margin:0"></p></div>
+    <h3 style="margin-top:28px">La norme compte plus que la marque</h3>
+    <p>Deux huiles 5W-30 peuvent être très différentes. La norme ACEA indique pour quel moteur l’huile est faite : les classes A et B pour l’essence et le diesel sans filtre à particules, les classes C pour les moteurs équipés de systèmes de dépollution. Une huile inadaptée laisse trop de cendres et bouche peu à peu le filtre à particules. La bonne référence est celle du carnet d’entretien.</p>
+    <h3 style="margin-top:28px">Consommer de l’huile, est-ce normal ?</h3>
+    <p><span class="tag">Ordre de grandeur</span> Oui, un peu. Le Touring Club Suisse juge normal un demi-litre à un litre et demi pour 10 000 km. Au-delà d’un litre pour 2 000 km, il y a un défaut à réparer. Un niveau qui baisse sans tache au sol veut dire que l’huile brûle dans le moteur.</p>
+    <h3 style="margin-top:28px">Tous les combien faire la vidange ?</h3>
+    <p><span class="tag warn">Débattu</span> C’est l’un des sujets où les sources s’opposent le plus.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Qui parle</th><th>Ce qu’il dit</th></tr></thead>
+        <tbody>
+          <tr><td>Des constructeurs</td><td>jusqu’à 30 000 km ou 2 ans, avec une huile longue durée et dans de bonnes conditions</td></tr>
+          <tr><td>Liqui Moly, fabricant d’huile (qui a intérêt à en vendre)</td><td>intervalle divisé par deux en conditions difficiles</td></tr>
+          <tr><td>Fiches-auto</td><td>raisonnable d’y penser dès 15 000 km</td></tr>
+          <tr><td>Propriétaires sur un forum Skoda</td><td>partagés entre 15 000 et 30 000 km, sans mesure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Tous s’accordent sur un point : les trajets courts abîment l’huile plus vite. Pour une voiture qui ne fait que de la ville, une vidange par an est un choix prudent. Ne dépasse jamais l’intervalle du constructeur : sous garantie, c’est lui qui fait foi.</p>
+  </section>
+
   <section id="revision3">
     <h2>Questions de révision, séance 3</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -566,6 +705,8 @@
     <details><summary>Le voyant rouge s’allume en roulant. Que fais-tu ?</summary><p class="ans">Je m’arrête dès que possible en sécurité et je coupe le moteur. Je vérifie ensuite le niveau à la jauge, moteur arrêté depuis quelques minutes et sur sol plat.</p></details>
     <details><summary>Pourquoi un niveau trop haut est-il mauvais ?</summary><p class="ans">Le vilebrequin brasse l’huile et la fait mousser, donc elle lubrifie mal. Il y a aussi un risque de surpression et de fuites aux joints.</p></details>
     <details><summary>Pourquoi une courroie humide inquiète-t-elle sur certains moteurs ?</summary><p class="ans">Elle baigne dans l’huile, le caoutchouc s’y dégrade, et des morceaux peuvent boucher la crépine de la pompe à huile.</p></details>
+    <details><summary>Que veut dire 5W-30 ?</summary><p class="ans">5W : l’huile reste assez fluide au démarrage par grand froid. 30 : elle reste assez épaisse à 100 °C.</p></details>
+    <details><summary>Pourquoi la norme de l’huile compte-t-elle plus que sa marque ?</summary><p class="ans">Elle dit pour quel moteur l’huile est faite. Une huile inadaptée peut boucher peu à peu le filtre à particules.</p></details>
   </section>
 
 
@@ -739,6 +880,60 @@
     <div class="note red"><p><b>Si l’aiguille monte :</b> on s’arrête en sécurité, on coupe le moteur et on attend qu’il refroidisse avant de toucher à quoi que ce soit.</p></div>
   </section>
 
+  <section id="au-climat">
+    <h2>Pour aller plus loin : le liquide, le joint de culasse et la climatisation</h2>
+    <h3 style="margin-top:24px">Le liquide n’est pas de l’eau colorée</h3>
+    <p><span class="tag open">Établi</span> C’est un mélange d’eau déminéralisée et de glycol, souvent moitié-moitié, avec des additifs contre la corrosion. Le glycol abaisse la température de gel et relève la température d’ébullition. L’eau du robinet, elle, laisse du calcaire.</p>
+    <p>La couleur ne suffit pas pour reconnaître un liquide. Elle dépend du fabricant, et seule la norme écrite sur le bidon compte. Mélanger deux normes incompatibles peut former un gel qui bouche les canaux.</p>
+    <p><span class="tag warn">Débattu</span> Pour le remplacement, Groupama conseille tous les 2 ans, tandis que Roole donne de 2 à 10 ans selon la norme du liquide. Le carnet d’entretien tranche.</p>
+    <h3 style="margin-top:28px">Le joint de culasse</h3>
+    <p><span class="tag open">Établi</span> Le joint de culasse est pris en sandwich entre le bloc et la culasse. Il sépare trois choses qui ne doivent jamais se rencontrer : les gaz de combustion, l’huile et le liquide de refroidissement. Une surchauffe peut déformer la culasse, et le joint ne serre plus.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Ce qui se mélange</th><th>Ce que tu peux voir</th></tr></thead>
+        <tbody>
+          <tr><td>Liquide dans le cylindre</td><td>fumée blanche épaisse qui persiste moteur chaud, niveau de liquide qui baisse</td></tr>
+          <tr><td>Liquide dans l’huile</td><td>« mayonnaise » beige sous le bouchon d’huile</td></tr>
+          <tr><td>Gaz dans le liquide</td><td>bulles dans le vase d’expansion, surchauffe</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Un seul signe ne prouve rien. Une légère vapeur blanche au démarrage en hiver, par exemple, n’est que de la condensation. Un garage peut chercher du CO₂ dans le liquide : s’il y en a, des gaz de combustion y passent. La pièce coûte quelques dizaines d’euros, la main-d’œuvre autour de 1 000 €, parce qu’il faut démonter le haut du moteur.</p>
+    <h3 style="margin-top:28px">La climatisation : déplacer la chaleur</h3>
+    <p><span class="tag open">Établi</span> La climatisation ne fabrique pas du froid : elle prend la chaleur de l’habitacle et la rejette dehors, comme un réfrigérateur. Un liquide qui s’évapore absorbe de la chaleur, un gaz qui redevient liquide en rend. C’est le même effet que l’alcool qui refroidit la peau en s’évaporant.</p>
+    <figure class="fig">
+      <svg id="cl" viewBox="0 0 360 250" role="img" aria-label="Boucle de climatisation : le compresseur envoie un gaz chaud au condenseur, où il devient liquide ; le détendeur fait chuter la pression ; dans l’évaporateur le liquide redevient gaz en refroidissant l’air de l’habitacle, puis retourne au compresseur">
+        <rect x="6" y="6" width="150" height="238" rx="10" fill="var(--power)" opacity=".07"/>
+        <rect x="204" y="6" width="150" height="238" rx="10" fill="var(--intake)" opacity=".09"/>
+        <text class="t tm" x="81" y="24" text-anchor="middle">dehors, sous le capot</text>
+        <text class="t tm" x="279" y="24" text-anchor="middle">côté habitacle</text>
+        <path class="x-pipe" d="M180 206 H81 V150 M81 90 V52 H180 M180 52 H279 V90 M279 150 V206 H180"/>
+        <path class="x-flow x-fl-r" d="M156 206 H81 V150"/>
+        <path class="x-flow x-fl-g" d="M81 90 V52 H156"/>
+        <path class="x-flow x-fl-b" d="M204 52 H279 V90"/>
+        <path class="x-flow x-fl-b" d="M279 150 V206 H204"/>
+        <rect class="block" x="30" y="90" width="102" height="60" rx="6"/>
+        <rect class="block" x="228" y="90" width="102" height="60" rx="6"/>
+        <rect class="block" x="138" y="186" width="84" height="40" rx="6"/>
+        <rect class="block" x="138" y="34" width="84" height="36" rx="6"/>
+        <text class="t tb" x="81" y="117" text-anchor="middle">condenseur</text>
+        <text class="t tm ts" x="81" y="134" text-anchor="middle">gaz → liquide</text>
+        <text class="t tb" x="279" y="117" text-anchor="middle">évaporateur</text>
+        <text class="t tm ts" x="279" y="134" text-anchor="middle">liquide → gaz</text>
+        <text class="t tb" x="180" y="210" text-anchor="middle">compresseur</text>
+        <text class="t tb" x="180" y="56" text-anchor="middle">détendeur</text>
+        <text class="t tm ts" x="90" y="174">chaud, haute</text>
+        <text class="t tm ts" x="90" y="186">pression</text>
+        <text class="t tm ts" x="290" y="174">froid, basse</text>
+        <text class="t tm ts" x="290" y="186">pression</text>
+      </svg>
+      <figcaption class="cap">Rouge : gaz chaud sous haute pression. Jaune : liquide. Bleu : fluide froid à basse pression. Le condenseur est placé devant le radiateur.</figcaption>
+    </figure>
+    <p>La flaque d’eau claire sous la voiture en été est normale : c’est l’humidité de l’air qui a condensé sur l’évaporateur.</p>
+    <p><span class="tag warn">Débattu</span> Faut-il recharger le gaz régulièrement ? Vroomly conseille une recharge tous les 2 à 3 ans. Le Touring Club belge répond que le circuit est fermé : si le fluide manque nettement, c’est en général qu’il y a une fuite, et une recharge seule ne règle rien. Le second argument suit la physique. Fais chercher la fuite avant de payer une deuxième recharge.</p>
+    <div class="note red"><p><b>Pas de recharge maison.</b> Le fluide est sous pression et ne doit pas partir dans l’atmosphère. Les anciennes voitures utilisent le R134a, les récentes le R1234yf : les deux ne se mélangent pas.</p></div>
+  </section>
+
   <section id="revision4">
     <h2>Questions de révision, séance 4</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -749,6 +944,8 @@
     <details><summary>Aiguille de température très haute, radiateur froid. Quelle pièce soupçonnes-tu ?</summary><p class="ans">Le thermostat bloqué fermé : le liquide reste dans le moteur et n’arrive jamais au radiateur.</p></details>
     <details><summary>À quoi sert le motoventilateur ?</summary><p class="ans">À faire passer de l’air dans le radiateur quand la voiture est à l’arrêt ou roule lentement.</p></details>
     <details><summary>Pourquoi ne faut-il pas ouvrir le bouchon à chaud ?</summary><p class="ans">Le circuit est sous pression : le liquide brûlant peut être projeté.</p></details>
+    <details><summary>Quels sont les trois fluides que sépare le joint de culasse ?</summary><p class="ans">Les gaz de combustion, l’huile et le liquide de refroidissement.</p></details>
+    <details><summary>La climatisation fabrique-t-elle du froid ?</summary><p class="ans">Non. Elle prend la chaleur de l’habitacle et la rejette dehors, grâce à un fluide qui s’évapore puis redevient liquide.</p></details>
   </section>
 
   <!-- ============ SÉANCE 5 : TRANSMISSION ============ -->
@@ -959,6 +1156,41 @@
     <p>Pour y remédier, un différentiel <b>autobloquant</b> (ou à glissement limité) utilise le même principe que l’embrayage : des disques qui frottent relient les deux côtés, d’autant plus fort que les roues tournent à des vitesses différentes. Ils freinent la roue qui s’emballe et la forcent à suivre l’autre. Résultat : du couple passe vers la roue qui accroche, et la voiture peut avancer. Les systèmes électroniques font la même chose en freinant la roue qui patine.</p>
   </section>
 
+  <section id="au-pont">
+    <h2>Pour aller plus loin : du moteur à la vitesse réelle</h2>
+    <h3 style="margin-top:24px">La dernière réduction : le pont</h3>
+    <p><span class="tag open">Établi</span> Entre la sortie de la boîte et les roues, il reste une étape : le petit pignon qui entraîne la couronne du différentiel. Cette dernière réduction s’appelle le rapport de pont. Elle divise encore la vitesse, souvent par environ 4, et multiplie le couple d’autant. Les roues tournent donc toujours bien moins vite que le moteur, même en cinquième.</p>
+    <p class="x-lab" id="vtGLab">Rapport engagé (ceux du chapitre précédent)</p>
+    <div class="seg" id="vtG" role="group" aria-labelledby="vtGLab">
+      <button class="btn ghost" type="button" data-r="3" aria-pressed="false">1ère</button>
+      <button class="btn ghost" type="button" data-r="2" aria-pressed="false">2e</button>
+      <button class="btn ghost" type="button" data-r="1.3333" aria-pressed="false">3e</button>
+      <button class="btn ghost" type="button" data-r="1" aria-pressed="false">4e</button>
+      <button class="btn ghost" type="button" data-r="0.8" aria-pressed="true">5e</button>
+    </div>
+    <div class="lab"><label for="vtN">Régime du moteur</label><output id="vtNo"></output></div>
+    <input type="range" id="vtN" min="800" max="6000" step="100" value="3000">
+    <div class="x-read">
+      <div><small>Sortie de boîte</small><b id="vtR1"></b></div>
+      <div><small>Roues (pont de 4)</small><b id="vtR2"></b></div>
+      <div><small>Vitesse</small><b id="vtR3"></b></div>
+    </div>
+    <div class="math" id="vtM"><div></div><div></div></div>
+    <p class="muted" style="font-size:14px">Calcul avec un pneu 205/55 R16, dont le tour mesure environ 1,98 m, et un pont de 4. Ce sont des valeurs d’exemple.</p>
+    <h3 style="margin-top:28px">Traction, propulsion, intégrale</h3>
+    <div class="x-3col">
+      <div class="x-role"><h3>Traction</h3><p>Les roues avant tirent. Compact et économique : c’est le choix de la plupart des voitures courantes. Les pneus avant font tout, donc ils s’usent plus vite.</p></div>
+      <div class="x-role"><h3>Propulsion</h3><p>Les roues arrière poussent, les roues avant ne font que diriger. À l’accélération, le poids passe sur l’arrière et aide l’adhérence.</p></div>
+      <div class="x-role"><h3>Intégrale</h3><p>Les quatre roues reçoivent du couple, en permanence ou à la demande. On la détaille en séance 11.</p></div>
+    </div>
+    <h3 style="margin-top:28px">Les cardans</h3>
+    <p><span class="tag open">Établi</span> La roue avant braque et monte avec la suspension, mais elle doit rester entraînée. Le cardan est un arbre avec une articulation à chaque bout. Un soufflet en caoutchouc garde la graisse autour de l’articulation. S’il se déchire, la graisse part, la saleté entre, et l’articulation s’abîme.</p>
+    <p>Le signe typique est un claquement répété en braquant et en accélérant. Un soufflet percé, lui, peut rester silencieux longtemps : c’est à l’œil qu’on le repère, et le réparer tôt coûte beaucoup moins cher que changer le cardan.</p>
+    <h3 style="margin-top:28px">Le volant bimasse</h3>
+    <p>Beaucoup de moteurs récents ont un volant en deux parties, reliées par des ressorts. Le volant bimasse absorbe les à-coups du moteur avant qu’ils n’arrivent à la boîte. Quand ses ressorts fatiguent, on entend des claquements au ralenti ou à l’arrêt du moteur, et on sent des vibrations.</p>
+    <p><span class="tag exh">Retour d’usage</span> Sa durée de vie n’est pas fixée par une règle. Vroomly parle d’une usure possible au-delà de 200 000 km. On le contrôle quand on change l’embrayage, puisque la boîte est déjà démontée.</p>
+  </section>
+
   <section id="revision5">
     <h2>Questions de révision, séance 5</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -971,6 +1203,8 @@
     <details><summary>Quel est le rôle du synchro ?</summary><p class="ans">Égaliser la vitesse du baladeur et celle du pignon avant que les griffes s’emboîtent, grâce à une bague conique qui frotte.</p></details>
     <details><summary>Pourquoi un différentiel dans un virage ?</summary><p class="ans">Les deux roues parcourent des distances différentes : elles doivent tourner à des vitesses différentes. Vitesse gauche + vitesse droite = 2 × vitesse de la cage.</p></details>
     <details><summary>Une roue sur la glace, l’autre sur le bitume : que se passe-t-il, et comment y remédier ?</summary><p class="ans">La roue sur la glace s’emballe, l’autre ne reçoit presque pas de couple et la voiture n’avance pas. Un différentiel autobloquant ou un système qui freine la roue qui patine transfère du couple vers la roue qui accroche.</p></details>
+    <details><summary>À quoi sert le rapport de pont ?</summary><p class="ans">C’est la dernière réduction, au différentiel. Il divise la vitesse, souvent par environ 4, et multiplie le couple d’autant.</p></details>
+    <details><summary>Que risque-t-on avec un soufflet de cardan percé ?</summary><p class="ans">La graisse part et la saleté entre : l’articulation s’abîme. Le réparer tôt coûte bien moins cher que changer le cardan.</p></details>
   </section>
 
   <!-- ============ SÉANCE 6 : FREINS ============ -->
@@ -1285,6 +1519,54 @@
     <div class="note"><p><b>Ce que tu sens.</b> La pédale vibre sous le pied : ce sont ces allers-retours de pression. C’est normal, il faut continuer d’appuyer à fond, sans pomper. Si l’ABS tombe en panne, le voyant ABS s’allume, mais le freinage classique fonctionne toujours.</p></div>
   </section>
 
+  <section id="au-esp">
+    <h2>Pour aller plus loin : liquide, ESP et frein électrique</h2>
+    <h3 style="margin-top:24px">Que veut dire DOT ?</h3>
+    <p><span class="tag open">Établi</span> DOT est une norme américaine qui fixe des températures d’ébullition minimales. Le point sec est celui d’un liquide neuf, le point humide celui d’un liquide qui a absorbé environ 4 % d’eau.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Liquide</th><th>Neuf (sec)</th><th>Vieilli (humide)</th><th>À savoir</th></tr></thead>
+        <tbody>
+          <tr><td>DOT 3</td><td class="m">205 °C</td><td class="m">140 °C</td><td>surtout sur d’anciennes voitures</td></tr>
+          <tr><td>DOT 4</td><td class="m">230 °C</td><td class="m">155 °C</td><td>très courant</td></tr>
+          <tr><td>DOT 5.1</td><td class="m">260 °C</td><td class="m">180 °C</td><td>même famille que DOT 3 et 4</td></tr>
+          <tr><td>DOT 5</td><td class="m">260 °C</td><td class="m">180 °C</td><td>à base de silicone, à ne jamais mélanger aux autres</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Regarde l’écart entre les deux colonnes : un DOT 4 perd environ 75 °C de marge en vieillissant. C’est la raison chiffrée du remplacement tous les deux ans. Et malgré leurs noms, DOT 5 et DOT 5.1 n’ont rien à voir.</p>
+    <h3 style="margin-top:28px">L’ESP : freiner une seule roue pour redresser</h3>
+    <p><span class="tag open">Établi</span> L’ABS empêche une roue de se bloquer. L’ESP utilise les mêmes vannes pour autre chose : freiner une roue choisie, sans que tu touches à la pédale, pour ramener la voiture sur sa trajectoire. Il compare ce que tu demandes (l’angle du volant) à ce que fait la voiture (un capteur de lacet mesure à quelle vitesse elle pivote).</p>
+    <figure class="fig">
+      <svg id="es" viewBox="0 0 360 250" role="img" aria-label="Voiture vue de dessus dans un virage à gauche. En sous-virage elle part vers l’extérieur et l’ESP freine la roue arrière gauche. En survirage l’arrière chasse et l’ESP freine la roue avant droite.">
+        <path d="M300 246 C300 120 230 60 60 50" fill="none" stroke="var(--surface2)" stroke-width="86"/>
+        <path d="M300 246 C300 120 230 60 60 50" fill="none" stroke="var(--intake)" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <path id="esP" d="M300 246 C300 150 285 90 262 14" fill="none" stroke="var(--power)" stroke-width="2.5"/>
+        <g id="esC" transform="translate(284 140) rotate(-12)">
+          <rect x="-19" y="-36" width="38" height="72" rx="10" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+          <path d="M-13 -14 H13 L10 -2 H-10 Z" fill="var(--surface)" stroke="var(--metal-edge)"/>
+          <rect class="esW" data-w="avg" x="-25" y="-28" width="8" height="17" rx="2"/>
+          <rect class="esW" data-w="avd" x="17" y="-28" width="8" height="17" rx="2"/>
+          <rect class="esW" data-w="arg" x="-25" y="12" width="8" height="17" rx="2"/>
+          <rect class="esW" data-w="ard" x="17" y="12" width="8" height="17" rx="2"/>
+        </g>
+        <line x1="16" y1="196" x2="44" y2="196" stroke="var(--intake)" stroke-width="2.5" stroke-dasharray="7 5"/><text class="t" x="52" y="200">trajectoire demandée</text>
+        <line x1="16" y1="216" x2="44" y2="216" stroke="var(--power)" stroke-width="2.5"/><text class="t" x="52" y="220">trajectoire sans ESP</text>
+        <rect x="26" y="228" width="8" height="15" rx="2" fill="var(--power)"/><text class="t" x="52" y="240">roue freinée par l’ESP</text>
+      </svg>
+      <figcaption class="cap">Virage à gauche, vu de dessus. Schéma de principe : si une roue ne suffit pas, l’ESP en freine une deuxième et réduit la puissance du moteur.</figcaption>
+    </figure>
+    <div class="seg" id="esS" role="group" aria-label="Perte d’adhérence">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="true">Sous-virage</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="false">Survirage</button>
+    </div>
+    <div class="x-msg"><p id="esTxt" style="margin:0"></p></div>
+    <p style="margin-top:14px">Une revue d’études publiée en 2007 estime que l’ESP réduit de 30 à 50 % les accidents mortels où une voiture est seule en cause. Il est obligatoire sur les voitures neuves en Europe depuis 2014. Il ne crée pas d’adhérence : si tu arrives trop vite, il ne peut rien contre la physique.</p>
+    <h3 style="margin-top:28px">Le frein de stationnement électrique</h3>
+    <p>Un petit moteur électrique remplace le câble. Il fait tourner une vis qui pousse le piston de l’étrier, à travers un réducteur : d’après ZF, de l’ordre de 120 à 150 tours de moteur pour un tour de vis, et une force de serrage de 19 à 25 kN. C’est encore le principe du levier.</p>
+    <div class="note red"><p><b>Avant de changer des plaquettes arrière :</b> avec un frein électrique, il faut d’abord mettre le système en mode maintenance, avec l’outil de diagnostic ou la procédure du constructeur. Repousser le piston de force, comme sur un frein à câble, casse le mécanisme.</p></div>
+  </section>
+
   <section id="revision6">
     <h2>Questions de révision, séance 6</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -1297,6 +1579,8 @@
     <details><summary>Quelle est la principale source de frein moteur sur un moteur essence ?</summary><p class="ans">L’aspiration contre le papillon presque fermé, avec les frottements internes. La compression compte peu, parce que le piston rend presque tout ce qu’il a pris.</p></details>
     <details><summary>Pourquoi les tambours sont-ils souvent à l’arrière ?</summary><p class="ans">L’arrière freine moins que l’avant, parce que le poids se reporte vers l’avant au freinage. Le tambour est moins cher et bien protégé, et il sert souvent de frein à main.</p></details>
     <details><summary>Cite les trois phases du cycle ABS.</summary><p class="ans">Maintien (la pression reste constante), relâchement (la pression baisse, la roue reprend de la vitesse), remontée (la pompe renvoie le liquide, la pression remonte).</p></details>
+    <details><summary>Que fait l’ESP en cas de sous-virage ?</summary><p class="ans">Il freine la roue arrière intérieure pour faire pivoter la voiture vers l’intérieur du virage.</p></details>
+    <details><summary>Peut-on mélanger du DOT 5 avec du DOT 4 ?</summary><p class="ans">Non. Le DOT 5 est à base de silicone. Le DOT 5.1, lui, est de la même famille que le DOT 4.</p></details>
   </section>
   <!-- ============ SÉANCE 7 : ALIMENTATION ET CALCULATEUR ============ -->
   <section id="alimentation">
@@ -1558,6 +1842,31 @@
     <div class="note red"><p><b>À retenir pour le dépannage :</b> un voyant moteur allumé ne veut pas dire que le moteur est cassé. Le calculateur a repéré une valeur hors de la plage attendue et l’a enregistrée sous forme d’un code. Lire ce code avec un outil OBD est souvent la première étape, mais le code indique un symptôme (« mélange trop pauvre »), pas toujours la pièce en cause : une prise d’air peut en être la vraie raison.</p></div>
   </section>
 
+  <section id="au-carburant">
+    <h2>Pour aller plus loin : quel carburant choisir</h2>
+    <p><span class="tag open">Établi</span> L’indice d’octane mesure la résistance au cliquetis, pas l’énergie contenue dans l’essence. Le SP98 résiste mieux à l’auto-inflammation que le SP95, mais il ne contient pas plus d’énergie pour autant. Il n’apporte quelque chose que si le moteur est conçu pour en profiter.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>À la pompe</th><th>Octane</th><th>Éthanol</th><th>Pour qui</th></tr></thead>
+        <tbody>
+          <tr><td>SP95-E10</td><td class="m">95</td><td>jusqu’à 10 %</td><td>presque toutes les essences récentes ; vérifier la notice pour les anciennes</td></tr>
+          <tr><td>SP95 (E5)</td><td class="m">95</td><td>jusqu’à 5 %</td><td>toutes les voitures prévues pour le sans-plomb 95</td></tr>
+          <tr><td>SP98 (E5)</td><td class="m">98</td><td>jusqu’à 5 %</td><td>moteurs qui le demandent, souvent sportifs</td></tr>
+          <tr><td>E85</td><td class="m">plus de 100</td><td>60 à 85 %</td><td>voitures Flex Fuel ou équipées d’un boîtier</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> L’éthanol contient moins d’énergie par litre que l’essence. Avec l’E10, on consomme donc environ 1 à 2 % de plus qu’avec le SP95, et avec l’E85, environ 20 % de plus. Pour savoir ce qui revient le moins cher, compare le prix aux 100 km, pas le prix au litre.</p>
+    <div class="math">
+      <div>coût aux 100 km = prix du litre × consommation</div>
+      <div>E10 : 1,69 € × 6,1 L ≈ 10,31 €</div>
+      <div>E85 : 0,71 € × 7,2 L ≈ 5,11 €</div>
+    </div>
+    <p class="muted" style="font-size:14px">Prix moyens de 2025, pour une voiture qui consommerait 6 L de SP95 aux 100 km. Le calcul ne compte pas le prix du boîtier E85.</p>
+    <h3 style="margin-top:28px">Et si on se trompe de pompe ?</h3>
+    <div class="note red"><p><b>Ne démarre pas, ne mets même pas le contact.</b> La pompe électrique enverrait le mauvais carburant dans tout le circuit. L’essence est la plus dangereuse dans un diesel : le gazole sert aussi à graisser la pompe haute pression, et l’essence ne graisse pas. Réservoir vidangé avant démarrage, le problème s’arrête là.</p></div>
+  </section>
+
   <section id="revision7">
     <h2>Questions de révision, séance 7</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -1569,6 +1878,8 @@
     <details><summary>Un capteur envoie 2,5 V à un convertisseur 10 bits sur 5 V. Quelle valeur le calculateur lit-il ?</summary><p class="ans">2,5 ÷ 5 × 1 024 = 512, soit 1000000000 en binaire.</p></details>
     <details><summary>Pourquoi utilise-t-on un signal PWM plutôt qu’une tension variable pour piloter un ventilateur ?</summary><p class="ans">Un transistor qui ne fait que s’ouvrir ou se fermer ne chauffe presque pas. Le rapport cyclique règle la puissance moyenne de façon linéaire.</p></details>
     <details><summary>Que fait le bus CAN ?</summary><p class="ans">Il relie tous les calculateurs de la voiture sur une paire de fils : chacun publie des messages courts, que les autres lisent si besoin. La prise OBD y donne accès pour le diagnostic.</p></details>
+    <details><summary>Que mesure l’indice d’octane ?</summary><p class="ans">La résistance au cliquetis, pas l’énergie contenue dans l’essence.</p></details>
+    <details><summary>On s’est trompé de carburant à la pompe. Que faire ?</summary><p class="ans">Ne pas démarrer et ne pas mettre le contact. On fait vidanger le réservoir.</p></details>
   </section>
   <!-- ============ SÉANCE 8 : DIRECTION ET SUSPENSION ============ -->
   <section id="direction">
@@ -1779,6 +2090,31 @@
     <div class="note"><p>Une barre plus rigide réduit le roulis, mais elle relie les deux roues : sur une route déformée, une roue qui monte soulève un peu l’autre. C’est le compromis entre tenue de route et confort.</p></div>
   </section>
 
+  <section id="au-trains">
+    <h2>Pour aller plus loin : les architectures de suspension</h2>
+    <p><span class="tag open">Établi</span> Toutes les suspensions ont un ressort et un amortisseur. Ce qui change, c’est la façon de guider la roue. Un bon guidage garde le pneu bien à plat sur la route quand la caisse penche.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Type</th><th>Comment c’est fait</th><th>Pour</th><th>Contre</th></tr></thead>
+        <tbody>
+          <tr><td>McPherson</td><td>la jambe de l’amortisseur sert aussi de guide</td><td>compact, peu coûteux</td><td>peu de réglages possibles</td></tr>
+          <tr><td>Essieu semi-rigide</td><td>deux bras reliés par une traverse qui se tord</td><td>économique, laisse de la place au coffre</td><td>les deux roues arrière s’influencent un peu</td></tr>
+          <tr><td>Multibras</td><td>4 ou 5 bras par roue, chacun contrôle un mouvement</td><td>très bon guidage, confort et tenue de route</td><td>lourd, cher, beaucoup d’articulations à surveiller</td></tr>
+          <tr><td>Double triangle</td><td>deux triangles superposés</td><td>le plus précis et le plus réglable, utilisé en compétition</td><td>encombrant</td></tr>
+          <tr><td>Essieu rigide</td><td>une poutre relie les deux roues</td><td>très robuste, pour 4x4 et pick-up</td><td>un choc sur une roue bouge l’autre</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Le mélange le plus courant sur une petite voiture est McPherson à l’avant et essieu semi-rigide à l’arrière.</p>
+    <h3 style="margin-top:28px">Les pièces qui s’usent sans prévenir</h3>
+    <div class="x-3col">
+      <div class="x-role"><h3>Silentblocs</h3><p>Des bagues en caoutchouc entre deux pièces de métal. Elles filtrent les vibrations. Craquelées, elles laissent du jeu : bruits sourds et direction floue.</p></div>
+      <div class="x-role"><h3>Rotules</h3><p>Des articulations à bille, comme une hanche. Elles laissent la roue monter et braquer. Usées, elles claquent sur les bosses. Une rotule qui lâche libère la roue : on n’attend pas.</p></div>
+      <div class="x-role"><h3>Biellettes de barre</h3><p>Elles relient la barre antiroulis à la suspension. Leur usure donne un petit cognement sur les pavés. C’est une réparation courante et peu chère.</p></div>
+    </div>
+    <p><span class="tag exh">Retour d’usage</span> Beaucoup de « bruits d’amortisseur » viennent en fait de ces petites pièces. Fais-les contrôler avant d’acheter des amortisseurs.</p>
+  </section>
+
   <section id="revision8">
     <h2>Questions de révision, séance 8</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -1790,6 +2126,8 @@
     <details><summary>Que dit la formule F = c × v de l’amortisseur ?</summary><p class="ans">La force de freinage est proportionnelle à la vitesse du mouvement : il freine fort les mouvements rapides et peu les mouvements lents.</p></details>
     <details><summary>Une voiture rebondit trois fois après une bosse. Que soupçonnes-tu ?</summary><p class="ans">Des amortisseurs fatigués (fuite d’huile, usure interne). On confirme par un contrôle visuel et la tenue de route.</p></details>
     <details><summary>À quoi sert la barre antiroulis ?</summary><p class="ans">À limiter l’inclinaison de la caisse en virage : elle se tord quand les deux roues d’un essieu ne sont pas à la même hauteur, et résiste à cette torsion.</p></details>
+    <details><summary>Quel avantage a une suspension multibras ?</summary><p class="ans">Elle guide mieux la roue, donc elle améliore la tenue de route et le confort. Elle est plus lourde et plus chère.</p></details>
+    <details><summary>Pourquoi une rotule usée est-elle dangereuse ?</summary><p class="ans">Si elle lâche, elle libère la roue.</p></details>
   </section>
   <!-- ============ SÉANCE 9 : ÉCHAPPEMENT ET ÉLECTRICITÉ ============ -->
   <section id="echappement">
@@ -2050,6 +2388,54 @@
     <div class="note red"><p>Une idée reçue : « on teste l’alternateur en débranchant la batterie moteur tournant ». Ne le fais pas. L’électronique de la voiture peut recevoir des pointes de tension qui l’abîment. Un voltmètre aux bornes, moteur tournant, suffit : 13,8 à 14,5 V indique que l’alternateur charge.</p></div>
   </section>
 
+  <section id="au-depollution">
+    <h2>Pour aller plus loin : EGR, AdBlue et batteries d’aujourd’hui</h2>
+    <h3 style="margin-top:24px">La vanne EGR : réutiliser un peu de gaz brûlé</h3>
+    <p><span class="tag open">Établi</span> Les NOx se forment quand la combustion est très chaude. La vanne EGR renvoie dans l’admission une partie des gaz d’échappement, de 5 à 40 % selon la situation. Ces gaz contiennent moins d’oxygène : la combustion est moins chaude et produit moins de NOx. À pleine accélération, la vanne se ferme.</p>
+    <p>Le défaut du principe est la suie, surtout sur les diesels. Elle colle dans la vanne, qui finit par rester bloquée. Bloquée ouverte, elle donne de la fumée noire et des pertes de puissance. Les petits trajets en ville l’encrassent plus vite.</p>
+    <h3 style="margin-top:28px">L’AdBlue : traiter les NOx après coup</h3>
+    <p><span class="tag open">Établi</span> L’AdBlue est un mélange de 32,5 % d’urée et de 67,5 % d’eau déminéralisée. Il ne va pas dans le moteur : il est injecté dans l’échappement. La chaleur transforme l’urée en ammoniac, et l’ammoniac transforme les NOx en azote et en eau dans un catalyseur spécial, appelé SCR.</p>
+    <p><span class="tag">Ordre de grandeur</span> Une voiture en consomme environ 0,5 à 1 litre pour 1 000 km. En dessous de −11 °C environ, il cristallise. Des pannes de réservoir et de pompe ont touché plusieurs marques, surtout Peugeot, Citroën et DS d’après l’UFC-Que Choisir, avec des factures qui peuvent dépasser 1 000 €.</p>
+    <div class="note red"><p><b>Supprimer un FAP, une vanne EGR ou un catalyseur est interdit.</b> L’article L318-3 du Code de la route prévoit jusqu’à 7 500 € d’amende. La voiture risque aussi d’être refusée au contrôle technique.</p></div>
+    <h3 style="margin-top:28px">Batteries pour stop-start : EFB et AGM</h3>
+    <p>Une voiture avec stop-start redémarre des dizaines de fois par jour. Une batterie classique s’userait trop vite. L’EFB est une batterie classique renforcée. L’AGM retient l’acide dans des nappes de fibre de verre : elle supporte encore mieux les décharges répétées.</p>
+    <p><span class="tag open">Établi</span> Une AGM se remplace par une AGM. Une EFB se remplace par une EFB, ou par une AGM. Sur beaucoup de voitures, il faut aussi déclarer la nouvelle batterie au calculateur. Une batterie dure en moyenne cinq ans, et c’est elle, la petite 12 V, qui cause près de la moitié des pannes traitées par l’ADAC, le grand club automobile allemand, y compris sur les voitures électriques.</p>
+    <h3 style="margin-top:28px">Démarrer avec des câbles</h3>
+    <figure class="fig">
+      <svg id="ck" viewBox="0 0 360 214" role="img" aria-label="Deux batteries. Pince 1 : rouge sur le plus de la batterie déchargée. Pince 2 : rouge sur le plus de la batterie de secours. Pince 3 : noire sur le moins de la batterie de secours. Pince 4 : noire sur une masse métallique de la voiture en panne.">
+        <text class="t tb" x="90" y="16" text-anchor="middle">voiture en panne</text>
+        <text class="t tb" x="270" y="16" text-anchor="middle">voiture de secours</text>
+        <rect x="6" y="24" width="168" height="184" rx="10" fill="var(--surface2)"/>
+        <rect x="186" y="24" width="168" height="184" rx="10" fill="var(--surface2)"/>
+        <rect class="block" x="26" y="88" width="104" height="52" rx="5" style="fill:var(--surface)"/>
+        <rect class="block" x="216" y="88" width="104" height="52" rx="5" style="fill:var(--surface)"/>
+        <text class="t tm" x="78" y="128" text-anchor="middle">déchargée</text>
+        <text class="t tm" x="268" y="128" text-anchor="middle">chargée</text>
+        <text class="t tb" x="48" y="106" text-anchor="middle">+</text><text class="t tb" x="108" y="106" text-anchor="middle">−</text>
+        <text class="t tb" x="238" y="106" text-anchor="middle">+</text><text class="t tb" x="298" y="106" text-anchor="middle">−</text>
+        <path d="M48 76 C48 26 238 26 238 76" fill="none" stroke="var(--power)" stroke-width="4"/>
+        <path d="M298 76 C346 60 344 186 268 186 H100" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="30" y="172" width="58" height="26" rx="4" fill="var(--metal)" stroke="var(--metal-edge)"/>
+        <text class="t" x="59" y="189" text-anchor="middle">masse</text>
+        <g style="font:600 12px var(--f-head)" text-anchor="middle">
+          <circle cx="48" cy="78" r="11" fill="var(--power)"/><text x="48" y="82" fill="var(--on-power)">1</text>
+          <circle cx="238" cy="78" r="11" fill="var(--power)"/><text x="238" y="82" fill="var(--on-power)">2</text>
+          <circle cx="298" cy="78" r="11" fill="var(--ink)"/><text x="298" y="82" fill="var(--bg)">3</text>
+          <circle cx="102" cy="186" r="11" fill="var(--ink)"/><text x="102" y="190" fill="var(--bg)">4</text>
+        </g>
+      </svg>
+      <figcaption class="cap">La pince 4 va sur une partie métallique nue du moteur ou du châssis, loin de la batterie.</figcaption>
+    </figure>
+    <ol class="flow">
+      <li>Moteurs coupés, voitures sans contact entre elles, consommateurs éteints.</li>
+      <li>Rouge sur le + de la batterie déchargée, puis sur le + de la batterie de secours.</li>
+      <li>Noir sur le − de la batterie de secours, puis sur une masse métallique de la voiture en panne.</li>
+      <li>Démarre la voiture de secours, attends quelques minutes, puis démarre l’autre.</li>
+      <li>Débranche dans l’ordre inverse : les deux pinces noires d’abord, les rouges ensuite.</li>
+    </ol>
+    <p><span class="tag warn">Débattu</span> Certaines fiches, dont celle de la Matmut, mettent la dernière pince noire directement sur le − de la batterie déchargée. Le Touring Club Suisse et Fiches-auto le déconseillent : cette dernière pince fait une étincelle, et la batterie peut dégager de l’hydrogène. La notice de la voiture passe avant tout, car certaines ont des bornes prévues pour cela.</p>
+  </section>
+
   <section id="revision9">
     <h2>Questions de révision, séance 9</h2>
     <p>Réponds dans ta tête, puis ouvre la réponse.</p>
@@ -2063,6 +2449,697 @@
     <details><summary>Le démarreur tire 250 A sous 10 V. Quelle puissance est-ce ?</summary><p class="ans">P = U × I = 10 × 250 = 2 500 W, soit 2,5 kW, environ 3,4 ch.</p></details>
     <details><summary>Pourquoi l’alternateur délivre-t-il environ 14 V alors que la batterie en fait 12,6 ?</summary><p class="ans">Pour recharger une batterie, il faut lui imposer une tension plus haute que la sienne. Le régulateur maintient la tension autour de 14 V quel que soit le régime.</p></details>
     <details><summary>Voyant de batterie allumé en roulant : que penses-tu ?</summary><p class="ans">L’alternateur ne charge plus (courroie, régulateur ou alternateur). Il reste de l’énergie dans la batterie pour un moment seulement : il faut s’arrêter à un endroit sûr.</p></details>
+    <details><summary>Que fait l’AdBlue ?</summary><p class="ans">Injecté dans l’échappement, il donne de l’ammoniac, qui transforme les NOx en azote et en eau dans le catalyseur SCR.</p></details>
+    <details><summary>Où brancher la dernière pince noire des câbles de démarrage ?</summary><p class="ans">Sur une masse métallique de la voiture en panne, loin de la batterie, pour éviter une étincelle près d’elle.</p></details>
+  </section>
+
+  <!-- SÉANCE 10 -->
+  <section id="au-allumage" class="x-first">
+    <p class="eyebrow">Séance 10 · allumage, diesel et turbo</p>
+    <h2>L’étincelle : 12 volts transformés en 30 000</h2>
+    <p>Dans un moteur à essence, il faut allumer le mélange au bon moment. C’est le travail de la bougie : un petit arc électrique saute entre ses deux électrodes. Mais un gaz comprimé laisse très mal passer le courant, et les 12 V de la batterie n’y suffisent pas.</p>
+    <p><span class="tag open">Établi</span> La bobine d’allumage élève la tension jusqu’à environ 30 000 V. Elle contient deux enroulements de fil : un premier avec peu de tours, un second avec beaucoup de tours. Quand le calculateur coupe brusquement le courant dans le premier, une tension très haute apparaît dans le second. Les voitures récentes ont souvent une bobine par bougie.</p>
+    <ol class="flow">
+      <li>Le calculateur laisse passer le courant de la batterie dans la bobine, qui se charge.</li>
+      <li>Il coupe le courant à l’instant voulu.</li>
+      <li>La tension monte à des dizaines de milliers de volts.</li>
+      <li>L’étincelle saute entre les électrodes de la bougie, et le mélange s’enflamme.</li>
+    </ol>
+    <h3 style="margin-top:28px">Allumer un peu en avance</h3>
+    <p><span class="tag open">Établi</span> Le mélange met un court instant à brûler. Pour que la pression soit la plus forte juste après le point mort haut, il faut donc allumer un peu avant : c’est l’avance à l’allumage. Plus le moteur tourne vite, moins il a de temps, et plus il faut allumer tôt.</p>
+    <p>Trop d’avance provoque du cliquetis : une partie du mélange explose toute seule au lieu de brûler progressivement. Un capteur vissé sur le bloc écoute ce bruit. Dès qu’il l’entend, le calculateur réduit l’avance. Le moteur est protégé, mais il perd un peu de puissance.</p>
+    <h3 style="margin-top:28px">Une bougie travaille à la bonne température</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Bout de la bougie</th><th>Ce qui se passe</th></tr></thead>
+        <tbody>
+          <tr><td>En dessous d’environ 450 °C</td><td>la suie ne brûle plus, la bougie s’encrasse et finit par rater des étincelles</td></tr>
+          <tr><td>Entre 500 et 800 °C</td><td>elle se nettoie toute seule : c’est la bonne plage</td></tr>
+          <tr><td>Au-dessus de 800 °C environ</td><td>le bout devient assez chaud pour allumer le mélange avant l’étincelle : c’est l’auto-allumage, dangereux pour le piston</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Voilà pourquoi une bougie se choisit d’après la référence du constructeur. Une bougie qui a la bonne taille peut avoir le mauvais indice thermique, donc travailler trop froid ou trop chaud.</p>
+    <p><span class="tag">Ordre de grandeur</span> Fiches-auto donne environ 20 000 à 30 000 km pour une bougie au nickel, 60 000 à 100 000 km au platine et 100 000 km ou plus à l’iridium. Une bougie usée ou une bobine fatiguée donnent des ratés : le moteur tremble, surtout à l’accélération.</p>
+  </section>
+
+  <section id="au-diesel">
+    <h2>Le diesel : allumer sans bougie</h2>
+    <p><span class="tag open">Établi</span> Un gaz qu’on comprime vite s’échauffe, comme une pompe à vélo qui chauffe dans la main. Le diesel comprime l’air si fort qu’il dépasse la température où le gazole s’enflamme seul. Il suffit alors d’injecter le gazole au bon moment.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th></th><th>Essence</th><th>Diesel</th></tr></thead>
+        <tbody>
+          <tr><td>Ce qui est comprimé</td><td>de l’air et de l’essence, le plus souvent</td><td>de l’air seul</td></tr>
+          <tr><td>Ce qui allume</td><td>une étincelle</td><td>la chaleur de l’air comprimé</td></tr>
+          <tr><td>Comment on dose la puissance</td><td>surtout par la quantité d’air (papillon)</td><td>par la quantité de gazole</td></tr>
+          <tr><td>Mélange</td><td>proche de 14,7 pour 1</td><td>presque toujours avec trop d’air</td></tr>
+          <tr><td>Polluants difficiles</td><td>CO et HC à froid, particules en injection directe</td><td>NOx et suie</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Pourquoi un diesel consomme moins</h3>
+    <p><span class="tag open">Établi</span> Il y a trois raisons. Son taux de compression plus élevé tire plus de travail de la même chaleur. Il n’a pas besoin de fermer un papillon, donc il lutte moins pour aspirer l’air. Enfin, un litre de gazole contient plus d’énergie qu’un litre d’essence : environ 10,7 kWh contre 9,6 kWh.</p>
+    <p><span class="tag">Ordre de grandeur</span> Fiches-auto donne un rendement maximal d’environ 42 % pour un diesel et 36 % pour une essence. Ce sont des maximums, atteints à un seul régime et à une seule charge. En ville, les deux font beaucoup moins bien.</p>
+    <h3 style="margin-top:28px">Le common rail</h3>
+    <p><span class="tag open">Établi</span> Une pompe haute pression remplit une rampe commune, sorte de réserve sous pression. Tous les injecteurs y puisent. La pression va d’environ 300 bar au ralenti à 2 000 bar en charge, soit mille fois celle d’un pneu. Le gazole sort en brouillard très fin, qui brûle mieux.</p>
+    <p>Comme la pression est toujours prête, un injecteur peut s’ouvrir plusieurs fois par cycle. Une petite pré-injection commence la combustion en douceur et réduit le claquement du diesel. L’injection principale donne la force. Une post-injection peut servir à chauffer l’échappement pour nettoyer le filtre à particules.</p>
+    <div class="note red"><p><b>Ne desserre jamais un raccord d’injection moteur tournant.</b> À ces pressions, un jet de gazole traverse la peau. La plaie peut paraître petite, mais c’est une urgence médicale : sans soins rapides, on peut perdre le doigt ou la main.</p></div>
+    <h3 style="margin-top:28px">Les bougies de préchauffage</h3>
+    <p><span class="tag open">Établi</span> Elles portent le même nom, mais ne font pas d’étincelle : ce sont de petites résistances, une par cylindre. Par temps froid, le métal vole la chaleur de l’air comprimé. Les bougies réchauffent la chambre pour que le gazole s’allume. Le voyant en forme de ressort indique qu’elles chauffent. Mortes, elles donnent un démarrage long et une fumée blanche par temps froid.</p>
+  </section>
+
+  <section id="au-turbo">
+    <h2>Le turbo : faire souffler l’échappement</h2>
+    <p>La puissance d’un moteur dépend de l’air qu’il avale, car il faut de l’air pour brûler du carburant. On peut faire un moteur plus gros. On peut aussi pousser plus d’air dans un petit moteur : c’est la suralimentation.</p>
+    <p><span class="tag open">Établi</span> Les gaz d’échappement sortent avec beaucoup d’énergie, normalement perdue. Le turbo les fait passer dans une turbine. La turbine entraîne, sur le même axe, un compresseur qui pousse l’air neuf vers le moteur.</p>
+    <figure class="fig">
+      <svg id="tu" viewBox="0 0 360 262" role="img" aria-label="L’air entre dans le compresseur, traverse l’échangeur où il refroidit, puis entre dans le moteur. Les gaz d’échappement sortent du moteur, font tourner la turbine reliée au compresseur par un axe, puis partent. La wastegate laisse passer une partie des gaz à côté de la turbine.">
+        <path class="x-pipe" d="M10 176 H60 M60 150 V46 H292 V74 M292 156 V176 H176 M176 200 V240 H350 M244 176 V240"/>
+        <path class="x-flow x-fl-b" d="M10 176 H36"/>
+        <path class="x-flow x-fl-r" d="M60 146 V46 H112"/>
+        <path class="x-flow x-fl-b" d="M208 46 H292 V74"/>
+        <path class="x-flow x-fl-x" d="M292 156 V176 H204"/>
+        <path class="x-flow x-fl-x" d="M176 204 V240 H350"/>
+        <rect x="60" y="170" width="116" height="12" rx="3" fill="var(--metal)" stroke="var(--metal-edge)"/>
+        <circle cx="60" cy="176" r="27" fill="var(--intake)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+        <circle cx="176" cy="176" r="27" fill="var(--exhaust)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+        <path d="M60 158 V194 M42 176 H78 M47 163 L73 189 M73 163 L47 189" stroke="var(--on-intake)" stroke-width="2.5"/>
+        <path d="M176 158 V194 M158 176 H194 M163 163 L189 189 M189 163 L163 189" stroke="var(--on-exhaust)" stroke-width="2.5"/>
+        <rect class="block" x="112" y="26" width="96" height="40" rx="6"/>
+        <rect class="block" x="236" y="74" width="112" height="82" rx="8"/>
+        <rect x="233" y="200" width="22" height="16" rx="3" fill="var(--compress)" stroke="var(--metal-edge)"/>
+        <text class="t tb" x="160" y="50" text-anchor="middle">échangeur</text>
+        <text class="t tb" x="292" y="119" text-anchor="middle">moteur</text>
+        <text class="t tb" x="60" y="220" text-anchor="middle">compresseur</text>
+        <text class="t tb" x="176" y="138" text-anchor="middle">turbine</text>
+        <text class="t tb" x="118" y="164" text-anchor="middle">axe</text>
+        <text class="t tb" x="262" y="213">wastegate</text>
+        <text class="t tm ts" x="10" y="160">air</text>
+        <text class="t tm ts" x="72" y="96">air chaud, comprimé</text>
+      </svg>
+      <figcaption class="cap">Bleu : air frais. Rouge : air chauffé par la compression. Le dernier circuit est celui des gaz d’échappement.</figcaption>
+    </figure>
+    <h3 style="margin-top:28px">À quoi sert chaque pièce</h3>
+    <ul>
+      <li><b>L’échangeur</b> (ou intercooler). Comprimé, l’air chauffe, parfois à plus de 200 °C. Un air chaud prend plus de place et favorise le cliquetis. L’échangeur le refroidit, donc le moteur en reçoit davantage.</li>
+      <li><b>La wastegate</b>. C’est une porte qui laisse une partie des gaz passer à côté de la turbine quand la pression d’air est suffisante. Sans elle, le turbo s’emballerait.</li>
+      <li><b>L’axe</b>. Il tourne à 200 000 tr/min ou plus, sur un film d’huile. L’huile est sa seule protection.</li>
+    </ul>
+    <div class="lab"><label for="tuP">Pression ajoutée par le turbo</label><output id="tuPo"></output></div>
+    <input type="range" id="tuP" min="0" max="1.5" step="0.1" value="0.8">
+    <div class="lab"><label for="tuV">Cylindrée du moteur</label><output id="tuVo"></output></div>
+    <input type="range" id="tuV" min="0.9" max="2.5" step="0.1" value="1.2">
+    <div class="x-read">
+      <div><small>Air avalé comme un</small><b id="tuR1"></b></div>
+      <div><small>Gain</small><b id="tuR2"></b></div>
+    </div>
+    <p class="muted" style="font-size:14px">Calcul idéal : cylindrée × (1 + pression ajoutée), avec un air bien refroidi. En réalité, le gain est un peu plus faible.</p>
+    <h3 style="margin-top:28px">Le temps de réponse</h3>
+    <p>Quand tu accélères à bas régime, il y a peu de gaz pour lancer la turbine. Il faut attendre qu’elle prenne de la vitesse. Un turbo à géométrie variable répond mieux : des ailettes se resserrent à bas régime pour accélérer les gaz. Elles s’encrassent aussi plus facilement.</p>
+    <h3 style="margin-top:28px">Pourquoi un turbo casse</h3>
+    <p><span class="tag open">Établi</span> Le fabricant Garrett classe les causes en quatre familles : un corps étranger qui entre, un manque d’huile, une huile sale, une survitesse ou une surchauffe. Un turbo cassé est donc souvent la conséquence d’une autre panne. Le remplacer sans chercher la cause expose à casser le neuf.</p>
+    <p>Les signes : un manque de puissance, un sifflement nouveau, de la fumée bleue, de l’huile dans les conduits d’air. Une simple durite percée donne aussi un manque de puissance, et se répare pour bien moins cher.</p>
+    <p><span class="tag warn">Débattu</span> Faut-il laisser tourner le moteur avant de le couper ? Le Mondial de l’Auto conseille une à trois minutes de ralenti. Fiches-auto répond que ce n’est utile qu’après une conduite très appuyée, et que certaines voitures ont une pompe électrique qui continue de refroidir le turbo. Un compromis simple : roule calmement les dernières minutes.</p>
+  </section>
+
+  <section id="au-revision10">
+    <h2>Questions de révision, séance 10</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Que fait la bobine d’allumage ?</summary><p class="ans">Elle élève les 12 V de la batterie jusqu’à environ 30 000 V, pour que l’étincelle puisse sauter dans le gaz comprimé.</p></details>
+    <details><summary>Pourquoi allume-t-on le mélange avant le point mort haut ?</summary><p class="ans">Le mélange met un court instant à brûler. En allumant un peu avant, la pression est la plus forte juste après le point mort haut. C’est l’avance à l’allumage.</p></details>
+    <details><summary>Que fait le calculateur quand le capteur entend du cliquetis ?</summary><p class="ans">Il réduit l’avance à l’allumage. Le moteur est protégé, mais il perd un peu de puissance.</p></details>
+    <details><summary>Qu’est-ce qui enflamme le gazole dans un diesel ?</summary><p class="ans">La chaleur de l’air très comprimé. Il n’y a pas d’étincelle.</p></details>
+    <details><summary>À quoi servent les bougies de préchauffage ?</summary><p class="ans">À réchauffer la chambre de combustion au démarrage à froid. Ce sont des résistances, elles ne font pas d’étincelle.</p></details>
+    <details><summary>Cite les trois raisons pour lesquelles un diesel consomme moins de litres.</summary><p class="ans">Un taux de compression plus élevé, pas de papillon à fermer, et un carburant qui contient plus d’énergie par litre.</p></details>
+    <details><summary>D’où vient l’énergie qui fait tourner un turbo ?</summary><p class="ans">Des gaz d’échappement. Ils font tourner la turbine, qui entraîne le compresseur par un axe.</p></details>
+    <details><summary>Pourquoi refroidit-on l’air après le compresseur ?</summary><p class="ans">La compression le chauffe. Refroidi, il prend moins de place, donc le moteur en reçoit davantage, et le risque de cliquetis baisse.</p></details>
+    <details><summary>Un turbo vient de casser. Que faut-il faire avant d’en monter un neuf ?</summary><p class="ans">Chercher la cause : corps étranger, manque d’huile, huile sale, survitesse ou surchauffe. Sinon le neuf risque de casser aussi.</p></details>
+  </section>
+
+  <!-- SÉANCE 11 -->
+  <section id="au-bva" class="x-first">
+    <p class="eyebrow">Séance 11 · boîtes automatiques et 4 roues motrices</p>
+    <h2>Quatre boîtes qui changent de vitesse pour toi</h2>
+    <p>« Boîte automatique » veut seulement dire qu’il n’y a pas de pédale d’embrayage. Derrière ce nom se cachent quatre mécanismes très différents.</p>
+    <div class="seg" id="bvS" role="group" aria-label="Type de boîte">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="true">À convertisseur</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="false">Double embrayage</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">Robotisée</button>
+      <button class="btn ghost" type="button" data-i="3" aria-pressed="false">À variation continue</button>
+    </div>
+    <div class="x-msg"><p id="bvTxt" style="margin:0"></p></div>
+    <div class="x-read">
+      <div><small>Point fort</small><b id="bvR1" style="font-size:16px"></b></div>
+      <div><small>Point faible</small><b id="bvR2" style="font-size:16px"></b></div>
+    </div>
+    <h3 style="margin-top:28px">Le convertisseur de couple : deux ventilateurs face à face</h3>
+    <p><span class="tag open">Établi</span> Pose deux ventilateurs face à face et n’en allume qu’un : le souffle fait tourner l’autre. Le convertisseur fait la même chose avec de l’huile. La pompe, reliée au moteur, envoie l’huile sur la turbine, reliée à la boîte. À l’arrêt, l’huile glisse : le moteur tourne sans caler, et aucun embrayage ne s’use.</p>
+    <p>Entre les deux, une petite roue à ailettes, le stator, redirige l’huile pour qu’elle pousse encore. Grâce à elle, le couple est multiplié au démarrage, par environ 2. Une fois la voiture lancée, un embrayage interne relie directement la pompe et la turbine, pour ne plus perdre d’énergie en glissement.</p>
+    <h3 style="margin-top:28px">Le double embrayage : le rapport suivant est déjà prêt</h3>
+    <figure class="fig">
+      <svg id="dk" viewBox="0 0 360 206" role="img" aria-label="Deux embrayages alimentent deux arbres. L’arbre du haut porte les rapports 1, 3 et 5, l’arbre du bas les rapports 2, 4 et 6. Un seul embrayage est fermé à la fois.">
+        <rect class="block" x="8" y="76" width="70" height="54" rx="6"/>
+        <text class="t tb" x="43" y="107" text-anchor="middle">moteur</text>
+        <path d="M78 103 H100 M100 103 V52 H116 M100 103 V154 H116" fill="none" stroke="var(--metal-edge)" stroke-width="6"/>
+        <path id="dkA" d="M150 52 H350" fill="none" stroke="var(--metal-edge)" stroke-width="6"/>
+        <path id="dkB" d="M150 154 H350" fill="none" stroke="var(--metal-edge)" stroke-width="6"/>
+        <rect id="dkEA" x="116" y="30" width="34" height="44" rx="4" stroke="var(--metal-edge)"/>
+        <rect id="dkEB" x="116" y="132" width="34" height="44" rx="4" stroke="var(--metal-edge)"/>
+        <text class="t tm" x="133" y="22" text-anchor="middle">embrayage A</text>
+        <text class="t tm" x="133" y="194" text-anchor="middle">embrayage B</text>
+        <g text-anchor="middle" style="font:600 15px var(--f-head)">
+          <g class="dkG" data-g="1"><rect x="180" y="34" width="36" height="36" rx="5"/><text x="198" y="57">1</text></g>
+          <g class="dkG" data-g="3"><rect x="236" y="34" width="36" height="36" rx="5"/><text x="254" y="57">3</text></g>
+          <g class="dkG" data-g="5"><rect x="292" y="34" width="36" height="36" rx="5"/><text x="310" y="57">5</text></g>
+          <g class="dkG" data-g="2"><rect x="180" y="136" width="36" height="36" rx="5"/><text x="198" y="159">2</text></g>
+          <g class="dkG" data-g="4"><rect x="236" y="136" width="36" height="36" rx="5"/><text x="254" y="159">4</text></g>
+          <g class="dkG" data-g="6"><rect x="292" y="136" width="36" height="36" rx="5"/><text x="310" y="159">6</text></g>
+        </g>
+      </svg>
+      <figcaption class="cap">Rouge : le chemin de la puissance. Jaune : le rapport déjà engagé, qui attend.</figcaption>
+    </figure>
+    <div class="row">
+      <button class="btn ghost" type="button" id="dkM">Rapport −</button>
+      <button class="btn" type="button" id="dkP">Rapport +</button>
+    </div>
+    <div class="x-msg"><p id="dkTxt" style="margin:0"></p></div>
+    <p style="margin-top:14px"><span class="tag open">Établi</span> Pour changer de rapport, un embrayage s’ouvre pendant que l’autre se ferme. Le changement est très rapide, presque sans coupure. Il existe des doubles embrayages secs, plus simples, et d’autres qui baignent dans l’huile, mieux refroidis et faits pour des couples plus élevés.</p>
+    <h3 style="margin-top:28px">Faut-il vidanger une boîte automatique ?</h3>
+    <p><span class="tag warn">Débattu</span> Des constructeurs annoncent une boîte « sans entretien ». ZF, qui fabrique beaucoup de ces boîtes, recommande pourtant une vidange entre 80 000 et 120 000 km, ou tous les 8 ans. Fiches-auto donne 60 000 à 90 000 km pour une boîte à convertisseur, et compte 300 à 600 €. Sur les forums, les avis sont partagés et personne n’apporte de mesure.</p>
+    <p>Pour décider, retiens que l’huile de ces boîtes transmet la force, commande les rapports et refroidit, et que toute huile vieillit. L’avis du fabricant de la boîte pèse plus que la formule « à vie ». L’opération demande la bonne huile et le bon outillage : ce n’est pas une vidange à faire soi-même au hasard.</p>
+    <h3 style="margin-top:28px">Les bons gestes</h3>
+    <ul>
+      <li>Arrête complètement la voiture avant de passer de D à R, ou de mettre P.</li>
+      <li>En pente, serre le frein de stationnement avant de lâcher la pédale : sinon, c’est la pièce de blocage de la position P qui porte tout le poids de la voiture.</li>
+      <li>Avec un double embrayage ou une robotisée, ne tiens pas la voiture en côte avec l’accélérateur : l’embrayage patine et chauffe.</li>
+      <li>En panne, demande un camion plateau. Moteur coupé, la pompe à huile de la boîte ne tourne plus : si les roues motrices roulent au sol, les pignons tournent sans graissage.</li>
+    </ul>
+  </section>
+
+  <section id="au-4x4">
+    <h2>Quatre roues motrices : partager le couple</h2>
+    <p><span class="tag open">Établi</span> Entraîner quatre roues au lieu de deux répartit la poussée. Chaque pneu a moins à transmettre, donc il patine moins. Une transmission intégrale aide à démarrer et à accélérer. Elle n’aide presque pas à freiner : toutes les voitures freinent déjà sur leurs quatre roues.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Système</th><th>Fonctionnement</th><th>Où on le trouve</th></tr></thead>
+        <tbody>
+          <tr><td>Intégrale permanente (Torsen par exemple)</td><td>un différentiel central mécanique partage toujours le couple, et en envoie plus à l’essieu qui adhère le mieux</td><td>certaines Audi à moteur en long</td></tr>
+          <tr><td>À la demande (Haldex par exemple)</td><td>presque tout le couple va à l’avant ; un embrayage piloté relie l’arrière quand il le faut, en une fraction de seconde</td><td>beaucoup de SUV et de compactes</td></tr>
+          <tr><td>4x4 enclenchable</td><td>le conducteur relie les deux essieux ; à réserver aux sols glissants</td><td>pick-up et tout-terrain</td></tr>
+          <tr><td>Électrique</td><td>un second moteur entraîne l’autre essieu, sans arbre entre les deux</td><td>voitures hybrides et électriques</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Pourquoi ne pas rouler en mode verrouillé sur route sèche ?</h3>
+    <p>En virage, les roues avant parcourent plus de chemin que les roues arrière. Si les deux essieux sont liés de façon rigide, l’un des deux doit glisser. Sur la neige, il glisse sans mal. Sur du bitume sec, il accroche, et la transmission force. C’est le même problème que celui du différentiel, mais entre l’avant et l’arrière.</p>
+    <h3 style="margin-top:28px">Les quatre pneus doivent se ressembler</h3>
+    <p>Un pneu usé est un peu plus petit, donc il tourne plus vite. Sur certaines intégrales, cet écart fait travailler le système sans arrêt. Des constructeurs fixent une différence d’usure maximale entre les pneus : elle est dans la notice.</p>
+  </section>
+
+  <section id="au-revision11">
+    <h2>Questions de révision, séance 11</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Pourquoi une voiture à convertisseur ne cale-t-elle pas à l’arrêt ?</summary><p class="ans">Le moteur et la boîte sont reliés par de l’huile, pas par du métal. À l’arrêt, l’huile glisse et le moteur continue de tourner.</p></details>
+    <details><summary>Que fait le stator du convertisseur ?</summary><p class="ans">Il redirige l’huile pour qu’elle pousse encore. Le couple est ainsi multiplié au démarrage, par environ 2.</p></details>
+    <details><summary>Pourquoi une boîte à double embrayage change-t-elle si vite ?</summary><p class="ans">Le rapport suivant est déjà engagé sur l’autre arbre. Il suffit d’ouvrir un embrayage pendant que l’autre se ferme.</p></details>
+    <details><summary>Que répondre à « la boîte automatique est sans entretien » ?</summary><p class="ans">C’est débattu. ZF, fabricant de boîtes, recommande une vidange entre 80 000 et 120 000 km ou tous les 8 ans, car l’huile vieillit.</p></details>
+    <details><summary>Pourquoi remorquer une boîte automatique sur un plateau ?</summary><p class="ans">Moteur coupé, la pompe à huile de la boîte ne tourne plus. Si les roues motrices roulent, les pignons tournent sans graissage.</p></details>
+    <details><summary>Une intégrale freine-t-elle mieux qu’une traction ?</summary><p class="ans">Presque pas : toutes les voitures freinent déjà sur leurs quatre roues. L’intégrale aide surtout à démarrer et à accélérer.</p></details>
+    <details><summary>Pourquoi un 4x4 verrouillé force-t-il sur route sèche ?</summary><p class="ans">En virage, l’avant parcourt plus de chemin que l’arrière. Si les essieux sont liés, l’un doit glisser, et le bitume sec l’en empêche.</p></details>
+  </section>
+
+  <!-- SÉANCE 12 -->
+  <section id="au-pneus" class="x-first">
+    <p class="eyebrow">Séance 12 · pneus et géométrie</p>
+    <h2>Le pneu : quatre surfaces grandes comme la main</h2>
+    <p>Moteur, freins, direction : tout ce que fait la voiture passe par quatre petites zones de caoutchouc. Le meilleur freinage du monde ne sert à rien si le pneu n’accroche pas.</p>
+    <h3 style="margin-top:24px">Lire le flanc d’un pneu</h3>
+    <p>Touche chaque morceau du marquage pour savoir ce qu’il veut dire.</p>
+    <div class="seg" id="pnS" role="group" aria-label="Marquage du pneu">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="true">205</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="false">55</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">R</button>
+      <button class="btn ghost" type="button" data-i="3" aria-pressed="false">16</button>
+      <button class="btn ghost" type="button" data-i="4" aria-pressed="false">91</button>
+      <button class="btn ghost" type="button" data-i="5" aria-pressed="false">V</button>
+      <button class="btn ghost" type="button" data-i="6" aria-pressed="false">DOT 2325</button>
+      <button class="btn ghost" type="button" data-i="7" aria-pressed="false">3PMSF</button>
+    </div>
+    <div class="x-msg"><p id="pnTxt" style="margin:0"></p></div>
+    <div class="math" style="margin-top:12px">
+      <div>hauteur du flanc = 205 × 0,55 ≈ 113 mm</div>
+      <div>diamètre = 16 × 25,4 + 2 × 113 ≈ 632 mm</div>
+      <div>un tour de roue = π × 0,632 ≈ 1,98 m</div>
+    </div>
+    <p>C’est ce calcul qui a donné les 1,98 m utilisés en séance 5. Changer de taille de pneu fausse donc aussi le compteur de vitesse.</p>
+    <h3 style="margin-top:28px">La pression</h3>
+    <figure class="fig">
+      <svg id="pr" viewBox="0 0 360 150" role="img" aria-label="Coupe d’un pneu sur la route : la zone d’appui change avec la pression">
+        <path id="prP" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="2"/>
+        <line x1="20" y1="122" x2="340" y2="122" stroke="var(--ink)" stroke-width="2"/>
+        <g id="prC"></g>
+        <text class="t" id="prT" x="180" y="142" text-anchor="middle"></text>
+      </svg>
+      <figcaption class="cap">Coupe du pneu, forme exagérée. En rouge, la partie qui porte le plus.</figcaption>
+    </figure>
+    <div class="seg" id="prS" role="group" aria-label="Pression du pneu">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="false">Trop basse</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="true">Correcte</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">Trop haute</button>
+    </div>
+    <div class="x-msg"><p id="prTxt" style="margin:0"></p></div>
+    <p style="margin-top:14px"><span class="tag open">Établi</span> La pression se contrôle tous les mois, à froid. En roulant, le pneu chauffe et la pression monte : ne dégonfle jamais un pneu chaud pour revenir à la valeur prévue. La bonne pression n’est pas celle du flanc, qui est un maximum. Elle est sur une étiquette, souvent dans la portière ou la trappe à carburant.</p>
+    <h3 style="margin-top:28px">L’usure et l’âge</h3>
+    <p><span class="tag open">Établi</span> En France, la profondeur minimale est de 1,6 mm dans les rainures principales. De petits ponts de caoutchouc au fond des rainures, les témoins d’usure, sont à cette hauteur : quand la gomme arrive à leur niveau, le pneu est à changer. Deux pneus d’un même essieu ne doivent pas avoir plus de 5 mm d’écart.</p>
+    <p>Les rainures servent à évacuer l’eau. Plus elles sont basses, plus la voiture risque de flotter sur l’eau : c’est l’aquaplanage. Entre 3 mm et 1,6 mm, le pneu est légal, mais il est déjà moins bon sous la pluie. Allopneus, qui vend des pneus, conseille d’en changer dès 3 mm en été et 4 mm en hiver.</p>
+    <p><span class="tag warn">Débattu</span> Il n’y a pas d’âge légal maximal pour un pneu. Le caoutchouc durcit et craquelle avec le temps, même sans rouler. Michelin conseille un contrôle chaque année après 5 ans d’utilisation, et un remplacement 10 ans après la fabrication. C’est un conseil de fabricant, pas une règle.</p>
+    <h3 style="margin-top:28px">Été, hiver, quatre saisons</h3>
+    <p><span class="tag open">Établi</span> La gomme d’un pneu été durcit quand il fait froid. Celle d’un pneu hiver reste souple, et ses fines lamelles s’accrochent à la neige. Le logo 3PMSF, une montagne avec un flocon, prouve que le pneu a réussi un test sur neige. Le simple marquage M+S n’est qu’une déclaration du fabricant.</p>
+    <p>Du 1er novembre au 31 mars, la loi Montagne impose des équipements dans les communes signalées de 34 départements : quatre pneus 3PMSF, ou des chaînes ou chaussettes dans le coffre. Depuis novembre 2024, un pneu seulement marqué M+S ne suffit plus.</p>
+    <h3 style="margin-top:28px">Deux pneus neufs : devant ou derrière ?</h3>
+    <p><span class="tag open">Établi</span> Derrière, même sur une traction. L’intuition dit le contraire, puisque l’avant s’use plus vite. Mais si l’avant glisse, la voiture va tout droit et on le corrige en ralentissant. Si l’arrière glisse, elle part en tête-à-queue. Les pneus qui évacuent le mieux l’eau vont donc à l’arrière. C’est le conseil de Michelin, confirmé par des essais sur sol mouillé.</p>
+  </section>
+
+  <section id="au-geometrie">
+    <h2>La géométrie : trois angles invisibles</h2>
+    <p>Une roue n’est ni parfaitement droite ni parfaitement parallèle à sa voisine. Ces petits angles sont voulus : ils donnent de la stabilité et de l’adhérence. S’ils se dérèglent, les pneus s’usent et la voiture tire d’un côté.</p>
+    <figure class="fig">
+      <svg id="ge" viewBox="0 0 360 216" role="img" aria-label="À gauche, les roues avant vues de face, inclinées selon le carrossage. À droite, les roues vues de dessus, orientées selon le parallélisme.">
+        <text class="t tb" x="90" y="16" text-anchor="middle">carrossage</text><text class="t tm" x="90" y="32" text-anchor="middle">vue de face</text>
+        <text class="t tb" x="270" y="16" text-anchor="middle">parallélisme</text><text class="t tm" x="270" y="32" text-anchor="middle">vue de dessus</text>
+        <line x1="14" y1="172" x2="166" y2="172" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M44 126 H136" stroke="var(--metal-edge)" stroke-width="5"/>
+        <rect x="62" y="74" width="56" height="42" rx="8" fill="var(--surface2)"/>
+        <g id="geC1"><rect x="31" y="80" width="26" height="92" rx="6" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/><rect id="geU1" y="80" width="7" height="92" fill="var(--power)"/></g>
+        <g id="geC2"><rect x="123" y="80" width="26" height="92" rx="6" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/><rect id="geU2" y="80" width="7" height="92" fill="var(--power)"/></g>
+        <path d="M224 112 H316" stroke="var(--metal-edge)" stroke-width="5"/>
+        <path d="M270 74 V50 M264 58 L270 48 L276 58" fill="none" stroke="var(--intake)" stroke-width="2.5"/>
+        <g id="geP1"><rect x="211" y="70" width="26" height="84" rx="6" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/><rect id="geV1" y="70" width="7" height="84" fill="var(--power)"/></g>
+        <g id="geP2"><rect x="303" y="70" width="26" height="84" rx="6" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/><rect id="geV2" y="70" width="7" height="84" fill="var(--power)"/></g>
+        <text class="t" id="geT1" x="90" y="196" text-anchor="middle"></text>
+        <text class="t" id="geT2" x="270" y="196" text-anchor="middle"></text>
+      </svg>
+      <figcaption class="cap">Angles très exagérés : en vrai, on parle d’un ou deux degrés au plus. La flèche montre l’avant. En rouge, le bord qui s’use le plus.</figcaption>
+    </figure>
+    <div class="lab"><label for="geA">Carrossage</label><output id="geAo"></output></div>
+    <input type="range" id="geA" min="-3" max="3" step="0.5" value="-1">
+    <div class="lab"><label for="geB">Parallélisme</label><output id="geBo"></output></div>
+    <input type="range" id="geB" min="-3" max="3" step="0.5" value="0">
+    <div class="scroll" style="margin-top:16px">
+      <table class="tbl">
+        <thead><tr><th>Angle</th><th>Définition</th><th>Effet</th><th>Usure si excessif</th></tr></thead>
+        <tbody>
+          <tr><td>Carrossage</td><td>la roue penche, vue de face ; négatif si le haut va vers l’intérieur</td><td>un peu de négatif aide en virage</td><td>négatif : bord intérieur ; positif : bord extérieur</td></tr>
+          <tr><td>Parallélisme</td><td>les roues visent l’intérieur (pincement) ou l’extérieur (ouverture), vues de dessus</td><td>stabilité en ligne droite, réponse du volant</td><td>pincement : bord extérieur ; ouverture : bord intérieur</td></tr>
+          <tr><td>Chasse</td><td>l’axe de pivot penche, vu de côté ; positive si le haut va vers l’arrière</td><td>le volant revient tout seul au centre</td><td>peu d’usure, mais une direction qui tire</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">La chasse se comprend avec un chariot de supermarché : la roulette se range derrière son pivot et suit toute seule. La roue avant fait pareil.</p>
+    <h3 style="margin-top:28px">Géométrie ou équilibrage ?</h3>
+    <div class="cmp">
+      <div class="x-role"><h3>Géométrie déréglée</h3><p>La voiture tire d’un côté, le volant est de travers en ligne droite, les pneus s’usent sur un bord. Cause fréquente : un trottoir ou un nid-de-poule.</p></div>
+      <div class="x-role"><h3>Équilibrage à refaire</h3><p>Le volant vibre à partir d’une certaine vitesse, souvent autour de 90 à 110 km/h. On ajoute de petites masses sur la jante pour que la roue tourne rond.</p></div>
+    </div>
+    <p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> Un contrôle de géométrie coûte autour de 40 €, un réglage autour de 100 €. Il se fait après un choc, après le remplacement d’une pièce de direction ou de suspension, ou quand l’usure devient anormale. Si la voiture tire d’un côté, vérifie d’abord la pression des pneus : c’est gratuit.</p>
+  </section>
+
+  <section id="au-revision12">
+    <h2>Questions de révision, séance 12</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Que veut dire 205/55 R16 ?</summary><p class="ans">205 mm de large, un flanc haut de 55 % de cette largeur, une structure radiale, une jante de 16 pouces.</p></details>
+    <details><summary>Comment lire la date de fabrication d’un pneu ?</summary><p class="ans">Les quatre derniers chiffres du code DOT : la semaine, puis l’année. 2325 veut dire 23e semaine de 2025.</p></details>
+    <details><summary>Pourquoi contrôler la pression à froid ?</summary><p class="ans">En roulant, le pneu chauffe et la pression monte. Mesurée à chaud, elle paraît plus haute qu’elle ne l’est vraiment.</p></details>
+    <details><summary>Quelle est la profondeur minimale légale des rainures ?</summary><p class="ans">1,6 mm. Les témoins d’usure, au fond des rainures, sont à cette hauteur.</p></details>
+    <details><summary>Pourquoi mettre les deux pneus neufs à l’arrière ?</summary><p class="ans">Si l’arrière glisse, la voiture part en tête-à-queue. Si l’avant glisse, elle va tout droit et on le corrige en ralentissant.</p></details>
+    <details><summary>Un pneu est usé sur ses deux bords. Quelle est la cause probable ?</summary><p class="ans">Un sous-gonflage : le pneu s’écrase et porte sur ses bords. Une usure au centre indique au contraire un surgonflage.</p></details>
+    <details><summary>Qu’est-ce qu’un carrossage négatif ?</summary><p class="ans">Vue de face, la roue penche avec le haut vers l’intérieur. Excessif, il use le bord intérieur du pneu.</p></details>
+    <details><summary>Le volant vibre seulement vers 110 km/h. À quoi penses-tu ?</summary><p class="ans">À l’équilibrage des roues. Une géométrie déréglée fait plutôt tirer la voiture d’un côté.</p></details>
+  </section>
+
+  <!-- SÉANCE 13 -->
+  <section id="au-hybride" class="x-first">
+    <p class="eyebrow">Séance 13 · hybride et électrique</p>
+    <h2>L’hybride : récupérer ce que le frein gaspille</h2>
+    <p>En séance 6, on a vu que freiner transforme la vitesse en chaleur, et que cette chaleur est perdue. Une voiture hybride en récupère une partie. Son moteur électrique devient générateur quand on ralentit : il freine la voiture et recharge la batterie. On appelle cela le freinage régénératif.</p>
+    <div class="lab"><label for="rgV">Vitesse avant de freiner jusqu’à l’arrêt</label><output id="rgVo"></output></div>
+    <input type="range" id="rgV" min="20" max="130" step="5" value="50">
+    <div class="x-read">
+      <div><small>Énergie de la voiture</small><b id="rgR1"></b></div>
+      <div><small>Si on en récupère 60 %</small><b id="rgR2"></b></div>
+      <div><small>Permet de rouler</small><b id="rgR3"></b></div>
+    </div>
+    <p class="muted" style="font-size:14px">Énergie = ½ × masse × vitesse², pour une voiture de 1 500 kg. Les 60 % récupérés et la consommation de 15 kWh aux 100 km sont des hypothèses pour donner une idée.</p>
+    <p>Le gain par freinage est petit, mais il se répète à chaque feu rouge. C’est pourquoi l’hybride est surtout économe en ville, et l’est beaucoup moins sur autoroute, où l’on freine peu.</p>
+    <h3 style="margin-top:28px">Trois degrés d’hybridation</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Type</th><th>Ce que fait l’électrique</th><th>Rouler sans essence</th><th>Se branche</th></tr></thead>
+        <tbody>
+          <tr><td>Léger (mild hybrid), 12 à 48 V</td><td>aide au démarrage et à l’accélération</td><td>non, en général</td><td>non</td></tr>
+          <tr><td>Complet (full hybrid)</td><td>peut entraîner seul les roues</td><td>oui, sur de courtes distances</td><td>non</td></tr>
+          <tr><td>Rechargeable (PHEV)</td><td>comme le complet, avec une plus grosse batterie</td><td>oui, quelques dizaines de kilomètres</td><td>oui</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px"><span class="tag open">Établi</span> Un hybride rechargeable jamais branché transporte une grosse batterie presque inutile : il peut consommer plus qu’un hybride complet. Tout dépend de l’usage.</p>
+    <h3 style="margin-top:28px">Qui entraîne quoi ? L’exemple de Toyota</h3>
+    <figure class="fig">
+      <svg id="hb" viewBox="0 0 360 200" role="img" aria-label="Schéma d’un hybride complet : moteur à essence, générateur, batterie, moteur électrique et roues. Les flèches changent selon la situation.">
+        <path class="x-pipe" d="M96 48 H264 M180 48 V100 M180 100 V150 M222 150 H264 M306 128 V70"/>
+        <path id="hbF1" class="x-flow x-fl-g" d=""/>
+        <path id="hbF2" class="x-flow x-fl-b" d=""/>
+        <rect class="block" x="12" y="26" width="84" height="44" rx="6"/><text class="t tb" x="54" y="52" text-anchor="middle">essence</text>
+        <rect class="block" x="138" y="26" width="84" height="44" rx="6"/><text class="t tb" x="180" y="45" text-anchor="middle">partage</text><text class="t tm ts" x="180" y="60" text-anchor="middle">+ générateur</text>
+        <rect class="block" x="264" y="26" width="84" height="44" rx="6"/><text class="t tb" x="306" y="52" text-anchor="middle">roues</text>
+        <rect class="block" x="138" y="128" width="84" height="44" rx="6"/><text class="t tb" x="180" y="154" text-anchor="middle">batterie</text>
+        <rect class="block" x="264" y="128" width="84" height="44" rx="6"/><text class="t tb" x="306" y="147" text-anchor="middle">moteur</text><text class="t tb" x="306" y="162" text-anchor="middle">électrique</text>
+      </svg>
+      <figcaption class="cap">Jaune : énergie mécanique. Bleu : énergie électrique.</figcaption>
+    </figure>
+    <div class="seg" id="hbS" role="group" aria-label="Situation">
+      <button class="btn ghost" type="button" data-i="0" aria-pressed="true">Démarrage doux</button>
+      <button class="btn ghost" type="button" data-i="1" aria-pressed="false">Route</button>
+      <button class="btn ghost" type="button" data-i="2" aria-pressed="false">Forte accélération</button>
+      <button class="btn ghost" type="button" data-i="3" aria-pressed="false">Freinage</button>
+    </div>
+    <div class="x-msg"><p id="hbTxt" style="margin:0"></p></div>
+    <p style="margin-top:14px"><span class="tag open">Établi</span> Dans ce système, il n’y a ni embrayage classique ni rapports à passer. Un train d’engrenages appelé train épicycloïdal partage la force du moteur à essence entre les roues et un générateur. En réglant la vitesse du générateur, le calculateur garde le moteur à essence près de son meilleur rendement.</p>
+  </section>
+
+  <section id="au-electrique">
+    <h2>La voiture électrique : beaucoup moins de pièces</h2>
+    <p>Pas de pistons, pas de soupapes, pas d’embrayage, pas d’huile moteur, pas d’échappement. Une voiture électrique garde les mêmes freins, la même direction, la même suspension et les mêmes pneus que les autres.</p>
+    <figure class="fig">
+      <svg id="ve" viewBox="0 -14 360 230" role="img" aria-label="Chaîne d’une voiture électrique : la prise alimente le chargeur, qui remplit la batterie. La batterie alimente l’onduleur, qui commande le moteur. Le réducteur transmet la rotation aux roues. La recharge rapide va directement à la batterie.">
+        <path class="x-pipe" d="M52 60 H308 M308 60 V150 H52"/>
+        <path class="x-flow x-fl-b" d="M64 60 H300"/>
+        <path class="x-flow x-fl-b" d="M308 84 V150 H284"/>
+        <path class="x-flow x-fl-g" d="M200 150 H76"/>
+        <path d="M44 38 C44 -20 308 -20 308 34" fill="none" stroke="var(--power)" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <rect class="block" x="8" y="38" width="80" height="44" rx="6"/><text class="t tb" x="48" y="64" text-anchor="middle">prise</text>
+        <rect class="block" x="130" y="38" width="96" height="44" rx="6"/><text class="t tb" x="178" y="64" text-anchor="middle">chargeur</text>
+        <rect class="block" x="262" y="34" width="90" height="52" rx="6"/><text class="t tb" x="307" y="64" text-anchor="middle">batterie</text>
+        <rect class="block" x="268" y="128" width="84" height="44" rx="6"/><text class="t tb" x="310" y="154" text-anchor="middle">onduleur</text>
+        <rect class="block" x="182" y="128" width="72" height="44" rx="6"/><text class="t tb" x="218" y="154" text-anchor="middle">moteur</text>
+        <rect class="block" x="86" y="128" width="82" height="44" rx="6"/><text class="t tb" x="127" y="154" text-anchor="middle">réducteur</text>
+        <circle cx="42" cy="150" r="26" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="2"/><text class="t tb" x="42" y="154" text-anchor="middle">roue</text>
+        <text class="t" x="176" y="20" text-anchor="middle">recharge rapide (courant continu)</text>
+        <text class="t tm ts" x="178" y="98" text-anchor="middle">alternatif → continu</text>
+        <text class="t tm ts" x="310" y="188" text-anchor="middle">continu → alternatif</text>
+      </svg>
+      <figcaption class="cap">Bleu : électricité. Jaune : rotation. Pointillé rouge : la recharge rapide ne passe pas par le chargeur de la voiture.</figcaption>
+    </figure>
+    <h3 style="margin-top:28px">À quoi sert chaque élément</h3>
+    <ul>
+      <li><b>Le chargeur embarqué</b> transforme le courant alternatif du réseau en courant continu, le seul qu’une batterie accepte. C’est lui qui limite la puissance de recharge à la maison.</li>
+      <li><b>L’onduleur</b> refait du courant alternatif, à la fréquence voulue : c’est ainsi qu’il règle la vitesse du moteur. Il fait le travail inverse au freinage.</li>
+      <li><b>Le réducteur</b> divise la vitesse du moteur par un rapport fixe. Une boîte à plusieurs rapports est presque toujours inutile, parce que le moteur électrique donne son couple dès l’arrêt et tourne très vite.</li>
+    </ul>
+    <h3 style="margin-top:28px">kW et kWh : débit et réservoir</h3>
+    <p><span class="tag open">Établi</span> Le kilowattheure (kWh) est une quantité d’énergie, comme les litres dans un réservoir. Le kilowatt (kW) est une puissance, donc un débit. Temps de recharge = énergie à remettre ÷ puissance.</p>
+    <div class="lab"><label for="chE">Énergie à remettre</label><output id="chEo"></output></div>
+    <input type="range" id="chE" min="10" max="80" step="5" value="35">
+    <p class="x-lab" id="chPLab">Où tu te branches</p>
+    <div class="seg" id="chP" role="group" aria-labelledby="chPLab">
+      <button class="btn ghost" type="button" data-p="2.3" aria-pressed="false">Prise simple<small>2,3 kW</small></button>
+      <button class="btn ghost" type="button" data-p="7.4" aria-pressed="true">Borne maison<small>7,4 kW</small></button>
+      <button class="btn ghost" type="button" data-p="11" aria-pressed="false">Borne publique<small>11 kW</small></button>
+      <button class="btn ghost" type="button" data-p="100" aria-pressed="false">Borne rapide<small>100 kW</small></button>
+    </div>
+    <div class="x-read">
+      <div><small>Durée</small><b id="chR1"></b></div>
+      <div><small>Distance ajoutée</small><b id="chR2"></b></div>
+    </div>
+    <p class="muted" style="font-size:14px">Calcul sans pertes, avec 15 kWh aux 100 km. En recharge rapide, la durée réelle est plus longue : la puissance baisse quand la batterie se remplit, surtout au-delà de 80 %.</p>
+    <h3 style="margin-top:28px">Le rendement</h3>
+    <p><span class="tag">Ordre de grandeur</span> Un moteur à essence transforme en moyenne 25 à 30 % de l’énergie du carburant en mouvement. Une chaîne électrique arrive à 70 à 85 %, de la prise à la roue. Voilà pourquoi une électrique roule loin avec peu d’énergie : 60 kWh, c’est l’énergie d’un peu plus de 6 litres d’essence. Ce calcul ne compte pas la façon dont l’électricité est produite.</p>
+    <h3 style="margin-top:28px">La batterie vieillit-elle vite ?</h3>
+    <p><span class="tag">Ordre de grandeur</span> Geotab a suivi plus de 22 000 voitures : la batterie perd en moyenne 2,3 % de sa capacité par an. Le chiffre va d’environ 1,5 % pour les voitures rechargées surtout lentement à 3 % pour celles qui utilisent beaucoup les bornes de plus de 100 kW. Les constructeurs garantissent en général 70 % de la capacité pendant 8 ans ou 160 000 km.</p>
+    <p><span class="tag warn">Débattu</span> La recharge rapide abîme-t-elle la batterie ? L’étude de Geotab trouve un lien, mais un lien ne prouve pas la cause : ceux qui se rechargent vite roulent peut-être aussi beaucoup plus. Le conseil courant est de garder les bornes rapides pour les voyages et de rester entre 20 et 80 % au quotidien. Certaines batteries demandent un autre réglage : la notice décide.</p>
+    <h3 style="margin-top:28px">Ce qu’il reste à entretenir</h3>
+    <ul>
+      <li>Les pneus, qui s’usent parfois plus vite : la voiture est lourde et son couple arrive d’un coup.</li>
+      <li>Les freins, qui servent peu. Ils s’usent moins, mais peuvent rouiller ou se gripper.</li>
+      <li>Le liquide de frein, le filtre d’habitacle et le liquide de refroidissement de la batterie.</li>
+      <li>La petite batterie 12 V. L’ADAC compte environ la moitié des pannes à cause d’elle, sur les électriques comme sur les thermiques.</li>
+    </ul>
+    <p><span class="tag">Ordre de grandeur</span> Pour les voitures de 4 ans, l’ADAC relève 6,5 pannes pour 1 000 électriques contre 12,5 pour 1 000 thermiques.</p>
+    <div class="note red"><p><b>Câbles orange = haute tension, 400 ou 800 V.</b> On ne les touche pas et on ne les débranche pas. Dans un garage, seules des personnes formées et habilitées travaillent dessus. Une électrique en panne se transporte sur un plateau : si les roues motrices tournent au sol, le moteur produit du courant et peut être endommagé.</p></div>
+  </section>
+
+  <section id="au-revision13">
+    <h2>Questions de révision, séance 13</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Qu’est-ce que le freinage régénératif ?</summary><p class="ans">Le moteur électrique devient générateur quand on ralentit : il freine la voiture et recharge la batterie.</p></details>
+    <details><summary>Pourquoi l’hybride est-il surtout économe en ville ?</summary><p class="ans">On y freine souvent, donc on récupère souvent de l’énergie. Sur autoroute, on freine peu.</p></details>
+    <details><summary>Quelle est la différence entre un hybride léger et un hybride complet ?</summary><p class="ans">Le léger aide seulement le moteur à essence. Le complet peut entraîner seul les roues sur de courtes distances.</p></details>
+    <details><summary>Que fait l’onduleur d’une voiture électrique ?</summary><p class="ans">Il transforme le courant continu de la batterie en courant alternatif pour le moteur, et règle ainsi sa vitesse. Il fait l’inverse au freinage.</p></details>
+    <details><summary>Quelle est la différence entre kW et kWh ?</summary><p class="ans">Le kWh est une quantité d’énergie, comme des litres. Le kW est une puissance, donc un débit.</p></details>
+    <details><summary>Combien de temps pour remettre 50 kWh à 10 kW ?</summary><p class="ans">50 ÷ 10 = 5 heures, sans compter les pertes.</p></details>
+    <details><summary>Pourquoi une recharge rapide ralentit-elle vers la fin ?</summary><p class="ans">La puissance acceptée baisse quand la batterie se remplit, surtout au-delà de 80 %.</p></details>
+    <details><summary>Pourquoi une électrique n’a-t-elle presque jamais de boîte à plusieurs rapports ?</summary><p class="ans">Son moteur donne son couple dès l’arrêt et tourne très vite. Un réducteur à rapport fixe suffit.</p></details>
+    <details><summary>Que signifient des câbles orange ?</summary><p class="ans">De la haute tension, 400 ou 800 V. On ne les touche pas et on ne les débranche pas.</p></details>
+  </section>
+
+  <!-- SÉANCE 14 -->
+  <section id="au-entretien" class="x-first">
+    <p class="eyebrow">Séance 14 · entretenir sa voiture</p>
+    <h2>Quoi, et tous les combien</h2>
+    <p>Presque toutes les grosses pannes des séances précédentes commencent par un petit entretien oublié. Le tableau donne des repères. Le carnet d’entretien de la voiture passe toujours avant lui.</p>
+    <p><span class="tag">Ordre de grandeur</span> Quand deux limites sont données, c’est la première atteinte qui compte.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Élément</th><th>Repère</th><th>Si on oublie</th></tr></thead>
+        <tbody>
+          <tr><td>Huile et filtre à huile</td><td>10 000 à 20 000 km, ou 1 à 2 ans</td><td>usure du moteur, turbo en danger</td></tr>
+          <tr><td>Filtre d’habitacle</td><td>10 000 km en ville, 25 000 km à la campagne</td><td>buée, odeurs, ventilation faible</td></tr>
+          <tr><td>Filtre à air</td><td>environ 60 000 km, plus tôt sur les pistes poussiéreuses</td><td>moteur qui respire mal</td></tr>
+          <tr><td>Bougies (essence)</td><td>30 000 à 100 000 km selon le métal</td><td>ratés, démarrages difficiles</td></tr>
+          <tr><td>Liquide de frein</td><td>2 ans</td><td>pédale qui devient molle à chaud</td></tr>
+          <tr><td>Liquide de refroidissement</td><td>2 à 10 ans selon la norme</td><td>corrosion, surchauffe</td></tr>
+          <tr><td>Courroie de distribution</td><td>100 000 à 160 000 km, avec une limite en années</td><td>moteur détruit</td></tr>
+          <tr><td>Plaquettes avant</td><td>30 000 à 40 000 km ; à changer dès 2 mm de garniture</td><td>disques abîmés, freinage plus long</td></tr>
+          <tr><td>Plaquettes arrière</td><td>jusqu’à 70 000 km</td><td>même chose</td></tr>
+          <tr><td>Amortisseurs</td><td>contrôle tous les 20 000 km, remplacement vers 70 000 à 100 000 km</td><td>tenue de route et freinage moins bons</td></tr>
+          <tr><td>Batterie 12 V</td><td>environ 5 ans</td><td>panne au démarrage, surtout en hiver</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Les écarts entre sources sont grands parce que l’usage change tout. Beaucoup de trajets courts, de la ville, du froid, de la poussière ou une remorque : ce sont des conditions difficiles, et on prend le bas de la fourchette.</p>
+    <h3 style="margin-top:28px">Dix minutes par mois</h3>
+    <ol class="flow">
+      <li>Pression des quatre pneus, à froid, et de la roue de secours s’il y en a une.</li>
+      <li>Usure des pneus, sur toute la largeur, et recherche de coupures sur les flancs.</li>
+      <li>Niveau d’huile, moteur arrêté depuis quelques minutes, sur un sol plat.</li>
+      <li>Niveau du liquide de refroidissement, moteur froid.</li>
+      <li>Niveau du liquide de frein. S’il baisse, on cherche pourquoi avant d’en ajouter.</li>
+      <li>Lave-glace, puis les feux : fais le tour de la voiture, warning allumé.</li>
+      <li>Un regard au sol, là où la voiture était garée.</li>
+    </ol>
+    <h3 style="margin-top:28px">Lire une tache sous la voiture</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Aspect</th><th>Piste probable</th><th>Que faire</th></tr></thead>
+        <tbody>
+          <tr><td>Eau claire, sans odeur, l’été</td><td>condensation de la climatisation</td><td>rien</td></tr>
+          <tr><td>Liquide coloré (vert, rose, bleu), un peu sucré à l’odeur</td><td>liquide de refroidissement ; toxique pour les animaux et les enfants</td><td>vérifier le niveau à froid, faire réparer vite</td></tr>
+          <tr><td>Brun à noir, gras</td><td>huile moteur</td><td>vérifier la jauge avant de repartir</td></tr>
+          <tr><td>Rouge ou brun clair, gras</td><td>huile de boîte automatique ou de direction assistée</td><td>faire contrôler</td></tr>
+          <tr><td>Clair à jaune, glissant, près d’une roue</td><td>liquide de frein</td><td>ne pas rouler</td></tr>
+          <tr><td>Bleu ou vert clair, très liquide, à l’avant</td><td>lave-glace</td><td>vérifier le réservoir</td></tr>
+          <tr><td>Odeur forte de carburant</td><td>fuite d’essence ou de gazole</td><td>ne pas démarrer, pas de flamme</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Ce qu’on fait soi-même, ce qu’on confie</h3>
+    <div class="x-3col">
+      <div class="x-role"><h3>Facile</h3><p>Niveaux, pression, balais d’essuie-glace, filtre d’habitacle, souvent le filtre à air et certaines ampoules.</p></div>
+      <div class="x-role"><h3>Avec méthode</h3><p>Vidange, batterie, bougies. Il faut la bonne référence, un couple de serrage précis et une déchetterie pour l’huile usée.</p></div>
+      <div class="x-role"><h3>Au garage</h3><p>Distribution, airbags, climatisation, haute tension, haute pression diesel. Les freins aussi, si tu n’as jamais appris avec quelqu’un.</p></div>
+    </div>
+    <div class="note red"><p><b>Ne te glisse jamais sous une voiture tenue par un cric.</b> Un cric sert à lever, pas à soutenir. Il faut des chandelles, posées sur un sol dur et plat, aux points prévus par la notice. N’ouvre jamais le vase d’expansion moteur chaud : le liquide sous pression jaillit et brûle.</p></div>
+    <h3 style="margin-top:28px">Changer une roue</h3>
+    <ol class="flow">
+      <li>S’arrêter à l’abri, sur un sol plat et dur. Warning, gilet, frein de stationnement. Sur autoroute, on ne change pas de roue : on se met derrière la glissière et on appelle.</li>
+      <li>Débloquer les écrous d’un quart de tour, roue encore au sol.</li>
+      <li>Placer le cric au point prévu et lever.</li>
+      <li>Retirer les écrous et la roue, monter l’autre, revisser à la main.</li>
+      <li>Redescendre la voiture, puis serrer en croix.</li>
+      <li>Vérifier la pression, et contrôler le serrage après quelques dizaines de kilomètres.</li>
+    </ol>
+    <p>On débloque au sol pour une raison simple : en l’air, la roue tournerait au lieu de laisser l’écrou céder, et l’effort pourrait faire tomber la voiture du cric.</p>
+  </section>
+
+  <section id="au-controle">
+    <h2>Le contrôle technique</h2>
+    <p><span class="tag open">Établi</span> En France, une voiture neuve passe son premier contrôle dans les six mois avant ses quatre ans, puis tous les deux ans. Le contrôleur vérifie 133 points sans rien démonter. Il ne juge pas l’état du moteur : une voiture peut réussir le contrôle et avoir une courroie de distribution à bout.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Défaillance</th><th>Résultat</th><th>Délai</th></tr></thead>
+        <tbody>
+          <tr><td>Mineure</td><td>favorable (A)</td><td>pas de contre-visite, mais à réparer</td></tr>
+          <tr><td>Majeure</td><td>défavorable (S)</td><td>contre-visite dans les 2 mois ; on peut rouler pendant ce temps</td></tr>
+          <tr><td>Critique</td><td>défavorable (R)</td><td>on ne peut rouler que jusqu’à la fin du jour même</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Rouler sans contrôle valide coûte 135 € d’amende forfaitaire. Depuis le 1er janvier 2026, le contrôle vérifie aussi si la voiture est concernée par un rappel grave du constructeur.</p>
+    <h3 style="margin-top:28px">Éviter une contre-visite bête</h3>
+    <p><span class="tag">Ordre de grandeur</span> En 2025, d’après des chiffres de DEKRA, environ une voiture sur cinq a dû repasser. Les causes les plus fréquentes sont souvent des choses qu’on peut voir soi-même :</p>
+    <ul>
+      <li>réglage des feux de croisement : 4,9 % des voitures ;</li>
+      <li>pneus abîmés : 3,2 %, pneus trop usés : 2,5 % ;</li>
+      <li>fumées trop opaques : 2,1 % ;</li>
+      <li>feux stop en panne : 2 %.</li>
+    </ul>
+    <p>La veille, vérifie donc les ampoules, les pneus, les essuie-glaces, le lave-glace, les plaques et les ceintures. Aucun voyant de sécurité (freins, ABS, airbag, moteur) ne doit rester allumé.</p>
+    <h3 style="margin-top:28px">Acheter une voiture d’occasion</h3>
+    <ol class="flow">
+      <li>Demande le contrôle technique de moins de six mois et lis aussi les défaillances mineures.</li>
+      <li>Demande les factures. Elles prouvent la vidange et la distribution, un simple tampon beaucoup moins.</li>
+      <li>Consulte le rapport HistoVec, gratuit et officiel, que le vendeur peut te partager.</li>
+      <li>Fais démarrer le moteur à froid : un moteur déjà chaud à ton arrivée cache peut-être un défaut.</li>
+      <li>Regarde l’usure des quatre pneus : sur un seul bord, elle trahit une géométrie faussée.</li>
+      <li>Essaie la voiture au moins vingt minutes, en ville et sur route, et freine fort une fois, sans personne derrière.</li>
+    </ol>
+  </section>
+
+  <section id="au-revision14">
+    <h2>Questions de révision, séance 14</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Pourquoi les intervalles d’entretien varient-ils autant selon les sources ?</summary><p class="ans">L’usage change tout. En conditions difficiles (trajets courts, ville, froid, poussière, remorque), on prend le bas de la fourchette. Le carnet d’entretien passe avant tout.</p></details>
+    <details><summary>Quand remplace-t-on le liquide de frein ?</summary><p class="ans">Tous les 2 ans environ, même si la voiture roule peu, car il absorbe l’eau de l’air.</p></details>
+    <details><summary>Une tache claire et glissante apparaît près d’une roue. Que faire ?</summary><p class="ans">Ne pas rouler : c’est peut-être du liquide de frein.</p></details>
+    <details><summary>Pourquoi débloque-t-on les écrous avant de lever la voiture ?</summary><p class="ans">En l’air, la roue tournerait au lieu de laisser l’écrou céder, et l’effort pourrait faire tomber la voiture du cric.</p></details>
+    <details><summary>Un cric suffit-il pour travailler sous la voiture ?</summary><p class="ans">Non. Il sert à lever, pas à soutenir. Il faut des chandelles sur un sol dur et plat.</p></details>
+    <details><summary>Quand a lieu le premier contrôle technique d’une voiture neuve ?</summary><p class="ans">Dans les six mois avant ses quatre ans, puis tous les deux ans.</p></details>
+    <details><summary>Quelle est la différence entre défaillance majeure et critique ?</summary><p class="ans">Majeure : contre-visite dans les 2 mois, on peut rouler. Critique : on ne peut rouler que jusqu’à la fin du jour même.</p></details>
+    <details><summary>Un contrôle technique favorable garantit-il un moteur en bon état ?</summary><p class="ans">Non. Le contrôleur ne démonte rien et ne juge pas l’état du moteur ni l’âge de la courroie de distribution.</p></details>
+  </section>
+
+  <!-- SÉANCE 15 -->
+  <section id="au-voyants" class="x-first">
+    <p class="eyebrow">Séance 15 · diagnostiquer</p>
+    <h2>Lire les voyants, puis les codes</h2>
+    <p>La couleur donne l’urgence avant même de savoir ce que veut dire le dessin.</p>
+    <div class="x-3col">
+      <div class="x-role"><h3><span class="tag bad">Rouge</span></h3><p>Danger. Arrête-toi dès que c’est sûr, coupe le moteur, puis cherche. Exemples : pression d’huile, température, freins, batterie.</p></div>
+      <div class="x-role"><h3><span class="tag warn">Orange</span></h3><p>Défaut. Tu peux rouler avec prudence, mais fais contrôler bientôt. Exemples : moteur, ABS, ESP, pression des pneus.</p></div>
+      <div class="x-role"><h3><span class="tag open">Vert ou bleu</span></h3><p>Information. Quelque chose fonctionne : feux, clignotants, régulateur.</p></div>
+    </div>
+    <p><span class="tag open">Établi</span> Il existe une exception importante : le voyant moteur orange qui <b>clignote</b>. Il signale des ratés de combustion. Du carburant non brûlé arrive dans le catalyseur, qui surchauffe et peut fondre. Lève le pied et arrête-toi.</p>
+    <h3 style="margin-top:28px">La prise OBD : demander au calculateur</h3>
+    <p><span class="tag open">Établi</span> Toutes les voitures récentes ont une prise de diagnostic, le plus souvent sous le volant. Un petit lecteur branché dessus affiche des codes de cinq caractères. Chaque caractère a un sens. La première lettre désigne la famille : P pour le moteur et la transmission, C pour le châssis (freins, direction), B pour la carrosserie (airbags, confort), U pour la communication entre calculateurs.</p>
+    <p class="x-lab" id="obLab">Touche un code</p>
+    <div class="seg" id="obS" role="group" aria-labelledby="obLab">
+      <button class="btn ghost" type="button" data-c="P0301" aria-pressed="true">P0301</button>
+      <button class="btn ghost" type="button" data-c="P0171" aria-pressed="false">P0171</button>
+      <button class="btn ghost" type="button" data-c="P0420" aria-pressed="false">P0420</button>
+      <button class="btn ghost" type="button" data-c="P0500" aria-pressed="false">P0500</button>
+      <button class="btn ghost" type="button" data-c="P1351" aria-pressed="false">P1351</button>
+      <button class="btn ghost" type="button" data-c="P0442" aria-pressed="false">P0442</button>
+    </div>
+    <div class="x-read">
+      <div><small>Lettre</small><b id="obR1" style="font-size:16px"></b></div>
+      <div><small>2e caractère</small><b id="obR2" style="font-size:16px"></b></div>
+      <div><small>3e caractère</small><b id="obR3" style="font-size:16px"></b></div>
+    </div>
+    <div class="x-msg"><p id="obTxt" style="margin:0"></p></div>
+    <div class="note blue"><p><b>Un code désigne un symptôme, pas une pièce à changer.</b> « Mélange trop pauvre » peut venir d’une prise d’air, d’un capteur d’air sale, d’un filtre à carburant bouché ou d’une pompe fatiguée. Remplacer la sonde lambda parce que c’est elle qui parle est l’erreur la plus classique.</p></div>
+    <h3 style="margin-top:28px">La méthode, dans l’ordre</h3>
+    <ol class="flow">
+      <li>Décrire le symptôme : quand, à quelle vitesse, moteur froid ou chaud, depuis quand.</li>
+      <li>Chercher ce qui a changé juste avant : une réparation, un plein, un choc.</li>
+      <li>Regarder ce qui est gratuit : niveaux, fuites, durites, connecteurs, fusibles.</li>
+      <li>Lire les codes et les noter avant de les effacer.</li>
+      <li>Faire une hypothèse et la tester par une mesure.</li>
+      <li>Changer une seule chose à la fois, puis vérifier que le défaut a disparu.</li>
+    </ol>
+  </section>
+
+  <section id="au-symptomes">
+    <h2>Fumées, bruits, vibrations : mener l’enquête</h2>
+    <h3 style="margin-top:24px">La couleur de la fumée</h3>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Fumée</th><th>Quand</th><th>Piste probable</th></tr></thead>
+        <tbody>
+          <tr><td>Blanche, légère</td><td>au démarrage par temps froid, puis disparaît</td><td>condensation : normal</td></tr>
+          <tr><td>Blanche, épaisse</td><td>persiste moteur chaud</td><td>liquide de refroidissement brûlé : joint de culasse à contrôler</td></tr>
+          <tr><td>Bleue</td><td>à l’accélération ou après une descente</td><td>huile brûlée : segments, joints de soupapes ou turbo</td></tr>
+          <tr><td>Noire</td><td>à l’accélération</td><td>trop de carburant ou pas assez d’air : filtre à air, injecteur, EGR, durite</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Les bruits : quand apparaissent-ils ?</h3>
+    <p>Un bruit décrit seul ne dit presque rien. Le moment où il apparaît dit presque tout.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Bruit</th><th>Moment</th><th>Piste probable</th></tr></thead>
+        <tbody>
+          <tr><td>Claquements répétés</td><td>en braquant et en accélérant</td><td>cardan</td></tr>
+          <tr><td>Ronflement qui monte avec la vitesse</td><td>change quand on tourne</td><td>roulement de roue</td></tr>
+          <tr><td>Grincement aigu</td><td>au freinage</td><td>plaquettes usées ou glacées</td></tr>
+          <tr><td>Raclement de métal</td><td>au freinage</td><td>plus de garniture : ne pas continuer à rouler</td></tr>
+          <tr><td>Sifflement de courroie</td><td>au démarrage, par temps humide</td><td>courroie d’accessoires</td></tr>
+          <tr><td>Cognement sourd</td><td>sur les bosses</td><td>biellette, silentbloc, rotule ou coupelle</td></tr>
+          <tr><td>Cliquetis métallique rapide</td><td>suit le régime du moteur</td><td>niveau d’huile à vérifier tout de suite</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Exemple : quel roulement ?</h3>
+    <p><span class="tag open">Établi</span> Dans un virage à gauche, le poids passe sur les roues de droite. Un roulement usé fait plus de bruit quand il est chargé. Si le ronflement augmente en virage à gauche, le roulement fautif est donc probablement à droite. C’est la même physique que celle de la suspension, utilisée pour trouver une panne.</p>
+    <h3 style="margin-top:28px">Vibrations : relier à une cause</h3>
+    <ul>
+      <li>Dans le volant, seulement à une certaine vitesse : équilibrage des roues.</li>
+      <li>Dans la pédale, seulement au freinage : disques déformés ou d’épaisseur irrégulière.</li>
+      <li>À l’arrêt, moteur tournant : raté d’allumage ou support moteur fatigué.</li>
+      <li>À l’accélération, dans la caisse : cardan.</li>
+    </ul>
+    <p><span class="tag exh">Retour d’usage</span> Ces pistes viennent surtout de garages et de sites spécialisés. Elles servent à choisir par où commencer, pas à commander une pièce.</p>
+  </section>
+
+  <section id="au-debats">
+    <h2>Idées reçues : ce qui tient, ce qui ne tient pas</h2>
+    <p>On entend beaucoup de choses sur les voitures. Voici ce qu’on trouve quand on remonte aux sources, avec la même échelle que dans les autres chapitres : <span class="tag open">Établi</span> <span class="tag">Ordre de grandeur</span> <span class="tag warn">Débattu</span> <span class="tag exh">Retour d’usage</span>.</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>On entend</th><th>Ce qu’on sait</th></tr></thead>
+        <tbody>
+          <tr><td>« Il faut faire chauffer le moteur à l’arrêt »</td><td><span class="tag warn">Débattu</span> par grand froid seulement. Le moteur chauffe plus vite en roulant doucement qu’au ralenti. Fiches-auto ne tranche pas tout à fait pour les grands froids. Laisser tourner le moteur sans raison à l’arrêt est interdit.</td></tr>
+          <tr><td>« Au point mort en descente, on économise »</td><td><span class="tag open">Établi</span> Non, sur une voiture à injection : pied levé et vitesse engagée, l’injection se coupe. Au point mort, il faut nourrir le ralenti, et on perd le frein moteur. Quelques voitures récentes ont un mode roue libre, géré par le calculateur.</td></tr>
+          <tr><td>« Le SP98 donne plus de puissance »</td><td><span class="tag open">Établi</span> Seulement si le moteur est conçu pour en profiter. L’octane n’est pas de l’énergie.</td></tr>
+          <tr><td>« Un décalaminage à l’hydrogène rend le moteur neuf »</td><td><span class="tag warn">Débattu</span> bénéfice non démontré. Les chiffres disponibles viennent de ceux qui vendent le service. Aucune mesure indépendante n’a été trouvée pour ce cours. En 2016, une demande de reconnaissance par l’État a été refusée, faute de preuve.</td></tr>
+          <tr><td>« Une chaîne de distribution est éternelle »</td><td><span class="tag exh">Retour d’usage</span> selon le moteur. Elle n’a pas de date de remplacement, mais certaines s’allongent bien avant la fin de la voiture.</td></tr>
+          <tr><td>« Boîte automatique sans entretien »</td><td><span class="tag warn">Débattu</span> Le fabricant de boîtes ZF recommande une vidange.</td></tr>
+          <tr><td>« Les batteries de voitures électriques sont mortes en cinq ans »</td><td><span class="tag">Ordre de grandeur</span> La perte moyenne mesurée est de 2,3 % par an, soit environ 11 % en cinq ans.</td></tr>
+          <tr><td>« Les pneus neufs vont à l’avant sur une traction »</td><td><span class="tag open">Établi</span> Non, à l’arrière, pour éviter le tête-à-queue.</td></tr>
+          <tr><td>« La couleur dit quel liquide de refroidissement mettre »</td><td><span class="tag open">Établi</span> Non, la couleur dépend du fabricant. La norme écrite sur le bidon décide.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Juger une source toi-même</h3>
+    <ul>
+      <li><b>Qui parle, et que vend-il ?</b> Un fabricant d’huile conseille de vidanger souvent, un constructeur annonce un entretien rare. Chacun a un intérêt.</li>
+      <li><b>Y a-t-il une mesure ?</b> « Depuis, elle marche mieux » n’en est pas une.</li>
+      <li><b>Combien de cas ?</b> Un forum rassemble surtout ceux qui ont eu un problème. On y apprend ce qui peut casser, pas à quelle fréquence.</li>
+      <li><b>Est-ce que la physique le permet ?</b> Si un additif promet 30 % de consommation en moins, demande d’où viendrait l’énergie.</li>
+    </ul>
+  </section>
+
+  <section id="au-revision15">
+    <h2>Questions de révision, séance 15</h2>
+    <p>Réponds dans ta tête, puis ouvre la réponse.</p>
+    <details><summary>Que veut dire la couleur d’un voyant ?</summary><p class="ans">Rouge : danger, on s’arrête. Orange : défaut, on fait contrôler. Vert ou bleu : information.</p></details>
+    <details><summary>Le voyant moteur orange clignote. Pourquoi est-ce urgent ?</summary><p class="ans">Il y a des ratés de combustion. Du carburant non brûlé arrive dans le catalyseur, qui surchauffe et peut fondre.</p></details>
+    <details><summary>Que veut dire le code P0301 ?</summary><p class="ans">P : moteur et transmission. 0 : code commun à toutes les marques. 3 : allumage. 01 : ratés sur le cylindre 1.</p></details>
+    <details><summary>Pourquoi ne pas changer tout de suite la pièce citée par un code ?</summary><p class="ans">Un code désigne un symptôme, pas une pièce. Plusieurs causes donnent le même code : on teste avant de remplacer.</p></details>
+    <details><summary>Que suggère une fumée bleue ?</summary><p class="ans">De l’huile qui brûle : segments, joints de soupapes ou turbo.</p></details>
+    <details><summary>Un ronflement augmente en virage à gauche. Quel côté suspectes-tu ?</summary><p class="ans">Le côté droit. Le poids passe sur les roues de droite, et un roulement usé fait plus de bruit quand il est chargé.</p></details>
+    <details><summary>Pourquoi garder une vitesse engagée en descente ?</summary><p class="ans">L’injection se coupe quand on lève le pied, donc on ne consomme rien, et on garde le frein moteur.</p></details>
+    <details><summary>Que vaut un témoignage de forum ?</summary><p class="ans">Il apprend ce qui peut casser, pas à quelle fréquence : un forum rassemble surtout ceux qui ont eu un problème.</p></details>
   </section>
 
   <section>
@@ -2105,5 +3182,103 @@
       <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1119-le-demarreur.php" target="_blank" rel="noopener">Démarreur : comment ça marche ? (Fiches-auto)</a></li>
       <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-730-fonctionnement-d-un-alternateur.php" target="_blank" rel="noopener">Fonctionnement d’un alternateur (Fiches-auto)</a></li>
       <li><a href="https://www.fiches-auto.fr/articles-auto/savoir-trouver-une-panne/s-661-batterie-ne-se-recharge-plus.php" target="_blank" rel="noopener">Batterie qui ne se recharge plus, voyant batterie (Fiches-auto)</a></li>
+    </ul>
+    <h3 style="margin-top:24px">Compléments et séances 10 à 15 : textes officiels et études</h3>
+    <ul class="src">
+      <li>Code de la route, article L318-3 (suppression d’un système de dépollution)</li>
+      <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2878" target="_blank" rel="noopener">Contrôle technique d’une voiture particulière (Service-public)</a></li>
+      <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R52957?lang=fr" target="_blank" rel="noopener">HistoVec (Service-public)</a></li>
+      <li><a href="https://inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6423.pdf" target="_blank" rel="noopener">Réparer des véhicules électriques ou hybrides, brochure ED 6423 (INRS)</a></li>
+      <li><a href="https://www.hse.gov.uk/safetybulletins/hydraulic-injection-injury.htm" target="_blank" rel="noopener">Hydraulic injection injury (HSE, Royaume-Uni, en anglais)</a></li>
+      <li><a href="https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE4365.pdf" target="_blank" rel="noopener">Question écrite 4365 sur le décalaminage (Assemblée nationale)</a></li>
+      <li><a href="https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE4832.pdf" target="_blank" rel="noopener">Question écrite 4832 sur le décalaminage (Assemblée nationale)</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/17994485/" target="_blank" rel="noopener">The effectiveness of electronic stability control, revue d’études, 2007 (PubMed, en anglais)</a></li>
+      <li><a href="https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/" target="_blank" rel="noopener">Vieillissement des batteries de plus de 22 000 voitures électriques (Geotab, 2026, en anglais)</a></li>
+      <li><a href="https://presse.adac.de/meldungen/adac-ev/technik/adac-pannenstatistik-2026.html" target="_blank" rel="noopener">Statistique des pannes 2026 (ADAC, en allemand)</a></li>
+      <li><a href="https://ecoledesmetiers.fr/sites/default/files/ressources/fichiers/2019-07/allumage-version-corrigee.pdf" target="_blank" rel="noopener">L’allumage, support de cours (École des métiers)</a></li>
+      <li><a href="https://www.nomadeducation.fr/revisions/cap-maintenance-des-vehicules-lb697121/evolution-technologique-des-motorisations-diesel-cy5d7309" target="_blank" rel="noopener">Évolution technologique des motorisations diesel, cours de CAP (Nomad Education)</a></li>
+    </ul>
+    <h3 style="margin-top:24px">Compléments et séances 10 à 15 : constructeurs, équipementiers et vendeurs (ils ont parfois quelque chose à vendre)</h3>
+    <ul class="src">
+      <li><a href="https://www.ngksparkplugs.com/about-ngk/spark-plug-basics" target="_blank" rel="noopener">Spark plug basics (NGK, en anglais)</a></li>
+      <li><a href="https://www.garrettmotion.com/news/newsroom/article/why-do-turbochargers-fail" target="_blank" rel="noopener">Why do turbochargers fail? (Garrett, en anglais)</a></li>
+      <li><a href="https://aftermarket.zf.com/de/media/master/downloads/xzm200.pdf" target="_blank" rel="noopener">Frein de stationnement électrique, information technique (ZF)</a></li>
+      <li><a href="https://j2rauto.com/reseaux/les-boites-auto-ca-sentretient" target="_blank" rel="noopener">Les boîtes auto, ça s’entretient : la position de ZF (J2R Auto)</a></li>
+      <li><a href="https://www.toyota.fr/gamme-electrifiee/hybride/bien-choisir-son-hybride/mild-hybride-ou-full-hybride" target="_blank" rel="noopener">Mild hybride ou full hybride (Toyota)</a></li>
+      <li><a href="https://ownersmanual.kia.com/full_webhelp/MV1/2024/fr_FR/topics/id1873N0T0IWJ.html" target="_blank" rel="noopener">Précautions pour un véhicule électrique (notice Kia)</a></li>
+      <li><a href="https://toutsurlepneu.michelin.com/2-pneus-a-changer" target="_blank" rel="noopener">Deux pneus à changer (Michelin)</a></li>
+      <li><a href="https://africa.michelin.com/fr/auto/conseil/changer-pneus/combien-dure-un-pneu" target="_blank" rel="noopener">Combien dure un pneu ? (Michelin)</a></li>
+      <li><a href="https://www.allopneus.com/guide-pratique/auto/conseils-pneu/temoin-usure-quand-changer-pneus/" target="_blank" rel="noopener">Témoin d’usure (Allopneus)</a></li>
+      <li><a href="https://www.allopneus.com/guide-pratique/auto/conseils-pneu/pression-pneu-comment-faire" target="_blank" rel="noopener">Contrôler la pression des pneus (Allopneus)</a></li>
+      <li><a href="https://www.allopneus.com/guide-pratique/auto/conseils-pneu/indices-charge-vitesse" target="_blank" rel="noopener">Indices de charge et de vitesse (Allopneus)</a></li>
+      <li><a href="https://www.hankooktire.com/uk/en/help-support/care-guide/wheel-alignment.html" target="_blank" rel="noopener">Wheel alignment (Hankook, en anglais)</a></li>
+      <li><a href="https://www.tirerack.com/upgrade-garage/postPage.jsp?id=4&amp;ln=en" target="_blank" rel="noopener">Alignment: camber, caster, toe (Tire Rack, en anglais)</a></li>
+      <li><a href="https://services.totalenergies.fr/particuliers/conseils/energies-vehicules/carburants-thermiques/erreur-carburant" target="_blank" rel="noopener">Erreur de carburant (TotalEnergies)</a></li>
+      <li><a href="https://services.totalenergies.fr/mon-vehicule/adblue/fonctionnement-adblue" target="_blank" rel="noopener">Fonctionnement de l’AdBlue (TotalEnergies)</a></li>
+      <li><a href="https://wiki.anton-paar.com/en/sae-viscosity-grades/" target="_blank" rel="noopener">SAE viscosity grades (Anton Paar, en anglais)</a></li>
+    </ul>
+    <h3 style="margin-top:24px">Compléments et séances 10 à 15 : associations, encyclopédies et presse</h3>
+    <ul class="src">
+      <li><a href="https://www.tcs.ch/fr/tests-conseils/conseils/controle-entretien/huile-moteur.php" target="_blank" rel="noopener">Huile moteur (Touring Club Suisse)</a></li>
+      <li><a href="https://www.tcs.ch/fr/tests-conseils/tests/batteries/aide-au-demarrage.php" target="_blank" rel="noopener">Câbles de démarrage (Touring Club Suisse)</a></li>
+      <li><a href="https://www.tcs.ch/fr/tests-conseils/conseils/pneus/designiations.php" target="_blank" rel="noopener">Désignations des pneus (Touring Club Suisse)</a></li>
+      <li><a href="https://www.touring.be/fr/articles/bien-utiliser-la-climatisation" target="_blank" rel="noopener">Climatisation : utiliser et entretenir (Touring, Belgique)</a></li>
+      <li><a href="https://www.quechoisir.org/conseils-voiture-electrique-les-notions-a-connaitre-n132934/" target="_blank" rel="noopener">Voiture électrique, les notions à connaître (Que Choisir)</a></li>
+      <li><a href="https://www.quechoisir.org/actualite-additif-moteur-diesel-l-adblue-le-nouveau-dieselgate-n104347/" target="_blank" rel="noopener">L’AdBlue, le nouveau dieselgate ? (Que Choisir)</a></li>
+      <li><a href="https://www.quechoisir.org/actualite-loi-montagne-le-marquage-3pmsf-obligatoire-n132198/" target="_blank" rel="noopener">Loi Montagne, le marquage 3PMSF obligatoire (Que Choisir)</a></li>
+      <li><a href="https://www.connaissancedesenergies.org/questions-et-reponses-energies/sp95-sp95-e10-et-sp98-quelle-difference-entre-ces-carburants" target="_blank" rel="noopener">SP95, SP95-E10 ou SP98 (Connaissance des énergies)</a></li>
+      <li><a href="https://www.connaissancedesenergies.org/questions-et-reponses-energies/mon-vehicule-peut-il-etre-compatible-avec-le-superethanol-e85" target="_blank" rel="noopener">Superéthanol E85 (Connaissance des énergies)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Compression_ratio" target="_blank" rel="noopener">Compression ratio (Wikipedia, en anglais)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Engine_balance" target="_blank" rel="noopener">Engine balance (Wikipedia, en anglais)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Torque_converter" target="_blank" rel="noopener">Torque converter (Wikipedia, en anglais)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/DOT_3" target="_blank" rel="noopener">DOT 3 (Wikipedia, en anglais)</a></li>
+      <li><a href="https://www.caradisiac.com/le-moteur-puretech-profite-d-une-extension-de-garantie-208069.htm" target="_blank" rel="noopener">PureTech, extension de garantie (Caradisiac)</a></li>
+      <li><a href="https://www.largus.fr/actualite-automobile/moteur-12-puretech-psa-quand-remplacer-la-courroie-de-distribution-10590390.html" target="_blank" rel="noopener">PureTech, quand remplacer la courroie (L’argus)</a></li>
+      <li><a href="https://www.caradisiac.com/monter-des-pneus-neufs-a-l-avant-ou-a-l-arriere-199715.htm" target="_blank" rel="noopener">Pneus neufs à l’avant ou à l’arrière (Caradisiac)</a></li>
+      <li><a href="https://mondial.paris/actualites/auto-pratique/turbo-symptomes-d-usure-et-dentretien-47596.html" target="_blank" rel="noopener">Turbo : usure et entretien (Mondial de l’Auto)</a></li>
+      <li><a href="https://mondial.paris/actualites/auto-pratique/rouler-au-point-mort-est-ce-vraiment-recommande-22162.html" target="_blank" rel="noopener">Rouler au point mort (Mondial de l’Auto)</a></li>
+      <li><a href="https://media.roole.fr/quotidien/au-volant/quelle-est-la-difference-de-rendement-entre-un-moteur-thermique-et-un-moteur-electrique" target="_blank" rel="noopener">Rendement thermique et électrique (Roole)</a></li>
+      <li><a href="https://media.roole.fr/quotidien/au-volant/controle-technique-une-voiture-sur-cinq-recalee-en-2025-les-principales-causes-de-contre-visite" target="_blank" rel="noopener">Contrôle technique : une voiture sur cinq recalée en 2025 (Roole)</a></li>
+      <li><a href="https://media.roole.fr/quotidien/entretien/fumee-blanche-bleue-ou-noire-ce-que-la-couleur-de-lechappement-dit-de-votre-moteur" target="_blank" rel="noopener">Fumée blanche, bleue ou noire (Roole)</a></li>
+      <li><a href="https://media.roole.fr/quotidien/entretien/choisir-le-bon-liquide-de-refroidissement-normes-compatibilites-et-erreurs-a-eviter" target="_blank" rel="noopener">Choisir le bon liquide de refroidissement (Roole)</a></li>
+    </ul>
+    <h3 style="margin-top:24px">Compléments et séances 10 à 15 : sites spécialisés, garages et assureurs</h3>
+    <ul class="src">
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1362-differences-entre-essence-et-diesel.php" target="_blank" rel="noopener">Différences entre essence et diesel (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-2149-compression-d-un-moteur-comment-et-pourquoi-.php" target="_blank" rel="noopener">Compression d’un moteur (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1852-fonctionnement-de-la-distribution-variable.php" target="_blank" rel="noopener">Distribution variable (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/entretien-automobile/s-3612-a-quelle-frequence-faut-il-vidanger-son-moteur-.php" target="_blank" rel="noopener">À quelle fréquence vidanger son moteur ? (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/entretien-automobile/s-491-comment-bien-entretenir-une-voiture-.php" target="_blank" rel="noopener">Comment bien entretenir une voiture ? (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fiabilite/s-3462-quelle-est-la-duree-de-vie-des-bougies-.php" target="_blank" rel="noopener">Durée de vie des bougies (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-728-fonctionnement-detaille-du-turbo.php" target="_blank" rel="noopener">Fonctionnement détaillé du turbo (Fiches-auto)</a></li>
+      <li><a href="https://fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/commentaires-p-4-886-fonctionnement-et-types-de-boites-automatiques.php" target="_blank" rel="noopener">Les types de boîtes automatiques (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/boites-automatiques/s-3613-a-quelle-frequence-vidanger-sa-boite-de-vitesses-bvm-et-bva-.php" target="_blank" rel="noopener">À quelle fréquence vidanger sa boîte ? (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1954-differences-entre-torsen-et-haldex.php" target="_blank" rel="noopener">Torsen et Haldex (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1195-les-types-de-suspensions-macpherson-double-triangle-multibras-etc.php" target="_blank" rel="noopener">Les types de suspensions (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/trains-roulants/s-3158-claquement-dans-la-suspension-les-causes.php" target="_blank" rel="noopener">Claquement dans la suspension (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-1557-comprendre-la-geometrie-d-une-voiture.php" target="_blank" rel="noopener">Comprendre la géométrie (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/fonctionnement-d-une-auto/s-2109-fonctionnement-de-l-hybride-toyota-hsd.php" target="_blank" rel="noopener">L’hybride Toyota HSD (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/que-choisir-entre-/s-3015-sans-plomb-98-de-meilleur-qualite-que-le-95-.php" target="_blank" rel="noopener">Sans-plomb 98 ou 95 ? (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/debats-et-reflexions-diverses/s-3471-faire-chauffer-sa-voiture-a-l-arret-est-il-mauvais-pour-le-moteur-.php" target="_blank" rel="noopener">Faire chauffer sa voiture à l’arrêt (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/savoir-trouver-une-panne/s-1145-batterie-dechargee-demarrer-avec-des-cables.php" target="_blank" rel="noopener">Démarrer avec des câbles (Fiches-auto)</a></li>
+      <li><a href="https://www.fiches-auto.fr/articles-auto/diagnostic-electronique/s-2019-interpreter-les-codes-defauts-obd.php" target="_blank" rel="noopener">Interpréter les codes défauts OBD (Fiches-auto)</a></li>
+      <li><a href="https://us.haynes.com/blogs/tips-tutorials/what-are-diagnostic-trouble-codes" target="_blank" rel="noopener">Decoding OBD-II trouble codes (Haynes, en anglais)</a></li>
+      <li><a href="https://www.idgarages.com/fr-fr/voyants-voiture" target="_blank" rel="noopener">Voyants de voiture (iDGarages)</a></li>
+      <li><a href="https://public.codesrousseau.fr/conseils-pratiques/874-voyant-moteur-sur-une-voiture-quels-sont-les-causes-et-les-risques.html" target="_blank" rel="noopener">Voyant moteur : causes et risques (Codes Rousseau)</a></li>
+      <li><a href="https://www.idgarages.com/fr-fr/prestations/parallelisme/vibrations-du-volant-causes-et-solutions" target="_blank" rel="noopener">Vibrations du volant (iDGarages)</a></li>
+      <li><a href="https://www.vroomly.com/blog/bruit-cardan-ou-roulement/" target="_blank" rel="noopener">Bruit de cardan ou de roulement (Vroomly)</a></li>
+      <li><a href="https://www.vroomly.com/blog/joint-de-culasse-symptomes-et-solutions/" target="_blank" rel="noopener">Joint de culasse (Vroomly)</a></li>
+      <li><a href="https://www.vroomly.com/blog/recharge-clim-voiture-frequence-prix/" target="_blank" rel="noopener">Recharge de climatisation (Vroomly)</a></li>
+      <li><a href="https://www.goodmecano.com/blog/articles/comment-identifier-les-fuites-de-liquide-de-votre-voiture" target="_blank" rel="noopener">Identifier une fuite (GoodMecano)</a></li>
+      <li><a href="https://www.jechange.fr/assurance/auto/news/remorquage-boite-automatique-plateau-transmission" target="_blank" rel="noopener">Remorquer une boîte automatique (JeChange)</a></li>
+      <li><a href="https://www.digischool.fr/articles/auto/permis-conduire/comment-conduire-une-voiture-automatique/" target="_blank" rel="noopener">Conduire une voiture automatique (digiSchool)</a></li>
+      <li><a href="https://www.groupama.fr/assurance-auto/conseils/entretien-voiture/" target="_blank" rel="noopener">Entretien d’une voiture (Groupama)</a></li>
+      <li><a href="https://www.matmut.fr/assurance/auto/conseils/demarrage-voiture-panne-batterie" target="_blank" rel="noopener">Panne de batterie (Matmut)</a></li>
+      <li><a href="https://www.matmut.fr/assurance/auto/conseils/comment-changer-roue" target="_blank" rel="noopener">Comment changer une roue (Matmut)</a></li>
+    </ul>
+    <h3 style="margin-top:24px">Compléments et séances 10 à 15 : forums (témoignages, sans mesure)</h3>
+    <ul class="src">
+      <li><a href="https://forum-auto.matmut.fr/forum/SKODA/OCTAVIA/VIDANGE/3358714/24159" target="_blank" rel="noopener">Vidange d’une Skoda Octavia (forum auto Matmut)</a></li>
+      <li><a href="https://forum-auto.matmut.fr/forum/BMW/SERIE-6/FLUIDITE-BOITE-AUTO/5454744/47" target="_blank" rel="noopener">Vidange de boîte automatique, BMW Série 6 (forum auto Matmut)</a></li>
     </ul>
   </section>

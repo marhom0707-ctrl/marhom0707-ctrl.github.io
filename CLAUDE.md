@@ -82,6 +82,13 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Les images viennent de `raw.githubusercontent.com/PokeAPI/sprites` (© The Pokémon Company) et ne sont pas dans le dépôt. Elles ne sont demandées qu'à l'ouverture de la page. Hors ligne, seules les vignettes déjà vues s'affichent (cache `images-pokemon` du service worker).
 - La progression est dans `pk-progress-v1` : `n` (noms choisis), `e` (noms écrits), `t` (types), `f` (points forts et faibles), avec `{c, v, s}` par élément (bonnes, vues, bonnes de suite), et `g` (génération choisie). Acquis : `s` ≥ 2.
 
+## Mécanique auto
+
+- Séances 1 à 9 : texte d'origine, plus un chapitre « Pour aller plus loin » par séance. Séances 10 à 15 : ajoutées en décembre 2026. Tous les chapitres ajoutés ont un `id` en `au-…`.
+- Fiabilité : chaque point discutable porte une étiquette, expliquée au début de `au-moteur` : « Établi » (`tag open`), « Ordre de grandeur » (`tag`), « Débattu » (`tag warn`), « Retour d'usage » (`tag exh`). Un ajout garde cette échelle et cite sa source en bas du cours.
+- Les schémas d'origine sont dans `automobile.js`, ceux des chapitres `au-…` dans `automobile2.js`. Aucune progression enregistrée en dehors des quiz et des cartes.
+- Liste de relecture : `docs/automobile-complements-a-valider.md`.
+
 ## Bricolage maison
 
 - Le texte est dans `src/cours/bricolage.html` (sections `br-…`), les schémas et exercices dans `src/scripts/bricolage.js` : tri « je m'en occupe ou j'appelle » (`TRI`), chasse d'eau (`WC`), tableau électrique, chevilles (`MUR`), porte (`PORTE`), dépannage (`BUGS`). Aucune progression enregistrée en dehors des quiz et des cartes.
