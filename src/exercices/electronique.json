@@ -1,0 +1,260 @@
+{
+ "cours": "electronique",
+ "exercices": [
+  {
+   "id": "guide-ohm",
+   "type": "guide",
+   "section": "el-ohm",
+   "titre": "Courant et puissance",
+   "source": "el-ohm",
+   "problemes": [
+    {
+     "enonce": "5 V aux bornes d’une résistance de 330 Ω. Quel courant, et quelle puissance ?",
+     "etapes": [
+      {
+       "consigne": "Courant : I = U ÷ R.",
+       "ligne": "5 ÷ 330 ≈ 0,015 A = 15 mA",
+       "reponse": "15",
+       "unite": "mA"
+      },
+      {
+       "consigne": "Puissance : P = U × I, avec I en ampères.",
+       "ligne": "5 × 0,0152 ≈ 0,076 W",
+       "reponse": "0,076",
+       "unite": "W"
+      }
+     ]
+    },
+    {
+     "enonce": "12 V aux bornes de 600 Ω. Quel courant, et quelle puissance ?",
+     "etapes": [
+      {
+       "consigne": "Courant : I = U ÷ R.",
+       "ligne": "12 ÷ 600 = 0,02 A = 20 mA",
+       "reponse": "20",
+       "unite": "mA"
+      },
+      {
+       "consigne": "Puissance : P = U × I, avec I en ampères.",
+       "ligne": "12 × 0,02 = 0,24 W",
+       "reponse": "0,24",
+       "unite": "W"
+      }
+     ]
+    },
+    {
+     "enonce": "9 V aux bornes de 1 kΩ. Quel courant, et quelle puissance ?",
+     "etapes": [
+      {
+       "consigne": "Courant : I = U ÷ R.",
+       "ligne": "9 ÷ 1 000 = 0,009 A = 9 mA",
+       "reponse": "9",
+       "unite": "mA"
+      },
+      {
+       "consigne": "Puissance : P = U × I, avec I en ampères.",
+       "ligne": "9 × 0,009 = 0,081 W",
+       "reponse": "0,081",
+       "unite": "W"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide-led",
+   "type": "guide",
+   "section": "el-led",
+   "titre": "Choisir la résistance d’une LED",
+   "source": "el-led",
+   "problemes": [
+    {
+     "enonce": "Alimentation 9 V, LED rouge (2 V), courant voulu 10 mA. Quelle résistance acheter ?",
+     "etapes": [
+      {
+       "consigne": "Tension qui reste pour la résistance : U alim − U LED.",
+       "ligne": "9 − 2 = 7 V",
+       "reponse": "7",
+       "unite": "V"
+      },
+      {
+       "consigne": "On divise par le courant, en ampères.",
+       "ligne": "7 ÷ 0,010 = 700 Ω",
+       "reponse": "700",
+       "unite": "Ω"
+      },
+      {
+       "consigne": "On prend la valeur courante au-dessus : 680, 820 ou 1 000 Ω ?",
+       "ligne": "820 Ω",
+       "reponse": "820",
+       "unite": "Ω"
+      }
+     ]
+    },
+    {
+     "enonce": "Alimentation 5 V, LED rouge (2 V), courant voulu 10 mA. Quelle résistance acheter ?",
+     "etapes": [
+      {
+       "consigne": "Tension qui reste pour la résistance : U alim − U LED.",
+       "ligne": "5 − 2 = 3 V",
+       "reponse": "3",
+       "unite": "V"
+      },
+      {
+       "consigne": "On divise par le courant, en ampères.",
+       "ligne": "3 ÷ 0,010 = 300 Ω",
+       "reponse": "300",
+       "unite": "Ω"
+      },
+      {
+       "consigne": "On prend la valeur courante au-dessus : 270, 330 ou 390 Ω ?",
+       "ligne": "330 Ω",
+       "reponse": "330",
+       "unite": "Ω"
+      }
+     ]
+    },
+    {
+     "enonce": "Alimentation 5 V, LED bleue (3,1 V), courant voulu 10 mA. Quelle résistance acheter ?",
+     "etapes": [
+      {
+       "consigne": "Tension qui reste pour la résistance : U alim − U LED.",
+       "ligne": "5 − 3,1 = 1,9 V",
+       "reponse": "1,9",
+       "unite": "V"
+      },
+      {
+       "consigne": "On divise par le courant, en ampères.",
+       "ligne": "1,9 ÷ 0,010 = 190 Ω",
+       "reponse": "190",
+       "unite": "Ω"
+      },
+      {
+       "consigne": "On prend la valeur courante au-dessus : 180, 220 ou 270 Ω ?",
+       "ligne": "220 Ω",
+       "reponse": "220",
+       "unite": "Ω"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide-tau",
+   "type": "guide",
+   "section": "el-condo",
+   "titre": "Temps de charge d’un condensateur",
+   "source": "el-condo",
+   "problemes": [
+    {
+     "enonce": "R = 10 kΩ et C = 100 µF. Que vaut τ, et quand le condensateur est-il chargé à plus de 99 % ?",
+     "etapes": [
+      {
+       "consigne": "τ = R × C, en ohms et en farads.",
+       "ligne": "10 000 × 0,0001 = 1 s",
+       "reponse": "1",
+       "unite": "s"
+      },
+      {
+       "consigne": "Plus de 99 % : on attend 5 τ.",
+       "ligne": "5 × 1 = 5 s",
+       "reponse": "5",
+       "unite": "s"
+      }
+     ]
+    },
+    {
+     "enonce": "R = 47 kΩ et C = 100 µF. Que vaut τ, et quand est-il chargé à plus de 99 % ?",
+     "etapes": [
+      {
+       "consigne": "τ = R × C, en ohms et en farads.",
+       "ligne": "47 000 × 0,0001 = 4,7 s",
+       "reponse": "4,7",
+       "unite": "s"
+      },
+      {
+       "consigne": "Plus de 99 % : on attend 5 τ.",
+       "ligne": "5 × 4,7 = 23,5 s",
+       "reponse": "23,5",
+       "unite": "s"
+      }
+     ]
+    },
+    {
+     "enonce": "R = 2 kΩ et C = 100 µF. Que vaut τ, et quand est-il chargé à plus de 99 % ?",
+     "etapes": [
+      {
+       "consigne": "τ = R × C, en ohms et en farads.",
+       "ligne": "2 000 × 0,0001 = 0,2 s",
+       "reponse": "0,2",
+       "unite": "s"
+      },
+      {
+       "consigne": "Plus de 99 % : on attend 5 τ.",
+       "ligne": "5 × 0,2 = 1 s",
+       "reponse": "1",
+       "unite": "s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide-diviseur",
+   "type": "guide",
+   "section": "el-capteurs",
+   "titre": "Le pont diviseur",
+   "source": "el-capteurs",
+   "problemes": [
+    {
+     "enonce": "Alimentation 5 V, R haut = 1 kΩ, R bas = 1 kΩ. Quelle tension en sortie ?",
+     "etapes": [
+      {
+       "consigne": "Part du bas : R bas ÷ (R haut + R bas).",
+       "ligne": "1 ÷ (1 + 1) = 0,5",
+       "reponse": "0,5"
+      },
+      {
+       "consigne": "Sortie : U alim × part du bas.",
+       "ligne": "5 × 0,5 = 2,5 V",
+       "reponse": "2,5",
+       "unite": "V"
+      }
+     ]
+    },
+    {
+     "enonce": "Alimentation 5 V, R haut = 1 kΩ, R bas = 4 kΩ. Quelle tension en sortie ?",
+     "etapes": [
+      {
+       "consigne": "Part du bas : R bas ÷ (R haut + R bas).",
+       "ligne": "4 ÷ (1 + 4) = 0,8",
+       "reponse": "0,8"
+      },
+      {
+       "consigne": "Sortie : U alim × part du bas.",
+       "ligne": "5 × 0,8 = 4 V",
+       "reponse": "4",
+       "unite": "V"
+      }
+     ]
+    },
+    {
+     "enonce": "Alimentation 5 V, R haut = 30 kΩ, R bas = 10 kΩ. Quelle tension en sortie ?",
+     "etapes": [
+      {
+       "consigne": "Part du bas : R bas ÷ (R haut + R bas).",
+       "ligne": "10 ÷ (30 + 10) = 0,25",
+       "reponse": "0,25"
+      },
+      {
+       "consigne": "Sortie : U alim × part du bas.",
+       "ligne": "5 × 0,25 = 1,25 V",
+       "reponse": "1,25",
+       "unite": "V"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

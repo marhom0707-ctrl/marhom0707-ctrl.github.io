@@ -1,0 +1,135 @@
+[
+ {
+  "id": "moteur",
+  "titre": "Moteur de voiture, moteur de moto",
+  "question": "Qu’est-ce qui est identique dans les deux moteurs, et qu’est-ce qui change ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "cycle",
+    "phrase": "Quatre temps font donc deux tours complets, soit 720°."
+   },
+   {
+    "cours": "moto",
+    "section": "mo-moteur",
+    "phrase": "Le principe est strictement le même que pour une voiture essence."
+   }
+  ],
+  "pareil": "Les quatre temps, et deux tours de vilebrequin par cycle.",
+  "change": "Le régime, plus haut sur la moto, et la taille des pièces."
+ },
+ {
+  "id": "monocylindre",
+  "titre": "Un cylindre ou quatre",
+  "question": "Pourquoi le volant moteur compte-t-il autant sur un monocylindre ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "volant",
+    "phrase": "Sur un monocylindre, le creux entre deux poussées est énorme, donc le volant doit être lourd."
+   },
+   {
+    "cours": "moto",
+    "section": "mo-mono",
+    "phrase": "Sur un cycle de 720°, un monocylindre n’a qu’un seul temps moteur de 180°."
+   }
+  ],
+  "pareil": "Dans les deux cas, le volant garde l’élan entre deux poussées.",
+  "change": "Un monocylindre pousse une fois tous les deux tours, un 4 cylindres tous les demi-tours."
+ },
+ {
+  "id": "embrayage",
+  "titre": "L’embrayage au pied, l’embrayage à la main",
+  "question": "Qu’est-ce qui change entre l’embrayage d’une voiture et celui d’une moto ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "transmission",
+    "phrase": "Sans embrayage, le moteur serait relié en permanence aux roues."
+   },
+   {
+    "cours": "moto",
+    "section": "mo-compare",
+    "phrase": "Main gauche, en général multidisque dans un bain d’huile"
+   }
+  ],
+  "pareil": "Le rôle : couper et relier le moteur et la boîte, en douceur.",
+  "change": "La commande (pédale ou main gauche), le nombre de disques (un ou plusieurs) et le milieu (à sec ou dans l’huile)."
+ },
+ {
+  "id": "differentiel",
+  "titre": "Pourquoi pas de différentiel sur une moto",
+  "question": "À quoi sert le différentiel, et pourquoi la moto s’en passe-t-elle ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "transmission",
+    "phrase": "Dans un virage, la roue extérieure fait un plus grand trajet que la roue intérieure : elles doivent tourner à des vitesses différentes."
+   },
+   {
+    "cours": "moto",
+    "section": "mo-transmission",
+    "phrase": "Le différentiel laisse les deux roues d’un essieu tourner à des vitesses différentes dans un virage ; une moto n’en a pas besoin, elle n’a qu’une roue motrice."
+   }
+  ],
+  "pareil": "Les deux amènent la puissance de la boîte jusqu’à la roue.",
+  "change": "La voiture partage la puissance entre deux roues motrices, la moto n’en a qu’une."
+ },
+ {
+  "id": "pwm",
+  "titre": "Le PWM, dans la voiture et sur l’Arduino",
+  "question": "Comment régler une puissance avec une sortie qui ne sait faire que tout ou rien ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "alimentation",
+    "phrase": "il ouvre et ferme l’interrupteur très vite, et c’est la proportion de temps passée « allumé » qui règle la puissance moyenne."
+   },
+   {
+    "cours": "electronique",
+    "section": "el-pwm",
+    "phrase": "Pour faire « à moitié » avec une sortie numérique, on l’allume et l’éteint très vite : c’est la PWM (modulation de largeur d’impulsion)."
+   }
+  ],
+  "pareil": "Le rapport cyclique : la part du temps passée allumé.",
+  "change": "La tension et la vitesse : 12 V et 100 fois par seconde dans l’exemple de la voiture, 5 V et environ 490 fois par seconde sur l’Arduino."
+ },
+ {
+  "id": "capteur",
+  "titre": "Lire un capteur, dans la voiture et sur l’Arduino",
+  "question": "Comment une tension devient-elle un nombre ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "alimentation",
+    "phrase": "Avec 10 bits, il y a 1 024 valeurs possibles (de 0 à 1 023) réparties entre 0 V et 5 V : chaque pas vaut environ 4,9 mV."
+   },
+   {
+    "cours": "electronique",
+    "section": "el-micro",
+    "phrase": "A0 à A5, valeurs de 0 à 1023"
+   }
+  ],
+  "pareil": "Le même convertisseur 10 bits : 0 V donne 0, 2,5 V donne environ 512, 5 V donne 1 023.",
+  "change": "Ce qu’on mesure : la pédale ou la température du moteur d’un côté, le capteur que tu branches de l’autre."
+ },
+ {
+  "id": "ohm",
+  "titre": "La loi d’Ohm, du démarreur à la LED",
+  "question": "Pourquoi le démarreur tire-t-il des centaines d’ampères, et ton montage quelques milliampères ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "electricite",
+    "phrase": "Le courant est énorme : le moteur du démarreur a une résistance très faible, de l’ordre de 0,04 Ω."
+   },
+   {
+    "cours": "electronique",
+    "section": "el-ohm",
+    "phrase": "Exemple : 5 V sur 330 Ω donnent 5 ÷ 330 = 0,015 A, soit 15 mA."
+   }
+  ],
+  "pareil": "La formule : I = U ÷ R.",
+  "change": "La résistance : 0,04 Ω pour le démarreur, 330 Ω dans le montage. Moins ça freine, plus il passe de courant."
+ }
+]
