@@ -124,7 +124,7 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - `ordre` : `etapes` dans le bon ordre. `panne` : `cas`, `indices` (du plus vague au plus parlant), quatre `choix`, `bonne`, `cours` (phrase du cours). `erreur` : `phrases`, `fausse` (indice de la phrase fausse, les autres sont copiées du cours), `cours` (la phrase juste).
 - `guide` (aides qui s'effacent) : trois `problemes` avec les mêmes étapes : exemple résolu, à compléter, sans aide. Une étape sans `reponse` est donnée. Réponses numériques à 2 % près, ou complexes (`5+5i`).
 - `src/comparaisons.json` : une question et deux phrases copiées de deux cours, affichées dans les deux sections ; `pareil` et `change` sont écrits pour la comparaison.
-- `tests/unit/exercices.test.mjs` vérifie que les phrases citées sont dans le cours et que les pièces sont sur le schéma. `docs/exercices-a-valider.md` est la liste de relecture.
+- `tests/unit/exercices.test.mjs` vérifie que les phrases citées sont dans le cours et que les pièces sont sur le schéma. `docs/exercices-a-valider.md` (automobile, premiers calculs) et `docs/exercices-lot-2-a-valider.md` (autres cours) sont les listes de relecture.
 
 ## Ajouter un cours
 

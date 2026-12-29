@@ -1,0 +1,202 @@
+{
+ "cours": "cryptographie",
+ "exercices": [
+  {
+   "id": "crypto-ordre-histoire",
+   "type": "ordre",
+   "section": "c-revision",
+   "titre": "Les chiffres et ceux qui les cassent",
+   "consigne": "Du plus ancien au plus récent.",
+   "etapes": [
+    "César décale l’alphabet de 3",
+    "Al-Kindi décrit l’analyse de fréquence",
+    "Bellaso décrit le chiffre dit de Vigenère",
+    "Kasiski publie sa méthode",
+    "Rejewski reconstitue Enigma",
+    "Rivest, Shamir et Adleman créent RSA",
+    "Shor publie son algorithme"
+   ],
+   "source": "c-vigenere"
+  },
+  {
+   "id": "crypto-ordre-enigma",
+   "type": "ordre",
+   "section": "c-revision",
+   "titre": "Casser Enigma",
+   "consigne": "Du plus ancien au plus récent.",
+   "etapes": [
+    "Rejewski reconstitue le câblage d’Enigma",
+    "Les Polonais construisent la Bomba",
+    "Ils transmettent leurs travaux aux Français et aux Britanniques",
+    "Turing et Welchman conçoivent la Bombe"
+   ],
+   "source": "c-enigma"
+  },
+  {
+   "id": "crypto-ordre-rsa",
+   "type": "ordre",
+   "section": "c-revision",
+   "titre": "Envoyer un message secret",
+   "consigne": "Un ami t’écrit avec un chiffrement à clé publique.",
+   "etapes": [
+    "Tu publies ta clé publique",
+    "Ton ami chiffre son message avec ta clé publique",
+    "Le message chiffré circule",
+    "Tu le déchiffres avec ta clé privée"
+   ],
+   "source": "c-rsa"
+  },
+  {
+   "id": "crypto-ordre-shor",
+   "type": "ordre",
+   "section": "c-revision",
+   "titre": "L’algorithme de Shor",
+   "consigne": "Remets les étapes dans l’ordre.",
+   "etapes": [
+    "Prendre un nombre a au hasard",
+    "Mettre les qubits en superposition",
+    "La transformée de Fourier fait ressortir la période",
+    "Un calcul de pgcd donne les deux nombres premiers"
+   ],
+   "source": "c-quantique"
+  },
+  {
+   "id": "crypto-erreur-enigma",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "Le défaut d’Enigma",
+   "phrases": [
+    "Les messages allemands contenaient des formules prévisibles",
+    "Enigma pouvait chiffrer une lettre en elle-même, ce qui brouillait les pistes.",
+    "Reste à savoir où ils tombent dans le message codé."
+   ],
+   "fausse": 1,
+   "cours": "Enigma ne chiffre jamais une lettre en elle-même",
+   "source": "c-enigma"
+  },
+  {
+   "id": "crypto-erreur-cesar",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "Casser César",
+   "phrases": [
+    "Le décalage efface les fréquences des lettres.",
+    "En français, la plus fréquente est le E (environ 17 % des lettres).",
+    "la lettre la plus fréquente du message codé est donc un E décalé."
+   ],
+   "fausse": 0,
+   "cours": "Un décalage ne change pas ces fréquences, il les déplace",
+   "source": "c-cesar"
+  },
+  {
+   "id": "crypto-erreur-vigenere",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "Vigenère",
+   "phrases": [
+    "Une même lettre du message est toujours codée de la même façon.",
+    "Dans le chiffre de Vigenère (XVIe siècle), la clé est un mot , par exemple LOUP.",
+    "Il a tenu environ trois siècles et on l’appelait « le chiffre indéchiffrable »."
+   ],
+   "fausse": 0,
+   "cours": "Parce qu’un même E tombe sur des lettres différentes de la clé, donc il est codé différemment à chaque fois.",
+   "source": "c-vigenere"
+  },
+  {
+   "id": "crypto-erreur-rsa",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "Clé publique et clé privée",
+   "phrases": [
+    "multiplier deux très grands nombres premiers est instantané",
+    "La clé publique contient le produit, et la clé privée repose sur les deux nombres de départ.",
+    "On chiffre avec sa propre clé privée, et le destinataire déchiffre avec sa clé publique."
+   ],
+   "fausse": 2,
+   "cours": "on chiffre avec la clé publique du destinataire, il déchiffre avec sa clé privée",
+   "source": "c-rsa"
+  },
+  {
+   "id": "crypto-erreur-quantique",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "L’ordinateur quantique",
+   "phrases": [
+    "Un ordinateur normal travaille avec des bits , qui valent 0 ou 1.",
+    "Les qubits accélèrent tous les calculs.",
+    "Les machines actuelles sont trop petites et trop instables"
+   ],
+   "fausse": 1,
+   "cours": "les qubits ne rendent pas « tout plus rapide ».",
+   "source": "c-quantique"
+  },
+  {
+   "id": "crypto-erreur-mesure",
+   "type": "erreur",
+   "section": "c-revision",
+   "titre": "Mesurer un qubit",
+   "phrases": [
+    "Une mesure donne directement les amplitudes.",
+    "La mesure efface la superposition.",
+    "Le pôle nord est l’état 0, le pôle sud est l’état 1."
+   ],
+   "fausse": 0,
+   "cours": "On ne voit jamais les amplitudes directement : on les devine en répétant l’expérience.",
+   "source": "c-qubit"
+  },
+  {
+   "id": "crypto-guide-proba",
+   "type": "guide",
+   "section": "c-qubit",
+   "titre": "De l’amplitude à la probabilité",
+   "source": "c-qubit",
+   "problemes": [
+    {
+     "enonce": "α = 0,6. Quelle probabilité de mesurer 0, et quelle probabilité de mesurer 1 ?",
+     "etapes": [
+      {
+       "consigne": "Probabilité de mesurer 0 : |α|².",
+       "ligne": "0,6² = 0,36",
+       "reponse": "0,36"
+      },
+      {
+       "consigne": "Les deux probabilités font 1 : on soustrait.",
+       "ligne": "1 − 0,36 = 0,64",
+       "reponse": "0,64"
+      }
+     ]
+    },
+    {
+     "enonce": "α = 0,8. Quelle probabilité de mesurer 0, et quelle probabilité de mesurer 1 ?",
+     "etapes": [
+      {
+       "consigne": "Probabilité de mesurer 0 : |α|².",
+       "ligne": "0,8² = 0,64",
+       "reponse": "0,64"
+      },
+      {
+       "consigne": "Les deux probabilités font 1 : on soustrait.",
+       "ligne": "1 − 0,64 = 0,36",
+       "reponse": "0,36"
+      }
+     ]
+    },
+    {
+     "enonce": "α = −0,5. Quelle est la probabilité de mesurer 1 ?",
+     "etapes": [
+      {
+       "consigne": "Probabilité de mesurer 0 : |α|².",
+       "ligne": "(−0,5)² = 0,25",
+       "reponse": "0,25"
+      },
+      {
+       "consigne": "Les deux probabilités font 1 : on soustrait.",
+       "ligne": "1 − 0,25 = 0,75",
+       "reponse": "0,75"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

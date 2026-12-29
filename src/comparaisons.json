@@ -131,5 +131,62 @@
   ],
   "pareil": "La formule : I = U ÷ R.",
   "change": "La résistance : 0,04 Ω pour le démarreur, 330 Ω dans le montage. Moins ça freine, plus il passe de courant."
+ },
+ {
+  "id": "amplitude",
+  "titre": "Le module en maths, l’amplitude d’un qubit",
+  "question": "Pourquoi met-on la taille d’une amplitude au carré ?",
+  "cotes": [
+   {
+    "cours": "mathematiques",
+    "section": "m-plan",
+    "phrase": "Le module , noté |z|, est la taille du nombre : la distance entre le point et le centre."
+   },
+   {
+    "cours": "cryptographie",
+    "section": "c-qubit",
+    "phrase": "amplitude → on met sa taille au carré → probabilité"
+   }
+  ],
+  "pareil": "C’est le même objet : un nombre complexe, avec une taille et un angle.",
+  "change": "En maths, le module peut être aussi grand qu’on veut. Pour un qubit, il reste entre 0 et 1, parce que son carré est une probabilité."
+ },
+ {
+  "id": "puissance",
+  "titre": "La puissance, de la LED à la multiprise",
+  "question": "Quelle formule donne la limite d’une multiprise et ce que consomme ton montage ?",
+  "cotes": [
+   {
+    "cours": "bricolage",
+    "section": "br-lumiere",
+    "phrase": "Additionne les puissances écrites sur les appareils."
+   },
+   {
+    "cours": "electronique",
+    "section": "el-ohm",
+    "phrase": "P = U × I (puissance, en watts)"
+   }
+  ],
+  "pareil": "La formule : puissance = tension × intensité.",
+  "change": "L’ordre de grandeur et le danger : 230 V et des milliers de watts d’un côté, 5 V et moins d’un watt de l’autre."
+ },
+ {
+  "id": "methode",
+  "titre": "Dépanner, à la maison et sur l’imprimante",
+  "question": "Pourquoi ne changer qu’une seule chose à la fois ?",
+  "cotes": [
+   {
+    "cours": "bricolage",
+    "section": "br-methode",
+    "phrase": "Changer une seule chose, puis tester."
+   },
+   {
+    "cours": "impression3d",
+    "section": "i3-depannage",
+    "phrase": "si tu changes trois paramètres, tu ne sauras pas lequel a agi."
+   }
+  ],
+  "pareil": "La méthode : une cause possible, un changement, un essai.",
+  "change": "Dans la maison, on coupe d’abord l’eau ou le courant. Sur l’imprimante, on refait un petit test."
  }
 ]

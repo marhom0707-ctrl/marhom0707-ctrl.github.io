@@ -1,0 +1,211 @@
+{
+ "cours": "moto",
+ "exercices": [
+  {
+   "id": "moto-muet-ensembles",
+   "type": "muet",
+   "section": "mo-revision1",
+   "titre": "Les cinq ensembles de la moto",
+   "schema": "mo-bike",
+   "source": "mo-vue",
+   "pieces": [
+    {
+     "texte": "1",
+     "nom": "cadre"
+    },
+    {
+     "texte": "2",
+     "nom": "suspensions et roues",
+     "aussi": [
+      "roues",
+      "suspensions"
+     ]
+    },
+    {
+     "texte": "3",
+     "nom": "moteur"
+    },
+    {
+     "texte": "4",
+     "nom": "transmission",
+     "aussi": [
+      "chaîne"
+     ]
+    },
+    {
+     "texte": "5",
+     "nom": "freins et électricité",
+     "aussi": [
+      "freins",
+      "électricité"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moto-ordre-transmission",
+   "type": "ordre",
+   "section": "mo-revision1",
+   "titre": "Du moteur à la roue arrière",
+   "consigne": "Suis la puissance, du vilebrequin jusqu’à la roue.",
+   "etapes": [
+    "Vilebrequin",
+    "Transmission primaire",
+    "Embrayage",
+    "Boîte de vitesses",
+    "Transmission finale",
+    "Roue arrière"
+   ],
+   "source": "mo-transmission"
+  },
+  {
+   "id": "moto-ordre-cycle",
+   "type": "ordre",
+   "section": "mo-revision2",
+   "titre": "Le cycle, avec l’étincelle",
+   "consigne": "Remets le cycle dans l’ordre. Pars du piston en haut, soupape d’admission ouverte.",
+   "etapes": [
+    "Le mélange entre, le piston descend",
+    "Le piston remonte et comprime le mélange",
+    "L’étincelle utile enflamme le mélange",
+    "Les gaz poussent le piston vers le bas",
+    "Le piston remonte et chasse les gaz brûlés"
+   ],
+   "source": "mo-moteur"
+  },
+  {
+   "id": "moto-erreur-differentiel",
+   "type": "erreur",
+   "section": "mo-revision1",
+   "titre": "La transmission",
+   "phrases": [
+    "La moto a besoin d’un différentiel dans les virages.",
+    "La transmission primaire est cachée dans le moteur : elle relie le vilebrequin à l’embrayage et à la boîte.",
+    "La courroie est silencieuse et sans entretien, mais encombrante."
+   ],
+   "fausse": 0,
+   "cours": "une moto n’en a pas besoin, elle n’a qu’une roue motrice.",
+   "source": "mo-transmission"
+  },
+  {
+   "id": "moto-erreur-cylindres",
+   "type": "erreur",
+   "section": "mo-revision1",
+   "titre": "Le nombre de cylindres",
+   "phrases": [
+    "En moto, tout se joue sur le poids, la compacité et la largeur du moteur, qui limite l’angle d’inclinaison.",
+    "Plus de cylindres rendent la moto plus légère et plus étroite.",
+    "certaines motos (Harley-Davidson, anciens modèles) ont une boîte séparée"
+   ],
+   "fausse": 1,
+   "cours": "Plus de cylindres ajoutent de la masse et de la largeur pour peu de bénéfice.",
+   "source": "mo-compare"
+  },
+  {
+   "id": "moto-erreur-course",
+   "type": "erreur",
+   "section": "mo-revision2",
+   "titre": "Alésage et course",
+   "phrases": [
+    "La course est la distance parcourue par le piston entre le PMH et le PMB.",
+    "La cylindrée est le volume balayé par le piston",
+    "Plus la course est longue, plus le moteur peut tourner vite."
+   ],
+   "fausse": 2,
+   "cours": "Plus la course est longue, plus le moteur est sollicité à haut régime, d’où une limite plus basse.",
+   "source": "mo-cycle"
+  },
+  {
+   "id": "moto-erreur-etincelle",
+   "type": "erreur",
+   "section": "mo-revision2",
+   "titre": "L’étincelle perdue",
+   "phrases": [
+    "Sur beaucoup de monocylindres quatre-temps, la bougie étincelle à chaque tour de vilebrequin.",
+    "Ce montage évite un capteur supplémentaire, et la bobine n’a qu’un fil vers la bougie.",
+    "Les deux étincelles du cycle enflamment chacune du mélange."
+   ],
+   "fausse": 2,
+   "cours": "Une seule de ces étincelles est utile, celle de la fin de compression.",
+   "source": "mo-mono"
+  },
+  {
+   "id": "moto-guide-cylindree",
+   "type": "guide",
+   "section": "mo-cycle",
+   "titre": "Calculer une cylindrée",
+   "source": "mo-cycle",
+   "problemes": [
+    {
+     "enonce": "Un cylindre : alésage 52 mm, course 58,6 mm. Quelle cylindrée ? (π ÷ 4 ≈ 0,785)",
+     "etapes": [
+      {
+       "consigne": "Alésage au carré, en centimètres.",
+       "ligne": "5,2² = 27,04",
+       "reponse": "27,04",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Surface du piston : on multiplie par π ÷ 4.",
+       "ligne": "0,785 × 27,04 ≈ 21,2",
+       "reponse": "21,2",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Cylindrée : surface × course × nombre de cylindres.",
+       "ligne": "21,2 × 5,86 × 1 ≈ 124,4",
+       "reponse": "124,4",
+       "unite": "cm³"
+      }
+     ]
+    },
+    {
+     "enonce": "Un cylindre : alésage 80 mm, course 50 mm. Quelle cylindrée ? (π ÷ 4 ≈ 0,785)",
+     "etapes": [
+      {
+       "consigne": "Alésage au carré, en centimètres.",
+       "ligne": "8² = 64",
+       "reponse": "64",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Surface du piston : on multiplie par π ÷ 4.",
+       "ligne": "0,785 × 64 ≈ 50,2",
+       "reponse": "50,2",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Cylindrée : surface × course × nombre de cylindres.",
+       "ligne": "50,2 × 5 × 1 ≈ 251",
+       "reponse": "251",
+       "unite": "cm³"
+      }
+     ]
+    },
+    {
+     "enonce": "Quatre cylindres : alésage 70 mm, course 40 mm. Quelle cylindrée totale ? (π ÷ 4 ≈ 0,785)",
+     "etapes": [
+      {
+       "consigne": "Alésage au carré, en centimètres.",
+       "ligne": "7² = 49",
+       "reponse": "49",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Surface du piston : on multiplie par π ÷ 4.",
+       "ligne": "0,785 × 49 ≈ 38,5",
+       "reponse": "38,5",
+       "unite": "cm²"
+      },
+      {
+       "consigne": "Cylindrée : surface × course × nombre de cylindres.",
+       "ligne": "38,5 × 4 × 4 ≈ 616",
+       "reponse": "616",
+       "unite": "cm³"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

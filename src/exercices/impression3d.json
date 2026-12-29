@@ -1,0 +1,356 @@
+{
+ "cours": "impression3d",
+ "exercices": [
+  {
+   "id": "i3-muet-machine",
+   "type": "muet",
+   "section": "i3-revision1",
+   "titre": "L’imprimante à fil",
+   "schema": "i3-pr",
+   "source": "i3-machine",
+   "pieces": [
+    {
+     "texte": "bobine",
+     "nom": "bobine"
+    },
+    {
+     "texte": "extrudeur",
+     "nom": "extrudeur"
+    },
+    {
+     "texte": "tête + buse",
+     "nom": "tête chaude et buse",
+     "aussi": [
+      "tête",
+      "buse",
+      "tête et buse",
+      "tête chaude"
+     ]
+    },
+    {
+     "texte": "plateau",
+     "nom": "plateau"
+    },
+    {
+     "texte": "axes",
+     "nom": "axes et courroies",
+     "aussi": [
+      "axes",
+      "courroies"
+     ]
+    },
+    {
+     "texte": "électronique",
+     "nom": "carte et écran",
+     "aussi": [
+      "électronique",
+      "carte",
+      "écran"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-ordre-chaine",
+   "type": "ordre",
+   "section": "i3-revision1",
+   "titre": "De l’idée à l’objet",
+   "consigne": "Remets les étapes dans l’ordre.",
+   "etapes": [
+    "Trouver ou dessiner un modèle",
+    "Récupérer le fichier",
+    "Trancher dans le slicer",
+    "Préparer la machine",
+    "Imprimer",
+    "Finir : laisser refroidir, décoller, retirer les supports"
+   ],
+   "source": "i3-chaine"
+  },
+  {
+   "id": "i3-erreur-fichiers",
+   "type": "erreur",
+   "section": "i3-revision1",
+   "titre": "STL et G-code",
+   "phrases": [
+    "Un STL ne décrit que la surface de l’objet, avec une multitude de petits triangles.",
+    "L’imprimante lit directement le STL et choisit seule ses mouvements.",
+    "Si la recette est mauvaise, elle l’exécute quand même."
+   ],
+   "fausse": 1,
+   "cours": "le G-code est la recette pas à pas que la machine suit sans réfléchir.",
+   "source": "i3-chaine"
+  },
+  {
+   "id": "i3-erreur-couches",
+   "type": "erreur",
+   "section": "i3-revision1",
+   "titre": "La solidité entre les couches",
+   "phrases": [
+    "La pièce est aussi solide dans tous les sens.",
+    "Plus les couches sont fines, plus les courbes sont lisses, mais plus il y en a.",
+    "Pour un crochet, on l’imprime donc couché, pour que l’effort ne tire pas les couches les unes des autres."
+   ],
+   "fausse": 0,
+   "cours": "La pièce est anisotrope : elle casse plus facilement entre les couches, comme du bois qui se fend dans le sens des fibres.",
+   "source": "i3-couches"
+  },
+  {
+   "id": "i3-panne-humide",
+   "type": "panne",
+   "section": "i3-revision2",
+   "cas": "Tes pièces ont une surface granuleuse et pleine de petits fils.",
+   "indices": [
+    "Hier, avec une autre bobine, tout était lisse.",
+    "Cette bobine est restée des semaines à l’air libre.",
+    "Le fil crépite en sortant de la buse."
+   ],
+   "choix": [
+    "Fil humide",
+    "Buse trop haute sur la première couche",
+    "Courroie détendue ou obstacle sur un axe",
+    "Remplissage trop faible"
+   ],
+   "bonne": 0,
+   "cours": "À la chauffe, elle se vaporise : crépitements, bulles, fils, surface granuleuse.",
+   "source": "i3-materiaux"
+  },
+  {
+   "id": "i3-erreur-resine",
+   "type": "erreur",
+   "section": "i3-revision2",
+   "titre": "Fil ou résine",
+   "phrases": [
+    "La résine se manipule à mains nues, dans n’importe quelle pièce.",
+    "Pourquoi la résine est plus délicate : tant qu’elle n’est pas complètement durcie, elle contient des monomères dangereux par contact et inhalation.",
+    "La résine mériterait une pièce dédiée, ventilée et fermée aux animaux."
+   ],
+   "fausse": 0,
+   "cours": "L’INRS recommande un poste ventilé ou fermé et des gants adaptés, en nitrile par exemple.",
+   "source": "i3-resine"
+  },
+  {
+   "id": "i3-ordre-deballage",
+   "type": "ordre",
+   "section": "i3-revision3",
+   "titre": "Le jour du déballage",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Lire la notice et retirer les cales de transport",
+    "Assembler et vérifier les câbles",
+    "Brancher et mettre à jour le logiciel interne",
+    "Lancer les calibrations",
+    "Charger du PLA",
+    "Imprimer le modèle de test fourni"
+   ],
+   "source": "i3-installer"
+  },
+  {
+   "id": "i3-erreur-air",
+   "type": "erreur",
+   "section": "i3-revision3",
+   "titre": "L’air de la pièce",
+   "phrases": [
+    "Le PLA émet en général moins de particules que l’ABS.",
+    "Attention au dilemme : il faut aérer, sans envoyer un courant d’air froid droit sur la pièce.",
+    "Avec du PLA, il est inutile d’aérer."
+   ],
+   "fausse": 2,
+   "cours": "la machine libère des particules ultrafines (moins de 100 nanomètres) et des composés organiques volatils , même avec du PLA.",
+   "source": "i3-securite"
+  },
+  {
+   "id": "i3-erreur-vaisselle",
+   "type": "erreur",
+   "section": "i3-revision3",
+   "titre": "Objets imprimés et nourriture",
+   "phrases": [
+    "Un gobelet en PLA convient très bien pour boire tous les jours.",
+    "Les rainures entre les couches retiennent résidus et bactéries et se nettoient mal",
+    "un objet maison n’a subi aucun des tests d’un jouet vendu."
+   ],
+   "fausse": 0,
+   "cours": "Un objet imprimé n’est pas de la vaisselle.",
+   "source": "i3-contact"
+  },
+  {
+   "id": "i3-ordre-premiere",
+   "type": "ordre",
+   "section": "i3-revision4",
+   "titre": "La première impression",
+   "consigne": "Remets les étapes dans l’ordre.",
+   "etapes": [
+    "Choisir un petit objet plat, sans support",
+    "Ouvrir le fichier dans le slicer et regarder l’aperçu",
+    "Vérifier la durée et les grammes",
+    "Nettoyer le plateau",
+    "Lancer et rester devant les premières minutes",
+    "Attendre le refroidissement, puis décoller"
+   ],
+   "source": "i3-premiere"
+  },
+  {
+   "id": "i3-panne-buse",
+   "type": "panne",
+   "section": "i3-revision4",
+   "cas": "Ta pièce se décolle du plateau après quelques minutes.",
+   "indices": [
+    "Le plateau est propre.",
+    "La bobine est neuve et sèche.",
+    "La première couche fait des boudins séparés, pas écrasés."
+   ],
+   "choix": [
+    "Buse trop haute sur la première couche",
+    "Fil humide",
+    "Courroie détendue ou obstacle sur un axe",
+    "Remplissage trop faible"
+   ],
+   "bonne": 0,
+   "cours": "La buse est trop haute : le fil n’est pas écrasé.",
+   "source": "i3-revision4"
+  },
+  {
+   "id": "i3-erreur-solidite",
+   "type": "erreur",
+   "section": "i3-revision4",
+   "titre": "Bien orienter",
+   "phrases": [
+    "Repère courant : au-delà d’environ 45° par rapport à la verticale, un support devient utile (cela dépend de la machine et du fil).",
+    "Une grosse pièce peut aussi être découpée en morceaux à coller.",
+    "Il vaut mieux poser la pièce sur sa face la plus étroite, avec le plus de supports possible."
+   ],
+   "fausse": 2,
+   "cours": "la face la plus large et plate en bas, le moins de supports possible, les couches dans le bon sens pour l’effort.",
+   "source": "i3-supports"
+  },
+  {
+   "id": "i3-panne-decalage",
+   "type": "panne",
+   "section": "i3-revision5",
+   "cas": "À mi-hauteur, ta pièce part soudain de travers.",
+   "indices": [
+    "La première couche était parfaite.",
+    "Le fil ne crépite pas.",
+    "Au-dessus d’une certaine hauteur, toutes les couches sont décalées du même côté."
+   ],
+   "choix": [
+    "Courroie détendue ou obstacle sur un axe",
+    "Fil humide",
+    "Buse trop haute sur la première couche",
+    "Remplissage trop faible"
+   ],
+   "bonne": 0,
+   "cours": "Courroies, poulies, obstacle sur un axe, choc avec la pièce ou la machine.",
+   "source": "i3-revision5"
+  },
+  {
+   "id": "i3-erreur-methode",
+   "type": "erreur",
+   "section": "i3-revision5",
+   "titre": "La méthode de dépannage",
+   "phrases": [
+    "Pour aller plus vite, on change plusieurs réglages à la fois.",
+    "C’est comme une démarche expérimentale",
+    "si tu changes trois paramètres, tu ne sauras pas lequel a agi."
+   ],
+   "fausse": 0,
+   "cours": "un seul changement à la fois, puis un petit test.",
+   "source": "i3-depannage"
+  },
+  {
+   "id": "i3-guide-cout",
+   "type": "guide",
+   "section": "i3-cout",
+   "titre": "Calculer le coût d’une pièce",
+   "source": "i3-cout",
+   "problemes": [
+    {
+     "enonce": "Une pièce de 40 g, une bobine à 20 €/kg, 3 h à 100 W, 0,20 €/kWh. Combien coûte-t-elle ?",
+     "etapes": [
+      {
+       "consigne": "Matière : grammes ÷ 1 000 × prix du kilo.",
+       "ligne": "40 ÷ 1 000 × 20 = 0,80 €",
+       "reponse": "0,80",
+       "unite": "€"
+      },
+      {
+       "consigne": "Énergie : watts × heures ÷ 1 000.",
+       "ligne": "100 × 3 ÷ 1 000 = 0,3 kWh",
+       "reponse": "0,3",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Électricité : énergie × prix du kWh.",
+       "ligne": "0,3 × 0,20 = 0,06 €",
+       "reponse": "0,06",
+       "unite": "€"
+      },
+      {
+       "consigne": "Total : matière + électricité.",
+       "ligne": "0,80 + 0,06 = 0,86 €",
+       "reponse": "0,86",
+       "unite": "€"
+      }
+     ]
+    },
+    {
+     "enonce": "Une pièce de 100 g, une bobine à 25 €/kg, 8 h à 100 W, 0,20 €/kWh. Combien coûte-t-elle ?",
+     "etapes": [
+      {
+       "consigne": "Matière : grammes ÷ 1 000 × prix du kilo.",
+       "ligne": "100 ÷ 1 000 × 25 = 2,50 €",
+       "reponse": "2,50",
+       "unite": "€"
+      },
+      {
+       "consigne": "Énergie : watts × heures ÷ 1 000.",
+       "ligne": "100 × 8 ÷ 1 000 = 0,8 kWh",
+       "reponse": "0,8",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Électricité : énergie × prix du kWh.",
+       "ligne": "0,8 × 0,20 = 0,16 €",
+       "reponse": "0,16",
+       "unite": "€"
+      },
+      {
+       "consigne": "Total : matière + électricité.",
+       "ligne": "2,50 + 0,16 = 2,66 €",
+       "reponse": "2,66",
+       "unite": "€"
+      }
+     ]
+    },
+    {
+     "enonce": "Une pièce de 60 g, une bobine à 20 €/kg, 5 h à 120 W, 0,20 €/kWh. Combien coûte-t-elle ?",
+     "etapes": [
+      {
+       "consigne": "Matière : grammes ÷ 1 000 × prix du kilo.",
+       "ligne": "60 ÷ 1 000 × 20 = 1,20 €",
+       "reponse": "1,20",
+       "unite": "€"
+      },
+      {
+       "consigne": "Énergie : watts × heures ÷ 1 000.",
+       "ligne": "120 × 5 ÷ 1 000 = 0,6 kWh",
+       "reponse": "0,6",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Électricité : énergie × prix du kWh.",
+       "ligne": "0,6 × 0,20 = 0,12 €",
+       "reponse": "0,12",
+       "unite": "€"
+      },
+      {
+       "consigne": "Total : matière + électricité.",
+       "ligne": "1,20 + 0,12 = 1,32 €",
+       "reponse": "1,32",
+       "unite": "€"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

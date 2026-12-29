@@ -1,0 +1,341 @@
+{
+ "cours": "mythologie",
+ "exercices": [
+  {
+   "id": "mytho-muet-origines",
+   "type": "muet",
+   "section": "my-reviser",
+   "titre": "L’arbre des origines",
+   "schema": "my-origines-svg",
+   "source": "my-origines",
+   "pieces": [
+    {
+     "texte": "Chaos",
+     "nom": "Chaos",
+     "pos": [
+      110,
+      8
+     ]
+    },
+    {
+     "texte": "Tartare",
+     "nom": "Tartare",
+     "pos": [
+      10,
+      78
+     ]
+    },
+    {
+     "texte": "Gaïa",
+     "nom": "Gaïa",
+     "pos": [
+      125,
+      78
+     ]
+    },
+    {
+     "texte": "Éros",
+     "nom": "Éros",
+     "pos": [
+      240,
+      78
+     ]
+    },
+    {
+     "texte": "Ouranos",
+     "nom": "Ouranos",
+     "pos": [
+      125,
+      148
+     ]
+    },
+    {
+     "texte": "12 Titans",
+     "nom": "Titans",
+     "aussi": [
+      "12 Titans",
+      "douze Titans"
+     ],
+     "pos": [
+      12,
+      234
+     ]
+    },
+    {
+     "texte": "3 Cyclopes",
+     "nom": "Cyclopes",
+     "aussi": [
+      "3 Cyclopes",
+      "trois Cyclopes"
+     ],
+     "pos": [
+      124,
+      234
+     ]
+    },
+    {
+     "texte": "3 Hécatonchires",
+     "nom": "Hécatonchires",
+     "aussi": [
+      "3 Hécatonchires",
+      "trois Hécatonchires"
+     ],
+     "pos": [
+      238,
+      234
+     ]
+    }
+   ],
+   "masquer": [
+    "Gaïa + Ouranos : leurs enfants",
+    "enfermés par Ouranos dans le Tartare"
+   ],
+   "cadre": "-8 -6 356 322"
+  },
+  {
+   "id": "mytho-muet-partage",
+   "type": "muet",
+   "section": "my-reviser",
+   "titre": "Le partage du monde",
+   "schema": "my-partage-svg",
+   "source": "my-guerre",
+   "pieces": [
+    {
+     "texte": "Zeus",
+     "nom": "Zeus",
+     "pos": [
+      56,
+      24
+     ]
+    },
+    {
+     "texte": "Poséidon",
+     "nom": "Poséidon",
+     "pos": [
+      170,
+      24
+     ]
+    },
+    {
+     "texte": "Hadès",
+     "nom": "Hadès",
+     "pos": [
+      284,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mytho-ordre-origines",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Du Chaos à Zeus",
+   "consigne": "Remets l’histoire dans l’ordre.",
+   "etapes": [
+    "Le Chaos, un grand vide",
+    "Gaïa, Tartare et Éros apparaissent",
+    "Gaïa fait naître Ouranos",
+    "Ouranos jette les Cyclopes dans le Tartare",
+    "Cronos mutile Ouranos",
+    "Cronos avale ses enfants",
+    "Zeus fait recracher ses frères et sœurs",
+    "Les Titans sont vaincus"
+   ],
+   "source": "my-guerre"
+  },
+  {
+   "id": "mytho-ordre-enfants",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Les enfants de Cronos",
+   "consigne": "Dans l’ordre où Cronos les avale.",
+   "etapes": [
+    "Hestia",
+    "Déméter",
+    "Héra",
+    "Hadès",
+    "Poséidon",
+    "Une pierre, à la place de Zeus"
+   ],
+   "source": "my-cronos"
+  },
+  {
+   "id": "mytho-ordre-enfers",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Le chemin d’un mort",
+   "consigne": "Suis l’âme, du monde des vivants jusqu’à sa dernière demeure.",
+   "etapes": [
+    "Payer Charon",
+    "Traverser le Styx",
+    "Passer devant Cerbère",
+    "Être jugé par Minos, Rhadamanthe et Éaque",
+    "Rejoindre les Champs Élysées, les Prairies d’Asphodèles ou le Tartare"
+   ],
+   "source": "my-enfers"
+  },
+  {
+   "id": "mytho-ordre-persephone",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Perséphone",
+   "consigne": "Remets l’histoire dans l’ordre.",
+   "etapes": [
+    "Hadès enlève Perséphone",
+    "Déméter arrête toutes les récoltes",
+    "Zeus doit intervenir",
+    "On découvre qu’elle a mangé des grains de grenade",
+    "Elle partage son année entre Hadès et sa mère"
+   ],
+   "source": "my-persephone"
+  },
+  {
+   "id": "mytho-ordre-thesee",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Thésée",
+   "consigne": "Remets l’histoire dans l’ordre.",
+   "etapes": [
+    "Il soulève le rocher et prend l’épée",
+    "Il arrive à Athènes",
+    "Il se porte volontaire pour la Crète",
+    "Ariane lui donne une pelote de fil",
+    "Il tue le Minotaure",
+    "Il abandonne Ariane à Naxos",
+    "Il oublie de hisser les voiles blanches"
+   ],
+   "source": "my-thesee"
+  },
+  {
+   "id": "mytho-ordre-persee",
+   "type": "ordre",
+   "section": "my-reviser",
+   "titre": "Persée",
+   "consigne": "Remets l’histoire dans l’ordre.",
+   "etapes": [
+    "Un oracle prévient Acrisios",
+    "Zeus vient en pluie d’or",
+    "Danaé et Persée sont jetés à la mer",
+    "Polydectès exige la tête de Méduse",
+    "Persée coupe la tête de Méduse",
+    "Il sauve Andromède",
+    "Il change Polydectès en pierre",
+    "Un disque tue Acrisios"
+   ],
+   "source": "my-persee"
+  },
+  {
+   "id": "mytho-erreur-chaos",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Le Chaos",
+   "phrases": [
+    "Le mot Chaos veut dire « désordre » : tout y est mélangé.",
+    "Chez les Grecs, aucun dieu ne crée l’univers.",
+    "Du Chaos apparaissent trois forces."
+   ],
+   "fausse": 0,
+   "cours": "c’est un grand vide béant, où rien n’existe encore.",
+   "source": "my-origines"
+  },
+  {
+   "id": "mytho-erreur-ouranos",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Ouranos et ses enfants",
+   "phrases": [
+    "Il trouve les Cyclopes et les Hécatonchires monstrueux et les jette dans le Tartare dès leur naissance.",
+    "Gaïa est furieuse.",
+    "Il y jette aussi les Titans, selon Apollodore."
+   ],
+   "fausse": 2,
+   "cours": "Il ne touche pas aux Titans.",
+   "source": "my-origines"
+  },
+  {
+   "id": "mytho-erreur-titans",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "La fin des Titans",
+   "phrases": [
+    "Tous les Titans finissent enfermés dans le Tartare.",
+    "Presque aucune histoire propre.",
+    "Océan reste neutre, et selon les versions Thémis et Prométhée (fils de Japet) aident Zeus."
+   ],
+   "fausse": 0,
+   "cours": "Tous les Titans ne finissent pas dans le Tartare.",
+   "source": "my-titans"
+  },
+  {
+   "id": "mytho-erreur-armes",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "La Titanomachie",
+   "phrases": [
+    "Zeus libère les Cyclopes et les Hécatonchires du Tartare : ils deviennent ses alliés.",
+    "En remerciement, les Cyclopes forgent le trident de Zeus et la foudre de Poséidon.",
+    "Ensuite, les trois frères tirent au sort le monde."
+   ],
+   "fausse": 1,
+   "cours": "En remerciement, les Cyclopes forgent la foudre de Zeus, le trident de Poséidon et le casque d’invisibilité d’Hadès.",
+   "source": "my-guerre"
+  },
+  {
+   "id": "mytho-erreur-hades",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Hadès et l’Olympe",
+   "phrases": [
+    "Douze grands dieux y forment une sorte de conseil autour de Zeus.",
+    "La liste varie un peu selon les auteurs, mais le noyau est stable.",
+    "Hadès est l’un des douze Olympiens, puisqu’il est le frère de Zeus."
+   ],
+   "fausse": 2,
+   "cours": "Il est frère de Zeus, mais il vit aux Enfers, donc on ne le compte pas parmi les douze.",
+   "source": "my-olympe"
+  },
+  {
+   "id": "mytho-erreur-enfers",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Les Enfers",
+   "phrases": [
+    "La plupart des gens ordinaires vont aux Champs Élysées.",
+    "Pour y entrer, les morts traversent le Styx , le fleuve qui sépare les vivants des morts.",
+    "Sisyphe roule son rocher sans fin, Tantale ne peut jamais ni boire ni manger."
+   ],
+   "fausse": 0,
+   "cours": "La grande majorité, les gens ordinaires, finit dans les Prairies d’Asphodèles , sans récompense ni punition.",
+   "source": "my-enfers"
+  },
+  {
+   "id": "mytho-erreur-voiles",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Le retour de Thésée",
+   "phrases": [
+    "Le dieu Dionysos la prend pour épouse.",
+    "Thésée hisse les voiles blanches, et Égée l’attend au port.",
+    "Thésée abandonne Ariane sur l’île de Naxos."
+   ],
+   "fausse": 1,
+   "cours": "Égée voit des voiles noires, croit son fils mort et se jette dans la mer, qui porte depuis son nom : la mer Égée.",
+   "source": "my-thesee"
+  },
+  {
+   "id": "mytho-erreur-meduse",
+   "type": "erreur",
+   "section": "my-reviser",
+   "titre": "Méduse",
+   "phrases": [
+    "C’est l’une des trois Gorgones, des monstres avec des serpents à la place des cheveux, dont le regard change en pierre.",
+    "Persée approche en ne la regardant que dans le reflet de son bouclier, pour ne jamais croiser son regard.",
+    "Elle est la seule des trois à être immortelle."
+   ],
+   "fausse": 2,
+   "cours": "Elle est la seule des trois à être mortelle.",
+   "source": "my-persee"
+  }
+ ]
+}
