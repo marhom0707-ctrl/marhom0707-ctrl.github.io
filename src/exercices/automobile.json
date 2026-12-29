@@ -1,0 +1,1074 @@
+{
+ "cours": "automobile",
+ "exercices": [
+  {
+   "id": "muet-moteur",
+   "type": "muet",
+   "section": "revision",
+   "titre": "Un cylindre en coupe",
+   "schema": "eng",
+   "source": "cycle",
+   "pieces": [
+    {
+     "texte": "bougie",
+     "nom": "bougie"
+    },
+    {
+     "texte": "piston",
+     "nom": "piston",
+     "sur": "piston"
+    },
+    {
+     "texte": "cylindre",
+     "nom": "cylindre"
+    },
+    {
+     "texte": "bielle",
+     "nom": "bielle",
+     "sur": "rod"
+    },
+    {
+     "texte": "vilebrequin",
+     "nom": "vilebrequin"
+    },
+    {
+     "texte": "admission",
+     "nom": "admission",
+     "aussi": [
+      "conduit d’admission"
+     ]
+    },
+    {
+     "texte": "échappement",
+     "nom": "échappement",
+     "aussi": [
+      "conduit d’échappement"
+     ]
+    }
+   ],
+   "cadre": "0 -6 360 302"
+  },
+  {
+   "id": "muet-huile",
+   "type": "muet",
+   "section": "revision3",
+   "titre": "Le circuit d’huile",
+   "schema": "lb",
+   "source": "huile",
+   "pieces": [
+    {
+     "texte": "carter d’huile",
+     "nom": "carter d’huile",
+     "aussi": [
+      "carter"
+     ]
+    },
+    {
+     "texte": "crépine",
+     "nom": "crépine"
+    },
+    {
+     "texte": "pompe",
+     "nom": "pompe",
+     "aussi": [
+      "pompe à huile"
+     ]
+    },
+    {
+     "texte": "filtre",
+     "nom": "filtre",
+     "aussi": [
+      "filtre à huile"
+     ]
+    },
+    {
+     "texte": "galeries",
+     "nom": "galeries"
+    },
+    {
+     "texte": "arbre à cames",
+     "nom": "arbre à cames"
+    },
+    {
+     "texte": "jauge",
+     "nom": "jauge"
+    }
+   ],
+   "cadre": "0 0 360 472"
+  },
+  {
+   "id": "muet-eau",
+   "type": "muet",
+   "section": "revision4",
+   "titre": "Le circuit de refroidissement",
+   "schema": "rb",
+   "source": "refroidissement",
+   "pieces": [
+    {
+     "texte": "pompe à eau",
+     "nom": "pompe à eau",
+     "pos": [
+      170,
+      272
+     ]
+    },
+    {
+     "texte": "moteur",
+     "nom": "moteur"
+    },
+    {
+     "texte": "thermostat",
+     "nom": "thermostat",
+     "pos": [
+      262,
+      150
+     ]
+    },
+    {
+     "texte": "raccourci",
+     "nom": "raccourci",
+     "pos": [
+      262,
+      215
+     ]
+    },
+    {
+     "texte": "radiateur",
+     "nom": "radiateur",
+     "aussi": [
+      "radiateur et ventilateur"
+     ],
+     "pos": [
+      58,
+      190
+     ]
+    },
+    {
+     "texte": "vase d’expansion",
+     "nom": "vase d’expansion"
+    }
+   ],
+   "masquer": [
+    "canaux du bloc",
+    "et de la culasse",
+    "vers le radiateur",
+    "et ventilateur"
+   ]
+  },
+  {
+   "id": "muet-embrayage",
+   "type": "muet",
+   "section": "revision5",
+   "titre": "L’embrayage en coupe",
+   "schema": "em",
+   "source": "transmission",
+   "pieces": [
+    {
+     "texte": "1",
+     "nom": "volant moteur",
+     "aussi": [
+      "volant"
+     ]
+    },
+    {
+     "texte": "2",
+     "nom": "disque d’embrayage",
+     "aussi": [
+      "disque"
+     ]
+    },
+    {
+     "texte": "3",
+     "nom": "plateau de pression",
+     "aussi": [
+      "plateau"
+     ]
+    },
+    {
+     "texte": "4",
+     "nom": "diaphragme (ressort)",
+     "aussi": [
+      "diaphragme",
+      "ressort"
+     ]
+    },
+    {
+     "texte": "5",
+     "nom": "butée"
+    },
+    {
+     "texte": "6",
+     "nom": "arbre d’entrée de boîte",
+     "aussi": [
+      "arbre d’entrée",
+      "arbre de boîte"
+     ]
+    }
+   ],
+   "cadre": "0 0 360 262"
+  },
+  {
+   "id": "muet-direction",
+   "type": "muet",
+   "section": "revision8",
+   "titre": "La direction à crémaillère",
+   "schema": "st",
+   "source": "direction",
+   "pieces": [
+    {
+     "texte": "volant",
+     "nom": "volant"
+    },
+    {
+     "texte": "colonne",
+     "nom": "colonne"
+    },
+    {
+     "texte": "pignon",
+     "nom": "pignon",
+     "pos": [
+      205,
+      141
+     ]
+    },
+    {
+     "texte": "crémaillère",
+     "nom": "crémaillère"
+    },
+    {
+     "texte": "biellette",
+     "nom": "biellette",
+     "sur": "stTR"
+    },
+    {
+     "texte": "bras de fusée",
+     "nom": "bras de fusée",
+     "aussi": [
+      "bras",
+      "fusée"
+     ],
+     "sur": "stAR",
+     "decal": [
+      18,
+      -14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muet-suspension",
+   "type": "muet",
+   "section": "revision8",
+   "titre": "La jambe de suspension",
+   "schema": "sp",
+   "source": "suspension",
+   "pieces": [
+    {
+     "texte": "1",
+     "nom": "coupelle supérieure",
+     "aussi": [
+      "coupelle"
+     ]
+    },
+    {
+     "texte": "2",
+     "nom": "tige de l’amortisseur",
+     "aussi": [
+      "tige"
+     ]
+    },
+    {
+     "texte": "3",
+     "nom": "ressort hélicoïdal",
+     "aussi": [
+      "ressort"
+     ]
+    },
+    {
+     "texte": "4",
+     "nom": "corps de l’amortisseur",
+     "aussi": [
+      "corps"
+     ]
+    },
+    {
+     "texte": "5",
+     "nom": "fusée et roue",
+     "aussi": [
+      "fusée",
+      "roue"
+     ]
+    },
+    {
+     "texte": "6",
+     "nom": "barre antiroulis"
+    }
+   ],
+   "cadre": "0 0 360 342"
+  },
+  {
+   "id": "muet-echappement",
+   "type": "muet",
+   "section": "revision9",
+   "titre": "La ligne d’échappement",
+   "schema": "ex",
+   "source": "echappement",
+   "pieces": [
+    {
+     "texte": "amont",
+     "nom": "sonde lambda amont",
+     "aussi": [
+      "sonde amont"
+     ]
+    },
+    {
+     "texte": "catalyseur",
+     "nom": "catalyseur"
+    },
+    {
+     "texte": "aval",
+     "nom": "sonde lambda aval",
+     "aussi": [
+      "sonde aval"
+     ]
+    },
+    {
+     "texte": "intermédiaire",
+     "nom": "silencieux intermédiaire"
+    },
+    {
+     "texte": "arrière",
+     "nom": "silencieux arrière"
+    }
+   ],
+   "masquer": [
+    "sonde λ",
+    "silencieux"
+   ]
+  },
+  {
+   "id": "ordre-temps",
+   "type": "ordre",
+   "section": "revision",
+   "titre": "Les quatre temps",
+   "consigne": "Remets les quatre temps dans l’ordre du cycle.",
+   "etapes": [
+    "Admission",
+    "Compression",
+    "Combustion-détente",
+    "Échappement"
+   ],
+   "source": "cycle"
+  },
+  {
+   "id": "ordre-huile",
+   "type": "ordre",
+   "section": "revision3",
+   "titre": "Le trajet de l’huile",
+   "consigne": "Pars du carter et suis l’huile jusqu’à son retour.",
+   "etapes": [
+    "Carter",
+    "Crépine",
+    "Pompe à huile",
+    "Filtre à huile",
+    "Galeries",
+    "Paliers, bielles et cames",
+    "Retour au carter par gravité"
+   ],
+   "source": "huile"
+  },
+  {
+   "id": "ordre-jauge",
+   "type": "ordre",
+   "section": "revision3",
+   "titre": "Lire le niveau d’huile",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Garer la voiture sur un sol plat et arrêter le moteur",
+    "Attendre quelques minutes",
+    "Sortir la jauge",
+    "Essuyer la jauge",
+    "Renfoncer la jauge à fond, puis la ressortir",
+    "Lire le niveau entre min et max"
+   ],
+   "source": "huile"
+  },
+  {
+   "id": "ordre-eau",
+   "type": "ordre",
+   "section": "revision4",
+   "titre": "Le trajet du liquide, moteur chaud",
+   "consigne": "Pars de la pompe à eau. Le thermostat est ouvert.",
+   "etapes": [
+    "Pompe à eau",
+    "Canaux du bloc et de la culasse",
+    "Thermostat",
+    "Radiateur",
+    "Retour à la pompe"
+   ],
+   "source": "refroidissement"
+  },
+  {
+   "id": "ordre-transmission",
+   "type": "ordre",
+   "section": "revision5",
+   "titre": "Du moteur aux roues",
+   "consigne": "Suis la puissance, du moteur jusqu’à la route.",
+   "etapes": [
+    "Moteur",
+    "Embrayage",
+    "Boîte de vitesses",
+    "Différentiel",
+    "Roues"
+   ],
+   "source": "transmission"
+  },
+  {
+   "id": "ordre-frein",
+   "type": "ordre",
+   "section": "revision6",
+   "titre": "Du pied au disque",
+   "consigne": "Suis la force, de la pédale jusqu’au disque.",
+   "etapes": [
+    "Pédale",
+    "Servofrein",
+    "Maître-cylindre",
+    "Liquide sous pression",
+    "Piston de l’étrier",
+    "Plaquettes contre le disque"
+   ],
+   "source": "freins"
+  },
+  {
+   "id": "ordre-essence",
+   "type": "ordre",
+   "section": "revision7",
+   "titre": "Le trajet de l’essence",
+   "consigne": "Injection indirecte : suis l’essence, du réservoir au cylindre.",
+   "etapes": [
+    "Pompe dans le réservoir",
+    "Filtre",
+    "Rampe d’injection",
+    "Injecteur",
+    "Conduit d’admission",
+    "Cylindre"
+   ],
+   "source": "alimentation"
+  },
+  {
+   "id": "ordre-direction",
+   "type": "ordre",
+   "section": "revision8",
+   "titre": "Du volant à la roue",
+   "consigne": "Suis le mouvement, du volant jusqu’à la roue.",
+   "etapes": [
+    "Volant",
+    "Colonne",
+    "Pignon",
+    "Crémaillère",
+    "Biellette",
+    "Bras de fusée",
+    "Roue"
+   ],
+   "source": "direction"
+  },
+  {
+   "id": "ordre-echappement",
+   "type": "ordre",
+   "section": "revision9",
+   "titre": "Le trajet des gaz brûlés",
+   "consigne": "Suis les gaz, du moteur jusqu’à l’air libre.",
+   "etapes": [
+    "Collecteur",
+    "Sonde lambda amont",
+    "Catalyseur",
+    "Sonde lambda aval",
+    "Silencieux intermédiaire",
+    "Silencieux arrière"
+   ],
+   "source": "echappement"
+  },
+  {
+   "id": "panne-voyant-huile",
+   "type": "panne",
+   "section": "revision3",
+   "cas": "Le voyant d’huile rouge s’allume en roulant. Tu t’arrêtes et tu coupes le moteur.",
+   "indices": [
+    "Tu attends quelques minutes, sur un sol plat, avant de sortir la jauge.",
+    "La jauge est entre min et max : il ne manque pas d’huile.",
+    "Aucune tache d’huile sous la voiture."
+   ],
+   "choix": [
+    "Pression insuffisante : pompe, filtre ou paliers",
+    "Manque d’huile dans le carter",
+    "Trop d’huile dans le carter",
+    "Rien de grave : le niveau est bon, tu peux repartir"
+   ],
+   "bonne": 0,
+   "cours": "la pression est insuffisante : manque d’huile, mais aussi pompe en panne, filtre bouché ou usure des paliers",
+   "source": "huile"
+  },
+  {
+   "id": "panne-fumee",
+   "type": "panne",
+   "section": "revision3",
+   "cas": "De la fumée bleue sort de l’échappement depuis la dernière vidange.",
+   "indices": [
+    "Le voyant d’huile rouge est éteint.",
+    "Un joint du moteur commence à suinter.",
+    "Sur la jauge, l’huile dépasse nettement le repère max."
+   ],
+   "choix": [
+    "Niveau d’huile trop haut",
+    "Niveau d’huile trop bas",
+    "Pompe à huile en panne",
+    "Filtre à huile bouché"
+   ],
+   "bonne": 0,
+   "cours": "Il y a aussi un risque de surpression : joints qui fuient, huile envoyée dans les cylindres et fumée bleue à l’échappement.",
+   "source": "huile"
+  },
+  {
+   "id": "panne-aiguille",
+   "type": "panne",
+   "section": "revision4",
+   "cas": "L’aiguille de température monte très haut.",
+   "indices": [
+    "Le niveau du vase d’expansion est correct.",
+    "Le problème arrive aussi sur route dégagée, à bonne vitesse.",
+    "Le radiateur est froid au toucher."
+   ],
+   "choix": [
+    "Thermostat bloqué fermé",
+    "Thermostat bloqué ouvert",
+    "Motoventilateur qui ne démarre pas",
+    "Fuite de liquide"
+   ],
+   "bonne": 0,
+   "cours": "thermostat bloqué fermé : le liquide ne va pas au radiateur",
+   "source": "refroidissement"
+  },
+  {
+   "id": "panne-bouchon",
+   "type": "panne",
+   "section": "revision4",
+   "cas": "L’aiguille de température monte trop haut.",
+   "indices": [
+    "Le niveau du vase d’expansion est correct.",
+    "Dès que la voiture roule, l’aiguille redescend.",
+    "Le problème n’arrive que dans les bouchons."
+   ],
+   "choix": [
+    "Motoventilateur qui ne démarre pas",
+    "Thermostat bloqué fermé",
+    "Thermostat bloqué ouvert",
+    "Fuite de liquide"
+   ],
+   "bonne": 0,
+   "cours": "motoventilateur qui ne démarre pas",
+   "source": "refroidissement"
+  },
+  {
+   "id": "panne-tiede",
+   "type": "panne",
+   "section": "revision4",
+   "cas": "En hiver, le chauffage de la voiture reste tiède.",
+   "indices": [
+    "Le niveau du vase d’expansion est correct.",
+    "L’aiguille de température ne monte jamais trop haut.",
+    "Le moteur met très longtemps à chauffer."
+   ],
+   "choix": [
+    "Thermostat bloqué ouvert",
+    "Thermostat bloqué fermé",
+    "Motoventilateur qui ne démarre pas",
+    "Fuite de liquide"
+   ],
+   "bonne": 0,
+   "cours": "thermostat bloqué ouvert",
+   "source": "refroidissement"
+  },
+  {
+   "id": "panne-seconde",
+   "type": "panne",
+   "section": "revision5",
+   "cas": "Ça craque quand tu changes de vitesse.",
+   "indices": [
+    "Au démarrage, l’embrayage est doux et normal.",
+    "Les passages en troisième, quatrième et cinquième se font sans bruit.",
+    "Le craquement revient à chaque passage en seconde."
+   ],
+   "choix": [
+    "Synchro de la seconde usé",
+    "Embrayage qui ne débraye plus complètement",
+    "Différentiel usé",
+    "Disque d’embrayage qui patine au démarrage"
+   ],
+   "bonne": 0,
+   "cours": "Si c’est sur un rapport précis (souvent la seconde ou la troisième, les plus utilisées), c’est le synchro de ce rapport.",
+   "source": "transmission"
+  },
+  {
+   "id": "panne-tous-rapports",
+   "type": "panne",
+   "section": "revision5",
+   "cas": "Ça gratte quand tu changes de vitesse.",
+   "indices": [
+    "En virage, rien d’anormal.",
+    "Ça gratte en seconde.",
+    "Ça gratte aussi en troisième, en quatrième et en cinquième."
+   ],
+   "choix": [
+    "Embrayage qui ne débraye plus complètement",
+    "Synchro de la seconde usé",
+    "Différentiel usé",
+    "Disque d’embrayage qui patine au démarrage"
+   ],
+   "bonne": 0,
+   "cours": "Si ça gratte à tous les rapports, pense plutôt à un embrayage qui ne débraye plus complètement.",
+   "source": "transmission"
+  },
+  {
+   "id": "panne-pedale-molle",
+   "type": "panne",
+   "section": "revision6",
+   "cas": "Dans une longue descente de montagne, la voiture freine soudain beaucoup moins bien.",
+   "indices": [
+    "Le conducteur a freiné sans arrêt, sans rétrograder.",
+    "Le liquide de frein n’a pas été changé depuis des années, et rien ne fuit.",
+    "La pédale est devenue molle et s’enfonce."
+   ],
+   "choix": [
+    "Bulles de vapeur dans le liquide de frein",
+    "Fading : plaquettes trop chaudes",
+    "Fuite de liquide de frein",
+    "ABS en action"
+   ],
+   "bonne": 0,
+   "cours": "C’est plus dangereux qu’une simple perte d’efficacité des plaquettes, parce que c’est brutal : la pédale devient molle et s’enfonce, et on perd d’un coup une grande partie du freinage.",
+   "source": "freins"
+  },
+  {
+   "id": "panne-pedale-vibre",
+   "type": "panne",
+   "section": "revision6",
+   "cas": "Pendant un freinage d’urgence, la pédale de frein se met à vibrer.",
+   "indices": [
+    "La route est mouillée.",
+    "La voiture ralentit et tu peux encore la diriger.",
+    "La vibration s’arrête dès que tu relâches la pédale, et aucun voyant n’est allumé."
+   ],
+   "choix": [
+    "ABS en action",
+    "Bulles de vapeur dans le liquide de frein",
+    "Fading : plaquettes trop chaudes",
+    "Fuite de liquide de frein"
+   ],
+   "bonne": 0,
+   "cours": "La pédale vibre sous le pied : ce sont ces allers-retours de pression.",
+   "source": "freins"
+  },
+  {
+   "id": "panne-rebonds",
+   "type": "panne",
+   "section": "revision8",
+   "cas": "Après un dos-d’âne, la voiture met du temps à se calmer.",
+   "indices": [
+    "Le volant tourne avec un effort normal.",
+    "Quand tu appuies sur un coin de la carrosserie, il rebondit plusieurs fois.",
+    "De l’huile a coulé sur un amortisseur."
+   ],
+   "choix": [
+    "Amortisseurs fatigués",
+    "Parallélisme mal réglé",
+    "Assistance de direction en panne",
+    "Barre antiroulis trop rigide"
+   ],
+   "bonne": 0,
+   "cours": "Plusieurs rebonds suggèrent un amortisseur fatigué.",
+   "source": "suspension"
+  },
+  {
+   "id": "panne-pneus",
+   "type": "panne",
+   "section": "revision8",
+   "cas": "Les pneus avant s’usent plus vite que prévu.",
+   "indices": [
+    "Le volant tourne avec un effort normal.",
+    "La caisse se stabilise en un rebond quand tu appuies dessus.",
+    "L’usure est anormale sur un seul bord des pneus."
+   ],
+   "choix": [
+    "Parallélisme mal réglé",
+    "Amortisseurs fatigués",
+    "Assistance de direction en panne",
+    "Barre antiroulis trop rigide"
+   ],
+   "bonne": 0,
+   "cours": "si les deux roues ne sont pas parfaitement réglées l’une par rapport à l’autre, elles se « battent » et les pneus s’usent de façon anormale sur un bord.",
+   "source": "direction"
+  },
+  {
+   "id": "panne-clac",
+   "type": "panne",
+   "section": "revision9",
+   "cas": "Le matin, la voiture ne démarre pas.",
+   "indices": [
+    "Les voyants du tableau de bord s’allument.",
+    "Tu entends un « clac » quand tu tournes la clé.",
+    "Le moteur tourne très lentement, puis s’arrête."
+   ],
+   "choix": [
+    "Batterie déchargée ou bornes oxydées",
+    "Alternateur qui surcharge la batterie",
+    "Catalyseur bouché",
+    "Fusible principal coupé"
+   ],
+   "bonne": 0,
+   "cours": "batterie déchargée ou bornes oxydées : le courant ne passe pas",
+   "source": "electricite"
+  },
+  {
+   "id": "panne-voyant-batterie",
+   "type": "panne",
+   "section": "revision9",
+   "cas": "Le voyant de batterie s’allume en roulant.",
+   "indices": [
+    "La voiture a démarré normalement ce matin.",
+    "La batterie est récente.",
+    "Moteur tournant, le voltmètre indique 12,1 V aux bornes de la batterie."
+   ],
+   "choix": [
+    "L’alternateur ne charge plus",
+    "Batterie déchargée ou bornes oxydées",
+    "Consommation parasite, moteur arrêté",
+    "Fusible principal coupé"
+   ],
+   "bonne": 0,
+   "cours": "l’alternateur ne charge plus : courroie cassée ou détendue, régulateur, alternateur",
+   "source": "electricite"
+  },
+  {
+   "id": "panne-matin",
+   "type": "panne",
+   "section": "revision9",
+   "cas": "La batterie est vide le matin, alors qu’elle était bonne la veille.",
+   "indices": [
+    "La batterie est récente et ses bornes sont propres.",
+    "Moteur tournant, le voltmètre indique 14,2 V aux bornes.",
+    "Une petite lampe reste allumée quand la voiture est fermée."
+   ],
+   "choix": [
+    "Consommation parasite, moteur arrêté",
+    "Batterie déchargée ou bornes oxydées",
+    "L’alternateur ne charge plus",
+    "Fusible principal coupé"
+   ],
+   "bonne": 0,
+   "cours": "consommation parasite (un feu resté allumé, un boîtier qui ne se met pas en veille), ou batterie en fin de vie",
+   "source": "electricite"
+  },
+  {
+   "id": "erreur-cycle",
+   "type": "erreur",
+   "section": "revision",
+   "titre": "Le cycle à quatre temps",
+   "phrases": [
+    "Un temps, c’est une course du piston, de haut en bas ou de bas en haut.",
+    "Une course fait un demi-tour de vilebrequin.",
+    "Quatre temps font donc un seul tour complet, soit 360°."
+   ],
+   "fausse": 2,
+   "cours": "Quatre temps font donc deux tours complets, soit 720°.",
+   "source": "cycle"
+  },
+  {
+   "id": "erreur-volant",
+   "type": "erreur",
+   "section": "revision",
+   "titre": "Le volant moteur",
+   "phrases": [
+    "C’est un disque lourd fixé au bout du vilebrequin.",
+    "Quand la poussée dépasse ce que le moteur consomme, il stocke l’excédent.",
+    "Quand elle manque, il le rend.",
+    "Sur un monocylindre, les poussées sont rapprochées, donc un volant léger suffit."
+   ],
+   "fausse": 3,
+   "cours": "Sur un monocylindre, le creux entre deux poussées est énorme, donc le volant doit être lourd.",
+   "source": "volant"
+  },
+  {
+   "id": "erreur-cames",
+   "type": "erreur",
+   "section": "revision2",
+   "titre": "L’arbre à cames",
+   "phrases": [
+    "Un cycle complet dure 720° de vilebrequin, soit deux tours.",
+    "Chaque soupape ne s’ouvre qu’une fois par cycle.",
+    "L’arbre à cames doit donc faire deux tours pour un tour de vilebrequin.",
+    "Ce rapport vient du nombre de dents des roues."
+   ],
+   "fausse": 2,
+   "cours": "L’arbre à cames n’a donc besoin de faire qu’un tour pour deux tours de vilebrequin.",
+   "source": "distribution"
+  },
+  {
+   "id": "erreur-jeu",
+   "type": "erreur",
+   "section": "revision2",
+   "titre": "Le jeu aux soupapes",
+   "phrases": [
+    "Mais quand le moteur chauffe, le métal se dilate : la tige s’allonge.",
+    "Sans réserve, la came continuerait de pousser la soupape.",
+    "Dans le doute, il vaut mieux pas assez de jeu qu’un peu trop."
+   ],
+   "fausse": 2,
+   "cours": "Dans le doute, un peu trop de jeu vaut mieux que pas assez.",
+   "source": "jeu"
+  },
+  {
+   "id": "erreur-huile",
+   "type": "erreur",
+   "section": "revision3",
+   "titre": "L’huile et son voyant",
+   "phrases": [
+    "L’huile est stockée en bas, dans le carter, et les pièces à graisser sont partout.",
+    "Le voyant rouge surveille le niveau d’huile dans le carter.",
+    "Quelques dizaines de secondes sans pression peuvent suffire à l’abîmer.",
+    "Elle retombe ensuite par gravité dans le carter."
+   ],
+   "fausse": 1,
+   "cours": "la pression d’huile dans le circuit",
+   "source": "huile"
+  },
+  {
+   "id": "erreur-thermostat",
+   "type": "erreur",
+   "section": "revision4",
+   "titre": "Le thermostat",
+   "phrases": [
+    "C’est une vanne qui contient de la cire, scellée dans une petite capsule.",
+    "Froide, la cire est solide et un ressort tient la vanne fermée.",
+    "Quand le liquide approche de la température idéale, un petit moteur électrique ouvre la vanne."
+   ],
+   "fausse": 2,
+   "cours": "Quand le liquide approche de la température idéale, la cire fond et se dilate, pousse sur une tige et ouvre la vanne.",
+   "source": "refroidissement"
+  },
+  {
+   "id": "erreur-temperature",
+   "type": "erreur",
+   "section": "revision4",
+   "titre": "La bonne température",
+   "phrases": [
+    "Sans refroidissement, les métaux se dilatent trop, des pièces se grippent ou se déforment, la culasse peut se fissurer et l’huile se dégrade.",
+    "Plus un moteur est froid, moins il s’use et moins il consomme.",
+    "On vise donc une température de liquide d’environ 90 °C."
+   ],
+   "fausse": 1,
+   "cours": "Mais un moteur trop froid est mauvais aussi : il consomme plus, s’use plus vite et pollue plus.",
+   "source": "refroidissement"
+  },
+  {
+   "id": "erreur-boite",
+   "type": "erreur",
+   "section": "revision5",
+   "titre": "La boîte de vitesses",
+   "phrases": [
+    "La puissance est le couple multiplié par la vitesse de rotation.",
+    "Une boîte ne crée pas de puissance, elle la transmet, aux petites pertes près.",
+    "Si le couple est multiplié par 3, la vitesse de rotation est multipliée par 3 aussi.",
+    "C’est le principe du levier : on gagne en force ce qu’on perd en distance."
+   ],
+   "fausse": 2,
+   "cours": "Si le couple est multiplié par 3, la vitesse de rotation est divisée par 3, pour que le produit ne change pas.",
+   "source": "transmission"
+  },
+  {
+   "id": "erreur-embrayage",
+   "type": "erreur",
+   "section": "revision5",
+   "titre": "L’embrayage",
+   "phrases": [
+    "Au repos, sans toucher à la pédale, l’embrayage est desserré.",
+    "Le patinage sert au démarrage.",
+    "Pour changer de vitesse, on débraye complètement : le disque est desserré et ne patine pas."
+   ],
+   "fausse": 0,
+   "cours": "Au repos, sans toucher à la pédale, l’embrayage est serré : un gros ressort pousse en permanence le plateau contre le disque.",
+   "source": "transmission"
+  },
+  {
+   "id": "erreur-frein",
+   "type": "erreur",
+   "section": "revision6",
+   "titre": "L’énergie du freinage",
+   "phrases": [
+    "Un liquide ne se comprime pas, et la pression y est la même partout.",
+    "Le disque, à l’air libre, refroidit bien.",
+    "À 100 km/h, la voiture a deux fois plus d’énergie qu’à 50."
+   ],
+   "fausse": 2,
+   "cours": "à 100 km/h, la voiture a quatre fois plus d’énergie qu’à 50",
+   "source": "freins"
+  },
+  {
+   "id": "erreur-abs",
+   "type": "erreur",
+   "section": "revision6",
+   "titre": "L’ABS",
+   "phrases": [
+    "Une roue bloquée glisse, elle adhère beaucoup moins qu’une roue qui roule, et surtout elle ne permet plus de diriger : tu peux tourner le volant, la voiture continue tout droit.",
+    "La pédale vibre sous le pied : ce sont ces allers-retours de pression.",
+    "Quand la pédale vibre, il faut la relâcher et pomper."
+   ],
+   "fausse": 2,
+   "cours": "C’est normal, il faut continuer d’appuyer à fond, sans pomper.",
+   "source": "freins"
+  },
+  {
+   "id": "erreur-pedale",
+   "type": "erreur",
+   "section": "revision7",
+   "titre": "L’accélérateur",
+   "phrases": [
+    "Quand tu appuies sur l’accélérateur, tu ouvres un robinet d’essence.",
+    "Plus d’air et plus d’essence, donc une combustion plus forte.",
+    "Sur les voitures récentes, il n’y a plus de câble : un capteur lit la position de la pédale, envoie une tension au calculateur, et un petit moteur électrique ouvre le papillon."
+   ],
+   "fausse": 0,
+   "cours": "Quand tu appuies sur l’accélérateur, tu n’ouvres pas un robinet d’essence : tu ouvres un volet qui laisse entrer de l’air.",
+   "source": "alimentation"
+  },
+  {
+   "id": "erreur-voyant",
+   "type": "erreur",
+   "section": "revision7",
+   "titre": "Le voyant moteur",
+   "phrases": [
+    "Un voyant moteur allumé veut dire que le moteur est cassé.",
+    "Le calculateur a repéré une valeur hors de la plage attendue et l’a enregistrée sous forme d’un code.",
+    "Lire ce code avec un outil OBD est souvent la première étape, mais le code indique un symptôme (« mélange trop pauvre »), pas toujours la pièce en cause : une prise d’air peut en être la vraie raison."
+   ],
+   "fausse": 0,
+   "cours": "un voyant moteur allumé ne veut pas dire que le moteur est cassé.",
+   "source": "alimentation"
+  },
+  {
+   "id": "erreur-direction",
+   "type": "erreur",
+   "section": "revision8",
+   "titre": "La direction",
+   "phrases": [
+    "Le volant tourne beaucoup, les roues très peu.",
+    "Le volant fait tourner une colonne, au bout de laquelle un petit pignon engrène avec une barre dentée, la crémaillère.",
+    "La direction est plus légère à l’arrêt, parce que les roues ne roulent pas."
+   ],
+   "fausse": 2,
+   "cours": "À l’arrêt, le pneu doit glisser sur le sol pour pivoter, avec beaucoup de frottement.",
+   "source": "direction"
+  },
+  {
+   "id": "erreur-amortisseur",
+   "type": "erreur",
+   "section": "revision8",
+   "titre": "L’amortisseur",
+   "phrases": [
+    "En haut, la coupelle fixe la jambe à la caisse.",
+    "L’amortisseur porte le poids de la voiture.",
+    "L’énergie du rebond ne disparaît pas, elle se transforme en chaleur dans l’huile."
+   ],
+   "fausse": 1,
+   "cours": "L’amortisseur, lui, ne porte rien : il freine seulement les mouvements.",
+   "source": "suspension"
+  },
+  {
+   "id": "erreur-catalyseur",
+   "type": "erreur",
+   "section": "revision9",
+   "titre": "Le catalyseur",
+   "phrases": [
+    "Ces métaux ne sont pas consommés : ils favorisent des réactions chimiques.",
+    "Il nettoie les gaz dès le démarrage, même froid.",
+    "Le catalyseur trois voies ne fonctionne bien que dans une fenêtre très étroite autour du mélange stœchiométrique, 14,7 d’air pour 1 d’essence."
+   ],
+   "fausse": 1,
+   "cours": "Froid, il laisse tout passer.",
+   "source": "echappement"
+  },
+  {
+   "id": "erreur-alternateur",
+   "type": "erreur",
+   "section": "revision9",
+   "titre": "Batterie et alternateur",
+   "phrases": [
+    "La batterie stocke l’énergie et alimente le démarreur.",
+    "Pour tester l’alternateur, on débranche la batterie moteur tournant.",
+    "Un voltmètre aux bornes, moteur tournant, suffit : 13,8 à 14,5 V indique que l’alternateur charge."
+   ],
+   "fausse": 1,
+   "cours": "L’électronique de la voiture peut recevoir des pointes de tension qui l’abîment.",
+   "source": "electricite"
+  },
+  {
+   "id": "guide-injection",
+   "type": "guide",
+   "section": "revision7",
+   "titre": "Calculer un temps d’injection",
+   "source": "alimentation",
+   "problemes": [
+    {
+     "enonce": "Un cylindre a avalé 300 mg d’air. L’injecteur débite 2,5 mg/ms. Combien de temps reste-t-il ouvert ?",
+     "etapes": [
+      {
+       "consigne": "Masse d’essence : on divise la masse d’air par 14,7.",
+       "ligne": "300 ÷ 14,7 ≈ 20,4 mg",
+       "reponse": "20,4",
+       "unite": "mg"
+      },
+      {
+       "consigne": "Temps d’ouverture : on divise la masse d’essence par le débit.",
+       "ligne": "20,4 ÷ 2,5 ≈ 8,2 ms",
+       "reponse": "8,2",
+       "unite": "ms"
+      }
+     ]
+    },
+    {
+     "enonce": "Même injecteur (2,5 mg/ms), cette fois avec 200 mg d’air.",
+     "etapes": [
+      {
+       "consigne": "Masse d’essence : on divise la masse d’air par 14,7.",
+       "ligne": "200 ÷ 14,7 ≈ 13,6 mg",
+       "reponse": "13,6",
+       "unite": "mg"
+      },
+      {
+       "consigne": "Temps d’ouverture : on divise la masse d’essence par le débit.",
+       "ligne": "13,6 ÷ 2,5 ≈ 5,4 ms",
+       "reponse": "5,4",
+       "unite": "ms"
+      }
+     ]
+    },
+    {
+     "enonce": "Même injecteur (2,5 mg/ms), avec 450 mg d’air. Combien de temps reste-t-il ouvert ?",
+     "etapes": [
+      {
+       "consigne": "Masse d’essence : on divise la masse d’air par 14,7.",
+       "ligne": "450 ÷ 14,7 ≈ 30,6 mg",
+       "reponse": "30,6",
+       "unite": "mg"
+      },
+      {
+       "consigne": "Temps d’ouverture : on divise la masse d’essence par le débit.",
+       "ligne": "30,6 ÷ 2,5 ≈ 12,2 ms",
+       "reponse": "12,2",
+       "unite": "ms"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

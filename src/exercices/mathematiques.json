@@ -1,0 +1,182 @@
+{
+ "cours": "mathematiques",
+ "exercices": [
+  {
+   "id": "guide-produit",
+   "type": "guide",
+   "section": "m-calcul",
+   "titre": "Multiplier deux complexes",
+   "source": "m-calcul",
+   "problemes": [
+    {
+     "enonce": "Calcule (1 + 2i)(3 − i).",
+     "etapes": [
+      {
+       "consigne": "On développe.",
+       "ligne": "3 − i + 6i − 2i²"
+      },
+      {
+       "consigne": "On remplace i² par −1 : que devient −2i² ?",
+       "ligne": "−2i² = +2",
+       "reponse": "2"
+      },
+      {
+       "consigne": "On regroupe les parties réelles et les parties imaginaires.",
+       "ligne": "3 + 5i + 2 = 5 + 5i",
+       "reponse": "5+5i"
+      }
+     ]
+    },
+    {
+     "enonce": "Calcule (2 + i)(1 + 3i).",
+     "etapes": [
+      {
+       "consigne": "On développe.",
+       "ligne": "2 + 6i + i + 3i²"
+      },
+      {
+       "consigne": "On remplace i² par −1 : que devient 3i² ?",
+       "ligne": "3i² = −3",
+       "reponse": "-3"
+      },
+      {
+       "consigne": "On regroupe les parties réelles et les parties imaginaires.",
+       "ligne": "2 + 7i − 3 = −1 + 7i",
+       "reponse": "-1+7i"
+      }
+     ]
+    },
+    {
+     "enonce": "Calcule (3 − 2i)(2 + i).",
+     "etapes": [
+      {
+       "consigne": "On développe.",
+       "ligne": "6 + 3i − 4i − 2i²"
+      },
+      {
+       "consigne": "On remplace i² par −1 : que devient −2i² ?",
+       "ligne": "−2i² = +2",
+       "reponse": "2"
+      },
+      {
+       "consigne": "On regroupe les parties réelles et les parties imaginaires.",
+       "ligne": "6 − i + 2 = 8 − i",
+       "reponse": "8-i"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide-module",
+   "type": "guide",
+   "section": "m-plan",
+   "titre": "Trouver un module",
+   "source": "m-plan",
+   "problemes": [
+    {
+     "enonce": "Quel est le module de 3 + 4i ?",
+     "etapes": [
+      {
+       "consigne": "On calcule a² + b².",
+       "ligne": "9 + 16 = 25",
+       "reponse": "25"
+      },
+      {
+       "consigne": "On prend la racine carrée.",
+       "ligne": "√25 = 5",
+       "reponse": "5"
+      }
+     ]
+    },
+    {
+     "enonce": "Quel est le module de 6 − 8i ?",
+     "etapes": [
+      {
+       "consigne": "On calcule a² + b².",
+       "ligne": "36 + 64 = 100",
+       "reponse": "100"
+      },
+      {
+       "consigne": "On prend la racine carrée.",
+       "ligne": "√100 = 10",
+       "reponse": "10"
+      }
+     ]
+    },
+    {
+     "enonce": "Quel est le module de 5 + 12i ?",
+     "etapes": [
+      {
+       "consigne": "On calcule a² + b².",
+       "ligne": "25 + 144 = 169",
+       "reponse": "169"
+      },
+      {
+       "consigne": "On prend la racine carrée.",
+       "ligne": "√169 = 13",
+       "reponse": "13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide-polaire",
+   "type": "guide",
+   "section": "m-polaire",
+   "titre": "Multiplier en forme polaire",
+   "source": "m-polaire",
+   "problemes": [
+    {
+     "enonce": "z₁ a un module de 2 et un angle de 30°. z₂ a un module de 3 et un angle de 45°. Où est z₁ × z₂ ?",
+     "etapes": [
+      {
+       "consigne": "Les modules se multiplient.",
+       "ligne": "2 × 3 = 6",
+       "reponse": "6"
+      },
+      {
+       "consigne": "Les angles s’additionnent.",
+       "ligne": "30° + 45° = 75°",
+       "reponse": "75",
+       "unite": "°"
+      }
+     ]
+    },
+    {
+     "enonce": "z₁ : module 4, angle 20°. z₂ : module 0,5, angle 100°. Où est z₁ × z₂ ?",
+     "etapes": [
+      {
+       "consigne": "Les modules se multiplient.",
+       "ligne": "4 × 0,5 = 2",
+       "reponse": "2"
+      },
+      {
+       "consigne": "Les angles s’additionnent.",
+       "ligne": "20° + 100° = 120°",
+       "reponse": "120",
+       "unite": "°"
+      }
+     ]
+    },
+    {
+     "enonce": "z a un module de 4 et un angle de 30°. Où est z × i ?",
+     "etapes": [
+      {
+       "consigne": "Les modules se multiplient. Celui de i vaut 1.",
+       "ligne": "4 × 1 = 4",
+       "reponse": "4"
+      },
+      {
+       "consigne": "Les angles s’additionnent. Celui de i vaut 90°.",
+       "ligne": "30° + 90° = 120°",
+       "reponse": "120",
+       "unite": "°"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

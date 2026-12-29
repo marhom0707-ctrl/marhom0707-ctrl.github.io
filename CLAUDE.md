@@ -35,6 +35,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
 | `src/glossaire.json`, `src/glossaire.mjs`, `src/scripts/glossaire.js` | Glossaire (voir « Glossaire » plus bas) : données, construction de la page au build, filtre. |
 | `src/scripts/schemas.js`, `src/styles/schemas.css` | Schémas interactifs ajoutés aux cours (voir « Schémas interactifs » plus bas). |
+| `src/exercices/<cours>.json`, `src/comparaisons.json`, `src/scripts/exercices.js`, `src/styles/exercices.css` | Exercices variés et comparaisons entre cours (voir « Exercices variés » plus bas). |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (accent de chaque cours, barre latérale, barre du bas, accueil), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours (tous les `src/cours/*.html` listés dans `cours.json`), scripts. |
@@ -116,6 +117,15 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Aucun texte de cours n'y est recopié : les phrases sont relues dans la page à partir de leur début (fonction `phrase`). Si un début n'est plus trouvé, la phrase est omise et la console avertit (`schemas.js : début introuvable`). Après une modification d'un cours, ouvrir la page et regarder la console.
 - Les blocs sont insérés dans la page au chargement (`.nd`), en fin d'en-tête ou de section. Ils n'ajoutent pas de chapitre.
 
+## Exercices variés
+
+- Un fichier par cours : `src/exercices/<cours>.json`, `{ "cours": "…", "exercices": [ … ] }`. Tous les fichiers du dossier sont pris par `exercices.js`. Champs communs : `id`, `type`, `section` (où le bloc s'affiche, en fin de section) et `source` (le chapitre à relire). Aucun chapitre ajouté, aucune progression enregistrée.
+- `muet` : `schema` est l'`id` du SVG du cours, copié sans ses noms. Une pièce se repère par son `texte` exact sur le schéma, écrit une seule fois ; `nom` et `aussi` sont les réponses acceptées. Le numéro prend la place du nom, sauf avec `pos` (coordonnées) ou `sur` (l'`id` d'une pièce) et `decal`. `masquer` : autres textes à cacher. `cadre` : `viewBox` de la copie.
+- `ordre` : `etapes` dans le bon ordre. `panne` : `cas`, `indices` (du plus vague au plus parlant), quatre `choix`, `bonne`, `cours` (phrase du cours). `erreur` : `phrases`, `fausse` (indice de la phrase fausse, les autres sont copiées du cours), `cours` (la phrase juste).
+- `guide` (aides qui s'effacent) : trois `problemes` avec les mêmes étapes : exemple résolu, à compléter, sans aide. Une étape sans `reponse` est donnée. Réponses numériques à 2 % près, ou complexes (`5+5i`).
+- `src/comparaisons.json` : une question et deux phrases copiées de deux cours, affichées dans les deux sections ; `pareil` et `change` sont écrits pour la comparaison.
+- `tests/unit/exercices.test.mjs` vérifie que les phrases citées sont dans le cours et que les pièces sont sur le schéma. `docs/exercices-a-valider.md` est la liste de relecture.
+
 ## Ajouter un cours
 
 Exemple : un cours « astronomie ».
@@ -127,7 +137,7 @@ Exemple : un cours « astronomie ».
 2. **Déclarer le cours** dans `src/cours.json` : une entrée avec `id` (le nom du fichier), `label`, `icone` (un nom de `src/icons.mjs`), `unit` (« séances », « parties » ou absent), `tag` (la phrase d'accroche de l'accueil), et `groupes` (les chapitres regroupés, par `id` de section). L'ordre du fichier est l'ordre de l'accueil et de la barre latérale. Cela remplace l'ancienne liste d'étapes : la page, le lien de la barre latérale, l'aiguillage, l'accueil, le sommaire, la recherche, le glossaire et les quiz s'en servent.
 3. **Couleur de la page** : ajouter dans `src/styles/theme.css`, avec les autres, une ligne `[data-k="astronomie"],:root[data-page="astronomie"]{--acc-l:#…;--acc-d:#…}` : la couleur d'accent du cours en thème clair (`--acc-l`) et en thème sombre (`--acc-d`). Tout le reste (icône, onglet, cartes, titres) s'en déduit.
 4. **Si le cours est interactif** : écrire `src/scripts/astronomie.js` (une fonction qui s'exécute tout de suite, qui cherche ses éléments par `id` et ignore les éléments absents), puis l'ajouter en bas de `src/pages/index.astro` dans son propre `<script>import '../scripts/astronomie.js';</script>`. Un script par `<script>` : une erreur dans l'un n'arrête pas les autres.
-5. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz ») et des entrées dans `src/glossaire.json` (voir « Glossaire »).
+5. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz »), `src/exercices/astronomie.json` (voir « Exercices variés ») et des entrées dans `src/glossaire.json` (voir « Glossaire »).
 6. `npm run build` doit passer sans erreur, puis ouvrir la page et regarder la console du navigateur : aucune erreur.
 
 ## Tests
@@ -139,7 +149,7 @@ npm test            # les deux
 ```
 
 - `tests/unit/fusion.test.mjs` : une règle de `fusion.mjs` par clé. `tests/unit/contenu.test.mjs` : lit les fichiers sans les modifier (registre `cours.json`, sections, quiz, glossaire) et échoue si un lien est cassé : section de quiz absente, définition du glossaire introuvable, identifiant de section en double, icône ou couleur d'un cours manquante.
-- `tests/e2e/*.spec.mjs` : navigation (ordinateur et téléphone), tableau de bord et révisions, sauvegarde, quiz, schémas, solfège, hors ligne, synchronisation. La synchronisation se teste contre un faux serveur : le vrai Supabase n'est jamais appelé. Un test échoue aussi à la moindre erreur dans la console du navigateur.
+- `tests/e2e/*.spec.mjs` : navigation (ordinateur et téléphone), tableau de bord et révisions, sauvegarde, quiz, schémas, exercices, solfège, hors ligne, synchronisation. La synchronisation se teste contre un faux serveur : le vrai Supabase n'est jamais appelé. Un test échoue aussi à la moindre erreur dans la console du navigateur.
 - Première fois en local : `npx playwright install chromium` si le navigateur manque. `npm run test:e2e` lance `npm run build`, puis `tests/serveur.mjs` (serveur de fichiers sur le port 4173). Un serveur déjà ouvert sur ce port est réutilisé tel quel, avec son ancien build : l'arrêter avant de tester une modification.
 - `tests.yml` les lance à chaque envoi sur GitHub, sans bloquer la publication (pour la bloquer : `needs` dans `deploy.yml`).
 - Un cours ajouté est vérifié sans rien écrire (registre, sections, quiz, glossaire, erreurs de console). Une nouvelle clé de progression : ajouter sa règle dans `fusion.mjs` **et** un cas dans `tests/unit/fusion.test.mjs`.
