@@ -2,6 +2,10 @@
    sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
 import { fusionnerTout } from '../fusion.mjs';
 import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
+import { suites, souvenir, stabilite, melanger, choisirNouvelles, ordonner, RETENTION, RETENTIONS } from '../memoire.mjs';
+import { titreChapitre, texteChapitre, pointsChapitre } from '../explication.mjs';
+import { WORDS, NOIMG, CENT, MILL, imageDe, compter } from '../major.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTES, K_REGL } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -9,42 +13,16 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
   var $ = function (id) { return D.getElementById(id); };
 
   var K_LUS = 'mes-cours-lus';          /* { cours: { idSection: 'AAAA-MM-JJ' } } */
-  var K_CARTES = 'mes-cours-cartes';    /* { idCarte: { n, ef, i, d, l } } : cartes déjà travaillées */
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
-  var K_REGL = 'mes-cours-reglages';    /* { nouvelles, tout: { cours: true }, intro: { d, n } } */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
     'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ];
   var NOUVELLES_PAR_JOUR = 10;
-  var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand son intervalle atteint 21 jours */
+  var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
+  var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
 
   var POKEMON = 1025;                   /* nombre de Pokémon dans src/pokemon.json */
-
-  /* ---------- stockage ---------- */
-  function lire(cle, defaut) {
-    try { var v = JSON.parse(localStorage.getItem(cle)); return v == null ? defaut : v; } catch (e) { return defaut; }
-  }
-  function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) { /* ignore */ } }
-
-  /* ---------- dates (jour local, AAAA-MM-JJ) ---------- */
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function jour(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function aujourdhui() { return jour(new Date()); }
-  function plusJours(s, n) { var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return jour(d); }
-  function ecart(a, b) { /* jours entre a et b (b - a) */
-    var pa = a.split('-'), pb = b.split('-');
-    return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
-  }
-  function quand(s) {
-    var n = ecart(aujourdhui(), s);
-    if (n <= 0) return 'aujourd’hui';
-    if (n === 1) return 'demain';
-    if (n < 7) return 'dans ' + n + ' jours';
-    var p = s.split('-');
-    return 'le ' + (+p[2]) + '/' + (+p[1]);
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------- chapitres parcourus ---------- */
   /* Un chapitre compte comme parcouru quand son bas est passé à l'écran. */
@@ -93,34 +71,60 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
         var base = c + ':' + empreinte(q.textContent.trim()), id = base, k = 1;
         while (vus[id]) id = base + '-' + (++k);
         vus[id] = 1;
-        cartes.push({ id: id, c: c, sec: sec ? sec.id : '', q: q.innerHTML, a: a.innerHTML });
+        cartes.push({ id: id, c: c, sec: sec ? sec.id : '', g: groupeDe(c, sec ? sec.id : ''), q: q.innerHTML, a: a.innerHTML });
       });
     });
+    cartes = cartes.concat(cartesMajor());
+  }
+  /* Major System : une carte par nombre (ms:47), centaine (ms:c3) et millier (ms:k3), dans le sens nombre → image.
+     L'ordre est tiré au hasard (0, 1, 2… se devinerait), en commençant par ce qui a déjà été travaillé sur la page. */
+  function cartesMajor() {
+    var vus = { t: lire('ms-progress-v2', {}), ck: lire('ms-ck-progress-v1', {}) }, out = [];
+    function ajouter(cle, sec, titre, question, reponse, prog) {
+      out.push({ id: 'ms:' + cle, c: 'majorsystem', sec: sec, g: groupeDe('majorsystem', sec), ms: cle, commence: Object.keys(prog).length > 0, vu: !!(prog[cle] && prog[cle].v),
+        titre: titre, q: '<span class="db-nb">' + question + '</span>', a: '<div class="db-img">' + reponse + '</div>' });
+    }
+    WORDS.forEach(function (w, n) {
+      ajouter(String(n), 'ms-table', 'Quelle image ?', n, (NOIMG[n] ? '' : '<img src="' + imageDe(n) + '" alt="">') + '<b>' + esc(w) + '</b>', vus.t);
+    });
+    CENT.forEach(function (w, d) { ajouter('c' + d, 'ms-ck-code', 'Centaine : quel personnage ?', d, '<b>' + esc(w) + '</b>', vus.ck); });
+    MILL.forEach(function (m, d) { ajouter('k' + d, 'ms-ck-code', 'Millier : quel lieu ?', d, '<b>' + m.e + ' ' + esc(m.w) + '</b>', vus.ck); });
+    out = melanger(out);
+    return out.filter(function (c) { return c.vu; }).concat(out.filter(function (c) { return !c.vu; }));
+  }
+  /* la partie du cours (séance) où se trouve un chapitre, d'après cours.json */
+  function groupeDe(c, sec) {
+    var p = ((window.SITE && window.SITE.cours) || []).filter(function (x) { return x.id === c; })[0];
+    var g = p && (p.groupes || []).filter(function (x) { return x[1].indexOf(sec) >= 0; })[0];
+    return g ? g[0] : '';
+  }
+  /* chapitres déjà expliqués une fois (explique.js) : ils reviennent comme des cartes */
+  function explications(store) {
+    var out = [];
+    Object.keys(store).forEach(function (id) {
+      if (id.indexOf('exp:') !== 0) return;
+      var sec = $(id.slice(4)), pe = sec && sec.closest('.page');
+      if (!pe) return;
+      var c = pe.id.slice(2);
+      out.push({ id: id, c: c, sec: sec.id, g: groupeDe(c, sec.id), exp: sec, q: esc(titreChapitre(sec)) });
+    });
+    return out;
   }
   function nomCours(c) {
     var h = D.querySelector('.hm-card[data-k="' + c + '"] h2');
     return h ? h.textContent : c;
   }
   function eligible(carte, lus, regl) {
-    if (regl.tout && regl.tout[carte.c]) return true;
+    if (carte.commence || (regl.tout && regl.tout[carte.c])) return true;
     return !!(lus[carte.c] && carte.sec && lus[carte.c][carte.sec]);
   }
 
-  /* ---------- répétition espacée ---------- */
-  /* r : 0 à revoir, 1 difficile, 2 bien, 3 facile. Calcul proche de SM-2, avec des intervalles de départ courts. */
-  function suite(st, r) {
-    var n = st ? st.n : 0, ef = st ? st.ef : 2.5, i = st ? st.i : 0;
-    if (r === 0) return { n: 0, ef: Math.max(1.3, ef - 0.2), i: 1 };
-    n += 1;
-    if (r === 1) { i = n === 1 ? 1 : Math.max(i + 1, Math.round(i * 1.2)); ef = Math.max(1.3, ef - 0.15); }
-    else if (r === 2) { i = n === 1 ? 1 : n === 2 ? 4 : Math.round(i * ef); }
-    else { i = n === 1 ? 3 : n === 2 ? 7 : Math.round(i * ef * 1.3); ef += 0.1; }
-    return { n: n, ef: ef, i: Math.max(1, i) };
-  }
-  function libelleIntervalle(i) {
-    if (i <= 1) return 'demain';
-    if (i < 60) return i + ' j';
-    return Math.round(i / 30) + ' mois';
+  /* ---------- thèmes choisis ---------- */
+  /* regl.choix : { cours: [] (tout le cours) ou [parties choisies] } ; vide ou absent = tous les cours */
+  function choisie(carte, choix) {
+    if (!choix || !Object.keys(choix).length) return true;
+    var g = choix[carte.c];
+    return !!g && (!g.length || g.indexOf(carte.g) >= 0);
   }
 
   function etat() {
@@ -128,18 +132,26 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     var lus = lire(K_LUS, {}), regl = lire(K_REGL, {}), store = lire(K_CARTES, {}), t = aujourdhui();
     var rang = {};
     ordreCours.forEach(function (c, i) { rang[c] = i; });
-    var dues = [], nouvelles = [], actives = 0;
-    cartes.forEach(function (c) {
-      var st = store[c.id], ok = eligible(c, lus, regl);
-      if (st) { actives++; if (st.d <= t) dues.push(c); }
-      else if (ok) { actives++; nouvelles.push(c); }
+    var dues = [], nouvelles = [], avance = [], actives = 0, horsChoix = 0, prochaine = null, themes = {};
+    cartes.concat(explications(store)).forEach(function (c) {
+      var st = store[c.id], ok = !!st || eligible(c, lus, regl), due = st && st.d <= t;
+      var th = themes[c.c] = themes[c.c] || { actives: 0, dues: 0, g: {} };
+      if (ok) { th.actives++; if (c.g) th.g[c.g] = (th.g[c.g] || 0) + (due ? 1 : 0); }
+      if (due) th.dues++;
+      if (!ok) return;
+      if (!choisie(c, regl.choix)) { if (due) horsChoix++; return; }
+      actives++;
+      if (due) dues.push(c);
+      else if (st) {
+        if (st.l !== t) avance.push(c);
+        if (!prochaine || st.d < prochaine) prochaine = st.d;
+      } else nouvelles.push(c);
     });
-    dues.sort(function (a, b) { return store[a.id].d < store[b.id].d ? -1 : store[a.id].d > store[b.id].d ? 1 : rang[a.c] - rang[b.c]; });
+    avance.sort(function (a, b) { return souvenir(store[a.id], t) - souvenir(store[b.id], t); });
     var plafond = (regl.nouvelles || NOUVELLES_PAR_JOUR) - (regl.intro && regl.intro.d === t ? regl.intro.n : 0);
-    var aInserer = nouvelles.slice(0, Math.max(0, plafond));
-    var prochaine = null;
-    cartes.forEach(function (c) { var st = store[c.id]; if (st && st.d > t && (!prochaine || st.d < prochaine)) prochaine = st.d; });
-    return { lus: lus, regl: regl, store: store, dues: dues, nouvelles: aInserer, reste: nouvelles.length - aInserer.length, actives: actives, prochaine: prochaine };
+    var aInserer = choisirNouvelles(nouvelles, Math.max(0, plafond));
+    return { lus: lus, regl: regl, store: store, rang: rang, dues: dues, nouvelles: aInserer, reste: nouvelles.length - aInserer.length,
+      avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine };
   }
 
   /* ---------- séance de révision ---------- */
@@ -149,9 +161,9 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     var store = lire(K_CARTES, {}), regl = lire(K_REGL, {}), t = aujourdhui();
     if (!relance) {
       var neuve = !store[carte.id];
-      var nv = suite(store[carte.id], r);
-      store[carte.id] = { n: nv.n, ef: nv.ef, i: nv.i, d: plusJours(t, nv.i), l: t };
+      store[carte.id] = suites(store[carte.id], t, carte.id, regl.retention)[r];
       ecrire(K_CARTES, store);
+      if (carte.ms) compter(carte.ms, r);
       if (neuve) {
         regl.intro = (regl.intro && regl.intro.d === t) ? { d: t, n: regl.intro.n + 1 } : { d: t, n: 1 };
         ecrire(K_REGL, regl);
@@ -167,7 +179,7 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     if (S.pos >= S.file.length) {
       var e = etat();
       box.innerHTML = '<div class="db-fin"><h3>Séance terminée</h3><p>' + S.revu + ' carte' + (S.revu > 1 ? 's' : '') + ' vue' + (S.revu > 1 ? 's' : '') +
-        (S.rep ? ', dont ' + S.rep + ' à revoir demain' : '') + '.</p>' +
+        (S.rep ? ', dont ' + S.rep + ' à revoir bientôt' : '') + '.</p>' +
         '<p class="db-mut">' + (e.prochaine ? 'Prochaine révision : ' + quand(e.prochaine) + '.' : 'Aucune autre révision prévue.') + '</p>' +
         '<button type="button" class="btn" id="db-ferme">Retour au tableau de bord</button></div>';
       $('db-ferme').addEventListener('click', function () { S = null; rendre(); });
@@ -175,27 +187,37 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     }
     var c = S.file[S.pos], st = lire(K_CARTES, {})[c.id];
     var pct = Math.round(S.pos / S.file.length * 100);
-    var h = '<div class="db-top"><span class="db-mut">' + esc(nomCours(c.c)) + ' · carte ' + (S.pos + 1) + ' sur ' + S.file.length + '</span>' +
+    var h = '<div class="db-top"><span class="db-mut">' + esc(nomCours(c.c)) + (c.exp ? ' · explication ' : ' · carte ') + (S.pos + 1) + ' sur ' + S.file.length + '</span>' +
       '<button type="button" class="db-quit" id="db-quit">Quitter</button></div>' +
       '<div class="db-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="db-q">' + c.q + '</div>';
+      (c.exp || c.ms ? '<p class="eyebrow db-exp">' + (c.exp ? 'Explique avec tes mots' : c.titre) + '</p>' : '') + '<div class="db-q">' + c.q + '</div>';
     if (!S.montre) {
-      h += '<button type="button" class="btn db-show" id="db-show">Montrer la réponse</button>';
+      if (c.exp) h += '<p class="db-mut">Comme à quelqu’un qui n’y connaît rien. À voix haute, sur papier ou ici.</p><textarea class="xp-in" id="db-brouillon" rows="5" aria-label="Mon explication (facultatif, non enregistrée)" placeholder="Facultatif. Ce texte n’est pas enregistré.">' + esc(S.brouillon) + '</textarea>';
+      h += '<button type="button" class="btn db-show" id="db-show">' + (c.exp ? 'Comparer avec le cours' : 'Montrer la réponse') + '</button>';
     } else {
-      h += '<div class="db-a">' + c.a + '</div><div class="db-rate" role="group" aria-label="Comment était-ce ?">';
-      var noms = ['À revoir', 'Difficile', 'Bien', 'Facile'];
+      h += c.exp ? htmlComparer(c) : '<div class="db-a">' + c.a + '</div>';
+      h += '<div class="db-rate" role="group" aria-label="Comment était-ce ?">';
+      var s = suites(st, aujourdhui(), c.id, lire(K_REGL, {}).retention);
       for (var r = 0; r < 4; r++) {
-        h += '<button type="button" class="db-r db-r' + r + '" data-r="' + r + '"><b>' + noms[r] + '</b><small>' + (S.relance ? '' : libelleIntervalle(suite(st, r).i)) + '</small></button>';
+        h += '<button type="button" class="db-r db-r' + r + '" data-r="' + r + '"><b>' + NOTES[r] + '</b><small>' + (S.relance ? '' : libelleIntervalle(s[r].i)) + '</small></button>';
       }
       h += '</div>';
     }
     box.innerHTML = h;
     $('db-quit').addEventListener('click', function () { S = null; rendre(); });
+    var br = $('db-brouillon');
+    if (br) br.addEventListener('input', function () { S.brouillon = br.value; });
     var show = $('db-show');
     if (show) { show.addEventListener('click', function () { S.montre = true; afficherSeance(); focusRate(); }); show.focus(); }
     Array.prototype.forEach.call(box.querySelectorAll('.db-r'), function (b) {
       b.addEventListener('click', function () { noter(+b.getAttribute('data-r')); });
     });
+  }
+  function htmlComparer(c) {
+    var pts = pointsChapitre(c.exp);
+    return (S.brouillon.trim() ? '<p class="xp-moi">' + esc(S.brouillon.trim()) + '</p>' : '') +
+      (pts.length ? '<p class="db-mut">As-tu parlé de ces points du chapitre ?</p><ul class="xp-pts">' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      '<details class="xp-cours"' + (pts.length ? '' : ' open') + '><summary>Relire le texte du chapitre</summary><div class="db-a">' + texteChapitre(c.exp).innerHTML + '</div></details>';
   }
   function focusRate() { var b = D.querySelector('#db-seance .db-r2'); if (b) b.focus(); }
   function noter(r) {
@@ -206,15 +228,14 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
       if (!S.relance) S.rep++;
       S.file.push(c); S.relances[S.file.length - 1] = true;
     }
-    S.pos++; S.montre = false; S.relance = !!S.relances[S.pos];
+    S.pos++; S.montre = false; S.brouillon = ''; S.relance = !!S.relances[S.pos];
     afficherSeance();
     var s = $('db-show'); if (s) s.focus();
   }
-  function demarrer() {
-    var e = etat();
-    var file = e.dues.concat(e.nouvelles);
+  function demarrer(enAvance) {
+    var e = etat(), file = enAvance ? ordonner(e.avance, [], e.regl.ordre, e.rang) : ordonner(e.dues, e.nouvelles, e.regl.ordre, e.rang);
     if (!file.length) return;
-    S = { file: file.slice(), pos: 0, montre: false, revu: 0, rep: 0, relances: {}, relance: false };
+    S = { file: file, pos: 0, montre: false, revu: 0, rep: 0, relances: {}, relance: false, brouillon: '' };
     rendre();
     var b = $('db-seance'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' });
   }
@@ -265,7 +286,7 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     } else {
       var mine = cartes.filter(function (x) { return x.c === c; });
       if (mine.length) {
-        var maitrisees = mine.filter(function (x) { var st = e.store[x.id]; return st && st.i >= MAITRISEE; }).length;
+        var maitrisees = mine.filter(function (x) { var st = e.store[x.id]; return st && stabilite(st) >= MAITRISEE; }).length;
         res.extra = { t: 'Cartes maîtrisées : ' + maitrisees + '/' + mine.length, n: maitrisees, total: mine.length };
       }
     }
@@ -333,6 +354,42 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
   }
 
   /* ---------- affichage du tableau de bord ---------- */
+  function puce(attr, actif, texte, n) {
+    return '<button type="button" class="db-puce" ' + attr + ' aria-pressed="' + (actif ? 'true' : 'false') + '">' + texte + (n ? ' <small>' + n + '</small>' : '') + '</button>';
+  }
+  function htmlThemes(e, choix) {
+    var cs = ordreCours.filter(function (c) { return e.themes[c]; }), alea = e.regl.ordre !== 'theme', tous = !Object.keys(choix).length;
+    var h = '<div class="db-choix"><p class="db-lab" id="db-l1">Thèmes à réviser</p><div class="db-puces" role="group" aria-labelledby="db-l1">' + puce('data-tous', tous, 'Tous');
+    cs.forEach(function (c) { h += puce('data-th="' + c + '"', !!choix[c], esc(nomCours(c)), e.themes[c].dues); });
+    h += '</div>';
+    cs.forEach(function (c) {
+      var gs = Object.keys(e.themes[c].g);
+      if (!choix[c] || gs.length < 2) return;
+      h += '<p class="db-lab">' + esc(nomCours(c)) + '</p><div class="db-puces db-parties" role="group" aria-label="Parties : ' + esc(nomCours(c)) + '">' + puce('data-pc="' + c + '" data-pa=""', !choix[c].length, 'Tout le cours');
+      gs.forEach(function (g) { h += puce('data-pc="' + c + '" data-pa="' + esc(g) + '"', choix[c].indexOf(g) >= 0, esc(g), e.themes[c].g[g]); });
+      h += '</div>';
+    });
+    return h + '<p class="db-lab" id="db-l2">Ordre des cartes</p><div class="db-puces" role="group" aria-labelledby="db-l2">' +
+      puce('data-ordre="hasard"', alea, 'Aléatoire') + puce('data-ordre="theme"', !alea, 'Thème par thème') + '</div></div>';
+  }
+  function regler(modif) { var r = lire(K_REGL, {}); modif(r); ecrire(K_REGL, r); S = null; rendre(); }
+  function basculer(liste, x) { var i = liste.indexOf(x); if (i >= 0) liste.splice(i, 1); else liste.push(x); return liste; }
+  function brancherThemes(bloc) {
+    bloc.querySelectorAll('.db-puce').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.dataset, sel = '.db-puce' + ['tous', 'th', 'pc', 'pa', 'ordre'].map(function (k) { return k in d ? '[data-' + k + '="' + d[k].replace(/"/g, '\\"') + '"]' : ''; }).join('');
+        regler(function (r) {
+          var ch = r.choix = r.choix || {};
+          if ('ordre' in d) r.ordre = d.ordre;
+          else if ('tous' in d) r.choix = {};
+          else if ('th' in d) { if (ch[d.th]) delete ch[d.th]; else ch[d.th] = []; }
+          else ch[d.pc] = d.pa ? basculer(ch[d.pc] || [], d.pa) : [];
+        });
+        var n = D.querySelector(sel); if (n) n.focus();
+      });
+    });
+  }
+
   function rendre() {
     var pe = $('p-accueil');
     if (!pe || !pe.querySelector('.hm-grid')) return;
@@ -347,18 +404,26 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     }
     var ouverts = Array.prototype.map.call(bloc.querySelectorAll('.db-det'), function (d) { return d.open; });
     var aFaire = e.dues.length + e.nouvelles.length;
+    var choix = e.regl.choix || {}, filtre = Object.keys(choix).length > 0;
     var h = '<div class="db-jour"><div><p class="eyebrow">Révisions du jour</p>';
     if (aFaire) {
       h += '<p class="db-n"><b>' + aFaire + '</b> carte' + (aFaire > 1 ? 's' : '') + '</p><p class="db-mut">' +
         e.dues.length + ' à revoir · ' + e.nouvelles.length + ' nouvelle' + (e.nouvelles.length > 1 ? 's' : '') +
-        (e.reste > 0 ? ' · ' + e.reste + ' autres les jours suivants' : '') + '</p>';
+        (e.reste > 0 ? ' · ' + e.reste + ' autre' + (e.reste > 1 ? 's' : '') + ' les jours suivants' : '') + '</p>';
     } else if (e.actives) {
       h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Rien à réviser aujourd’hui.' +
         (e.prochaine ? ' Prochaine révision : ' + quand(e.prochaine) + '.' : '') + '</p>';
+    } else if (filtre) {
+      h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Les cartes de ce thème ne sont pas encore actives. Parcours ses chapitres, ou active-les tout de suite.</p>';
     } else {
       h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Aucune carte active. Parcours les chapitres d’un cours jusqu’à ses questions de révision, ou coche un cours ci-dessous.</p>';
     }
-    h += '</div><button type="button" class="btn" id="db-go"' + (aFaire ? '' : ' disabled') + '>' + (aFaire ? 'Commencer' : 'Terminé') + '</button></div>';
+    if (e.horsChoix) h += '<p class="db-mut">' + e.horsChoix + ' autre' + (e.horsChoix > 1 ? 's' : '') + ' à revoir dans les thèmes non choisis.</p>';
+    h += '</div>';
+    if (!aFaire && e.avance.length) h += '<button type="button" class="btn" id="db-avance">Réviser en avance</button>';
+    else if (!e.actives && filtre) h += '<button type="button" class="btn" id="db-activer">Activer ces cartes</button>';
+    else h += '<button type="button" class="btn" id="db-go"' + (aFaire ? '' : ' disabled') + '>' + (aFaire ? 'Commencer' : 'Terminé') + '</button>';
+    h += '</div>' + htmlThemes(e, choix);
     h += '<div id="db-seance" class="db-seance" hidden></div>';
 
     /* cours qui ont des cartes : choix de les activer d'un coup */
@@ -368,12 +433,19 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     ordreCours.forEach(function (c) {
       if (!parCours[c]) return;
       var tot = parCours[c].length, act = parCours[c].filter(function (x) { return e.store[x.id] || eligible(x, e.lus, e.regl); }).length;
-      var mai = parCours[c].filter(function (x) { return e.store[x.id] && e.store[x.id].i >= MAITRISEE; }).length;
+      var mai = parCours[c].filter(function (x) { return e.store[x.id] && stabilite(e.store[x.id]) >= MAITRISEE; }).length;
       lignes += '<label class="db-cours"><input type="checkbox" data-c="' + c + '"' + (e.regl.tout && e.regl.tout[c] ? ' checked' : '') + '> <span><b>' + esc(nomCours(c)) +
         '</b><small>' + tot + ' cartes · ' + act + ' actives · ' + mai + ' maîtrisées</small></span></label>';
     });
-    h += '<details class="db-det"><summary>Choisir les cours à réviser</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup. Au plus ' +
-      (e.regl.nouvelles || NOUVELLES_PAR_JOUR) + ' nouvelles cartes par jour.</p>' + lignes + '</details>';
+    h += '<details class="db-det"><summary>Activer un cours sans l’avoir parcouru</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup.</p>' + lignes + '</details>';
+
+    var ret = RETENTIONS.indexOf(e.regl.retention) >= 0 ? e.regl.retention : RETENTION, nb = e.regl.nouvelles || NOUVELLES_PAR_JOUR;
+    var option = function (v, actuel, t) { return '<option value="' + v + '"' + (v === actuel ? ' selected' : '') + '>' + t + '</option>'; };
+    h += '<details class="db-det"><summary>Régler les révisions</summary>' +
+      '<label class="db-regl"><span><b>Mémoire visée</b><small>Part des cartes dont tu veux te souvenir le jour où elles reviennent. Plus c’est haut, plus elles reviennent souvent. S’applique aux prochaines réponses.</small></span>' +
+      '<select id="db-ret">' + option(0.85, ret, '85 % · moins de cartes') + option(0.9, ret, '90 % · équilibré') + option(0.95, ret, '95 % · plus de cartes') + '</select></label>' +
+      '<label class="db-regl"><span><b>Nouvelles cartes par jour</b><small>Au plus, tous cours confondus.</small></span>' +
+      '<select id="db-nouv">' + [5, 10, 15, 20, 30].concat([5, 10, 15, 20, 30].indexOf(nb) < 0 ? [nb] : []).map(function (n) { return option(n, nb, n); }).join('') + '</select></label></details>';
 
     h += htmlSynchro();
     h += '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
@@ -385,7 +457,13 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
     brancherSynchro(bloc, CLES);
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; });
 
-    $('db-go').addEventListener('click', demarrer);
+    var clic = function (id, f) { if ($(id)) $(id).addEventListener('click', f); };
+    clic('db-go', function () { demarrer(false); });
+    clic('db-avance', function () { demarrer(true); });
+    clic('db-activer', function () { regler(function (r) { r.tout = r.tout || {}; Object.keys(r.choix).forEach(function (c) { r.tout[c] = true; }); }); });
+    brancherThemes(bloc);
+    $('db-ret').addEventListener('change', function (ev) { var v = +ev.target.value; regler(function (r) { r.retention = v; }); });
+    $('db-nouv').addEventListener('change', function (ev) { var v = +ev.target.value; regler(function (r) { r.nouvelles = v; }); });
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-cours input'), function (i) {
       i.addEventListener('change', function () {
         var r = lire(K_REGL, {}); r.tout = r.tout || {};

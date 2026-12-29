@@ -1,21 +1,11 @@
 /* Page Major System : la table de rappel (0 à 99), des exercices pour la réviser et le suivi des révisions (oral compris). */
+import { WORDS, NOIMG, EVENEMENT } from '../major.mjs';
+
 (function () {
   'use strict';
   var host = document.getElementById('p-majorsystem');
   if (!host) return;
 
-  var WORDS = ['seau','daim','nain','mont','riz','lion','chat','quille','phô','boa',
-    'tasse','tête','tonneau','diamant','Thor','télé','donjon','tank','dauphin','dab',
-    'nazi','natto','nián','nem','noir','nouille','nuage','nougat','navet','nappe',
-    'maison','mouton','moine','momie','Mario','moulin','mouche','maki','mauve','map',
-    'rose','râteau','rune','romain','rire','rallye','ruche','requin','ravin','robot',
-    'lasso','lutin','lune','lama','lard','lilas','luge','lac','lave','lapin',
-    'shisa','château','chinois','chameau','charriot','chalet','chichi','jonque','Shiva','chapeau',
-    'caisse','couteau','canon','camion','cœur','koala','cage','coca','café','guêpe',
-    'fusée','photo','veine','fumée','forêt','filet','vache','phoque','fève','vape',
-    'poisson','bateau','panneau','pomme','poire','poulet','pêche','bague','pavé','bambou'];
-  /* pas d'image dans le PDF pour 83 et 90 ; le drapeau du 20 n'est pas repris sur la page */
-  var NOIMG = { 20: 1, 83: 1, 90: 1 };
   var FRAG0 = [71, 99, 66, 88, 97];
   var TARGET = 7;               /* bonnes réponses visées par nombre */
   var KEY = 'ms-progress-v2';
@@ -230,6 +220,14 @@
     /* sens image → nombre : entraînement libre, ne compte pas dans le suivi */
     afterAnswer(ok, (ok ? '' : ' (tu as écrit ' + Number(v) + ')') + ' · ne compte pas');
   }
+
+  /* note donnée dans les révisions de l'accueil */
+  document.addEventListener(EVENEMENT, function (e) {
+    var n = Number(e.detail.cle);
+    if (!(n >= 0 && n < 100)) return;
+    var p = prog[n] || { c: 0, v: 0 }; p.v++; p.c += e.detail.points; prog[n] = p;
+    saveLocal(); refreshAll();
+  });
 
   /* ---------- branchements ---------- */
   chipSet($('ms-tchips'), function () { syncChips(); drawGrid(); next(); });
