@@ -255,6 +255,225 @@
      ]
     }
    ]
+  },
+  {
+   "id": "el-erreur-tension",
+   "type": "erreur",
+   "section": "el-revision1",
+   "titre": "Tension et courant",
+   "phrases": [
+    "Une tension existe entre deux points : une pile de 9 V a 9 V d’écart entre ses bornes, même débranchée.",
+    "Les images ont leurs limites, mais elles donnent la bonne intuition.",
+    "Le courant passe même si le circuit est ouvert."
+   ],
+   "fausse": 2,
+   "cours": "Le courant, lui, ne passe que si le circuit est fermé.",
+   "source": "el-grandeurs"
+  },
+  {
+   "id": "el-erreur-ohm",
+   "type": "erreur",
+   "section": "el-revision1",
+   "titre": "La loi d’Ohm",
+   "phrases": [
+    "Pousser plus fort (U) fait passer plus de courant.",
+    "Plus les pointillés vont vite, plus le courant est fort",
+    "Freiner plus (R) fait aussi passer plus de courant."
+   ],
+   "fausse": 2,
+   "cours": "Freiner plus (R) en fait passer moins.",
+   "source": "el-ohm"
+  },
+  {
+   "id": "el-panne-led",
+   "type": "panne",
+   "section": "el-revision2",
+   "cas": "Ta LED reste éteinte alors que tout semble branché.",
+   "indices": [
+    "Les piles sont neuves.",
+    "La résistance fait 330 Ω, et ses pattes sont dans deux rangées différentes.",
+    "La patte longue de la LED est reliée au fil noir (−)."
+   ],
+   "choix": [
+    "LED montée à l’envers",
+    "Résistance court-circuitée sur la platine",
+    "Piles vides",
+    "Résistance trop grande"
+   ],
+   "bonne": 0,
+   "cours": "patte longue = anode (vers le +), patte courte et méplat = cathode (vers le −).",
+   "source": "el-led"
+  },
+  {
+   "id": "el-erreur-led",
+   "type": "erreur",
+   "section": "el-revision2",
+   "titre": "La LED",
+   "phrases": [
+    "Une diode est une valve anti-retour.",
+    "Une LED se comporte comme une résistance : elle limite toute seule son courant.",
+    "Il lui faut toujours une résistance en série ."
+   ],
+   "fausse": 1,
+   "cours": "Une LED ne se comporte pas comme une résistance : une fois sa tension de seuil atteinte, son courant grimpe très vite.",
+   "source": "el-led"
+  },
+  {
+   "id": "el-erreur-condo",
+   "type": "erreur",
+   "section": "el-revision2",
+   "titre": "Le condensateur",
+   "phrases": [
+    "Il se vide dès qu’on débranche l’appareil, on peut donc le toucher sans risque.",
+    "Il se charge puis restitue.",
+    "Les électrolytiques ont un sens : à l’envers, ils peuvent gonfler ou éclater."
+   ],
+   "fausse": 0,
+   "cours": "Les gros condensateurs (alimentations, four à micro-ondes, flash) peuvent rester chargés après débranchement .",
+   "source": "el-condo"
+  },
+  {
+   "id": "el-panne-transistor",
+   "type": "panne",
+   "section": "el-revision3",
+   "cas": "Un transistor commande un petit moteur. Il a grillé au bout de quelques essais.",
+   "indices": [
+    "Il allumait le moteur sans problème.",
+    "Le courant du moteur est bien dans ses limites.",
+    "La panne arrive au moment où l’on coupe, et rien n’est branché aux bornes du moteur."
+   ],
+   "choix": [
+    "Diode de roue libre absente",
+    "Résistance de base oubliée",
+    "Moteur branché à l’envers",
+    "Alimentation trop faible"
+   ],
+   "bonne": 0,
+   "cours": "Pour absorber le pic de tension à la coupure, qui pourrait détruire le transistor.",
+   "source": "el-revision3"
+  },
+  {
+   "id": "el-erreur-transistor",
+   "type": "erreur",
+   "section": "el-revision3",
+   "titre": "Le transistor",
+   "phrases": [
+    "Un transistor NPN a trois pattes : base (la commande), collecteur et émetteur (le chemin commandé).",
+    "Les transistors servent aussi d’ amplificateurs .",
+    "Il faut un gros courant dans la base pour commander un petit courant."
+   ],
+   "fausse": 2,
+   "cours": "Un petit courant dans la base autorise un courant bien plus grand entre collecteur et émetteur.",
+   "source": "el-transistor"
+  },
+  {
+   "id": "el-erreur-diviseur",
+   "type": "erreur",
+   "section": "el-revision3",
+   "titre": "La photorésistance",
+   "phrases": [
+    "Plus il y a de lumière, plus la photorésistance augmente, et plus la tension de sortie baisse.",
+    "Beaucoup de capteurs sont des résistances qui changent",
+    "une grandeur physique devient un signal, qu’on reconvertit ensuite."
+   ],
+   "fausse": 0,
+   "cours": "Plus il y a de lumière, plus la photorésistance diminue, et plus la tension de sortie monte.",
+   "source": "el-capteurs"
+  },
+  {
+   "id": "el-ordre-led",
+   "type": "ordre",
+   "section": "el-revision4",
+   "titre": "Monter une LED sur la platine",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Retirer les piles",
+    "Poser la LED, une patte par rangée",
+    "Relier le fil rouge à la résistance",
+    "Relier la résistance à la patte longue",
+    "Relier la patte courte au fil noir",
+    "Vérifier, puis mettre les piles"
+   ],
+   "source": "el-bread"
+  },
+  {
+   "id": "el-ordre-souder",
+   "type": "ordre",
+   "section": "el-revision4",
+   "titre": "Faire une soudure",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Nettoyer et étamer légèrement la panne",
+    "Chauffer la patte et la pastille ensemble",
+    "Apporter l’étain sur le joint",
+    "Retirer l’étain",
+    "Retirer le fer",
+    "Ne plus bouger pendant le refroidissement"
+   ],
+   "source": "el-souder"
+  },
+  {
+   "id": "el-panne-resistance",
+   "type": "panne",
+   "section": "el-revision4",
+   "cas": "Sur la platine, ta LED a brillé très fort, puis s’est éteinte pour de bon.",
+   "indices": [
+    "Elle était dans le bon sens, puisqu’elle s’est allumée.",
+    "La résistance a la bonne valeur au multimètre.",
+    "Les deux pattes de la résistance sont dans la même demi-rangée."
+   ],
+   "choix": [
+    "Résistance court-circuitée sur la platine",
+    "LED montée à l’envers",
+    "Piles vides",
+    "Résistance trop grande"
+   ],
+   "bonne": 0,
+   "cours": "Elles sont reliées entre elles : la résistance est court-circuitée et ne sert à rien.",
+   "source": "el-revision4"
+  },
+  {
+   "id": "el-erreur-batterie",
+   "type": "erreur",
+   "section": "el-revision4",
+   "titre": "Les batteries",
+   "phrases": [
+    "Une batterie lithium gonflée peut encore être rechargée, si on la surveille.",
+    "Basse tension ne veut pas dire sans risque : une batterie peut débiter énormément.",
+    "En fin de vie : point de collecte, jamais la poubelle."
+   ],
+   "fausse": 0,
+   "cours": "Ne jamais recharger une batterie lithium gonflée, déformée, percée ou qui fuit.",
+   "source": "el-securite"
+  },
+  {
+   "id": "el-ordre-veilleuse",
+   "type": "ordre",
+   "section": "el-revision5",
+   "titre": "La boucle de la veilleuse",
+   "consigne": "Remets la boucle dans l’ordre, à partir du capteur.",
+   "etapes": [
+    "La photorésistance change la tension sur A0",
+    "analogRead donne un nombre de 0 à 1023",
+    "Le programme compare ce nombre au seuil",
+    "La broche 9 allume ou éteint la LED",
+    "Une pause, puis la boucle recommence"
+   ],
+   "source": "el-pwm"
+  },
+  {
+   "id": "el-erreur-pwm",
+   "type": "erreur",
+   "section": "el-revision5",
+   "titre": "La PWM",
+   "phrases": [
+    "Un signal numérique vaut 0 ou 1.",
+    "La PWM fait varier la tension en douceur, sans jamais éteindre la sortie.",
+    "Environ 490 impulsions par seconde sur la plupart des broches : l’œil ne voit qu’une luminosité moyenne."
+   ],
+   "fausse": 1,
+   "cours": "Pour faire « à moitié » avec une sortie numérique, on l’allume et l’éteint très vite : c’est la PWM (modulation de largeur d’impulsion).",
+   "source": "el-pwm"
   }
  ]
 }

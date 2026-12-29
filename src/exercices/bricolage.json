@@ -1,0 +1,619 @@
+{
+ "cours": "bricolage",
+ "exercices": [
+  {
+   "id": "br-ordre-methode",
+   "type": "ordre",
+   "section": "br-revision1",
+   "titre": "La méthode de dépannage",
+   "consigne": "Remets la méthode dans l’ordre.",
+   "etapes": [
+    "Observer",
+    "Couper l’eau, le courant ou le chauffage",
+    "Chercher la cause la plus simple",
+    "Photographier avant de démonter",
+    "Emporter la pièce usée au magasin",
+    "Changer une seule chose, puis tester",
+    "Surveiller le lendemain"
+   ],
+   "source": "br-methode"
+  },
+  {
+   "id": "br-erreur-zones",
+   "type": "erreur",
+   "section": "br-revision1",
+   "titre": "Les trois zones",
+   "phrases": [
+    "Une réparation est classée en rouge quand elle est difficile à réussir.",
+    "Avant de prendre un outil, classe la réparation dans l’une de ces trois zones.",
+    "tu fais le vert tout de suite, l’orange avec la procédure sous les yeux, et tu laisses le rouge à un professionnel."
+   ],
+   "fausse": 0,
+   "cours": "La bonne question n’est pas « est-ce difficile ? » mais « que se passe-t-il si je me trompe ? ».",
+   "source": "br-intro"
+  },
+  {
+   "id": "br-erreur-gaz",
+   "type": "erreur",
+   "section": "br-revision1",
+   "titre": "Une odeur de gaz",
+   "phrases": [
+    "Ouvre les fenêtres, ferme le robinet de gaz si tu peux le faire sans danger, sors sans prendre l’ascenseur.",
+    "On téléphone aux secours depuis l’appartement, avant de sortir.",
+    "Ne bouche jamais une grille d’aération, même pour avoir moins froid."
+   ],
+   "fausse": 1,
+   "cours": "Appelle de dehors Urgence Sécurité Gaz au 0 800 47 33 33 (gratuit, jour et nuit), ou les pompiers au 18 ou au 112 .",
+   "source": "br-securite"
+  },
+  {
+   "id": "br-muet-siphon",
+   "type": "muet",
+   "section": "br-revision2",
+   "titre": "Le siphon",
+   "schema": "br-siphon-svg",
+   "source": "br-bouchon",
+   "pieces": [
+    {
+     "texte": "évier",
+     "nom": "évier",
+     "pos": [
+      135,
+      50
+     ]
+    },
+    {
+     "texte": "bonde",
+     "nom": "bonde",
+     "pos": [
+      135,
+      77
+     ]
+    },
+    {
+     "texte": "garde d’eau",
+     "nom": "garde d’eau",
+     "aussi": [
+      "eau"
+     ],
+     "pos": [
+      135,
+      138
+     ]
+    },
+    {
+     "texte": "culot à dévisser",
+     "nom": "culot",
+     "aussi": [
+      "culot à dévisser"
+     ],
+     "pos": [
+      163,
+      187
+     ]
+    },
+    {
+     "texte": "vers l’évacuation",
+     "nom": "évacuation",
+     "aussi": [
+      "vers l’évacuation"
+     ],
+     "pos": [
+      270,
+      108
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br-ordre-fuite",
+   "type": "ordre",
+   "section": "br-revision2",
+   "titre": "Fuite soudaine",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Couper l’eau au robinet général",
+    "Couper le courant de la zone si l’eau en approche",
+    "Ouvrir un robinet en bas pour vider les tuyaux",
+    "Éponger, photographier, prévenir les voisins",
+    "Réparer, ou appeler un plombier"
+   ],
+   "source": "br-eau"
+  },
+  {
+   "id": "br-ordre-silicone",
+   "type": "ordre",
+   "section": "br-revision2",
+   "titre": "Refaire un joint de baignoire",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Retirer l’ancien joint en entier",
+    "Nettoyer, dégraisser, laisser sécher",
+    "Remplir la baignoire d’eau",
+    "Poser le ruban de masquage",
+    "Déposer un cordon régulier",
+    "Lisser et retirer le ruban",
+    "Attendre avant de mouiller"
+   ],
+   "source": "br-silicone"
+  },
+  {
+   "id": "br-panne-clapet",
+   "type": "panne",
+   "section": "br-revision2",
+   "cas": "Un filet d’eau coule sans arrêt dans la cuvette des toilettes.",
+   "indices": [
+    "Le robinet flotteur se remet en marche de temps en temps.",
+    "Avec du colorant dans le réservoir, l’eau de la cuvette se colore.",
+    "Le niveau du réservoir est plus bas que le trop-plein."
+   ],
+   "choix": [
+    "Clapet usé",
+    "Flotteur réglé trop haut",
+    "Robinet d’arrêt fermé",
+    "Siphon bouché"
+   ],
+   "bonne": 0,
+   "cours": "s’il touche le haut du trop-plein, c’est le flotteur ; s’il est plus bas, c’est le clapet.",
+   "source": "br-wc"
+  },
+  {
+   "id": "br-panne-flotteur",
+   "type": "panne",
+   "section": "br-revision2",
+   "cas": "La chasse d’eau ne s’arrête jamais de se remplir.",
+   "indices": [
+    "Le joint du clapet est neuf.",
+    "L’eau de la cuvette bouge en permanence.",
+    "Dans le réservoir, l’eau touche le haut du trop-plein et passe dedans."
+   ],
+   "choix": [
+    "Flotteur réglé trop haut",
+    "Clapet usé",
+    "Robinet d’arrêt fermé",
+    "Siphon bouché"
+   ],
+   "bonne": 0,
+   "cours": "s’il touche le haut du trop-plein, c’est le flotteur ; s’il est plus bas, c’est le clapet.",
+   "source": "br-wc"
+  },
+  {
+   "id": "br-erreur-robinet",
+   "type": "erreur",
+   "section": "br-revision2",
+   "titre": "Le robinet qui goutte",
+   "phrases": [
+    "Un robinet ferme en écrasant quelque chose sur le passage de l’eau.",
+    "Quand cette pièce est usée ou entartrée, il goutte.",
+    "Il suffit de serrer plus fort pour arrêter la fuite."
+   ],
+   "fausse": 2,
+   "cours": "Serrer plus fort ne répare pas.",
+   "source": "br-robinet"
+  },
+  {
+   "id": "br-ordre-circuit",
+   "type": "ordre",
+   "section": "br-revision3",
+   "titre": "Trouver le circuit en défaut",
+   "consigne": "Le différentiel a coupé. Remets la méthode dans l’ordre.",
+   "etapes": [
+    "Baisser tous les circuits",
+    "Relever le différentiel",
+    "Remonter les circuits un par un",
+    "Repérer celui qui fait sauter",
+    "Débrancher tous ses appareils",
+    "Les rebrancher un par un"
+   ],
+   "source": "br-courant"
+  },
+  {
+   "id": "br-ordre-tension",
+   "type": "ordre",
+   "section": "br-revision3",
+   "titre": "Vérifier l’absence de tension",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Couper au disjoncteur général",
+    "Prévenir et laisser un mot sur le tableau",
+    "Contrôler le vérificateur (VAT)",
+    "Mesurer entre tous les fils",
+    "Contrôler le vérificateur une deuxième fois"
+   ],
+   "source": "br-tension"
+  },
+  {
+   "id": "br-panne-four",
+   "type": "panne",
+   "section": "br-revision3",
+   "cas": "Le disjoncteur de la cuisine saute quand tu fais à manger.",
+   "indices": [
+    "Le différentiel, lui, ne saute pas.",
+    "Le four marche très bien quand il est seul.",
+    "Ça saute quand le four, la bouilloire et le grille-pain marchent ensemble."
+   ],
+   "choix": [
+    "Trop d’appareils sur le même circuit",
+    "Four en défaut",
+    "Fil de terre absent",
+    "Ampoule en fin de vie"
+   ],
+   "bonne": 0,
+   "cours": "trop d’appareils sur le même circuit, ou four en défaut",
+   "source": "br-lumiere"
+  },
+  {
+   "id": "br-erreur-disjoncteur",
+   "type": "erreur",
+   "section": "br-revision3",
+   "titre": "Disjoncteur et différentiel",
+   "phrases": [
+    "Il coupe un circuit quand trop de courant passe : surcharge ou court-circuit.",
+    "Le disjoncteur protège surtout les personnes contre l’électrocution.",
+    "S’il en manque 30 mA, c’est qu’il s’échappe ailleurs, peut-être par quelqu’un, et il coupe."
+   ],
+   "fausse": 1,
+   "cours": "Il protège les fils .",
+   "source": "br-courant"
+  },
+  {
+   "id": "br-erreur-tournevis",
+   "type": "erreur",
+   "section": "br-revision3",
+   "titre": "Mesurer avant de toucher",
+   "phrases": [
+    "Un tournevis testeur suffit pour savoir si un fil est sans danger.",
+    "Une étiquette du tableau peut être fausse, et une prise qui ne marche plus peut quand même être sous tension.",
+    "S’il est tombé en panne entre-temps, ta mesure ne vaut rien."
+   ],
+   "fausse": 0,
+   "cours": "Un tournevis testeur ne le remplace pas : sa petite lampe peut rester éteinte alors que le fil est sous tension.",
+   "source": "br-tension"
+  },
+  {
+   "id": "br-ordre-percer",
+   "type": "ordre",
+   "section": "br-revision4",
+   "titre": "Percer et poser une cheville",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Chercher les câbles et les tuyaux",
+    "Marquer au crayon, au niveau",
+    "Choisir le foret et repérer la profondeur",
+    "Percer droit",
+    "Aspirer la poussière",
+    "Enfoncer la cheville",
+    "Visser sans écraser"
+   ],
+   "source": "br-fixer"
+  },
+  {
+   "id": "br-ordre-trou",
+   "type": "ordre",
+   "section": "br-revision4",
+   "titre": "Reboucher un trou",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Retirer ou enfoncer la cheville",
+    "Dépoussiérer",
+    "Remplir d’enduit de rebouchage",
+    "Laisser sécher et poncer au grain 180",
+    "Passer l’enduit de lissage",
+    "Laisser sécher et poncer au grain 240",
+    "Appliquer la sous-couche, puis peindre"
+   ],
+   "source": "br-trous"
+  },
+  {
+   "id": "br-erreur-cheville",
+   "type": "erreur",
+   "section": "br-revision4",
+   "titre": "Les chevilles",
+   "phrases": [
+    "Dans un mur creux, la cheville gonfle et serre les bords du trou.",
+    "La cheville s’accroche au mur, la vis s’accroche à la cheville.",
+    "une cheville dans un trou sale glisse."
+   ],
+   "fausse": 0,
+   "cours": "Dans un mur creux, elle s’ouvre derrière la plaque, comme un parapluie.",
+   "source": "br-fixer"
+  },
+  {
+   "id": "br-erreur-fissure",
+   "type": "erreur",
+   "section": "br-revision4",
+   "titre": "Les fissures",
+   "phrases": [
+    "Une grande fissure en escalier se rebouche et se repeint, c’est réglé.",
+    "Si elle dépasse le trait quelques semaines plus tard, elle est active.",
+    "Une porte qui se coince soudain à côté est un autre signal."
+   ],
+   "fausse": 0,
+   "cours": "ne pas la cacher : la faire examiner",
+   "source": "br-trous"
+  },
+  {
+   "id": "br-ordre-cylindre",
+   "type": "ordre",
+   "section": "br-revision5",
+   "titre": "Changer un cylindre",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Ouvrir la porte et la garder ouverte",
+    "Mesurer le cylindre",
+    "Retirer la vis de fixation",
+    "Tourner légèrement la clé et sortir le cylindre",
+    "Glisser le nouveau et remettre la vis",
+    "Essayer plusieurs fois, porte ouverte"
+   ],
+   "source": "br-serrure"
+  },
+  {
+   "id": "br-panne-porte",
+   "type": "panne",
+   "section": "br-revision5",
+   "cas": "La porte de la chambre frotte par terre.",
+   "indices": [
+    "Elle frotte été comme hiver.",
+    "Elle frotte seulement en bas, du côté de la poignée.",
+    "Quand tu soulèves la poignée, le gond du haut bouge."
+   ],
+   "choix": [
+    "Le gond du haut a du jeu",
+    "Le bois a gonflé avec l’humidité",
+    "La gâche est mal placée",
+    "La poignée est mal serrée"
+   ],
+   "bonne": 0,
+   "cours": "Si celui du haut prend du jeu, elle bascule : elle frotte en bas, du côté de la poignée.",
+   "source": "br-porte"
+  },
+  {
+   "id": "br-erreur-serrure",
+   "type": "erreur",
+   "section": "br-revision5",
+   "titre": "La serrure",
+   "phrases": [
+    "Utilise un lubrifiant sec pour serrure.",
+    "Un peu d’huile de cuisine garde le mécanisme propre longtemps.",
+    "Essaie aussi le double de la clé : c’est parfois la clé qui est usée."
+   ],
+   "fausse": 1,
+   "cours": "L’huile attire la poussière et finit par encrasser le mécanisme.",
+   "source": "br-serrure"
+  },
+  {
+   "id": "br-ordre-purge",
+   "type": "ordre",
+   "section": "br-revision6",
+   "titre": "Purger les radiateurs",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Éteindre le chauffage et laisser refroidir",
+    "Placer un récipient sous la vis de purge",
+    "Ouvrir doucement avec la clé",
+    "Attendre que l’air siffle, puis que l’eau arrive",
+    "Refermer quand l’eau coule sans bulles",
+    "Lire la pression sur la chaudière"
+   ],
+   "source": "br-radiateur"
+  },
+  {
+   "id": "br-ordre-lavelinge",
+   "type": "ordre",
+   "section": "br-revision6",
+   "titre": "Le lave-linge ne vidange plus",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "Débrancher et fermer l’arrivée d’eau",
+    "Laisser refroidir l’eau",
+    "Ouvrir la trappe, poser une serviette et un plat",
+    "Dévisser le bouchon lentement",
+    "Retirer pièces, boutons et peluches",
+    "Revisser à fond",
+    "Lancer une vidange"
+   ],
+   "source": "br-appareils"
+  },
+  {
+   "id": "br-panne-purge",
+   "type": "panne",
+   "section": "br-revision6",
+   "cas": "Un radiateur chauffe mal.",
+   "indices": [
+    "Les autres radiateurs sont bien chauds.",
+    "Le robinet thermostatique s’enfonce et revient normalement.",
+    "Il est chaud en bas et froid en haut."
+   ],
+   "choix": [
+    "De l’air coincé en haut du radiateur",
+    "Des boues déposées dans le radiateur",
+    "Robinet thermostatique bloqué",
+    "Pression trop basse à la chaudière"
+   ],
+   "bonne": 0,
+   "cours": "de l’air est coincé",
+   "source": "br-radiateur"
+  },
+  {
+   "id": "br-panne-axe",
+   "type": "panne",
+   "section": "br-revision6",
+   "cas": "Un radiateur ne chauffe plus du tout.",
+   "indices": [
+    "Tous les autres radiateurs sont chauds.",
+    "Il est froid partout, en haut comme en bas.",
+    "Sous la tête du robinet, le petit axe ne revient pas."
+   ],
+   "choix": [
+    "Robinet thermostatique bloqué",
+    "De l’air coincé en haut du radiateur",
+    "Des boues déposées dans le radiateur",
+    "Pression trop basse à la chaudière"
+   ],
+   "bonne": 0,
+   "cours": "robinet thermostatique bloqué",
+   "source": "br-radiateur"
+  },
+  {
+   "id": "br-panne-condensation",
+   "type": "panne",
+   "section": "br-revision6",
+   "cas": "Des taches de moisissure apparaissent dans la chambre.",
+   "indices": [
+    "Elles ne grandissent pas après la pluie.",
+    "Le bas des murs est sec.",
+    "Elles sont dans les angles froids et derrière l’armoire collée au mur."
+   ],
+   "choix": [
+    "Condensation",
+    "Infiltration par le toit ou la façade",
+    "Remontée d’eau du sol",
+    "Joint de douche usé"
+   ],
+   "bonne": 0,
+   "cours": "aérer, chauffer un peu, laisser 3 cm derrière le meuble",
+   "source": "br-humidite"
+  },
+  {
+   "id": "br-panne-infiltration",
+   "type": "panne",
+   "section": "br-revision6",
+   "cas": "Une tache d’humidité s’étend au plafond.",
+   "indices": [
+    "Il n’y a pas de salle d’eau à côté.",
+    "La pièce est chauffée et aérée.",
+    "La tache grandit après chaque pluie."
+   ],
+   "choix": [
+    "Infiltration par le toit ou la façade",
+    "Condensation",
+    "Remontée d’eau du sol",
+    "Joint de douche usé"
+   ],
+   "bonne": 0,
+   "cours": "toit, façade, joint de fenêtre : prévenir le propriétaire ou le syndic",
+   "source": "br-humidite"
+  },
+  {
+   "id": "br-erreur-chauffeeau",
+   "type": "erreur",
+   "section": "br-revision6",
+   "titre": "Le groupe de sécurité",
+   "phrases": [
+    "L’eau gonfle en chauffant : il laisse sortir le surplus pour éviter une surpression.",
+    "S’il coule en permanence, il est entartré ou usé.",
+    "S’il goutte pendant la chauffe, il faut boucher sa sortie."
+   ],
+   "fausse": 2,
+   "cours": "Ne jamais boucher sa sortie.",
+   "source": "br-chauffeeau"
+  },
+  {
+   "id": "br-erreur-moisissure",
+   "type": "erreur",
+   "section": "br-revision6",
+   "titre": "Les moisissures",
+   "phrases": [
+    "Nettoyer une moisissure sans chercher l’eau qui la nourrit ne sert à rien : elle revient.",
+    "On ne peint pas par-dessus.",
+    "On gratte la moisissure à sec, puis on passe l’aspirateur."
+   ],
+   "fausse": 2,
+   "cours": "On ne gratte pas à sec et on ne passe pas l’aspirateur : les spores s’envoleraient.",
+   "source": "br-humidite"
+  },
+  {
+   "id": "br-erreur-pro",
+   "type": "erreur",
+   "section": "br-revision7",
+   "titre": "Appeler un professionnel",
+   "phrases": [
+    "Demander plusieurs devis écrits et détaillés quand ce n’est pas urgent.",
+    "Garder la facture et, si tu le demandes, les pièces remplacées.",
+    "Dans l’urgence, on fait faire tous les travaux d’un coup, sans demander le prix."
+   ],
+   "fausse": 2,
+   "cours": "Se limiter à la mise en sécurité, et faire le reste plus tard avec un devis.",
+   "source": "br-pro"
+  },
+  {
+   "id": "br-guide-multiprise",
+   "type": "guide",
+   "section": "br-lumiere",
+   "titre": "La limite d’une multiprise",
+   "source": "br-lumiere",
+   "problemes": [
+    {
+     "enonce": "Une multiprise de 16 A en 230 V. Peut-on y brancher un radiateur de 2 000 W et une bouilloire de 2 200 W ?",
+     "etapes": [
+      {
+       "consigne": "Puissance maximale : tension × intensité.",
+       "ligne": "230 × 16 = 3 680 W",
+       "reponse": "3680",
+       "unite": "W"
+      },
+      {
+       "consigne": "On additionne les appareils.",
+       "ligne": "2 000 + 2 200 = 4 200 W",
+       "reponse": "4200",
+       "unite": "W"
+      },
+      {
+       "consigne": "Marge : maximum − total. Négative, la limite est dépassée.",
+       "ligne": "3 680 − 4 200 = −520 W : c’est trop",
+       "reponse": "-520",
+       "unite": "W"
+      }
+     ]
+    },
+    {
+     "enonce": "Une multiprise de 10 A en 230 V, avec un ordinateur de 300 W, un écran de 100 W et une lampe de 10 W. Quelle marge reste-t-il ?",
+     "etapes": [
+      {
+       "consigne": "Puissance maximale : tension × intensité.",
+       "ligne": "230 × 10 = 2 300 W",
+       "reponse": "2300",
+       "unite": "W"
+      },
+      {
+       "consigne": "On additionne les appareils.",
+       "ligne": "300 + 100 + 10 = 410 W",
+       "reponse": "410",
+       "unite": "W"
+      },
+      {
+       "consigne": "Marge : maximum − total. Négative, la limite est dépassée.",
+       "ligne": "2 300 − 410 = 1 890 W : ça passe",
+       "reponse": "1890",
+       "unite": "W"
+      }
+     ]
+    },
+    {
+     "enonce": "Une multiprise de 16 A en 230 V, avec un grille-pain de 900 W, une bouilloire de 2 200 W et une cafetière de 1 000 W. Quelle marge reste-t-il ? (négative si la limite est dépassée)",
+     "etapes": [
+      {
+       "consigne": "Puissance maximale : tension × intensité.",
+       "ligne": "230 × 16 = 3 680 W",
+       "reponse": "3680",
+       "unite": "W"
+      },
+      {
+       "consigne": "On additionne les appareils.",
+       "ligne": "900 + 2 200 + 1 000 = 4 100 W",
+       "reponse": "4100",
+       "unite": "W"
+      },
+      {
+       "consigne": "Marge : maximum − total. Négative, la limite est dépassée.",
+       "ligne": "3 680 − 4 100 = −420 W : c’est trop",
+       "reponse": "-420",
+       "unite": "W"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

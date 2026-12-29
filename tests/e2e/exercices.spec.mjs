@@ -27,6 +27,51 @@ test.describe('exercices variés', () => {
     }
   });
 
+  for (const cours of ['moto', 'bricolage', 'impression3d', 'mythologie', 'cryptographie', 'electronique', 'mathematiques'])
+    test(`${cours} : chaque exercice s’affiche et se termine`, async ({ page }) => {
+      test.setTimeout(60_000);
+      const ex = lire(`exercices/${cours}.json`).exercices;
+      await ouvrir(page, cours);
+      for (const x of ex.filter((e) => e.type === 'guide')) await expect(page.locator('#ex-' + x.id + ' .ex-go')).toHaveCount(1);
+      for (const sid of [...new Set(ex.filter((e) => e.type !== 'guide').map((e) => e.section))]) {
+        const b = page.locator('#ex-' + sid);
+        for (const type of ['muet', 'ordre', 'panne', 'erreur']) {
+          const L = ex.filter((e) => e.type === type && e.section === sid);
+          if (!L.length) continue;
+          if (await b.locator(`[data-t="${type}"]`).count()) await b.locator(`[data-t="${type}"]`).click();
+          const vus = new Set();
+          for (let i = 0; i < L.length; i++) {
+            let x;
+            if (type === 'panne') { const cas = await b.locator('.ex-z .nd-q').first().textContent(); x = L.find((e) => e.cas === cas); }
+            else { const titre = await b.locator(type === 'erreur' ? '.ex-z .nd-n' : '.nd-n').first().textContent(); x = L.find((e) => titre.startsWith(e.titre)); }
+            vus.add(x.id);
+            if (type === 'muet') for (let k = 0; k < x.pieces.length; k++) {
+              const n = +(await b.locator('.ex-mk.ex-cur').getAttribute('data-n')) - 1;
+              await b.getByRole('button', { name: maj(x.pieces[n].nom), exact: true }).click();
+              await expect(b.locator('.ex-fb')).toContainText('Exact');
+              await b.locator('.ex-next').click();
+            }
+            if (type === 'ordre') {
+              for (const e of x.etapes) await b.locator('.ex-pool').getByRole('button', { name: e, exact: true }).click();
+              await b.locator('.ex-ver').click();
+              await expect(b.locator('.ex-fb')).toContainText('Tout est dans l’ordre');
+            }
+            if (type === 'panne') {
+              await b.getByRole('button', { name: x.choix[x.bonne], exact: true }).click();
+              await expect(b.locator('.ex-fb')).toContainText(maj(x.cours));
+            }
+            if (type === 'erreur') {
+              await b.locator(`[data-f="${x.fausse}"]`).click();
+              await b.locator('.ex-corr').click();
+              await expect(b.locator('.ex-fb')).toContainText(maj(x.cours));
+            }
+            if (i < L.length - 1) await b.locator('.ex-suiv').click();
+          }
+          expect(vus.size).toBe(L.length);
+        }
+      }
+    });
+
   test('schéma muet de mémoire : accents, article et faute de frappe acceptés, résultat final', async ({ page }) => {
     await ouvrir(page, 'automobile');
     const b = page.locator('#ex-revision3'), x = parId('muet-huile');

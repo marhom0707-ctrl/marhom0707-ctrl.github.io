@@ -27,7 +27,7 @@ test('exercices : identifiants uniques, sections existantes, type connu', () => 
 
 test('schéma muet : chaque pièce est écrite une seule fois sur le schéma', () => {
   for (const f of fichiers) for (const e of f.exercices.filter((x) => x.type === 'muet')) {
-    const svg = new RegExp(`<svg id="${e.schema}"[\\s\\S]*?</svg>`).exec(lire(`src/cours/${f.cours}.html`))?.[0];
+    const svg = new RegExp(`<svg[^>]*\\sid="${e.schema}"[\\s\\S]*?</svg>`).exec(lire(`src/cours/${f.cours}.html`))?.[0];
     assert.ok(svg, `${e.id} : schéma « ${e.schema} » introuvable`);
     const textes = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => net(m[1]));
     for (const p of e.pieces) assert.equal(textes.filter((t) => t === p.texte).length, 1, `${e.id} : « ${p.texte} »`);
