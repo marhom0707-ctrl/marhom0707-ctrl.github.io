@@ -1,0 +1,10 @@
+{
+ "cours": "histoiremoto",
+ "recits": {
+  "hm-origines": { "1867": "vapeur", "1885": "essence", "1894": "série", "1898": "Peugeot" },
+  "hm-pionniers": { "1901": "Indian", "1903": "Milwaukee", "1907": "Tourist Trophy", "1915": "messagers", "1923": "moteur à plat", "1937": "bicylindre vertical", "1941": "armée américaine" },
+  "hm-apres-guerre": { "1946": "Vespa", "1949": "championnat du monde", "1953": "Marlon Brando", "1958": "Super Cub", "1959": "Bonneville, et Honda au TT", "1961": "Honda gagne" },
+  "hm-japonais": { "1969": "CB750", "1972": "Z1", "1973": "casque", "1979": "Paris-Dakar", "1980": "route et chemins", "1983": "Meriden", "1985": "clignotants", "1988": "ABS" },
+  "hm-modernes": { "1993": "Monster", "1999": "300 km/h", "2002": "MotoGP", "2015": "compresseur", "2016": "ABS obligatoire", "2017": "cent millions", "2019": "électrique", "2025": "Bajaj et KTM" }
+ }
+}

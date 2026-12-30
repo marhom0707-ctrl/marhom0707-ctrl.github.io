@@ -1,6 +1,8 @@
 /* Solfège : cercle des notes, piano, portée, exercices de chaque chapitre, lecture de partitions, suivi.
    Le texte du cours est dans src/cours/solfege.html ; ce script y branche les schémas et les exercices.
    La progression est dans localStorage, clé « solfege-progress-v1 ». */
+import { serie } from '../serie.mjs';
+
 (function () {
 'use strict';
 /* ======================= DONNÉES DES NOTES ======================= */
@@ -1157,6 +1159,7 @@ function mountSolfege() {
   root.querySelectorAll('.so-exo').forEach(mountExo);
   const lecture = root.querySelector('#so-lecture-box');
   if (lecture) mountLecture(lecture);
+  mountSeries();
   /* son */
   const son = root.querySelector('#so-son');
   if (son) son.addEventListener('click', () => {
@@ -1167,6 +1170,34 @@ function mountSolfege() {
   });
   updateSound();
   updateSuivi();
+}
+
+/* ======================= SÉRIES RAPIDES (par cœur) ======================= */
+/* sans les couleurs sur la portée et le piano : elles donneraient la réponse ; ne comptent ni en XP ni dans les badges */
+function mountSeries() {
+  const $ = (id) => document.getElementById(id), DO_SI = NOTES.map(n => n.sf);
+  const sept = (letter, html) => ({ html, choix: DO_SI, bonne: LETTER_INDEX[letter] });
+  serie($('so-couleurs'), { cle: 'so-couleurs', titre: 'La note de chaque couleur', vise: 2000, elements: () => NOTE_ORDER, nom: e => NOTE_BY_LETTER[e].sf,
+    question: e => sept(e, '<p class="sr-g"><i class="sr-p" style="width:72px;height:72px;background:' + NOTE_BY_LETTER[e].color + '"></i></p>') });
+  serie($('so-clavier'), { cle: 'so-clavier', titre: 'Le nom de chaque touche blanche', vise: 2000, elements: () => NOTE_ORDER, nom: e => NOTE_BY_LETTER[e].sf,
+    question: e => {
+      let g = '';
+      for (let i = 0; i < 14; i++) g += '<rect x="' + (i*22+1) + '" y="1" width="22" height="92" fill="#fff" stroke="#5E6C7A"/>';
+      for (let i = 0; i < 13; i++) if (![2, 6].includes(i % 7)) g += '<rect x="' + (i*22+16) + '" y="1" width="14" height="56" fill="#12161C"/>';
+      return sept(e, '<svg viewBox="0 0 310 94" width="310" role="img" aria-label="Clavier avec une touche marquée">' + g + '<circle cx="' + ((LETTER_INDEX[e] + (Math.random() < .5 ? 7 : 0))*22+12) + '" cy="76" r="8" fill="#C73E22"/></svg>');
+    } });
+  [['so-sol', 'sol', POOL_SOL], ['so-fa', 'fa', POOL_FA], ['so-ut', 'ut', POOL_UT]].forEach(([id, clef, pool]) => {
+    const ids = pool.map(n => n.letter + n.octave);
+    serie($(id), { cle: id, titre: 'Les notes en ' + CLEF_NAME[clef].replace('Clé', 'clé'), vise: 2500, elements: () => ids, nom: e => NOTE_BY_LETTER[e[0]].sf,
+      question: e => sept(e[0], buildStaffSVG({ clef, notes: [{ letter: e[0], octave: +e[1], color: 'var(--ink)' }] })) });
+  });
+  const FIGURES = { 'ronde': ['𝅝', '4 temps'], 'blanche': ['𝅗𝅥', '2 temps'], 'noire': ['♩', '1 temps'], 'croche': ['♪', '½ temps'],
+    'pause': ['𝄻', '4 temps'], 'demi-pause': ['𝄼', '2 temps'], 'soupir': ['𝄽', '1 temps'], 'demi-soupir': ['𝄾', '½ temps'] };
+  serie($('so-rythme'), { cle: 'so-rythme', titre: 'La durée de chaque figure et de chaque silence', vise: 2500, elements: () => Object.keys(FIGURES), nom: e => e + ' = ' + FIGURES[e][1],
+    question: e => {
+      const choix = ['4 temps', '2 temps', '1 temps', '½ temps'];
+      return { html: '<p class="sr-g" style="font-size:56px;font-family:serif">' + FIGURES[e][0] + '</p><p class="sr-m">' + e + '</p>', choix, bonne: choix.indexOf(FIGURES[e][1]) };
+    } });
 }
 mountSolfege();
 })();

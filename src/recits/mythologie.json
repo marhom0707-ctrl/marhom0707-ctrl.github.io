@@ -1,0 +1,68 @@
+{
+ "cours": "mythologie",
+ "recits": {
+  "my-origines": [
+   { "mot": "grand vide", "texte": "Au départ, il y a le Chaos, un grand vide béant." },
+   { "mot": "trois forces", "texte": "Du Chaos apparaissent Gaïa, Tartare et Éros." },
+   { "mot": "le Ciel", "texte": "Gaïa fait naître toute seule Ouranos, le Ciel." },
+   { "mot": "trois groupes d’enfants", "texte": "Gaïa et Ouranos ont les douze Titans, les trois Cyclopes et les trois Hécatonchires." },
+   { "mot": "enfermés", "texte": "Ouranos jette les Cyclopes et les Hécatonchires dans le Tartare." },
+   { "mot": "faucille", "texte": "Gaïa, furieuse, fabrique une faucille." },
+   { "mot": "embuscade", "texte": "Cronos mutile son père et prend le pouvoir à sa place." }
+  ],
+  "my-cronos": [
+   { "mot": "prédiction", "texte": "Gaïa et Ouranos prédisent à Cronos qu’un de ses enfants le détrônera." },
+   { "mot": "avalés", "texte": "Cronos avale ses cinq premiers enfants à leur naissance." },
+   { "mot": "Crète", "texte": "Rhéa, enceinte du sixième, part accoucher en cachette en Crète." },
+   { "mot": "pierre", "texte": "Elle donne à Cronos une pierre emmaillotée à la place du bébé." },
+   { "mot": "retour", "texte": "Devenu adulte, Zeus force Cronos à recracher ses frères et sœurs." }
+  ],
+  "my-guerre": [
+   { "mot": "dix ans", "texte": "La Titanomachie commence entre les jeunes dieux et les Titans." },
+   { "mot": "alliés", "texte": "Zeus libère les Cyclopes et les Hécatonchires du Tartare." },
+   { "mot": "trois armes", "texte": "Les Cyclopes forgent la foudre, le trident et le casque d’invisibilité." },
+   { "mot": "défaite", "texte": "Les Titans perdent et sont enfermés dans le Tartare." },
+   { "mot": "tirage au sort", "texte": "Zeus prend le ciel, Poséidon la mer et Hadès les Enfers." }
+  ],
+  "my-enfers": [
+   { "mot": "pièce", "texte": "Le mort paie le passeur Charon avec une pièce placée dans sa bouche." },
+   { "mot": "fleuve", "texte": "Il traverse le Styx, qui sépare les vivants des morts." },
+   { "mot": "trois têtes", "texte": "Il passe devant Cerbère, qui empêche les morts de ressortir." },
+   { "mot": "trois juges", "texte": "Minos, Rhadamanthe et Éaque examinent son âme." },
+   { "mot": "trois destinations", "texte": "Il va aux Champs Élysées, dans les Prairies d’Asphodèles ou au Tartare." }
+  ],
+  "my-persephone": [
+   { "mot": "enlèvement", "texte": "Hadès enlève Perséphone, avec la complicité de Zeus." },
+   { "mot": "famine", "texte": "Déméter, désespérée, arrête toutes les récoltes." },
+   { "mot": "négociation", "texte": "Les humains meurent de faim, et Zeus doit intervenir." },
+   { "mot": "grenade", "texte": "Perséphone a mangé des grains de grenade aux Enfers, ce qui la lie à ce monde." },
+   { "mot": "compromis", "texte": "Elle partage son année entre Hadès et sa mère : c’est l’origine des saisons." }
+  ],
+  "my-minos": [
+   { "mot": "taureau", "texte": "Zeus enlève Europe sous la forme d’un taureau." },
+   { "mot": "roi", "texte": "Leur fils Minos devient roi de Crète." },
+   { "mot": "Dédale", "texte": "Il fait construire le Labyrinthe pour y enfermer le Minotaure." },
+   { "mot": "juge", "texte": "Après sa mort, il devient l’un des trois juges des Enfers." }
+  ],
+  "my-thesee": [
+   { "mot": "rocher", "texte": "Égée cache une épée et des sandales sous un rocher avant de partir." },
+   { "mot": "route d’Athènes", "texte": "Adolescent, Thésée les récupère et part pour Athènes." },
+   { "mot": "tribut", "texte": "À Athènes, il découvre le tribut payé à Minos : sept garçons et sept filles." },
+   { "mot": "volontaire", "texte": "Il se porte volontaire pour aller tuer le monstre." },
+   { "mot": "pelote", "texte": "En Crète, Ariane tombe amoureuse de lui et lui donne une pelote de fil." },
+   { "mot": "fuite", "texte": "Il tue le Minotaure et s’échappe avec les autres jeunes et Ariane." },
+   { "mot": "Naxos", "texte": "Il abandonne Ariane sur l’île de Naxos." },
+   { "mot": "voiles noires", "texte": "Il oublie les voiles blanches, et Égée se jette dans la mer." }
+  ],
+  "my-persee": [
+   { "mot": "oracle", "texte": "Un oracle annonce à Acrisios que son petit-fils le tuera. Il enferme sa fille Danaé." },
+   { "mot": "pluie d’or", "texte": "Zeus rejoint Danaé sous la forme d’une pluie d’or, et Persée naît." },
+   { "mot": "coffre", "texte": "Acrisios jette Danaé et l’enfant à la mer. Ils échouent à Sériphos." },
+   { "mot": "piège", "texte": "Le roi Polydectès exige de Persée la tête de Méduse." },
+   { "mot": "reflet", "texte": "Persée coupe la tête de Méduse en la regardant dans son bouclier." },
+   { "mot": "Andromède", "texte": "Sur le chemin du retour, il sauve Andromède et l’épouse." },
+   { "mot": "vengeance", "texte": "À Sériphos, il change Polydectès en pierre." },
+   { "mot": "disque", "texte": "Lors de jeux, un disque lancé par Persée tue Acrisios par accident." }
+  ]
+ }
+}

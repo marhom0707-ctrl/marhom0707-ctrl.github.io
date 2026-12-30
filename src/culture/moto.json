@@ -1,0 +1,29 @@
+{
+ "cours": "moto",
+ "fiches": [
+  {
+   "nom": "la moto",
+   "chapitres": {
+    "mt-entretien": [
+     {"q": "Sur la Yamaha MT-125 de 2015, quand fait-on la première vidange ?", "bonne": "À 1 000 km", "faux": ["À 100 km", "À 6 000 km", "À 24 000 km"], "exp": "Les pièces neuves laissent de la limaille."},
+     {"q": "Sur la Yamaha MT-125 de 2015, tous les combien vérifie-t-on la tension de la chaîne ?", "bonne": "1 000 km", "faux": ["6 000 km", "10 000 km", "24 000 km"], "exp": "Et aussi après la pluie ou un lavage."},
+     {"q": "Sur la Yamaha MT-125 de 2015, tous les combien change-t-on le liquide de frein ?", "bonne": "2 ans", "faux": ["6 mois", "4 ans", "10 ans"], "exp": "Il absorbe l’eau."},
+     {"q": "Sur la Yamaha MT-125 de 2015, tous les combien change-t-on les durites de frein ?", "bonne": "4 ans", "faux": ["1 an", "2 ans", "15 ans"], "exp": "Le caoutchouc se fissure."},
+     {"q": "Sur la Yamaha MT-125 de 2015, tous les combien fait-on les contrôles généraux ?", "bonne": "6 000 km ou une fois par an", "faux": ["1 000 km ou une fois par mois", "20 000 km ou tous les trois ans", "Seulement en cas de panne"], "exp": "Une moto vieillit même sans rouler."},
+     {"q": "Pourquoi vidange-t-on l’huile tiède ?", "bonne": "Elle coule mieux", "faux": ["Elle est plus propre", "Elle pèse moins lourd", "Elle ne sent rien"], "exp": "Elle ne doit pas être brûlante pour autant."},
+     {"q": "Que risque-t-on à trop serrer le bouchon de vidange ?", "bonne": "Arracher le filetage du carter", "faux": ["Boucher le filtre", "Percer le réservoir", "Bloquer la boîte"], "exp": "Le carter est en aluminium."},
+     {"q": "Où apporte-t-on l’huile usagée ?", "bonne": "À la déchetterie", "faux": ["Dans l’évier", "À la poubelle", "Dans le jardin"], "exp": "Dans un bidon fermé : elle pollue énormément."}
+    ],
+    "mt-controle": [
+     {"q": "Une moto mise en circulation à partir de 2022 : quand passe-t-elle son premier contrôle ?", "bonne": "Dans les 6 mois avant ses 5 ans", "faux": ["Dans les 6 mois avant ses 2 ans", "À ses 10 ans", "Jamais, c’est réservé aux voitures"], "exp": "Les 125 sont concernées aussi."},
+     {"q": "Après le premier, tous les combien repasse-t-on le contrôle technique d’une moto ?", "bonne": "Tous les 3 ans", "faux": ["Tous les ans", "Tous les 2 ans", "Tous les 5 ans"], "exp": "Pour une voiture, c’est tous les deux ans."},
+     {"q": "Combien de points l’inspecteur regarde-t-il sur une moto ?", "bonne": "80", "faux": ["12", "133", "300"], "exp": "Sans rien démonter."},
+     {"q": "Pour vendre une moto de plus de 5 ans, de quand doit dater le contrôle ?", "bonne": "De moins de 6 mois", "faux": ["De moins d’une semaine", "De moins de 2 ans", "De moins de 3 ans"], "exp": "Personne ne t’envoie de convocation : c’est à toi d’y penser."},
+     {"q": "À quelle puissance une 125 est-elle limitée ?", "bonne": "11 kW (15 ch)", "faux": ["4 kW (5 ch)", "25 kW (34 ch)", "35 kW (47,5 ch)"], "exp": "C’est ce qui permet de la conduire avec un permis A1."},
+     {"q": "Avec un permis B, combien dure la formation pour conduire une 125 ?", "bonne": "7 heures", "faux": ["1 heure", "20 heures", "35 heures"], "exp": "L’autre possibilité est le permis A1."},
+     {"q": "Que doit être un pot d’échappement pour passer le contrôle ?", "bonne": "Homologué pour ton modèle, avec sa chicane", "faux": ["De la même marque que la moto", "En titane", "Neuf"], "exp": "Le bruit est vérifié au contrôle technique."}
+    ]
+   }
+  }
+ ]
+}

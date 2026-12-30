@@ -1,0 +1,42 @@
+/* Étiquettes « ce qu'on attend de toi », « Raconte de mémoire » et séries rapides */
+.savoir{display:grid;gap:4px;margin:0 0 16px}
+.savoir p{margin:0;max-width:none;font-size:14px;line-height:1.5;color:var(--muted)}
+.savoir b{display:inline-block;margin-right:6px;padding:1px 9px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font:500 13px/1.6 var(--f-body);white-space:nowrap}
+.savoir b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:99px;background:var(--sav,var(--muted))}
+[data-sv="comprendre"]{--sav:var(--intake)}
+[data-sv="raconter"]{--sav:var(--compress)}
+[data-sv="fait"]{--sav:var(--so-ok)}
+[data-sv="coeur"]{--sav:var(--power)}
+
+.cg-r{color:var(--muted);font-size:15px}
+.rc-b{display:flex;flex-wrap:wrap;gap:8px}
+.rc-ok{margin:0 0 14px;padding-left:24px;font-size:15px;line-height:1.6}
+.rc-ok li+li{margin-top:4px}
+.rc-fb{min-height:24px;margin:10px 0 0;font-size:15px}
+.rc .xp-m:focus,.sr-q:focus{outline:none}
+.rc-mots{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none;counter-reset:m}
+.rc-mots li{counter-increment:m;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font:500 15px/1.4 var(--f-body)}
+.rc-mots li::before{content:counter(m) ". ";color:var(--muted)}
+
+.sr{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sr-t{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;max-width:none;font:600 17px/1.3 var(--f-head)}
+.sr-t span{font:500 14px/1.6 var(--f-body);color:var(--muted)}
+.sr-m{margin:0 0 10px;max-width:none;font-size:15px;line-height:1.5;color:var(--muted)}
+.sr-m b{color:var(--ink);font-weight:600}
+.sr .db-bar{display:block;margin:0 0 14px}
+.sr-s{margin:0 0 10px;font-size:18px}.sr-s b{font-size:34px;font-weight:600}
+.sr-q{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:8px 0 12px;text-align:center}
+.sr-q img{display:block;width:140px;height:140px;object-fit:contain}
+.sr-q svg{max-width:100%;height:auto}
+.sr-g{display:flex;align-items:center;gap:12px;margin:0;font:600 38px/1.2 var(--f-head)}
+.sr-p{width:36px;height:36px;border:1px solid var(--metal-edge);border-radius:99px}
+.sr-r{margin-top:10px;font:600 20px/1.3 var(--f-head)}
+.sr-r img{margin:0 auto 6px;border-radius:10px}
+.sr-sym{width:200px;max-width:100%}.sr-sym svg{width:100%}
+.sr-c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sr-c .qz-c{text-align:center}
+.sr-c7{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
+.sr-c7 .qz-c{padding:10px 4px}
+.sr-fb{min-height:52px;margin-top:10px;font-size:15px}
+.sr-fb p{margin:0 0 10px}
+.sr-su{display:block;width:100%}

@@ -1,0 +1,17 @@
+{
+ "cours": "electronique",
+ "fiches": [
+  {
+   "nom": "l’électronique",
+   "chapitres": {
+    "el-materiel": [
+     {"q": "À quoi sert une platine d’essai (breadboard) ?", "bonne": "À monter un circuit sans souder", "faux": ["À mesurer une tension", "À fabriquer du courant", "À refroidir un composant"], "exp": "On peut démonter et recommencer."},
+     {"q": "Comment appelle-t-on aussi les fils de liaison ?", "bonne": "Des jumpers", "faux": ["Des LED", "Des shunts", "Des bobines"], "exp": "Ils relient les rangées de la platine d’essai."},
+     {"q": "Quelle tension donnent trois piles AA ?", "bonne": "4,5 V", "faux": ["1,5 V", "9 V", "230 V"], "exp": "C’est une alimentation sans danger."},
+     {"q": "Quel appareil sert à mesurer et à dépanner ?", "bonne": "Le multimètre", "faux": ["Le potentiomètre", "La platine d’essai", "Le fer à souder"], "exp": "Il manque parfois dans les kits débutants."},
+     {"q": "Quel outil peut attendre quand on débute ?", "bonne": "Le fer à souder", "faux": ["La platine d’essai", "Les résistances", "Les fils de liaison"], "exp": "On monte d’abord sans souder."}
+    ]
+   }
+  }
+ ]
+}

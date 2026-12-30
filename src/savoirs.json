@@ -1,0 +1,18 @@
+{
+  "automobile": { "defaut": "comprendre", "chapitres": { "au-bidon": "fait", "au-carburant": "fait", "au-entretien": "fait", "au-controle": "fait", "au-voyants": "fait" } },
+  "moto": { "defaut": "comprendre", "chapitres": { "mt-entretien": "fait", "mt-controle": "fait" } },
+  "marques": { "defaut": "fait", "chapitres": {
+    "mq-yamaha-histoire": "raconter fait", "mq-honda-histoire": "raconter fait", "mq-kawasaki-histoire": "raconter fait", "mq-suzuki-histoire": "raconter fait",
+    "mq-bmw-histoire": "raconter fait", "mq-ducati-histoire": "raconter fait", "mq-triumph-histoire": "raconter fait", "mq-ktm-histoire": "raconter fait", "mq-harley-histoire": "raconter fait" } },
+  "histoiremoto": { "defaut": "raconter fait", "chapitres": { "hm-savoir": "fait" } },
+  "cryptographie": { "defaut": "comprendre", "chapitres": { "c-enigma": "raconter fait" } },
+  "mathematiques": { "defaut": "comprendre" },
+  "mythologie": { "defaut": "raconter", "chapitres": { "my-titans": "fait", "my-olympe": "fait", "my-enfers": "raconter fait", "my-romains": "coeur" } },
+  "majorsystem": { "defaut": "coeur" },
+  "solfege": { "defaut": "coeur", "chapitres": { "so-gamme": "comprendre", "so-portee": "comprendre", "so-rythme": "comprendre coeur" } },
+  "impression3d": { "defaut": "comprendre", "chapitres": { "i3-familles": "fait", "i3-materiaux": "fait", "i3-projets": "" } },
+  "electronique": { "defaut": "comprendre", "chapitres": { "el-symboles": "coeur", "el-code": "comprendre coeur", "el-materiel": "fait", "el-projets": "" } },
+  "bricolage": { "defaut": "comprendre", "chapitres": { "br-outils": "fait", "br-qui": "fait", "br-calendrier": "fait", "br-pro": "fait" } },
+  "echecs": { "defaut": "comprendre", "chapitres": { "ec-exo": "coeur", "ec-p*": "coeur" } },
+  "pokemon": { "defaut": "coeur", "chapitres": { "pk-intro": "fait", "pk-noms": "comprendre", "pk-pourquoi": "comprendre", "pk-double": "comprendre", "pk-cartes": "fait" } }
+}

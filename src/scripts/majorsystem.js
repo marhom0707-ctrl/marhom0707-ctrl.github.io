@@ -1,5 +1,7 @@
 /* Page Major System : la table de rappel (0 à 99), des exercices pour la réviser et le suivi des révisions (oral compris). */
 import { WORDS, NOIMG, EVENEMENT } from '../major.mjs';
+import { serie, quatre } from '../serie.mjs';
+import { melanger } from '../memoire.mjs';
 
 (function () {
   'use strict';
@@ -252,4 +254,15 @@ import { WORDS, NOIMG, EVENEMENT } from '../major.mjs';
   });
   $('ms-modes').querySelector('[data-m="recall"]').setAttribute('aria-pressed', 'true');
   syncChips(); drawGrid(); drawSuivi(); next();
+
+  /* ---------- séries rapides : ne comptent pas dans le suivi ---------- */
+  var SONS = Array.prototype.map.call(document.querySelectorAll('#ms-code td.s'), function (t) { return t.textContent.trim(); });
+  if (SONS.length === 10) serie($('ms-code'), { cle: 'major-sons', titre: 'Le son de chaque chiffre', vise: 2500, elements: function () { return Object.keys(SONS); },
+    nom: function (e) { return e + ' = ' + SONS[e]; },
+    question: function (e) { var q = quatre(SONS[e], SONS, melanger); q.html = '<p class="sr-g">' + e + '</p>'; return q; } });
+  /* de mémoire : quatre images à choisir donneraient la réponse ; l'ordre est tiré une fois, 0, 1, 2… se devinerait */
+  var ORDRE = melanger(WORDS.map(function (w, n) { return String(n); }));
+  serie($('ms-exo'), { cle: 'major-table', titre: 'Nombre → image, de mémoire', vise: 3000, elements: function () { return ORDRE; },
+    nom: function (e) { return e + ' = ' + WORDS[e]; },
+    question: function (e) { return { html: '<p class="sr-g">' + e + '</p>', reponse: (NOIMG[e] ? '' : '<img src="' + src(+e) + '" alt="">') + WORDS[e] }; } });
 })();

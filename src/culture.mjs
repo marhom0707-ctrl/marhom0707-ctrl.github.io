@@ -3,7 +3,8 @@
    - dates    : [{ an, fait }]                                  lues dans la frise de la page
    - modeles  : [{ nom, moteur, puissance, poids, selle, permis }]  lus dans le tableau des modèles
    - familles : [{ nom, type }]                                 lues dans les vignettes de noms
-   - ecrites  : [{ q, bonne, faux (3 ou plus), exp }]           src/culture/<cours>.json */
+   - ecrites  : [{ q, bonne, faux (3 ou plus), exp }]           src/culture/<cours>.json
+   Une question porte aussi `carte` { q, a } : le fait à revoir si elle est ratée (révisions de l'accueil). */
 export function melanger(a, r = Math.random) {
   const b = a.slice();
   for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
@@ -11,14 +12,33 @@ export function melanger(a, r = Math.random) {
 }
 const nombre = (t) => parseFloat(String(t).replace(/\s/g, '').replace(',', '.'));
 const prendre = (a, r) => a[Math.floor(r() * a.length)];
-function question(cle, q, bonne, faux, exp, r) {
+function question(cle, q, bonne, faux, exp, r, carte) {
   const choix = melanger([bonne, ...faux], r);
-  return { cle, q, choix, bonne: choix.indexOf(bonne), exp };
+  return { cle, q, choix, bonne: choix.indexOf(bonne), exp, carte };
 }
 const CYL = { 1: 'monocylindre', 2: 'bicylindre', 3: 'trois-cylindres', 4: 'quatre-cylindres', 6: 'six-cylindres' };
 export function nomMoteur(t) {
   const m = /^(\d)\D+?([\d\s]+)$/.exec(t);
   return m && CYL[m[1]] ? `${CYL[m[1]]} de ${m[2].trim()} cm³` : t;
+}
+
+/* les faits du chapitre, sous forme de cartes. La question sert d'identifiant : la changer fait une nouvelle carte */
+const phrase = (t) => (/[.!?…»]$/.test(t) ? t : t + '.');
+const carteDate = (d) => ({ q: `En quelle année ? ${d.fait}.`, a: String(d.an) });
+const carteEcrite = (e) => ({ q: e.q, a: phrase(e.bonne) + (e.exp && e.exp !== e.bonne ? ' ' + e.exp : '') });
+const carteNom = (marque, f) => ({ q: `Chez ${marque}, que désigne le nom ${f.nom} ?`, a: phrase(f.type) });
+const COLONNES = {
+  puissance: (m) => ({ q: `${m.nom} : quelle est sa puissance ?`, a: m.puissance }),
+  poids: (m) => ({ q: `${m.nom} : quel est son poids ?`, a: m.poids }),
+  selle: (m) => ({ q: `${m.nom} : quelle est la hauteur de sa selle ?`, a: m.selle }),
+  moteur: (m) => ({ q: `${m.nom} : quel est son moteur ?`, a: nomMoteur(m.moteur) }),
+  permis: (m) => ({ q: `${m.nom} : quel permis faut-il ?`, a: m.permis }),
+};
+export function cartesDe(marque, chapitre) {
+  return [
+    ...(chapitre.ecrites || []).map(carteEcrite), ...(chapitre.dates || []).map(carteDate), ...(chapitre.familles || []).map((f) => carteNom(marque, f)),
+    ...(chapitre.modeles || []).flatMap((m) => Object.values(COLONNES).map((f) => f(m))),
+  ];
 }
 
 function surDates(dates, r) {
@@ -27,9 +47,9 @@ function surDates(dates, r) {
   const [x, ...autres] = L, tri = L.slice().sort((a, b) => a.an - b.an);
   const frise = tri.map((d) => `${d.an} : ${d.fait}`).join('. ') + '.';
   return [
-    () => question('an:' + x.an, `En quelle année ? ${x.fait}.`, String(x.an), autres.map((d) => String(d.an)), `C’est en ${x.an}.`, r),
-    () => question('fait:' + x.an, `Que se passe-t-il en ${x.an} ?`, x.fait, autres.map((d) => d.fait), frise, r),
-    () => question('premier:' + tri[0].an, 'Lequel de ces événements est arrivé en premier ?', tri[0].fait, tri.slice(1).map((d) => d.fait), frise, r),
+    () => question('an:' + x.an, `En quelle année ? ${x.fait}.`, String(x.an), autres.map((d) => String(d.an)), `C’est en ${x.an}.`, r, carteDate(x)),
+    () => question('fait:' + x.an, `Que se passe-t-il en ${x.an} ?`, x.fait, autres.map((d) => d.fait), frise, r, carteDate(x)),
+    () => question('premier:' + tri[0].an, 'Lequel de ces événements est arrivé en premier ?', tri[0].fait, tri.slice(1).map((d) => d.fait), frise, r, carteDate(tri[0])),
   ];
 }
 
@@ -55,23 +75,23 @@ function surModeles(modeles, r) {
   const detail = (L, col) => L.map((m) => `${m.nom} : ${m[col]}`).join('. ') + '.';
   for (const [col, mot, ecart] of [['puissance', 'la puissance', 10], ['poids', 'le poids', 10]]) {
     const faux = valeursEloignees(modeles, x, col, ecart, r);
-    if (faux) out.push(() => question(col + ':' + x.nom, `${x.nom} : quel est ${mot} ?`.replace('quel est la', 'quelle est la'), x[col], faux, `${x.nom} : ${nomMoteur(x.moteur)}, ${x.puissance}, ${x.poids}.`, r));
+    if (faux) out.push(() => question(col + ':' + x.nom, `${x.nom} : quel est ${mot} ?`.replace('quel est la', 'quelle est la'), x[col], faux, `${x.nom} : ${nomMoteur(x.moteur)}, ${x.puissance}, ${x.poids}.`, r, COLONNES[col](x)));
   }
   for (const [col, sens, texte, ecart] of [['poids', -1, 'Laquelle est la plus légère ?', 5], ['poids', 1, 'Laquelle est la plus lourde ?', 5], ['selle', 1, 'Laquelle a la selle la plus haute ?', 15], ['selle', -1, 'Laquelle a la selle la plus basse ?', 15], ['puissance', 1, 'Laquelle est la plus puissante ?', 10]]) {
     const L = extreme(modeles, col, sens, ecart, r);
-    if (L) out.push(() => question(col + sens + ':' + L[0].nom, texte, L[0].nom, L.slice(1).map((m) => m.nom), detail(L, col), r));
+    if (L) out.push(() => question(col + sens + ':' + L[0].nom, texte, L[0].nom, L.slice(1).map((m) => m.nom), detail(L, col), r, COLONNES[col](L[0])));
   }
   const autres = melanger(modeles.filter((m) => nomMoteur(m.moteur) !== nomMoteur(x.moteur)), r).slice(0, 3);
-  if (autres.length === 3) out.push(() => question('moteur:' + x.nom, `Laquelle a un ${nomMoteur(x.moteur)} ?`, x.nom, autres.map((m) => m.nom), detail([x, ...autres].map((m) => ({ ...m, moteur: nomMoteur(m.moteur) })), 'moteur'), r));
+  if (autres.length === 3) out.push(() => question('moteur:' + x.nom, `Laquelle a un ${nomMoteur(x.moteur)} ?`, x.nom, autres.map((m) => m.nom), detail([x, ...autres].map((m) => ({ ...m, moteur: nomMoteur(m.moteur) })), 'moteur'), r, COLONNES.moteur(x)));
   const freres = melanger(modeles.filter((m) => m.moteur === x.moteur), r).slice(0, 3);
   if (freres.length === 3 && autres.length) {
     const intrus = autres[0];
-    out.push(() => question('intrus:' + intrus.nom, 'Trois de ces motos ont le même moteur. Laquelle n’a pas le même ?', intrus.nom, freres.map((m) => m.nom), `${intrus.nom} : ${nomMoteur(intrus.moteur)}. Les trois autres : ${nomMoteur(x.moteur)}.`, r));
+    out.push(() => question('intrus:' + intrus.nom, 'Trois de ces motos ont le même moteur. Laquelle n’a pas le même ?', intrus.nom, freres.map((m) => m.nom), `${intrus.nom} : ${nomMoteur(intrus.moteur)}. Les trois autres : ${nomMoteur(x.moteur)}.`, r, COLONNES.moteur(intrus)));
   }
   const a1 = modeles.filter((m) => m.permis === 'A1'), pasA1 = melanger(modeles.filter((m) => m.permis !== 'A1'), r).slice(0, 3);
   if (a1.length && pasA1.length === 3) {
     const y = prendre(a1, r);
-    out.push(() => question('a1:' + y.nom, 'Laquelle peut-on conduire avec le permis A1 ?', y.nom, pasA1.map((m) => m.nom), detail([y, ...pasA1], 'permis').replace(/ : /g, ' : permis '), r));
+    out.push(() => question('a1:' + y.nom, 'Laquelle peut-on conduire avec le permis A1 ?', y.nom, pasA1.map((m) => m.nom), detail([y, ...pasA1], 'permis').replace(/ : /g, ' : permis '), r, COLONNES.permis(y)));
   }
   return out;
 }
@@ -81,8 +101,8 @@ function surFamilles(marque, familles, r) {
   if (L.length < 4) return [];
   const [x, ...autres] = L, exp = `${x.nom} : ${x.type}.`;
   return [
-    () => question('nom:' + x.nom, `Chez ${marque}, que désigne le nom ${x.nom} ?`, x.type, autres.map((f) => f.type), exp, r),
-    () => question('type:' + x.nom, `Chez ${marque}, quel nom porte cette famille : ${x.type} ?`, x.nom, autres.map((f) => f.nom), exp, r),
+    () => question('nom:' + x.nom, `Chez ${marque}, que désigne le nom ${x.nom} ?`, x.type, autres.map((f) => f.type), exp, r, carteNom(marque, x)),
+    () => question('type:' + x.nom, `Chez ${marque}, quel nom porte cette famille : ${x.type} ?`, x.nom, autres.map((f) => f.nom), exp, r, carteNom(marque, x)),
   ];
 }
 
@@ -91,7 +111,7 @@ export function tireur(marque, chapitre, r = Math.random) {
   const recentes = [];
   const candidates = () => {
     const genres = [
-      (chapitre.ecrites || []).map((e) => () => question('e:' + e.q, e.q, e.bonne, melanger(e.faux, r).slice(0, 3), e.exp, r)),
+      (chapitre.ecrites || []).map((e) => () => question('e:' + e.q, e.q, e.bonne, melanger(e.faux, r).slice(0, 3), e.exp, r, carteEcrite(e))),
       chapitre.dates ? surDates(chapitre.dates, r) : [],
       chapitre.modeles ? surModeles(chapitre.modeles, r) : [],
       chapitre.familles ? surFamilles(marque, chapitre.familles, r) : [],

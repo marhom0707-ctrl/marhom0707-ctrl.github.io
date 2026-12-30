@@ -38,6 +38,8 @@ const REGLES = {
   }),
   /* réglages : ceux de cet appareil, plus les cours cochés ailleurs */
   'mes-cours-reglages': (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}), tout: union(a && a.tout, b && b.tout) }),
+  /* séries rapides : { série: { élément: { t: temps en ms ou 0, v: vues } } } ; par élément, le plus travaillé */
+  'mes-cours-series': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, plusVue)),
   /* Major System, centaines et milliers, échiquier : {c: bonnes, v: vues} par élément */
   'ms-progress-v2': (a, b) => parEntree(a, b, plusVue),
   'ms-ck-progress-v1': (a, b) => parEntree(a, b, plusVue),

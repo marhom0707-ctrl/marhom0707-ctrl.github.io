@@ -2,13 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { tireur, nomMoteur } from '../../src/culture.mjs';
+import { tireur, cartesDe, nomMoteur } from '../../src/culture.mjs';
 
 const lire = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const cours = fs.readdirSync(new URL('../../src/culture/', import.meta.url)).map((f) => JSON.parse(lire('src/culture/' + f)));
 const html = cours.map((c) => lire(`src/cours/${c.cours}.html`)).join('\n');
 const fiches = cours.flatMap((c) => c.fiches);
-const section = (id) => { const m = html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`)); assert.ok(m, `section absente : ${id}`); return m[0]; };
+const section = (id) => { const m = html.match(new RegExp(`<section[^>]*\\sid="${id}"[\\s\\S]*?</section>`)); assert.ok(m, `section absente : ${id}`); return m[0]; };
 const net = (s) => s.replace(/<[^>]+>/g, '').trim();
 const num = (s) => parseFloat(s.replace(',', '.'));
 const modelesDe = (s) => [...(s.match(/<table class="tbl mq-mod">[\s\S]*?<\/table>/) || [''])[0].matchAll(/<tr>(<td>[\s\S]*?)<\/tr>/g)].map((m) => {
@@ -20,7 +20,7 @@ const famillesDe = (s) => [...s.matchAll(/<div data-type="([^"]+)"><b>([^<]+)/g)
 
 test('fiches : sections présentes, questions écrites complètes', () => {
   for (const f of fiches) {
-    section(f.melange);
+    if (f.melange) section(f.melange);
     for (const [sid, L] of Object.entries(f.chapitres)) {
       section(sid);
       for (const e of L) {
@@ -35,10 +35,12 @@ test('chaque chapitre : 400 tirages valides et variés', () => {
   for (const f of fiches) for (const [sid, ecrites] of Object.entries(f.chapitres)) {
     const s = section(sid), ch = { ecrites, dates: datesDe(s), modeles: modelesDe(s), familles: famillesDe(s) };
     for (const k of ['dates', 'modeles', 'familles']) if (!ch[k].length) delete ch[k];
+    const cartes = new Map(cartesDe(f.nom, ch).map((c) => [c.q, c.a]));
     const tirer = tireur(f.nom, ch), vues = new Set();
     let avant = '';
     for (let i = 0; i < 400; i++) {
       const q = tirer();
+      assert.equal(cartes.get(q.carte.q), q.carte.a, `${sid} : « ${q.q} » : carte à revoir introuvable`);
       assert.equal(new Set(q.choix).size, 4, `${sid} : « ${q.q} » : ${q.choix}`);
       assert.ok(q.bonne >= 0 && q.bonne < 4 && q.exp);
       assert.notEqual(q.cle, avant, `${sid} : la même question deux fois de suite`);
