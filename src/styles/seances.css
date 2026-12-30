@@ -1,0 +1,26 @@
+/* Cours affiché séance par séance ("vue": "seances" dans cours.json) : programme, puis une séance à la fois (nav.js). */
+.page>section.sc-off{display:none}
+.page.en-seance>header,.page.en-seance>.toc{display:none}
+.pr{display:grid;gap:22px;margin-top:18px}
+.pr-b h2{margin:0 0 8px;font-size:19px;color:color-mix(in srgb,var(--g) 72%,var(--ink))}
+.pr-b ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pr-b li{margin:0;display:flex}
+.pr-b a{flex:1;display:block;padding:12px 14px;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));border-left:5px solid var(--g);border-radius:12px;background:color-mix(in srgb,var(--g) 7%,var(--surface));color:var(--ink);text-decoration:none}
+.pr-b a:hover{background:color-mix(in srgb,var(--g) 14%,var(--surface))}
+.pr-b b{display:block;font-size:16px;line-height:1.3}
+.pr-b small{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.pr-b small span{display:block;padding:1px 0}
+.sc-haut:empty,.sc-bas:empty{display:none}
+.sc-haut{margin:0 0 6px}
+.sc-haut a{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-size:15px;text-decoration:none}
+.sc-haut a:hover{text-decoration:underline;text-underline-offset:3px}
+.sc-haut p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.sc-haut h1{margin:0 0 10px;font-size:clamp(24px,5vw,32px);line-height:1.2}
+.sc-bas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sc-bas a{flex:1 1 240px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.sc-bas a:hover{border-color:var(--acc)}
+.sc-bas .ap{text-align:right}
+.sc-bas small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.side-chap a.sc.on{color:var(--ink);font-weight:600}
+.side-chap a.ch{margin-left:12px}
+.side-chap a.sc,.side-chap a.ch{min-height:0;padding-block:4px}

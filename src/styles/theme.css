@@ -4,8 +4,10 @@
 
 /* ---------- Accent par cours (clair / sombre) ---------- */
 [data-k="accueil"],:root[data-page="accueil"]{--acc-l:#3B4FD8;--acc-d:#9DB0FF}
+[data-k="mecanique"],[data-f="mecanique"],:root[data-page="mecanique"]{--acc-l:#334E7A;--acc-d:#A9C1EA}
 [data-k="automobile"],:root[data-page="automobile"]{--acc-l:#1D5FBF;--acc-d:#7DB2F5}
 [data-k="moto"],:root[data-page="moto"]{--acc-l:#0F766E;--acc-d:#5FD3C6}
+[data-k="marques"],:root[data-page="marques"]{--acc-l:#9A3412;--acc-d:#F0A585}
 [data-k="cryptographie"],:root[data-page="cryptographie"]{--acc-l:#6D3FC9;--acc-d:#B79BF5}
 [data-k="mathematiques"],:root[data-page="mathematiques"]{--acc-l:#15803D;--acc-d:#6FD39A}
 [data-k="mythologie"],:root[data-page="mythologie"]{--acc-l:#C2410C;--acc-d:#F5A072}

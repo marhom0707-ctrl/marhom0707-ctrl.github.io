@@ -1,0 +1,17 @@
+/* Cours « Marques de moto » : fiches et tableaux de modèles. */
+#p-marques .tbl-x{overflow-x:auto;margin:12px 0}
+#p-marques .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:12px 0}
+#p-marques .cols>div{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#p-marques .cols p{margin:2px 0 0;font-size:14.5px}
+.mq-mod td,.mq-mod th{white-space:nowrap}
+/* téléphone : une moto par bloc, sans défilement de côté */
+@media (max-width:640px){
+  .mq-mod thead{display:none}
+  .mq-mod,.mq-mod tbody{display:block}
+  .mq-mod tr{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .mq-mod td{padding:0;border:0;font-size:14.5px;white-space:normal}
+  .mq-mod td:nth-child(1){grid-column:1/3;font-size:16px}
+  .mq-mod td:nth-child(6){grid-column:1/4;color:var(--muted)}
+  .mq-mod td:nth-child(6)::before{content:"permis "}
+  .mq-mod td:nth-child(5)::before{content:"selle "}
+}

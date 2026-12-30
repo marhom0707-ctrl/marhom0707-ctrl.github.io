@@ -34,6 +34,15 @@ export async function ouvrir(page, hash = 'accueil') {
   if (hash === 'accueil') await page.locator('#db').waitFor();
 }
 
+/* cours affiché séance par séance : ouvre la séance qui contient l'élément */
+export async function voir(page, selecteur) {
+  await page.locator(selecteur).first().evaluate((e) => {
+    const page = document.documentElement.getAttribute('data-page');
+    const s = e.closest('.page > section');
+    if (s && s.classList.contains('sc-off')) document.dispatchEvent(new CustomEvent('cours:section', { detail: { page, id: s.id } }));
+  });
+}
+
 /* écrit un fichier de test dans un dossier temporaire au nom simple (les accents du titre d'un test gênent l'envoi d'un fichier) */
 export function fichierTemp(nom, contenu) {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mes-cours-')), nom);

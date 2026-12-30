@@ -48,6 +48,23 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 
 Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">` affiché ou caché selon le `#` de l'adresse (`#automobile`, `#moto`, `#echecs`…).
 
+## Familles de cours
+
+- `src/familles.json` range des cours en arbre : famille (Mécanique), branches (Auto, Moto), rubriques (Comment ça marche, Marques et modèles, Histoire générale). Une rubrique sans `cours` s'affiche « à venir ». Un cours absent de ce fichier reste seul sur l'accueil.
+- La famille a une seule carte à l'accueil, sa page (`#mecanique`, fabriquée par `buildFamilles` dans `nav.js`), un fil d'Ariane en haut de ses cours et un arbre dans la barre latérale (`index.astro`). Styles : `src/styles/familles.css`, couleur dans `theme.css` (`data-f`).
+
+## Cours affiché séance par séance
+
+- `"vue": "seances"` dans `cours.json` (moto, marques) : la page montre d'abord le programme, puis une seule séance à la fois. Les autres sections restent dans la page, cachées (`.sc-off`). Tout est dans `nav.js` (`montrerSeance`) et `src/styles/seances.css`.
+- Troisième élément d'un groupe : son bloc, `["Séance 3 · …", ["…"], "Le moteur"]`. Les séances d'un même bloc se suivent.
+- Un lien `data-go="moto:<section>"` ouvre la bonne séance (événement `cours:section`, envoyé par `aiguillage.js`). Dans un test, `voir(page, sélecteur)` fait de même.
+- L'ordre des sections dans le fichier HTML suit celui de `cours.json`.
+
+## Marques de moto
+
+- `src/cours/marques.html` : une marque = un groupe de `cours.json`, rangé par pays. Sections `mq-<marque>` (en bref), `-histoire`, `-modeles`, `-legendes`, `-savoir`, `-revision`. Sources par marque dans `mq-sources`.
+- Tableau des modèles : gamme routière de l'année, avec le millésime écrit. Poids tous pleins faits. Les prix ne sont pas notés, ils changent trop vite.
+
 ## Installation et hors ligne
 
 - Le site s'installe (« Ajouter à l'écran d'accueil ») et s'ouvre sans réseau après une première visite : tous les fichiers sont gardés par le service worker. Les polices sont dans le site (`@fontsource`), pas chargées depuis Internet.
@@ -91,6 +108,7 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 
 ## Mécanique moto
 
+- Cinq blocs. Les séances 3 (soupapes) et 4 (embrayage) ont été échangées le 30 décembre 2026 ; leurs quiz gardent les `id` `moto-4` et `moto-3`.
 - Séances 1 et 2 : texte d'origine (`mo-…`), plus un chapitre « Pour aller plus loin » par séance. Séances 3 à 12 : ajoutées en décembre 2026. Tous les chapitres ajoutés ont un `id` en `mt-…`.
 - Même échelle de fiabilité que la mécanique auto, expliquée au début de `mt-cadre`. Un ajout la garde et cite sa source en bas du cours.
 - Les valeurs chiffrées d'entretien viennent du manuel de la Yamaha MT-125 de 2015 : toujours nommer le modèle et l'année à côté d'une valeur.

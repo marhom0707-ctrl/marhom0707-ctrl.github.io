@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { test, expect, ouvrir, cours } from './base.mjs';
+import { test, expect, ouvrir, voir, cours } from './base.mjs';
 
 const quizDuCours = (id) => {
   const f = new URL(`../../src/quiz/${id}.json`, import.meta.url);
@@ -24,6 +24,7 @@ test('jouer un quiz : retour sur la réponse, score, mémoire, tableau de bord',
   const q = quizDuCours('moto')[0];
   await ouvrir(page, 'moto');
   const zone = `#quiz-${q.id}`;
+  await voir(page, zone);
   await page.locator(zone).scrollIntoViewIfNeeded();
   await page.click(zone + ' .qz-go');
   for (const [i, k] of q.questions.entries()) {

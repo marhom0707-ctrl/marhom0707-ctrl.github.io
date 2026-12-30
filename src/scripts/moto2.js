@@ -44,7 +44,7 @@
     txt('mtFrI',m[1]);txt('mtFrT',m[2]);
   });
 
-  /* ---------- Séance 3 : boîte séquentielle ---------- */
+  /* ---------- Séance 4 : boîte séquentielle ---------- */
   (function(){
     if(!$('mtBx'))return;
     var ordre=[1,0,2,3,4,5,6],p=1,X=[38,82,146,190,254,298],

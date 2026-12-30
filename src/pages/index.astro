@@ -22,11 +22,15 @@ import '../styles/quiz.css';
 import '../styles/schemas.css';
 import '../styles/exercices.css';
 import '../styles/glossaire.css';
+import '../styles/seances.css';
+import '../styles/familles.css';
+import '../styles/marques.css';
 
 import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
 import { pageGlossaire } from '../glossaire.mjs';
 import registre from '../cours.json';
+import familles from '../familles.json';
 import { sprite, ico } from '../icons.mjs';
 
 // Le texte de chaque cours : src/cours/<id>.html (voir src/cours.json pour la liste et l'ordre).
@@ -38,6 +42,7 @@ const glossaire = pageGlossaire(glossaireDonnees, sources, noms);
 
 // Ordre des pages : celui de src/cours.json. Le solfège, le glossaire et l'accueil sont remplis par leurs scripts ou au build.
 const pages = [
+  ...familles.map((f) => ({ id: f.id, html: '', cache: true })),
   { id: 'accueil', html: '', cache: true },
   ...registre.map((c) => ({ id: c.id, html: c.id === 'glossaire' ? glossaire : texte(c.id), cache: c.id !== 'automobile' })),
 ];
@@ -45,9 +50,18 @@ const pages = [
 // Barre latérale : Accueil, un lien par cours, puis le glossaire à part.
 const lien = (id, icone, label, sep) =>
   `<a href="#${id}" data-page="${id}" data-k="${id}"${sep ? ' class="side-sep"' : ''}>${ico(icone)}<span>${label}</span></a>`;
+// Famille (src/familles.json) : un lien, puis ses branches et leurs rubriques, à la place du premier de ses cours.
+const coursDe = (f) => f.branches.flatMap((b) => b.rubriques.map((r) => r.cours).filter(Boolean));
+const familleDe = (id) => familles.find((f) => coursDe(f).includes(id));
+const arbre = (id) => {
+  const f = familleDe(id);
+  if (registre.find((c) => coursDe(f).includes(c.id)).id !== id) return '';
+  return lien(f.id, f.icone, f.label) + '<div class="arb">' + f.branches.map((b) => `<p>${ico(b.icone)}${b.nom}</p>` +
+    b.rubriques.filter((r) => r.cours).map((r) => `<a class="arb-r" href="#${r.cours}" data-page="${r.cours}" data-k="${r.cours}"><span>${r.nom}</span></a>`).join('')).join('') + '</div>';
+};
 const onglets =
   lien('accueil', 'home', 'Accueil') +
-  registre.filter((c) => !c.hors).map((c) => lien(c.id, c.icone, c.label)).join('') +
+  registre.filter((c) => !c.hors).map((c) => (familleDe(c.id) ? arbre(c.id) : lien(c.id, c.icone, c.label))).join('') +
   registre.filter((c) => c.hors).map((c) => lien(c.id, c.icone, c.label, true)).join('');
 const pagesHtml = pages
   .map((p) => `<div class="wrap page" id="p-${p.id}"${p.cache ? ' hidden' : ''}>${p.html}</div>`)
@@ -60,7 +74,8 @@ const enteteHtml = entete
 
 // Données du site pour les scripts (aiguillage.js, nav.js).
 const site = JSON.stringify({
-  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
+  familles,
+  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, vue: c.vue ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>

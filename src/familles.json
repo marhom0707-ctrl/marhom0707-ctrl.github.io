@@ -1,0 +1,20 @@
+[
+ {
+  "id": "mecanique",
+  "label": "Mécanique",
+  "icone": "engrenage",
+  "tag": "L’auto et la moto : comment ça marche, les marques, l’histoire.",
+  "branches": [
+    { "nom": "Auto", "icone": "auto", "rubriques": [
+      { "nom": "Comment ça marche", "cours": "automobile" },
+      { "nom": "Marques et modèles" },
+      { "nom": "Histoire générale" }
+    ] },
+    { "nom": "Moto", "icone": "moto", "rubriques": [
+      { "nom": "Comment ça marche", "cours": "moto" },
+      { "nom": "Marques et modèles", "cours": "marques" },
+      { "nom": "Histoire générale" }
+    ] }
+  ]
+ }
+]

@@ -137,7 +137,7 @@
     },
     {
       "id": "moto-3",
-      "titre": "Séance 3 · Embrayage, boîte et huile",
+      "titre": "Séance 4 · Embrayage, boîte et huile",
       "apres": "mt-revision3",
       "questions": [
         {
@@ -204,7 +204,7 @@
     },
     {
       "id": "moto-4",
-      "titre": "Séance 4 · Soupapes, essence et chaleur",
+      "titre": "Séance 3 · Soupapes, essence et chaleur",
       "apres": "mt-revision4",
       "questions": [
         {

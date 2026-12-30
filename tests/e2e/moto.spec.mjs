@@ -1,8 +1,8 @@
 /* Schémas des compléments et des séances 3 à 12 (src/scripts/moto2.js). */
-import { test, expect, ouvrir } from './base.mjs';
+import { test, expect, ouvrir, voir } from './base.mjs';
 
 const regler = (page, id, v) => page.locator('#' + id).evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
-const choisir = (page, groupe, i) => page.locator(`#${groupe} button`).nth(i).click();
+const choisir = async (page, groupe, i) => { await voir(page, '#' + groupe); await page.locator(`#${groupe} button`).nth(i).click(); };
 
 test('chaque groupe de boutons des nouveaux chapitres change son texte', async ({ page }) => {
   await ouvrir(page, 'moto');
@@ -36,6 +36,7 @@ test('calculs : chaîne, freinage, affaissement, chasse, inclinaison, charge', a
 
 test('boîte séquentielle : 1, point mort, 2 à 6, sans sauter de rapport', async ({ page }) => {
   await ouvrir(page, 'moto');
+  await voir(page, '#mtBxM');
   await expect(page.locator('#mtBxT')).toContainText('Point mort');
   await page.locator('#mtBxM').click();
   await expect(page.locator('#mtBxT')).toContainText('Rapport 1');
