@@ -188,5 +188,24 @@
   ],
   "pareil": "La méthode : une cause possible, un changement, un essai.",
   "change": "Dans la maison, on coupe d’abord l’eau ou le courant. Sur l’imprimante, on refait un petit test."
+ },
+ {
+  "id": "chasse",
+  "titre": "La chasse, en voiture et à moto",
+  "question": "À quoi sert la chasse dans les deux cas ?",
+  "cotes": [
+   {
+    "cours": "automobile",
+    "section": "au-geometrie",
+    "phrase": "La chasse se comprend avec un chariot de supermarché : la roulette se range derrière son pivot et suit toute seule."
+   },
+   {
+    "cours": "moto",
+    "section": "mt-geometrie",
+    "phrase": "Le pneu est donc toujours traîné derrière son axe, comme la roulette d’un chariot."
+   }
+  ],
+  "pareil": "La roue se remet seule en ligne droite.",
+  "change": "En voiture, elle aide surtout le volant à revenir. À moto, elle participe aussi à l’équilibre."
  }
 ]

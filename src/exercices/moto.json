@@ -206,6 +206,577 @@
      ]
     }
    ]
+  },
+  {
+   "id": "moto-muet-embrayage",
+   "type": "muet",
+   "section": "mt-revision3",
+   "titre": "L’embrayage multidisque",
+   "schema": "mt-emb",
+   "source": "mt-embrayage",
+   "pieces": [
+    {
+     "texte": "cloche",
+     "nom": "cloche"
+    },
+    {
+     "texte": "disques garnis",
+     "nom": "disques garnis"
+    },
+    {
+     "texte": "disques lisses",
+     "nom": "disques lisses"
+    },
+    {
+     "texte": "plateau de pression",
+     "nom": "plateau de pression",
+     "aussi": [
+      "plateau"
+     ]
+    },
+    {
+     "texte": "ressorts",
+     "nom": "ressorts",
+     "aussi": [
+      "ressort"
+     ]
+    },
+    {
+     "texte": "noix",
+     "nom": "noix"
+    }
+   ]
+  },
+  {
+   "id": "moto-ordre-boite",
+   "type": "ordre",
+   "section": "mt-revision3",
+   "titre": "Du pied au pignon",
+   "consigne": "Suis le mouvement, du sélecteur au rapport engagé.",
+   "etapes": [
+    "Le pied actionne le sélecteur",
+    "Le barillet tourne d’un cran",
+    "La fourchette se déplace de côté",
+    "Les crabots entrent dans le pignon voisin",
+    "La paire de pignons entraîne la roue"
+   ],
+   "source": "mt-boite"
+  },
+  {
+   "id": "moto-panne-patinage",
+   "type": "panne",
+   "section": "mt-revision3",
+   "titre": "Trouver la panne",
+   "cas": "Le régime monte, mais la moto n’accélère pas.",
+   "indices": [
+    "Le défaut est plus net sur un rapport élevé, gaz ouverts.",
+    "La chaîne est bien réglée.",
+    "Le levier d’embrayage n’a plus aucune garde."
+   ],
+   "choix": [
+    "Câble d’embrayage trop tendu : il patine",
+    "Chaîne usée",
+    "Faux point mort",
+    "Batterie faible"
+   ],
+   "bonne": 0,
+   "cours": "Sans garde, le câble tire en permanence et l’embrayage patine.",
+   "source": "mt-embrayage"
+  },
+  {
+   "id": "moto-erreur-soupapes",
+   "type": "erreur",
+   "section": "mt-revision4",
+   "titre": "Le jeu aux soupapes",
+   "phrases": [
+    "L’usure de la came l’agrandit.",
+    "L’enfoncement de la soupape dans son siège le réduit.",
+    "Une soupape qui claque est plus dangereuse qu’une soupape silencieuse et trop serrée."
+   ],
+   "fausse": 2,
+   "cours": "Il n’y a presque aucun bruit : c’est le cas dangereux.",
+   "source": "mt-soupapes"
+  },
+  {
+   "id": "moto-panne-ralenti",
+   "type": "panne",
+   "section": "mt-revision4",
+   "titre": "Trouver la panne",
+   "cas": "Après quatre mois au garage, une vieille moto cale dès qu’on ferme le starter.",
+   "indices": [
+    "Elle roule à peu près normalement gaz ouverts.",
+    "La batterie et la bougie sont neuves.",
+    "Elle a un carburateur, et l’essence date de l’automne."
+   ],
+   "choix": [
+    "Régulateur grillé",
+    "Gicleur de ralenti bouché",
+    "Soupape brûlée",
+    "Radiateur percé"
+   ],
+   "bonne": 1,
+   "cours": "Dans un carburateur, ce vernis bouche le gicleur de ralenti, qui est minuscule.",
+   "source": "mt-alimentation"
+  },
+  {
+   "id": "moto-muet-chaine",
+   "type": "muet",
+   "section": "mt-revision5",
+   "titre": "La transmission par chaîne",
+   "schema": "mt-ch",
+   "source": "mt-chaine",
+   "pieces": [
+    {
+     "texte": "couronne",
+     "nom": "couronne"
+    },
+    {
+     "texte": "pignon",
+     "nom": "pignon"
+    },
+    {
+     "texte": "chaîne",
+     "nom": "chaîne"
+    },
+    {
+     "texte": "bras oscillant",
+     "nom": "bras oscillant"
+    },
+    {
+     "texte": "flèche",
+     "nom": "flèche",
+     "aussi": [
+      "mou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moto-ordre-tension",
+   "type": "ordre",
+   "section": "mt-revision5",
+   "titre": "Régler la tension de la chaîne",
+   "consigne": "Remets les étapes dans l’ordre.",
+   "etapes": [
+    "Couper le moteur et mettre au point mort",
+    "Chercher l’endroit où la chaîne est la plus tendue",
+    "Mesurer la flèche",
+    "Desserrer l’axe de roue",
+    "Tourner les deux tendeurs d’autant",
+    "Resserrer l’axe au couple et remesurer"
+   ],
+   "source": "mt-chaine"
+  },
+  {
+   "id": "moto-guide-chaine",
+   "type": "guide",
+   "section": "mt-revision5",
+   "titre": "De la boîte à la roue",
+   "source": "mt-demultiplication",
+   "problemes": [
+    {
+     "enonce": "Pignon de 15 dents, couronne de 45 dents. La sortie de boîte tourne à 3 000 tr/min. À quelle vitesse tourne la roue ?",
+     "etapes": [
+      {
+       "consigne": "Rapport final : dents de la couronne ÷ dents du pignon.",
+       "ligne": "45 ÷ 15 = 3",
+       "reponse": "3"
+      },
+      {
+       "consigne": "Tours de roue : tours de la sortie de boîte ÷ rapport.",
+       "ligne": "3000 ÷ 3 = 1000 tr/min",
+       "reponse": "1000",
+       "unite": "tr/min"
+      }
+     ]
+    },
+    {
+     "enonce": "Pignon de 16 dents, couronne de 40 dents. La sortie de boîte tourne à 3 000 tr/min. À quelle vitesse tourne la roue ?",
+     "etapes": [
+      {
+       "consigne": "Rapport final : dents de la couronne ÷ dents du pignon.",
+       "ligne": "40 ÷ 16 = 2,5",
+       "reponse": "2,5"
+      },
+      {
+       "consigne": "Tours de roue : tours de la sortie de boîte ÷ rapport.",
+       "ligne": "3000 ÷ 2,5 = 1200 tr/min",
+       "reponse": "1200",
+       "unite": "tr/min"
+      }
+     ]
+    },
+    {
+     "enonce": "Pignon de 12 dents, couronne de 48 dents. La sortie de boîte tourne à 3 000 tr/min. À quelle vitesse tourne la roue ?",
+     "etapes": [
+      {
+       "consigne": "Rapport final : dents de la couronne ÷ dents du pignon.",
+       "ligne": "48 ÷ 12 = 4",
+       "reponse": "4"
+      },
+      {
+       "consigne": "Tours de roue : tours de la sortie de boîte ÷ rapport.",
+       "ligne": "3000 ÷ 4 = 750 tr/min",
+       "reponse": "750",
+       "unite": "tr/min"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moto-ordre-freinage",
+   "type": "ordre",
+   "section": "mt-revision6",
+   "titre": "Freiner fort sans bloquer",
+   "consigne": "Remets la séquence dans l’ordre.",
+   "etapes": [
+    "Un peu de frein arrière pour stabiliser",
+    "Prendre doucement le frein avant",
+    "Le poids passe devant et le pneu s’écrase",
+    "Freiner de plus en plus fort à l’avant",
+    "Relâcher l’arrière, qui s’allège"
+   ],
+   "source": "mt-freins"
+  },
+  {
+   "id": "moto-erreur-abs",
+   "type": "erreur",
+   "section": "mt-revision6",
+   "titre": "L’ABS",
+   "phrases": [
+    "En virage, une partie sert déjà à tourner.",
+    "L’ABS classique mesure l’inclinaison de la moto.",
+    "une seule commande agit sur les deux roues."
+   ],
+   "fausse": 1,
+   "cours": "L’ABS classique ne sait pas que la moto est penchée.",
+   "source": "mt-abs"
+  },
+  {
+   "id": "moto-muet-fourche",
+   "type": "muet",
+   "section": "mt-revision7",
+   "titre": "Dans un bras de fourche",
+   "schema": "mt-fo",
+   "source": "mt-fourche",
+   "pieces": [
+    {
+     "texte": "té",
+     "nom": "té",
+     "aussi": [
+      "té de fourche"
+     ]
+    },
+    {
+     "texte": "ressort",
+     "nom": "ressort"
+    },
+    {
+     "texte": "joint spi",
+     "nom": "joint spi",
+     "aussi": [
+      "joint"
+     ]
+    },
+    {
+     "texte": "huile",
+     "nom": "huile"
+    },
+    {
+     "texte": "axe de roue",
+     "nom": "axe de roue",
+     "aussi": [
+      "axe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moto-panne-fourche",
+   "type": "panne",
+   "section": "mt-revision7",
+   "titre": "Trouver la panne",
+   "cas": "La moto freine moins bien de l’avant depuis quelques jours.",
+   "indices": [
+    "Les plaquettes sont presque neuves.",
+    "Il y a un anneau gras sur un tube de fourche.",
+    "Le disque est brillant et gras."
+   ],
+   "choix": [
+    "Liquide de frein trop vieux",
+    "Pneu surgonflé",
+    "Joint spi qui fuit sur le frein",
+    "Disque voilé"
+   ],
+   "bonne": 2,
+   "cours": "l’huile sur les plaquettes supprime le freinage de cette roue.",
+   "source": "mt-fourche"
+  },
+  {
+   "id": "moto-erreur-reglages",
+   "type": "erreur",
+   "section": "mt-revision7",
+   "titre": "Les réglages",
+   "phrases": [
+    "La précharge ne durcit pas le ressort.",
+    "Un pneu mou imite une mauvaise suspension.",
+    "On change les trois réglages ensemble pour gagner du temps."
+   ],
+   "fausse": 2,
+   "cours": "Change un seul réglage à la fois, de deux clics au plus, et refais le même trajet.",
+   "source": "mt-reglages"
+  },
+  {
+   "id": "moto-erreur-virage",
+   "type": "erreur",
+   "section": "mt-revision8",
+   "titre": "Pencher",
+   "phrases": [
+    "La vitesse compte au carré : aller 10 % plus vite demande environ 20 % de force en plus.",
+    "Une moto deux fois plus lourde doit pencher deux fois plus.",
+    "Pour pencher à gauche, on pousse un court instant sur la poignée gauche."
+   ],
+   "fausse": 1,
+   "cours": "Le poids de la moto n’y change rien.",
+   "source": "mt-virage"
+  },
+  {
+   "id": "moto-ordre-contrebraquage",
+   "type": "ordre",
+   "section": "mt-revision8",
+   "titre": "Entrer dans un virage à gauche",
+   "consigne": "Remets le mouvement dans l’ordre.",
+   "etapes": [
+    "On pousse un instant sur la poignée gauche",
+    "La roue avant pointe vers la droite",
+    "Les pneus partent à droite",
+    "La moto bascule à gauche",
+    "La roue se tourne d’elle-même dans le virage"
+   ],
+   "source": "mt-virage"
+  },
+  {
+   "id": "moto-guide-virage",
+   "type": "guide",
+   "section": "mt-virage",
+   "titre": "Calculer la force en virage",
+   "source": "mt-virage",
+   "problemes": [
+    {
+     "enonce": "Un virage de 20 m de rayon, pris à 10 m/s (soit 36 km/h). Quelle force latérale, en g ? (g ≈ 10 m/s²)",
+     "etapes": [
+      {
+       "consigne": "Vitesse au carré.",
+       "ligne": "10² = 100",
+       "reponse": "100"
+      },
+      {
+       "consigne": "On divise par le rayon : c’est l’accélération latérale.",
+       "ligne": "100 ÷ 20 = 5 m/s²",
+       "reponse": "5",
+       "unite": "m/s²"
+      },
+      {
+       "consigne": "On divise par 10 pour l’avoir en g.",
+       "ligne": "5 ÷ 10 = 0,5 g",
+       "reponse": "0,5",
+       "unite": "g"
+      }
+     ]
+    },
+    {
+     "enonce": "Un virage de 50 m de rayon, pris à 15 m/s (soit 54 km/h). Quelle force latérale, en g ? (g ≈ 10 m/s²)",
+     "etapes": [
+      {
+       "consigne": "Vitesse au carré.",
+       "ligne": "15² = 225",
+       "reponse": "225"
+      },
+      {
+       "consigne": "On divise par le rayon : c’est l’accélération latérale.",
+       "ligne": "225 ÷ 50 = 4,5 m/s²",
+       "reponse": "4,5",
+       "unite": "m/s²"
+      },
+      {
+       "consigne": "On divise par 10 pour l’avoir en g.",
+       "ligne": "4,5 ÷ 10 = 0,45 g",
+       "reponse": "0,45",
+       "unite": "g"
+      }
+     ]
+    },
+    {
+     "enonce": "Un virage de 50 m de rayon, pris à 20 m/s (soit 72 km/h). Quelle force latérale, en g ? (g ≈ 10 m/s²)",
+     "etapes": [
+      {
+       "consigne": "Vitesse au carré.",
+       "ligne": "20² = 400",
+       "reponse": "400"
+      },
+      {
+       "consigne": "On divise par le rayon : c’est l’accélération latérale.",
+       "ligne": "400 ÷ 50 = 8 m/s²",
+       "reponse": "8",
+       "unite": "m/s²"
+      },
+      {
+       "consigne": "On divise par 10 pour l’avoir en g.",
+       "ligne": "8 ÷ 10 = 0,8 g",
+       "reponse": "0,8",
+       "unite": "g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moto-panne-pneu",
+   "type": "panne",
+   "section": "mt-revision9",
+   "titre": "Trouver la panne",
+   "cas": "La moto hésite à pencher, puis tombe d’un coup dans le virage.",
+   "indices": [
+    "La pression est bonne.",
+    "Elle fait surtout de l’autoroute.",
+    "Vu de derrière, le pneu arrière n’est plus rond."
+   ],
+   "choix": [
+    "Pneu neuf pas encore rodé",
+    "Pneu arrière plat au centre",
+    "Chaîne trop tendue",
+    "Fourche inversée"
+   ],
+   "bonne": 1,
+   "cours": "Plat au centre : beaucoup d’autoroute ou de ligne droite.",
+   "source": "mt-usure"
+  },
+  {
+   "id": "moto-muet-charge",
+   "type": "muet",
+   "section": "mt-revision10",
+   "titre": "Le circuit de charge",
+   "schema": "mt-ci",
+   "source": "mt-charge",
+   "pieces": [
+    {
+     "texte": "stator",
+     "nom": "stator"
+    },
+    {
+     "texte": "rotor aimanté",
+     "nom": "rotor aimanté",
+     "aussi": [
+      "rotor"
+     ]
+    },
+    {
+     "texte": "régulateur",
+     "nom": "régulateur",
+     "aussi": [
+      "régulateur-redresseur",
+      "redresseur"
+     ]
+    },
+    {
+     "texte": "batterie",
+     "nom": "batterie"
+    }
+   ]
+  },
+  {
+   "id": "moto-panne-charge",
+   "type": "panne",
+   "section": "mt-revision10",
+   "titre": "Trouver la panne",
+   "cas": "La batterie, neuve, est vide après chaque balade.",
+   "indices": [
+    "Moteur tournant, on mesure 12,3 V à ses bornes.",
+    "Le stator donne 60 V alternatifs vers 5 000 tr/min.",
+    "Les connecteurs sont propres et bien enfoncés."
+   ],
+   "choix": [
+    "Régulateur-redresseur en panne",
+    "Stator coupé",
+    "Démarreur usé",
+    "Bougie encrassée"
+   ],
+   "bonne": 0,
+   "cours": "Si le stator est bon et que la batterie ne charge pas, le régulateur ou un connecteur est en cause.",
+   "source": "mt-charge"
+  },
+  {
+   "id": "moto-ordre-vidange",
+   "type": "ordre",
+   "section": "mt-revision11",
+   "titre": "Faire une vidange",
+   "consigne": "Remets les étapes dans l’ordre.",
+   "etapes": [
+    "Faire tiédir le moteur, puis le couper",
+    "Dévisser le bouchon et laisser couler",
+    "Remettre le bouchon au bon couple",
+    "Verser la quantité d’huile du manuel",
+    "Faire tourner, couper, attendre",
+    "Contrôler le niveau, moto droite"
+   ],
+   "source": "mt-entretien"
+  },
+  {
+   "id": "moto-erreur-hiver",
+   "type": "erreur",
+   "section": "mt-revision11",
+   "titre": "L’hivernage",
+   "phrases": [
+    "Un réservoir vide rouille par la condensation.",
+    "Cinq minutes de ralenti par semaine rechargent bien la batterie.",
+    "Couvre d’une housse qui laisse passer l’air."
+   ],
+   "fausse": 1,
+   "cours": "rouler vraiment, oui ; cinq minutes au ralenti, non.",
+   "source": "mt-hiver"
+  },
+  {
+   "id": "moto-panne-bequille",
+   "type": "panne",
+   "section": "mt-revision12",
+   "titre": "Trouver la panne",
+   "cas": "La moto s’éteint dès qu’on passe la première.",
+   "indices": [
+    "Elle tourne très bien au point mort.",
+    "L’embrayage est tiré à fond.",
+    "La béquille est repliée, mais son pivot est plein de boue."
+   ],
+   "choix": [
+    "Batterie vide",
+    "Gicleur bouché",
+    "Chaîne détendue",
+    "Contacteur de béquille encrassé"
+   ],
+   "bonne": 3,
+   "cours": "Ces contacteurs sont près du sol et prennent l’eau : un contacteur encrassé imite une vraie panne.",
+   "source": "mt-securites"
+  },
+  {
+   "id": "moto-panne-direction",
+   "type": "panne",
+   "section": "mt-revision12",
+   "titre": "Trouver la panne",
+   "cas": "On sent un clac dans le guidon à chaque freinage.",
+   "indices": [
+    "Les plaquettes et le disque sont en bon état.",
+    "Moto arrêtée, frein avant serré, on sent un petit choc en la poussant.",
+    "Le choc se sent à la jonction du cadre et de la fourche."
+   ],
+   "choix": [
+    "Roulements de direction desserrés",
+    "Disque voilé",
+    "Joint spi qui fuit",
+    "Pneu sous-gonflé"
+   ],
+   "bonne": 0,
+   "cours": "Un petit choc senti sous les doigts, à la jonction du cadre et de la fourche, trahit du jeu dans les roulements.",
+   "source": "mt-symptomes"
   }
  ]
 }

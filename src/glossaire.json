@@ -772,5 +772,203 @@
   "cours": "bricolage",
   "section": "br-securite",
   "def": "Le monoxyde de carbone est un gaz sans odeur produit par un appareil à combustion qui fonctionne mal."
+ },
+ {
+  "terme": "Masse non suspendue",
+  "cours": "moto",
+  "section": "mt-cadre",
+  "def": "La masse non suspendue est tout ce qui monte et descend avec la roue : la roue, le pneu, le disque, l’étrier."
+ },
+ {
+  "terme": "Calage (vilebrequin)",
+  "cours": "moto",
+  "section": "mt-architectures",
+  "def": "l’angle entre les deux manetons du vilebrequin, donc entre les deux pistons"
+ },
+ {
+  "terme": "Lumières (deux-temps)",
+  "cours": "moto",
+  "section": "mt-architectures",
+  "def": "des ouvertures dans le cylindre, les lumières, sont découvertes puis cachées par le piston lui-même"
+ },
+ {
+  "terme": "Cloche d’embrayage",
+  "cours": "moto",
+  "section": "mt-embrayage",
+  "def": "Les disques garnis sont accrochés à la cloche, qui tourne avec le moteur."
+ },
+ {
+  "terme": "Noix d’embrayage",
+  "cours": "moto",
+  "section": "mt-embrayage",
+  "def": "Les disques lisses sont accrochés à la noix, qui tourne avec la boîte."
+ },
+ {
+  "terme": "Garde (levier)",
+  "cours": "moto",
+  "section": "mt-embrayage",
+  "def": "La garde est le petit jeu au bout du levier avant qu’il ne tire vraiment."
+ },
+ {
+  "terme": "Embrayage anti-dribble",
+  "cours": "moto",
+  "section": "mt-embrayage",
+  "def": "Quand la roue entraîne le moteur, ces rampes écartent le plateau et laissent les disques glisser un peu."
+ },
+ {
+  "terme": "Barillet (boîte)",
+  "cours": "moto",
+  "section": "mt-boite",
+  "def": "Ton pied fait tourner le barillet, un cylindre creusé de rainures."
+ },
+ {
+  "terme": "Crabots",
+  "cours": "moto",
+  "section": "mt-boite",
+  "def": "Chaque fourchette pousse un pignon qui porte des crabots, de grosses dents sur son flanc."
+ },
+ {
+  "terme": "Shifter",
+  "cours": "moto",
+  "section": "mt-boite",
+  "def": "Un shifter est un capteur sur le sélecteur."
+ },
+ {
+  "terme": "Variateur",
+  "cours": "moto",
+  "section": "mt-boite",
+  "def": "une courroie entre deux poulies coniques, sans rapports du tout"
+ },
+ {
+  "terme": "JASO MA",
+  "cours": "moto",
+  "section": "mt-huile",
+  "def": "embrayage dans l’huile, donc presque toutes les motos"
+ },
+ {
+  "terme": "Affolement des soupapes",
+  "cours": "moto",
+  "section": "mt-soupapes",
+  "def": "la soupape flotte et peut toucher le piston"
+ },
+ {
+  "terme": "Desmodromique",
+  "cours": "moto",
+  "section": "mt-soupapes",
+  "def": "Le système desmodromique supprime le problème, puisqu’une came referme la soupape au lieu d’un ressort."
+ },
+ {
+  "terme": "Carburateur",
+  "cours": "moto",
+  "section": "mt-alimentation",
+  "def": "L’air accélère dans un passage étroit, sa pression baisse, et l’essence est aspirée à travers un trou calibré, le gicleur."
+ },
+ {
+  "terme": "Flèche (chaîne)",
+  "cours": "moto",
+  "section": "mt-chaine",
+  "def": "La flèche est la distance que parcourt le brin du bas quand on le pousse vers le bas puis vers le haut, au milieu."
+ },
+ {
+  "terme": "Joint torique",
+  "cours": "moto",
+  "section": "mt-chaine",
+  "def": "La plupart des chaînes ont de petits joints toriques qui gardent de la graisse à l’intérieur de chaque axe."
+ },
+ {
+  "terme": "Kit chaîne",
+  "cours": "moto",
+  "section": "mt-chaine",
+  "def": "On change le kit chaîne complet : pignon, couronne et chaîne."
+ },
+ {
+  "terme": "Transfert de charge",
+  "cours": "moto",
+  "section": "mt-freins",
+  "def": "Ce décalage fait basculer du poids vers la roue avant : c’est le transfert de charge."
+ },
+ {
+  "terme": "Étrier radial",
+  "cours": "moto",
+  "section": "mt-freins",
+  "def": "il est vissé dans le sens de la marche, et non de côté"
+ },
+ {
+  "terme": "Freinage combiné (CBS)",
+  "cours": "moto",
+  "section": "mt-abs",
+  "def": "une seule commande agit sur les deux roues"
+ },
+ {
+  "terme": "Centrale inertielle",
+  "cours": "moto",
+  "section": "mt-abs",
+  "def": "L’ABS en virage ajoute une centrale inertielle, un petit capteur qui mesure l’inclinaison."
+ },
+ {
+  "terme": "Fourche inversée",
+  "cours": "moto",
+  "section": "mt-fourche",
+  "def": "Sur une fourche inversée, la partie épaisse est en haut, serrée dans les tés."
+ },
+ {
+  "terme": "Joint spi",
+  "cours": "moto",
+  "section": "mt-fourche",
+  "def": "Le joint spi retient l’huile autour du tube."
+ },
+ {
+  "terme": "Bras oscillant",
+  "cours": "moto",
+  "section": "mt-fourche",
+  "def": "Le bras oscillant pivote derrière le moteur et porte la roue."
+ },
+ {
+  "terme": "Précharge",
+  "cours": "moto",
+  "section": "mt-reglages",
+  "def": "Elle le comprime un peu à l’avance, donc la moto se tient plus haut."
+ },
+ {
+  "terme": "Chasse (moto)",
+  "cours": "moto",
+  "section": "mt-geometrie",
+  "def": "L’écart entre ces deux points s’appelle la chasse."
+ },
+ {
+  "terme": "Empattement",
+  "cours": "moto",
+  "section": "mt-geometrie",
+  "def": "L’empattement est la distance entre les deux axes de roue."
+ },
+ {
+  "terme": "Guidonnage",
+  "cours": "moto",
+  "section": "mt-equilibre",
+  "def": "Le guidonnage est une oscillation rapide du guidon, de droite à gauche"
+ },
+ {
+  "terme": "Contre-braquage",
+  "cours": "moto",
+  "section": "mt-virage",
+  "def": "Pour pencher à gauche, on pousse un court instant sur la poignée gauche."
+ },
+ {
+  "terme": "Stator",
+  "cours": "moto",
+  "section": "mt-charge",
+  "def": "Le stator est fait de bobines de cuivre et ne bouge pas."
+ },
+ {
+  "terme": "Régulateur-redresseur",
+  "cours": "moto",
+  "section": "mt-charge",
+  "def": "Le régulateur-redresseur le transforme en courant continu et limite la tension."
+ },
+ {
+  "terme": "Antipatinage",
+  "cours": "moto",
+  "section": "mt-securites",
+  "def": "la roue arrière tourne plus vite que l’avant"
  }
 ]
