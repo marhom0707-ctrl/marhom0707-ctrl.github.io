@@ -1,0 +1,55 @@
+{
+ "cours": "histoiremoto",
+ "fiches": [
+  {
+   "nom": "l’histoire de la moto",
+   "tout": "Toute l’histoire de la moto",
+   "melange": "hm-revision",
+   "chapitres": {
+    "hm-origines": [
+     { "q": "Avec quelle énergie fonctionnait la machine Michaux-Perreaux ?", "bonne": "La vapeur", "faux": ["L’essence", "L’électricité", "Le gaz"], "exp": "Un petit moteur à vapeur monté sur un vélocipède." },
+     { "q": "Qui a construit le Reitwagen de 1885 ?", "bonne": "Gottlieb Daimler et Wilhelm Maybach", "faux": ["Karl Benz et Rudolf Diesel", "Les frères Michaux", "William Harley et Arthur Davidson"], "exp": "Daimler et Maybach, en Allemagne, pour essayer leur moteur à essence." },
+     { "q": "Quelle est la première moto fabriquée en série ?", "bonne": "La Hildebrand & Wolfmüller", "faux": ["Le Reitwagen", "La Michaux-Perreaux", "La BMW R32"], "exp": "La Hildebrand & Wolfmüller, en Allemagne, en 1894." },
+     { "q": "Quelle est la plus ancienne marque de deux-roues à moteur encore en activité ?", "bonne": "Peugeot", "faux": ["Harley-Davidson", "Triumph", "BMW"], "exp": "Peugeot présente une moto à Paris dès 1898." },
+     { "q": "À quoi servait surtout le Reitwagen ?", "bonne": "À essayer un moteur", "faux": ["À livrer le courrier", "À courir", "À transporter des soldats"], "exp": "C’était un banc d’essai. Daimler est ensuite passé à l’automobile." }
+    ],
+    "hm-pionniers": [
+     { "q": "Sur quelle île court-on le Tourist Trophy ?", "bonne": "L’île de Man", "faux": ["L’île de Wight", "La Sicile", "La Corse"], "exp": "Depuis 1907." },
+     { "q": "Quel était le surnom de la Triumph Model H ?", "bonne": "« Trusty », la fidèle", "faux": ["« Tiger », le tigre", "« Rocket », la fusée", "« Duck », le canard"], "exp": "Plus de 30 000 exemplaires ont servi dans les armées alliées." },
+     { "q": "Quelle moto Harley-Davidson fabriquait-elle pour l’armée américaine dans les années 1940 ?", "bonne": "La WLA", "faux": ["La R32", "La Sportster", "La Speed Twin"], "exp": "Environ 90 000 motos militaires pendant la guerre." },
+     { "q": "Quel choix technique de la BMW R32 de 1923 existe encore chez BMW ?", "bonne": "Le bicylindre à plat", "faux": ["Le moteur à vapeur", "Le cadre en bois", "Le moteur deux-temps"], "exp": "Le bicylindre à plat et la transmission par arbre." },
+     { "q": "En 1920, de quel pays est le plus gros constructeur de motos du monde ?", "bonne": "Des États-Unis", "faux": ["Du Japon", "D’Angleterre", "D’Allemagne"], "exp": "C’est Harley-Davidson." }
+    ],
+    "hm-apres-guerre": [
+     { "q": "Quel constructeur lance la Vespa ?", "bonne": "Piaggio", "faux": ["Ducati", "Honda", "Lambretta"], "exp": "Piaggio, en Italie, en 1946." },
+     { "q": "Quel acteur joue dans L’Équipée sauvage ?", "bonne": "Marlon Brando", "faux": ["Steve McQueen", "James Dean", "Peter Fonda"], "exp": "Il y roule en Triumph." },
+     { "q": "Qu’est-ce qui rendait le Super Cub facile à conduire ?", "bonne": "Il n’avait pas de levier d’embrayage", "faux": ["Il avait trois roues", "Il n’avait pas de vitesses", "Il avait un toit"], "exp": "On passe les vitesses au pied, sans levier d’embrayage." },
+     { "q": "Quelle est la première grande course européenne où Honda s’est engagé ?", "bonne": "Le TT de l’île de Man", "faux": ["Le Paris-Dakar", "Le Bol d’Or", "Les 24 Heures du Mans"], "exp": "En 1959. Les premières victoires arrivent en 1961." },
+     { "q": "Qui dominait les grosses cylindrées juste après la guerre ?", "bonne": "Les Anglais", "faux": ["Les Japonais", "Les Italiens", "Les Allemands"], "exp": "Triumph, BSA, Norton et les autres." }
+    ],
+    "hm-japonais": [
+     { "q": "Quel mot a-t-on inventé pour décrire la Honda CB750 ?", "bonne": "Superbike", "faux": ["Roadster", "Trail", "Scooter"], "exp": "Elle est considérée comme la première « superbike »." },
+     { "q": "Qui sont les « quatre grands » japonais ?", "bonne": "Honda, Yamaha, Suzuki et Kawasaki", "faux": ["Honda, Toyota, Suzuki et Nissan", "Honda, Yamaha, Bridgestone et Kawasaki", "Yamaha, Mazda, Suzuki et Subaru"], "exp": "Honda, Yamaha, Suzuki et Kawasaki." },
+     { "q": "Quelle moto a lancé la mode des gros trails ?", "bonne": "La BMW R 80 G/S", "faux": ["La Honda CB750", "La Suzuki GSX-R750", "La Kawasaki Z1"], "exp": "La R 80 G/S, une 800 pour la route et les chemins." },
+     { "q": "Sur quelle marque l’ABS est-il arrivé en premier sur une moto de série ?", "bonne": "BMW", "faux": ["Honda", "Ducati", "Harley-Davidson"], "exp": "Sur la BMW K100, en 1988." },
+     { "q": "Quelle moto Kawasaki a-t-il sortie pour répondre à la CB750 ?", "bonne": "La Z1", "faux": ["La Ninja H2", "La GSX-R750", "La XT500"], "exp": "La Z1, avec 903 cm³." }
+    ],
+    "hm-modernes": [
+     { "q": "À quelle vitesse les constructeurs ont-ils décidé de se limiter ?", "bonne": "300 km/h", "faux": ["200 km/h", "250 km/h", "400 km/h"], "exp": "Après la Hayabusa, par un accord sans texte officiel." },
+     { "q": "Quelle limite de puissance la France a-t-elle supprimée en 2016 ?", "bonne": "100 ch", "faux": ["47,5 ch", "75 ch", "150 ch"], "exp": "Avant, une moto neuve ne pouvait pas dépasser 100 ch en France." },
+     { "q": "Comment s’appelle la première moto électrique de Harley-Davidson ?", "bonne": "La LiveWire", "faux": ["La Nightster", "La Pan America", "L’E-Glide"], "exp": "La LiveWire, en 2019." },
+     { "q": "Quel groupe indien a pris le contrôle de KTM ?", "bonne": "Bajaj", "faux": ["Hero", "Tata", "Royal Enfield"], "exp": "Bajaj, son partenaire depuis 2007." },
+     { "q": "Qu’est-ce que la Kawasaki Ninja H2 a de particulier ?", "bonne": "Un compresseur", "faux": ["Un moteur électrique", "Trois roues", "Un moteur diesel"], "exp": "C’est la première moto de série équipée d’un compresseur." }
+    ],
+    "hm-savoir": [
+     { "q": "Que veut dire « Motorrad » en allemand ?", "bonne": "Moto", "faux": ["Moteur à plat", "Course", "Atelier"], "exp": "Mot à mot : « roue à moteur »." },
+     { "q": "Pourquoi les premières courses ont-elles eu lieu sur l’île de Man ?", "bonne": "On pouvait y fermer les routes pour courir", "faux": ["L’essence y était gratuite", "Triumph y avait son usine", "Il n’y pleut jamais"], "exp": "En Grande-Bretagne, la loi l’interdisait." },
+     { "q": "Où est conservée la seule Michaux-Perreaux ?", "bonne": "Au musée de Sceaux", "faux": ["Au musée du Louvre", "Au musée BMW de Munich", "Au musée Peugeot de Sochaux"], "exp": "Près de Paris." },
+     { "q": "Qu’a apporté Ernst Degner à Suzuki en 1961 ?", "bonne": "Les secrets du deux-temps de MZ", "faux": ["Les plans de la CB750", "Le frein à disque", "Le moteur à plat"], "exp": "Pilote est-allemand, il est passé à l’Ouest puis a rejoint Suzuki." },
+     { "q": "Combien de Super Cub ont été fabriqués ?", "bonne": "Plus de 100 millions", "faux": ["Environ 1 million", "Environ 10 millions", "Environ 25 millions"], "exp": "Le cap des 100 millions a été passé en 2017." },
+     { "q": "De quoi les constructeurs avaient-ils peur en dépassant 300 km/h ?", "bonne": "Que l’Europe interdise leurs motos", "faux": ["Que les pneus coûtent trop cher", "Que les moteurs cassent", "Que les pilotes refusent de courir"], "exp": "Ils ont préféré se limiter eux-mêmes." }
+    ]
+   }
+  }
+ ]
+}

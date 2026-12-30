@@ -18,7 +18,7 @@ test.describe('ordinateur', () => {
     await page.goto('/#mecanique');
     await page.reload();
     await expect(page.locator('#p-mecanique .hm-card .db-prog')).toHaveCount(dansFamille.length);
-    await expect(page.locator('#p-mecanique .hm-card[data-k="marques"] .meta')).toContainText('1 marque ·');
+    await expect(page.locator('#p-mecanique .hm-card[data-k="marques"] .meta')).toContainText('9 marques ·');
   });
 
   test('chaque page s’affiche sans erreur, avec son lien allumé dans la barre latérale', async ({ page }) => {

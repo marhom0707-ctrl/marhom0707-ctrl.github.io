@@ -56,7 +56,33 @@
   "tag": "Les marques, leur histoire, leurs modèles et les petits trucs à savoir.",
   "groupes": [
     ["Yamaha",["mq-yamaha","mq-yamaha-histoire","mq-yamaha-modeles","mq-yamaha-legendes","mq-yamaha-savoir","mq-yamaha-revision"],"Japon"],
+    ["Honda",["mq-honda","mq-honda-histoire","mq-honda-modeles","mq-honda-legendes","mq-honda-savoir","mq-honda-revision"],"Japon"],
+    ["Kawasaki",["mq-kawasaki","mq-kawasaki-histoire","mq-kawasaki-modeles","mq-kawasaki-legendes","mq-kawasaki-savoir","mq-kawasaki-revision"],"Japon"],
+    ["Suzuki",["mq-suzuki","mq-suzuki-histoire","mq-suzuki-modeles","mq-suzuki-legendes","mq-suzuki-savoir","mq-suzuki-revision"],"Japon"],
+    ["BMW",["mq-bmw","mq-bmw-histoire","mq-bmw-modeles","mq-bmw-legendes","mq-bmw-savoir","mq-bmw-revision"],"Europe"],
+    ["Ducati",["mq-ducati","mq-ducati-histoire","mq-ducati-modeles","mq-ducati-legendes","mq-ducati-savoir","mq-ducati-revision"],"Europe"],
+    ["Triumph",["mq-triumph","mq-triumph-histoire","mq-triumph-modeles","mq-triumph-legendes","mq-triumph-savoir","mq-triumph-revision"],"Europe"],
+    ["KTM",["mq-ktm","mq-ktm-histoire","mq-ktm-modeles","mq-ktm-legendes","mq-ktm-savoir","mq-ktm-revision"],"Europe"],
+    ["Harley-Davidson",["mq-harley","mq-harley-histoire","mq-harley-modeles","mq-harley-legendes","mq-harley-savoir","mq-harley-revision"],"États-Unis"],
     ["Sources",["mq-sources"]]
+  ]
+ },
+ {
+  "id": "histoiremoto",
+  "explique": false,
+  "label": "Histoire de la moto",
+  "icone": "horloge",
+  "unit": "périodes",
+  "vue": "seances",
+  "tag": "Du vélo à vapeur à l’électrique : cinq périodes à savoir raconter.",
+  "groupes": [
+    ["1867-1900 · Les inventeurs",["hm-origines"],"Les débuts"],
+    ["1901-1945 · Les grandes marques",["hm-pionniers"],"Les débuts"],
+    ["1946-1968 · Les Anglais et les Japonais",["hm-apres-guerre"],"L’âge d’or"],
+    ["1969-1992 · La révolution japonaise",["hm-japonais"],"L’âge d’or"],
+    ["1993-2026 · L’époque actuelle",["hm-modernes"],"Aujourd’hui"],
+    ["Anecdotes et révision",["hm-savoir","hm-revision"]],
+    ["Sources",["hm-sources"]]
   ]
  },
  {

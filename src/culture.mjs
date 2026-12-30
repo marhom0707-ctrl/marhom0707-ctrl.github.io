@@ -55,18 +55,18 @@ function surModeles(modeles, r) {
   const detail = (L, col) => L.map((m) => `${m.nom} : ${m[col]}`).join('. ') + '.';
   for (const [col, mot, ecart] of [['puissance', 'la puissance', 10], ['poids', 'le poids', 10]]) {
     const faux = valeursEloignees(modeles, x, col, ecart, r);
-    if (faux) out.push(() => question(col + ':' + x.nom, `Quel est ${mot} de la ${x.nom} ?`.replace('Quel est la', 'Quelle est la'), x[col], faux, `${x.nom} : ${nomMoteur(x.moteur)}, ${x.puissance}, ${x.poids}.`, r));
+    if (faux) out.push(() => question(col + ':' + x.nom, `${x.nom} : quel est ${mot} ?`.replace('quel est la', 'quelle est la'), x[col], faux, `${x.nom} : ${nomMoteur(x.moteur)}, ${x.puissance}, ${x.poids}.`, r));
   }
   for (const [col, sens, texte, ecart] of [['poids', -1, 'Laquelle est la plus légère ?', 5], ['poids', 1, 'Laquelle est la plus lourde ?', 5], ['selle', 1, 'Laquelle a la selle la plus haute ?', 15], ['selle', -1, 'Laquelle a la selle la plus basse ?', 15], ['puissance', 1, 'Laquelle est la plus puissante ?', 10]]) {
     const L = extreme(modeles, col, sens, ecart, r);
     if (L) out.push(() => question(col + sens + ':' + L[0].nom, texte, L[0].nom, L.slice(1).map((m) => m.nom), detail(L, col), r));
   }
-  const autres = melanger(modeles.filter((m) => m.moteur !== x.moteur), r).slice(0, 3);
+  const autres = melanger(modeles.filter((m) => nomMoteur(m.moteur) !== nomMoteur(x.moteur)), r).slice(0, 3);
   if (autres.length === 3) out.push(() => question('moteur:' + x.nom, `Laquelle a un ${nomMoteur(x.moteur)} ?`, x.nom, autres.map((m) => m.nom), detail([x, ...autres].map((m) => ({ ...m, moteur: nomMoteur(m.moteur) })), 'moteur'), r));
   const freres = melanger(modeles.filter((m) => m.moteur === x.moteur), r).slice(0, 3);
   if (freres.length === 3 && autres.length) {
     const intrus = autres[0];
-    out.push(() => question('intrus:' + intrus.nom, 'Trois de ces motos ont le même moteur. Laquelle n’a pas le même ?', intrus.nom, freres.map((m) => m.nom), `La ${intrus.nom} a un ${nomMoteur(intrus.moteur)}. Les trois autres ont un ${nomMoteur(x.moteur)}.`, r));
+    out.push(() => question('intrus:' + intrus.nom, 'Trois de ces motos ont le même moteur. Laquelle n’a pas le même ?', intrus.nom, freres.map((m) => m.nom), `${intrus.nom} : ${nomMoteur(intrus.moteur)}. Les trois autres : ${nomMoteur(x.moteur)}.`, r));
   }
   const a1 = modeles.filter((m) => m.permis === 'A1'), pasA1 = melanger(modeles.filter((m) => m.permis !== 'A1'), r).slice(0, 3);
   if (a1.length && pasA1.length === 3) {

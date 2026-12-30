@@ -1,4 +1,4 @@
-/* « Questions au hasard » : culture générale en bas des chapitres d'une fiche de marque.
+/* « Questions au hasard » : culture générale en bas des chapitres d'une fiche de marque ou d'une page d'histoire.
    Les dates et les modèles sont lus dans la page, les autres questions dans src/culture/<cours>.json. Rien n'est enregistré. */
 import { tireur } from '../culture.mjs';
 var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'default' });
@@ -27,7 +27,7 @@ var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'def
   function monter(section, tirer, sujet) {
     var z = D.createElement('div'), vues = 0, bonnes = 0, id = 'cg-' + section.id;
     z.className = 'cg'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Questions au hasard : ' + sujet);
-    z.innerHTML = '<p class="cg-t">Questions au hasard</p><p class="cg-m">' + esc(sujet) + '. Une nouvelle question à chaque fois, autant que tu veux.</p><button type="button" class="btn cg-go">Tirer une question</button>';
+    z.innerHTML = '<p class="cg-t">Questions au hasard</p><p class="cg-m">' + esc(sujet) + (/\?$/.test(sujet) ? '' : '.') + ' Une nouvelle question à chaque fois, autant que tu veux.</p><button type="button" class="btn cg-go">Tirer une question</button>';
     section.appendChild(z);
     function poser(e) {
       var q = tirer();
@@ -73,7 +73,7 @@ var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'def
         do { k = Math.floor(Math.random() * tireurs.length); } while (tireurs.length > 1 && k === dernier);
         dernier = k;
         return tireurs[k]();
-      }, 'Toute la fiche ' + fiche.nom);
+      }, fiche.tout || 'Toute la fiche ' + fiche.nom);
     });
   });
 })();

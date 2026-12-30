@@ -5,7 +5,7 @@ test('fiche de marque : questions au hasard à la place de « Explique avec tes 
   await ouvrir(page, 'marques');
   await page.locator('#p-marques .pr a', { hasText: 'Yamaha' }).click();
   await expect(page.locator('#p-marques .xp')).toHaveCount(0);
-  await expect(page.locator('#p-marques .cg')).toHaveCount(6);
+  await expect(page.locator('#p-marques .cg')).toHaveCount(9 * 6);
   for (const sid of ['mq-yamaha', 'mq-yamaha-histoire', 'mq-yamaha-modeles', 'mq-yamaha-revision']) {
     const b = page.locator('#' + sid + ' .cg');
     await b.locator('.cg-go').click();
@@ -18,6 +18,17 @@ test('fiche de marque : questions au hasard à la place de « Explique avec tes 
       await expect(b.locator('.cg-m')).toContainText('sur ' + i);
     }
   }
+});
+
+test('histoire de la moto : questions au hasard dans chaque période', async ({ page }) => {
+  await ouvrir(page, 'histoiremoto');
+  await expect(page.locator('#p-histoiremoto .xp')).toHaveCount(0);
+  await expect(page.locator('#p-histoiremoto .cg')).toHaveCount(7);
+  await page.locator('#p-histoiremoto .pr a', { hasText: 'La révolution japonaise' }).click();
+  const b = page.locator('#hm-japonais .cg');
+  await b.locator('.cg-go').click();
+  await b.locator('.qz-c').first().click();
+  await expect(b.locator('.qz-c.ok')).toHaveCount(1);
 });
 
 test('la mécanique moto garde « Explique avec tes mots »', async ({ page }) => {

@@ -13,7 +13,7 @@
     { "nom": "Moto", "icone": "moto", "rubriques": [
       { "nom": "Comment ça marche", "cours": "moto" },
       { "nom": "Marques et modèles", "cours": "marques" },
-      { "nom": "Histoire générale" }
+      { "nom": "Histoire générale", "cours": "histoiremoto" }
     ] }
   ]
  }
