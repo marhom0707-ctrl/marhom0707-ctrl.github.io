@@ -9,11 +9,11 @@ Ajouts du 30 décembre 2026. Le texte d’origine des séances 1 et 2 n’a pas 
 - `mt-embrayage` : L’embrayage : un sandwich de disques dans l’huile
 - `mt-boite` : La boîte : un pied, un barillet, des crabots
 - `mt-huile` : Une seule huile pour trois métiers
-- `mt-revision3` : Révision de la séance 3
+- `mt-revision3` : Révision de la séance 4
 - `mt-soupapes` : Ouvrir et fermer les soupapes, 75 fois par seconde
 - `mt-alimentation` : Du carburateur à l’injection
 - `mt-refroidissement` : Air, huile ou liquide : évacuer la chaleur
-- `mt-revision4` : Révision de la séance 4
+- `mt-revision4` : Révision de la séance 3
 - `mt-chaine` : La chaîne : l’entretien qui dépend le plus de toi
 - `mt-demultiplication` : Une dent de plus, une dent de moins
 - `mt-revision5` : Révision de la séance 5
@@ -61,7 +61,7 @@ Deux questions de révision ont aussi été ajoutées à la fin des séances 1 e
 
 ## Quiz
 
-### Séance 3 · Embrayage, boîte et huile (`moto-3`)
+### Séance 4 · Embrayage, boîte et huile (`moto-3`)
 
 1. Dans un embrayage multidisque, qu’est-ce qui tourne avec la boîte ?
    - La cloche et les disques garnis
@@ -103,7 +103,7 @@ Deux questions de révision ont aussi été ajoutées à la fin des séances 1 e
    - Explication : La norme JASO MA garantit assez de frottement pour l’embrayage.
    - Source : `mt-huile`
 
-### Séance 4 · Soupapes, essence et chaleur (`moto-4`)
+### Séance 3 · Soupapes, essence et chaleur (`moto-4`)
 
 1. Dans une distribution desmodromique, qu’est-ce qui referme la soupape ?
    - Un ressort

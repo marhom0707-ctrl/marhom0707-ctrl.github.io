@@ -8,7 +8,7 @@
   /* Navigation entre les pages                                         */
   /* ------------------------------------------------------------------ */
   safe('router', function () {
-    var names = ['accueil'].concat((window.SITE && window.SITE.cours || []).map(function (c) { return c.id; })), tabs = document.querySelectorAll('.sitebar a'), pausedByRouter = false, current = null;
+    var names = ['accueil'].concat((window.SITE && window.SITE.familles || []).map(function (f) { return f.id; }), (window.SITE && window.SITE.cours || []).map(function (c) { return c.id; })), tabs = document.querySelectorAll('.sitebar a'), pausedByRouter = false, current = null;
     function show(name) {
       if (names.indexOf(name) < 0) name = 'accueil';
       current = name;
@@ -28,8 +28,10 @@
     function go(page, id) {
       if (page !== current) show(page);
       if (location.hash.slice(1) !== page) { try { location.hash = page; } catch (e) { /* ignore */ } }
+      /* cours affiché séance par séance : nav.js montre d'abord la bonne séance (sans chapitre : le programme) */
+      try { document.dispatchEvent(new CustomEvent('cours:section', { detail: { page: page, id: id || null } })); } catch (e) { /* ignore */ }
       var t = id && $(id);
-      if (t) { try { t.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) { /* ignore */ } }
+      if (t) { try { if (t.hasAttribute('data-haut')) window.scrollTo(0, 0); else t.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) { /* ignore */ } }
     }
     window.addEventListener('hashchange', function () {
       var n = location.hash.slice(1);

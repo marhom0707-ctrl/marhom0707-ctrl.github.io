@@ -45,6 +45,7 @@ test('séance de révision : cartes, dates de la suite, plafond du jour', async 
 
 test('lecture suivie : le bas d’un chapitre le marque comme parcouru', async ({ page }) => {
   await ouvrir(page, 'moto');
+  await page.locator('#p-moto .pr a').first().click();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mes-cours-lus') || '{}').moto || {}).length)).toBeGreaterThanOrEqual(1);
   await ouvrir(page);

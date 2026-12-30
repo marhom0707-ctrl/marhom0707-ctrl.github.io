@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { test, expect, ouvrir } from './base.mjs';
+import { test, expect, ouvrir, voir } from './base.mjs';
 
 const lire = (p) => JSON.parse(fs.readFileSync(new URL('../../src/' + p, import.meta.url), 'utf8'));
 const auto = lire('exercices/automobile.json').exercices;
@@ -35,6 +35,7 @@ test.describe('exercices variés', () => {
       for (const x of ex.filter((e) => e.type === 'guide')) await expect(page.locator('#ex-' + x.id + ' .ex-go')).toHaveCount(1);
       for (const sid of [...new Set(ex.filter((e) => e.type !== 'guide').map((e) => e.section))]) {
         const b = page.locator('#ex-' + sid);
+        await voir(page, '#ex-' + sid);
         for (const type of ['muet', 'ordre', 'panne', 'erreur']) {
           const L = ex.filter((e) => e.type === type && e.section === sid);
           if (!L.length) continue;
@@ -163,6 +164,7 @@ test.describe('exercices variés', () => {
     for (const [cours, id] of [['automobile', 'comp-embrayage-automobile'], ['moto', 'comp-embrayage-moto'], ['electronique', 'comp-pwm-electronique']]) {
       await ouvrir(page, cours);
       const b = page.locator('#' + id);
+      await voir(page, '#' + id);
       await expect(b.locator('.ex-vs')).toHaveCount(0);
       await b.locator('.ex-comp').click();
       await expect(b.locator('.ex-vs > div')).toHaveCount(2);
@@ -173,6 +175,7 @@ test.describe('exercices variés', () => {
   test('voiture ou moto : une partie complète', async ({ page }) => {
     await ouvrir(page, 'moto');
     const b = page.locator('#ex-voiture-moto');
+    await voir(page, '#ex-voiture-moto');
     await b.locator('.ex-go').click();
     for (let i = 0; i < 8; i++) { await b.locator('[data-v="moto"]').click(); await b.locator('.ex-next').click(); }
     await expect(b).toContainText('sur 8.');

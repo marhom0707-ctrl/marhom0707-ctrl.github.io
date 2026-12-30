@@ -1,0 +1,310 @@
+{
+ "cours": "marques",
+ "fiches": [
+  {
+   "nom": "Yamaha",
+   "melange": "mq-yamaha-revision",
+   "chapitres": {
+    "mq-yamaha": [
+     { "q": "Que fabriquait l’entreprise dont Yamaha Motor est issue ?", "bonne": "Des instruments de musique", "faux": ["Des machines à coudre", "Des avions", "Des métiers à tisser", "Des vélos"], "exp": "Yamaha Motor est née d’un fabricant d’instruments de musique, d’où ses trois diapasons." },
+     { "q": "Que représente l’emblème de Yamaha ?", "bonne": "Trois diapasons", "faux": ["Trois clés de réglage", "Trois bielles", "Trois flèches", "Trois pétales"], "exp": "Trois diapasons dans un cercle, en souvenir des instruments de musique." },
+     { "q": "Qui a fondé Yamaha Motor ?", "bonne": "Genichi Kawakami", "faux": ["Soichiro Honda", "Michio Suzuki", "Shozo Kawasaki", "Kiichiro Toyoda"], "exp": "Genichi Kawakami, président de Nippon Gakki, en 1955." },
+     { "q": "Quelle était la première moto de Yamaha ?", "bonne": "La YA-1", "faux": ["La XS1", "La XT500", "La YZF-R1", "La MT-01"], "exp": "La YA-1, une 125 deux-temps de 1955." },
+     { "q": "De quel pays vient Yamaha ?", "bonne": "Du Japon", "faux": ["De Corée du Sud", "De Chine", "De Taïwan", "D’Italie"], "exp": "Yamaha est une marque japonaise." }
+    ],
+    "mq-yamaha-histoire": [
+     { "q": "Comment s’appelait l’entreprise d’origine de Yamaha ?", "bonne": "Nippon Gakki", "faux": ["Nippon Motor", "Motobécane", "Hamamatsu Works", "Kawakami Motor"], "exp": "Nippon Gakki fabriquait des pianos et des orgues." },
+     { "q": "Quel pilote a gagné le premier Paris-Dakar sur une Yamaha ?", "bonne": "Cyril Neveu", "faux": ["Valentino Rossi", "Fabio Quartararo", "Giacomo Agostini", "Stéphane Peterhansel"], "exp": "Cyril Neveu, sur une XT500, en 1979." },
+     { "q": "Quelle ancienne marque française Yamaha a-t-elle reprise ?", "bonne": "Motobécane, devenue MBK", "faux": ["Peugeot", "Solex", "Terrot", "Gnome et Rhône"], "exp": "Yamaha prend le contrôle de MBK en 1986." },
+     { "q": "Combien de titres MotoGP Valentino Rossi a-t-il gagnés avec Yamaha ?", "bonne": "Quatre", "faux": ["Un", "Deux", "Trois", "Sept"], "exp": "Le premier en 2004, quatre en tout avec la marque." }
+    ],
+    "mq-yamaha-modeles": [],
+    "mq-yamaha-legendes": [
+     { "q": "Au Japon, quel était le surnom de la YA-1 ?", "bonne": "La libellule rouge", "faux": ["Le renard gris", "La grue blanche", "Le petit cheval", "Le diapason"], "exp": "Akatombo, la libellule rouge, à cause de sa couleur." },
+     { "q": "De quelle moto allemande la YA-1 s’inspirait-elle ?", "bonne": "La DKW RT125", "faux": ["La BMW R32", "La NSU Max", "La Zündapp KS750"], "exp": "La DKW RT125, une 125 deux-temps." },
+     { "q": "Que veut dire « Ténéré » en langue touarègue ?", "bonne": "Désert", "faux": ["Vent", "Étoile", "Chameau", "Liberté"], "exp": "« Désert ». Le nom rappelle le Paris-Dakar." },
+     { "q": "Combien de cylindres a la XT500 ?", "bonne": "Un", "faux": ["Deux", "Trois", "Quatre"], "exp": "Un seul, de 499 cm³, refroidi par air." },
+     { "q": "Qu’est-ce qui rendait le moteur de la R1 de 1998 si court ?", "bonne": "Ses arbres disposés en triangle", "faux": ["Son cylindre unique", "L’absence de boîte de vitesses", "Son refroidissement par air", "Son moteur deux-temps"], "exp": "Les arbres du moteur et de la boîte sont en triangle au lieu d’être alignés." },
+     { "q": "Quelle Yamaha a créé la catégorie des maxi-scooters sportifs ?", "bonne": "Le TMAX", "faux": ["Le XMAX", "La XT500", "La Tracer 9", "La YA-1"], "exp": "Le TMAX, en 2001." }
+    ],
+    "mq-yamaha-savoir": [
+     { "q": "Comment reconnaître le logo des motos Yamaha de celui des instruments ?", "bonne": "Ses diapasons dépassent le cercle", "faux": ["Il a quatre diapasons", "Il n’a pas de cercle", "Il est violet", "Il est écrit en japonais"], "exp": "Motos : rouge, les diapasons dépassent. Instruments : violet, ils restent dedans." },
+     { "q": "Dans « CP2 » et « CP3 », que donne le chiffre ?", "bonne": "Le nombre de cylindres", "faux": ["La génération du moteur", "Le nombre de soupapes par cylindre", "Le nombre de modes de conduite", "Le permis demandé"], "exp": "CP2 : bicylindre. CP3 : trois-cylindres." },
+     { "q": "À combien de degrés le bicylindre CP2 est-il calé ?", "bonne": "270°", "faux": ["90°", "180°", "360°"], "exp": "270° : ses explosions sont irrégulières, comme celles d’un bicylindre en V à 90°." },
+     { "q": "Dans quelle ville française Yamaha a-t-elle une usine ?", "bonne": "Saint-Quentin", "faux": ["Mulhouse", "Sochaux", "Saint-Étienne", "Le Mans"], "exp": "L’usine de Saint-Quentin, dans l’Aisne, celle des anciennes Mobylette." },
+     { "q": "Pourquoi ne trouve-t-on plus de R1 neuve pour la route en Europe ?", "bonne": "À cause de la norme Euro 5+", "faux": ["À cause d’un rappel de sécurité", "Parce que la R9 est plus puissante", "Parce que le moteur n’est plus fabriqué", "À cause du permis A2"], "exp": "Depuis 2025, avec la norme Euro 5+, elle n’est plus vendue ici que pour le circuit." }
+    ]
+   }
+  },
+  {
+   "nom": "Honda",
+   "melange": "mq-honda-revision",
+   "chapitres": {
+    "mq-honda": [
+     { "q": "Qui a fondé Honda ?", "bonne": "Soichiro Honda", "faux": ["Genichi Kawakami", "Michio Suzuki", "Shozo Kawasaki"], "exp": "Soichiro Honda, en 1948, bientôt rejoint par Takeo Fujisawa." },
+     { "q": "Que représente l’emblème des motos Honda ?", "bonne": "Une aile", "faux": ["Un diapason", "Un faucon", "Une flèche"], "exp": "Une aile, inspirée de la Victoire de Samothrace." },
+     { "q": "Quel était le rôle de Takeo Fujisawa ?", "bonne": "Vendre", "faux": ["Dessiner les moteurs", "Piloter en course", "Peindre les réservoirs"], "exp": "Honda dessinait, Fujisawa vendait." },
+     { "q": "Quelle est la première moto entièrement fabriquée par Honda ?", "bonne": "La Dream type D", "faux": ["Le Super Cub", "La CB750", "La Gold Wing"], "exp": "La Dream type D, en 1949." },
+     { "q": "Combien de motos Honda a-t-il fabriquées, au printemps 2025 ?", "bonne": "500 millions", "faux": ["5 millions", "50 millions", "5 milliards"], "exp": "La cinq-cent-millionième est sortie en mai 2025." }
+    ],
+    "mq-honda-histoire": [
+     { "q": "Sur quoi Soichiro Honda montait-il ses premiers moteurs, en 1946 ?", "bonne": "Des vélos", "faux": ["Des bateaux", "Des tondeuses", "Des avions"], "exp": "Le Japon d’après-guerre avait besoin de se déplacer à petit prix." },
+     { "q": "Quand Honda et Fujisawa ont-ils quitté l’entreprise ?", "bonne": "Ensemble, en 1973", "faux": ["Ensemble, en 1958", "L’un après l’autre, à vingt ans d’écart", "Ils y sont restés jusqu’à leur mort"], "exp": "Ils sont partis à la retraite la même année." },
+     { "q": "Quel équipement de sécurité la Gold Wing a-t-elle reçu en 2006 ?", "bonne": "Un airbag", "faux": ["L’ABS", "Une ceinture", "Une caméra de recul"], "exp": "Un airbag, en option." }
+    ],
+    "mq-honda-modeles": [],
+    "mq-honda-legendes": [
+     { "q": "Combien de soupapes par cylindre avait la NR750 ?", "bonne": "Huit", "faux": ["Deux", "Quatre", "Cinq"], "exp": "Huit, sur des pistons ovales." },
+     { "q": "Pourquoi la Gold Wing a-t-elle une marche arrière ?", "bonne": "Parce qu’elle est très lourde", "faux": ["Parce que la loi l’impose", "Pour tirer une remorque", "Pour les courses"], "exp": "Près de 400 kg : difficile de la reculer à la main." },
+     { "q": "Combien de cylindres a la CB750 Four ?", "bonne": "Quatre", "faux": ["Deux", "Trois", "Six"], "exp": "C’est le sens de « Four », quatre en anglais." },
+     { "q": "Quelle cylindrée avait le premier Super Cub ?", "bonne": "Environ 50 cm³", "faux": ["Environ 125 cm³", "Environ 250 cm³", "Environ 500 cm³"], "exp": "49 cm³ et 4,5 ch." },
+     { "q": "Comment Fujisawa voulait-il que l’on puisse conduire le Super Cub ?", "bonne": "D’une seule main", "faux": ["Debout", "Les yeux fermés", "Sans casque"], "exp": "D’où l’embrayage automatique." }
+    ],
+    "mq-honda-savoir": [
+     { "q": "Que fait l’E-Clutch de Honda ?", "bonne": "Il gère l’embrayage à ta place", "faux": ["Il freine tout seul", "Il recharge la batterie", "Il chauffe les poignées"], "exp": "Tu passes les vitesses au pied sans toucher au levier." },
+     { "q": "Que veut dire DCT chez Honda ?", "bonne": "Une boîte à double embrayage", "faux": ["Un double carburateur", "Un disque de course", "Un moteur diesel"], "exp": "Elle peut passer les vitesses toute seule." },
+     { "q": "Que veut dire « Fireblade » ?", "bonne": "Lame de feu", "faux": ["Oiseau de feu", "Éclair", "Frelon"], "exp": "Le nom date de la CBR900RR de 1992." },
+     { "q": "Que veut dire « Hornet » ?", "bonne": "Frelon", "faux": ["Corne", "Faucon", "Tonnerre"], "exp": "Frelon, en anglais." },
+     { "q": "Quel emblème portent les voitures Honda ?", "bonne": "Un H", "faux": ["Une aile", "Un S", "Trois diapasons"], "exp": "L’aile est réservée aux motos." },
+     { "q": "Quel était le message de la publicité Honda de 1963 aux États-Unis ?", "bonne": "Les gens en Honda sont sympathiques", "faux": ["Honda est la plus rapide", "Honda est la moins chère", "Honda gagne toutes les courses"], "exp": "« You meet the nicest people on a Honda »." }
+    ]
+   }
+  },
+  {
+   "nom": "Kawasaki",
+   "melange": "mq-kawasaki-revision",
+   "chapitres": {
+    "mq-kawasaki": [
+     { "q": "Que fabriquait Kawasaki au départ ?", "bonne": "Des bateaux", "faux": ["Des pianos", "Des métiers à tisser", "Des vélos"], "exp": "Un chantier naval, ouvert en 1878." },
+     { "q": "Quelle est la couleur de Kawasaki ?", "bonne": "Le vert", "faux": ["Le bleu", "L’orange", "Le rouge"], "exp": "Un vert citron, vu en course depuis 1969." },
+     { "q": "Qui a fondé Kawasaki ?", "bonne": "Shozo Kawasaki", "faux": ["Soichiro Honda", "Michio Suzuki", "Genichi Kawakami"], "exp": "Shozo Kawasaki, en 1878." },
+     { "q": "Sous quel nom les premières motos de Kawasaki étaient-elles vendues ?", "bonne": "Meihatsu", "faux": ["Meguro", "Ninja", "Akatombo"], "exp": "Meihatsu, en 1954." },
+     { "q": "Lequel de ces engins le groupe Kawasaki fabrique-t-il aussi ?", "bonne": "Des trains", "faux": ["Des pianos", "Des montres", "Des fusées de feu d’artifice"], "exp": "Des bateaux, des trains, des hélicoptères et des robots." }
+    ],
+    "mq-kawasaki-histoire": [
+     { "q": "Quelle marque japonaise de grosses motos Kawasaki a-t-il reprise en 1960 ?", "bonne": "Meguro", "faux": ["Bridgestone", "Marusho", "Tohatsu"], "exp": "Meguro, spécialiste des grosses cylindrées." },
+     { "q": "Quel pilote a gagné six titres mondiaux Superbike d’affilée avec Kawasaki ?", "bonne": "Jonathan Rea", "faux": ["Scott Russell", "Valentino Rossi", "Carl Fogarty"], "exp": "De 2015 à 2020." },
+     { "q": "Pourquoi Kawasaki s’est-il tourné vers la moto après la guerre ?", "bonne": "Il ne pouvait plus fabriquer d’avions", "faux": ["Le pétrole était gratuit", "Honda le lui a demandé", "Il avait gagné une course"], "exp": "Sa branche aviation a cherché un autre métier." }
+    ],
+    "mq-kawasaki-modeles": [],
+    "mq-kawasaki-legendes": [
+     { "q": "Quel était le surnom de la 500 H1 ?", "bonne": "La faiseuse de veuves", "faux": ["La libellule rouge", "Le steak", "Le frelon"], "exp": "Elle accélérait bien mieux qu’elle ne freinait." },
+     { "q": "Quel était le nom de code de la Z1 pendant sa conception ?", "bonne": "New York Steak", "faux": ["Top Gun", "Mach III", "Green Meanie"], "exp": "« New York Steak »." },
+     { "q": "Dans quel film Tom Cruise conduit-il une Ninja ?", "bonne": "Top Gun", "faux": ["Mission impossible", "Rain Man", "La Guerre des mondes"], "exp": "La GPz900R, dans Top Gun, en 1986." },
+     { "q": "Où la Ninja H2R a-t-elle le droit de rouler ?", "bonne": "Seulement sur circuit", "faux": ["Partout", "Seulement au Japon", "Seulement sur autoroute"], "exp": "326 ch : elle n’est pas homologuée pour la route." },
+     { "q": "Combien de cylindres avait la 500 H1 ?", "bonne": "Trois", "faux": ["Un", "Deux", "Quatre"], "exp": "Trois cylindres deux-temps." }
+    ],
+    "mq-kawasaki-savoir": [
+     { "q": "Lors de quelle course le vert de Kawasaki est-il apparu ?", "bonne": "Les 200 miles de Daytona", "faux": ["Le TT de l’île de Man", "Le Bol d’Or", "Le Paris-Dakar"], "exp": "En 1969." },
+     { "q": "Pourquoi le choix du vert était-il audacieux ?", "bonne": "Il passait pour porter malheur", "faux": ["Il était réservé à l’Irlande", "Il coûtait trop cher", "Il était interdit"], "exp": "Des équipes évitaient cette couleur." },
+     { "q": "Qu’est-ce qui fait tourner un compresseur ?", "bonne": "Le moteur", "faux": ["Les gaz d’échappement", "Le vent", "La batterie"], "exp": "Un turbo, lui, est entraîné par les gaz d’échappement." },
+     { "q": "Que fait un compresseur ?", "bonne": "Il pousse plus d’air dans le moteur", "faux": ["Il refroidit l’huile", "Il gonfle les pneus", "Il réduit le bruit"], "exp": "Avec plus d’air, le moteur peut brûler plus d’essence." },
+     { "q": "Quelle Kawasaki combine essence et électricité ?", "bonne": "La Ninja 7 Hybrid", "faux": ["La Z900RS", "La Versys 650", "L’Eliminator 500"], "exp": "Elle a un moteur à essence et un moteur électrique." }
+    ]
+   }
+  },
+  {
+   "nom": "Suzuki",
+   "melange": "mq-suzuki-revision",
+   "chapitres": {
+    "mq-suzuki": [
+     { "q": "Que fabriquait Suzuki à ses débuts ?", "bonne": "Des métiers à tisser", "faux": ["Des pianos", "Des bateaux", "Des avions"], "exp": "Dès 1909, à Hamamatsu." },
+     { "q": "Qui a fondé Suzuki ?", "bonne": "Michio Suzuki", "faux": ["Soichiro Honda", "Genichi Kawakami", "Hans Muth"], "exp": "Michio Suzuki, en 1909." },
+     { "q": "Qu’était le Power Free de 1952 ?", "bonne": "Un vélo à moteur", "faux": ["Une voiture", "Un métier à tisser", "Un scooter électrique"], "exp": "Un vélo avec un moteur deux-temps de 36 cm³." },
+     { "q": "Quelle lettre sert d’emblème à Suzuki ?", "bonne": "Un S", "faux": ["Un Z", "Un K", "Un H"], "exp": "Un S anguleux." },
+     { "q": "De quel pays vient Suzuki ?", "bonne": "Du Japon", "faux": ["De Corée du Sud", "D’Inde", "De Taïwan"], "exp": "Suzuki est une marque japonaise." }
+    ],
+    "mq-suzuki-histoire": [
+     { "q": "Quel pilote a gagné la dernière course MotoGP de l’équipe Suzuki ?", "bonne": "Álex Rins", "faux": ["Joan Mir", "Kevin Schwantz", "Marc Márquez"], "exp": "À la fin de la saison 2022." },
+     { "q": "Quel pilote est champion du monde MotoGP sur Suzuki en 2020 ?", "bonne": "Joan Mir", "faux": ["Álex Rins", "Barry Sheene", "Fabio Quartararo"], "exp": "Premier titre de la marque depuis 2000." },
+     { "q": "Dans quelle ville Suzuki est-elle née ?", "bonne": "Hamamatsu", "faux": ["Tokyo", "Osaka", "Hiroshima"], "exp": "Comme Honda et Yamaha." }
+    ],
+    "mq-suzuki-modeles": [],
+    "mq-suzuki-legendes": [
+     { "q": "Que veut dire « Hayabusa » ?", "bonne": "Faucon pèlerin", "faux": ["Sabre", "Merle", "Éclair"], "exp": "C’est l’oiseau qui chasse les merles." },
+     { "q": "Quelle rivale Suzuki visait-il en choisissant le nom Hayabusa ?", "bonne": "La Honda Blackbird", "faux": ["La Yamaha R1", "La Kawasaki Ninja", "La Ducati 916"], "exp": "Blackbird, le merle, est la proie du faucon." },
+     { "q": "Que veut dire « Katana » ?", "bonne": "Sabre japonais", "faux": ["Faucon", "Désert", "Tempête"], "exp": "La Katana de 1981 a une ligne tranchante." },
+     { "q": "Où la première Katana a-t-elle été dessinée ?", "bonne": "En Allemagne", "faux": ["Au Japon", "En Italie", "Aux États-Unis"], "exp": "Par l’équipe de Hans Muth, un ancien de BMW." },
+     { "q": "En quoi était le cadre de la GSX-R750 de 1985 ?", "bonne": "En aluminium", "faux": ["En bois", "En fonte", "En plastique"], "exp": "C’est une des raisons de son poids très bas." }
+    ],
+    "mq-suzuki-savoir": [
+     { "q": "Quelles marques sont nées à Hamamatsu ?", "bonne": "Honda, Suzuki et Yamaha", "faux": ["Honda, Kawasaki et Toyota", "Suzuki, Mazda et Nissan", "Yamaha, Kawasaki et Subaru"], "exp": "Les trois entreprises y ont commencé." },
+     { "q": "Que veut dire DE sur une V-Strom ?", "bonne": "Une version pour les chemins", "faux": ["Une version électrique", "Une version bridée", "Une version allemande"], "exp": "Dual Explorer : plus de débattement et une roue avant de 21 pouces." },
+     { "q": "Quel moteur a la V-Strom 650 ?", "bonne": "Un bicylindre en V", "faux": ["Un bicylindre en ligne", "Un quatre-cylindres", "Un monocylindre"], "exp": "Comme la SV650." },
+     { "q": "Dans quel pays les voitures Suzuki ont-elles un immense succès ?", "bonne": "En Inde", "faux": ["Au Canada", "Au Brésil", "En Allemagne"], "exp": "Surtout de petites voitures." },
+     { "q": "Que représente le signe peint sur la Hayabusa ?", "bonne": "Le mot « faucon » en japonais", "faux": ["Le mot « vitesse »", "La signature du fondateur", "Le chiffre 300"], "exp": "Le caractère 隼 se lit « hayabusa »." }
+    ]
+   }
+  },
+  {
+   "nom": "BMW",
+   "melange": "mq-bmw-revision",
+   "chapitres": {
+    "mq-bmw": [
+     { "q": "Que fabriquait BMW avant de faire des motos ?", "bonne": "Des moteurs d’avion", "faux": ["Des vélos", "Des machines à coudre", "Des bateaux"], "exp": "Des moteurs d’avion, pendant la Première Guerre mondiale." },
+     { "q": "Quelle est la première moto de BMW ?", "bonne": "La R32", "faux": ["La K100", "La R 80 G/S", "La R 18"], "exp": "La R32, en 1923." },
+     { "q": "Que représentent le bleu et le blanc du logo BMW ?", "bonne": "La Bavière", "faux": ["Une hélice", "Le ciel et la neige", "Berlin"], "exp": "Ce sont les couleurs de la Bavière." },
+     { "q": "Dans quelle ville se trouve l’usine de motos de BMW ?", "bonne": "Berlin", "faux": ["Munich", "Hambourg", "Vienne"], "exp": "L’usine principale est à Berlin." },
+     { "q": "Que veut dire BMW ?", "bonne": "Usines de moteurs de Bavière", "faux": ["Motos et wagons de Berlin", "Ateliers mécaniques de Westphalie", "Moteurs à plat allemands"], "exp": "Bayerische Motoren Werke." }
+    ],
+    "mq-bmw-histoire": [
+     { "q": "Pourquoi BMW s’est-il tourné vers la moto ?", "bonne": "L’Allemagne n’avait plus le droit de fabriquer des moteurs d’avion", "faux": ["Les voitures étaient interdites", "Il avait racheté Triumph", "Il avait perdu un procès"], "exp": "C’était après la Première Guerre mondiale." },
+     { "q": "Quelle pièce BMW a-t-il été le premier à monter en série, en 1935 ?", "bonne": "La fourche télescopique hydraulique", "faux": ["Le frein à disque", "Le démarreur électrique", "Le pneu sans chambre"], "exp": "Sur la R12." },
+     { "q": "Quel pilote a gagné le premier Dakar de BMW ?", "bonne": "Hubert Auriol", "faux": ["Cyril Neveu", "Stéphane Peterhansel", "Thierry Sabine"], "exp": "En 1981." }
+    ],
+    "mq-bmw-modeles": [],
+    "mq-bmw-legendes": [
+     { "q": "Quel était le surnom de la K100 ?", "bonne": "La brique volante", "faux": ["La libellule rouge", "Le canard en caoutchouc", "Le bûcheron"], "exp": "À cause de la forme de son moteur." },
+     { "q": "Quel ingénieur a dessiné la R32 ?", "bonne": "Max Friz", "faux": ["Hans Muth", "Fabio Taglioni", "Edward Turner"], "exp": "Il a placé les cylindres en travers pour qu’ils refroidissent bien." },
+     { "q": "Combien de bras de suspension arrière a la R 80 G/S ?", "bonne": "Un seul", "faux": ["Deux", "Trois", "Aucun"], "exp": "La roue s’enlève presque comme celle d’une voiture." },
+     { "q": "Combien de fois la G/S a-t-elle gagné le Paris-Dakar dans les années 1980 ?", "bonne": "Quatre", "faux": ["Une", "Deux", "Neuf"], "exp": "Quatre fois." },
+     { "q": "Quelle BMW a surpris les sportives japonaises en 2009 ?", "bonne": "La S 1000 RR", "faux": ["La R 18", "La K 1600 GTL", "La G 310 R"], "exp": "193 ch, avec antipatinage et ABS." }
+    ],
+    "mq-bmw-savoir": [
+     { "q": "D’où vient la légende de l’hélice BMW ?", "bonne": "D’une couverture de magazine de 1929", "faux": ["D’un film", "D’une course", "D’une erreur de traduction"], "exp": "Le logo y était placé sur des hélices." },
+     { "q": "Que veut dire GS chez BMW ?", "bonne": "Terrain et route", "faux": ["Grand sport", "Grande selle", "Garantie service"], "exp": "Gelände et Straße." },
+     { "q": "Pourquoi dit-on un moteur « boxer » ?", "bonne": "Ses pistons bougent comme les poings d’un boxeur", "faux": ["Il a été inventé par M. Boxer", "Il est carré comme une boîte", "Il tape très fort"], "exp": "Ils s’écartent et se rapprochent en même temps." },
+     { "q": "Quelle cylindrée a vraiment la F 800 GS ?", "bonne": "895 cm³", "faux": ["800 cm³", "750 cm³", "853 cm³"], "exp": "Le même moteur que la F 900, réglé différemment." },
+     { "q": "Quel avantage a la transmission par arbre ?", "bonne": "Elle ne se graisse pas et ne se tend pas", "faux": ["Elle est plus légère", "Elle est moins chère", "Elle se change en cinq minutes"], "exp": "Elle est plus lourde et plus chère, mais presque sans entretien." }
+    ]
+   }
+  },
+  {
+   "nom": "Ducati",
+   "melange": "mq-ducati-revision",
+   "chapitres": {
+    "mq-ducati": [
+     { "q": "Que fabriquait Ducati à ses débuts ?", "bonne": "Des pièces de radio", "faux": ["Des pâtes", "Des avions", "Des fusils"], "exp": "Dès 1926, à Bologne." },
+     { "q": "Dans quelle ville est née Ducati ?", "bonne": "Bologne", "faux": ["Turin", "Milan", "Rome"], "exp": "L’usine est toujours dans le quartier de Borgo Panigale." },
+     { "q": "Que veut dire « Cucciolo » ?", "bonne": "Petit chiot", "faux": ["Petit moteur", "Coccinelle", "Chaton"], "exp": "C’était un moteur à fixer sur un vélo." },
+     { "q": "Combien de motos Ducati vend-elle environ par an ?", "bonne": "50 000", "faux": ["5 000", "500 000", "5 millions"], "exp": "C’est une petite marque à côté de Honda." },
+     { "q": "Quelle architecture de moteur a fait la légende de Ducati ?", "bonne": "Le bicylindre en V", "faux": ["Le bicylindre à plat", "Le trois-cylindres en ligne", "Le monocylindre deux-temps"], "exp": "Un V à 90°." }
+    ],
+    "mq-ducati-histoire": [
+     { "q": "Quel ingénieur a créé le desmo de Ducati ?", "bonne": "Fabio Taglioni", "faux": ["Massimo Tamburini", "Miguel Galluzzi", "Max Friz"], "exp": "Il arrive en 1954." },
+     { "q": "Quel pilote a donné à Ducati son premier titre MotoGP ?", "bonne": "Casey Stoner", "faux": ["Valentino Rossi", "Marc Márquez", "Francesco Bagnaia"], "exp": "En 2007." },
+     { "q": "Quel groupe a racheté Ducati en 2012 ?", "bonne": "Audi", "faux": ["Fiat", "Honda", "Harley-Davidson"], "exp": "Par l’intermédiaire de Lamborghini." },
+     { "q": "Quelle course de 1972 a lancé la réputation de Ducati ?", "bonne": "Les 200 miles d’Imola", "faux": ["Le Bol d’Or", "Le TT de l’île de Man", "Le Paris-Dakar"], "exp": "Avec un bicylindre en V." }
+    ],
+    "mq-ducati-modeles": [],
+    "mq-ducati-legendes": [
+     { "q": "Qui a dessiné la 916 ?", "bonne": "Massimo Tamburini", "faux": ["Miguel Galluzzi", "Fabio Taglioni", "Hans Muth"], "exp": "En 1994." },
+     { "q": "Avec quoi la première Monster a-t-elle été faite ?", "bonne": "Des pièces déjà au catalogue", "faux": ["Des pièces de Ferrari", "Des pièces japonaises", "Un moteur d’avion"], "exp": "Un moteur, un cadre et une fourche qui existaient déjà." },
+     { "q": "Quel pilote a gagné en Superbike avec la 916 ?", "bonne": "Carl Fogarty", "faux": ["Barry Sheene", "Jonathan Rea", "Kevin Schwantz"], "exp": "Carl Fogarty." },
+     { "q": "Où sont les pots d’échappement de la 916 ?", "bonne": "Sous la selle", "faux": ["Sous le moteur", "Devant la roue avant", "Sur les côtés du réservoir"], "exp": "C’est un de ses signes distinctifs." },
+     { "q": "Quelle est la couleur du cadre de la 750 née après la victoire d’Imola ?", "bonne": "Vert d’eau", "faux": ["Rouge", "Jaune", "Noir"], "exp": "Il est resté célèbre." }
+    ],
+    "mq-ducati-savoir": [
+     { "q": "Dans un moteur desmodromique, qu’est-ce qui referme la soupape ?", "bonne": "Une deuxième came", "faux": ["Un ressort", "Un aimant", "La pression de l’huile"], "exp": "Dans un moteur ordinaire, c’est un ressort." },
+     { "q": "Laquelle de ces Ducati a encore le desmo ?", "bonne": "La Panigale V4", "faux": ["La Multistrada V4", "La Monster de 2026", "La Multistrada V2"], "exp": "Le V2 de 890 cm³ et la Multistrada V4 ont des ressorts." },
+     { "q": "D’où vient le bruit métallique des anciennes Ducati à l’arrêt ?", "bonne": "De l’embrayage à sec", "faux": ["Du pot d’échappement", "De la chaîne", "Du desmo"], "exp": "Ses disques claquent, car ils ne baignent pas dans l’huile." },
+     { "q": "D’où vient le nom Panigale ?", "bonne": "Du quartier de l’usine", "faux": ["D’un pilote", "D’un oiseau", "D’un vin"], "exp": "Borgo Panigale, à Bologne." },
+     { "q": "Pourquoi parle-t-on de bicylindre « en L » chez Ducati ?", "bonne": "Le V est basculé : un cylindre couché, l’autre debout", "faux": ["Il n’a qu’un cylindre", "Il pèse une livre", "Il est fait pour le luxe"], "exp": "C’est un V à 90° basculé vers l’avant." }
+    ]
+   }
+  },
+  {
+   "nom": "Triumph",
+   "melange": "mq-triumph-revision",
+   "chapitres": {
+    "mq-triumph": [
+     { "q": "Dans quel pays est née Triumph ?", "bonne": "En Angleterre", "faux": ["En Allemagne", "Aux États-Unis", "En Italie"], "exp": "À Coventry." },
+     { "q": "De quelle nationalité était le fondateur de Triumph ?", "bonne": "Allemande", "faux": ["Anglaise", "Belge", "Française"], "exp": "Siegfried Bettmann venait de Nuremberg." },
+     { "q": "Quel est le moteur signature des Triumph modernes ?", "bonne": "Le trois-cylindres", "faux": ["Le bicylindre à plat", "Le six-cylindres", "Le monocylindre deux-temps"], "exp": "On le trouve de la 660 à la Rocket 3." },
+     { "q": "Qui a relancé Triumph après 1983 ?", "bonne": "John Bloor", "faux": ["Edward Turner", "Jack Sangster", "Erik Buell"], "exp": "Un entrepreneur du bâtiment." },
+     { "q": "Dans quelle ville est installée Triumph aujourd’hui ?", "bonne": "Hinckley", "faux": ["Coventry", "Meriden", "Londres"], "exp": "Depuis la renaissance de 1990." }
+    ],
+    "mq-triumph-histoire": [
+     { "q": "Que vendait Bettmann avant les motos ?", "bonne": "Des vélos", "faux": ["Des armes", "Des montres", "Des pianos"], "exp": "Des vélos, sous le nom Triumph." },
+     { "q": "Pourquoi le nom Triumph ?", "bonne": "Il se comprend dans presque toutes les langues", "faux": ["C’est le nom du fondateur", "C’est celui d’une rue", "Il a été tiré au sort"], "exp": "Bettmann vendait dans plusieurs pays." },
+     { "q": "Qu’ont fait les ouvriers de Meriden en 1973 ?", "bonne": "Ils ont occupé l’usine", "faux": ["Ils ont fondé Norton", "Ils sont partis au Japon", "Ils ont racheté BMW"], "exp": "Puis ils l’ont reprise en coopérative." },
+     { "q": "Quel était le métier de John Bloor ?", "bonne": "Entrepreneur du bâtiment", "faux": ["Pilote", "Ingénieur chez Honda", "Banquier"], "exp": "Il a racheté le nom en 1983." }
+    ],
+    "mq-triumph-modeles": [],
+    "mq-triumph-legendes": [
+     { "q": "Qu’est-ce que Bonneville, à l’origine ?", "bonne": "Un lac salé américain", "faux": ["Une ville française", "Un pilote", "Un circuit anglais"], "exp": "On y bat des records de vitesse." },
+     { "q": "Qui a fait le saut de La Grande Évasion ?", "bonne": "Bud Ekins", "faux": ["Steve McQueen", "Marlon Brando", "Evel Knievel"], "exp": "Le cascadeur et ami de McQueen." },
+     { "q": "Quelle cylindrée a la Rocket 3 d’aujourd’hui ?", "bonne": "2 458 cm³", "faux": ["1 200 cm³", "1 802 cm³", "1 923 cm³"], "exp": "Le plus gros moteur de moto de série." },
+     { "q": "Quel ingénieur a dessiné la Speed Twin ?", "bonne": "Edward Turner", "faux": ["John Bloor", "Max Friz", "Fabio Taglioni"], "exp": "En 1937." },
+     { "q": "Combien de cylindres a la Rocket III ?", "bonne": "Trois", "faux": ["Deux", "Quatre", "Six"], "exp": "Trois énormes cylindres en ligne." }
+    ],
+    "mq-triumph-savoir": [
+     { "q": "Quel est le petit nom de la Bonneville ?", "bonne": "Bonnie", "faux": ["Trudy", "Billy", "Trumpy"], "exp": "Bonnie." },
+     { "q": "Où la plupart des Triumph sont-elles assemblées ?", "bonne": "En Thaïlande", "faux": ["En Angleterre", "Au Japon", "En Allemagne"], "exp": "La conception reste à Hinckley." },
+     { "q": "Où sont fabriquées les Triumph 400 ?", "bonne": "En Inde", "faux": ["En Thaïlande", "En Chine", "En Espagne"], "exp": "Avec Bajaj." },
+     { "q": "À quoi reconnaît-on le logo Triumph ?", "bonne": "À la courbe qui relie le R au H", "faux": ["À son aile", "À ses trois diapasons", "À son cheval"], "exp": "Une longue courbe sous le mot." },
+     { "q": "Quand les motos et les voitures Triumph se sont-elles séparées ?", "bonne": "En 1936", "faux": ["En 1902", "En 1983", "Jamais"], "exp": "La marque de voitures n’existe plus." }
+    ]
+   }
+  },
+  {
+   "nom": "KTM",
+   "melange": "mq-ktm-revision",
+   "chapitres": {
+    "mq-ktm": [
+     { "q": "De quel pays vient KTM ?", "bonne": "D’Autriche", "faux": ["D’Allemagne", "De Suède", "D’Italie"], "exp": "L’usine est à Mattighofen." },
+     { "q": "Quelle est la couleur de KTM ?", "bonne": "L’orange", "faux": ["Le vert", "Le bleu", "Le jaune"], "exp": "Depuis 1996." },
+     { "q": "Dans quelle discipline KTM a-t-elle bâti sa réputation ?", "bonne": "Le tout-terrain", "faux": ["Le side-car", "Le grand tourisme", "La vitesse sur glace"], "exp": "Motocross, enduro, puis Dakar." },
+     { "q": "Quelle est la devise de KTM ?", "bonne": "Ready to Race", "faux": ["Just Do It", "Go Your Own Way", "Let the Good Times Roll"], "exp": "« Prête à courir »." },
+     { "q": "Qui a fondé l’atelier d’origine de KTM ?", "bonne": "Hans Trunkenpolz", "faux": ["Stefan Pierer", "Max Friz", "Siegfried Bettmann"], "exp": "En 1934, à Mattighofen." }
+    ],
+    "mq-ktm-histoire": [
+     { "q": "Quel pilote a gagné la première course MotoGP de KTM ?", "bonne": "Brad Binder", "faux": ["Casey Stoner", "Joan Mir", "Fabrizio Meoni"], "exp": "En 2020." },
+     { "q": "Quelle marque KTM a-t-elle rachetée à BMW en 2013 ?", "bonne": "Husqvarna", "faux": ["GasGas", "MV Agusta", "Aprilia"], "exp": "Husqvarna, d’origine suédoise." },
+     { "q": "Combien de victoires de suite KTM a-t-elle alignées au Dakar ?", "bonne": "Dix-huit", "faux": ["Trois", "Sept", "Trente"], "exp": "De 2001 à 2019." },
+     { "q": "Pourquoi KTM s’est-elle retrouvée en difficulté en 2024 ?", "bonne": "Elle avait produit trop de motos et trop de dettes", "faux": ["Son usine a brûlé", "Ses motos ont été interdites", "Son patron est mort"], "exp": "Bajaj l’a reprise en 2025." }
+    ],
+    "mq-ktm-modeles": [],
+    "mq-ktm-legendes": [
+     { "q": "Quel est le surnom de la 1290 Super Duke R ?", "bonne": "La bête", "faux": ["La brique", "Le faucon", "Le frelon"], "exp": "The Beast." },
+     { "q": "D’où vient le moteur de la première Duke ?", "bonne": "De l’enduro", "faux": ["D’une voiture", "D’un avion", "D’un scooter"], "exp": "Un gros monocylindre." },
+     { "q": "De quelle moto de course la 950 Adventure s’inspire-t-elle ?", "bonne": "La moto du Dakar", "faux": ["La moto de Grand Prix", "La moto de trial", "La moto du TT"], "exp": "En 2003." },
+     { "q": "Où la 125 Duke est-elle fabriquée ?", "bonne": "En Inde", "faux": ["En Autriche", "En Suède", "Au Japon"], "exp": "Dans les usines de Bajaj." },
+     { "q": "Quelle KTM vise les permis A1 ?", "bonne": "La 125 Duke", "faux": ["La 390 Adventure R", "La 790 Duke", "La 990 RC R"], "exp": "15 ch, la limite du permis A1." }
+    ],
+    "mq-ktm-savoir": [
+     { "q": "Que veut dire le M de KTM ?", "bonne": "Mattighofen", "faux": ["Motorrad", "Mécanique", "Meoni"], "exp": "Le bourg autrichien où se trouve l’usine." },
+     { "q": "Que veut dire LC dans LC4 et LC8 ?", "bonne": "Refroidissement liquide", "faux": ["Longue course", "Légère et compacte", "Licence de compétition"], "exp": "Liquid cooled, en anglais." },
+     { "q": "Quelles marques appartiennent au groupe KTM ?", "bonne": "Husqvarna et GasGas", "faux": ["Ducati et Lamborghini", "Triumph et BSA", "Vespa et Aprilia"], "exp": "Elles partagent beaucoup de bases techniques." },
+     { "q": "Que désigne le 8 de LC8 ?", "bonne": "Le nombre de soupapes", "faux": ["Le nombre de cylindres", "Le nombre de vitesses", "L’année"], "exp": "Deux cylindres à quatre soupapes." },
+     { "q": "Quel lien reste-t-il entre les vélos KTM et les motos KTM ?", "bonne": "Le nom seulement", "faux": ["Le patron", "Les moteurs", "L’usine"], "exp": "Les deux se sont séparés dans les années 1990." }
+    ]
+   }
+  },
+  {
+   "nom": "Harley-Davidson",
+   "melange": "mq-harley-revision",
+   "chapitres": {
+    "mq-harley": [
+     { "q": "Dans quelle ville est née Harley-Davidson ?", "bonne": "Milwaukee", "faux": ["Detroit", "Chicago", "Los Angeles"], "exp": "En 1903." },
+     { "q": "Quel est le moteur signature de Harley-Davidson ?", "bonne": "Un bicylindre en V à 45°", "faux": ["Un bicylindre à plat", "Un quatre-cylindres en ligne", "Un V à 90°"], "exp": "Gros, lent et coupleux." },
+     { "q": "Combien de familles ont donné leur nom à la marque ?", "bonne": "Deux : Harley et Davidson", "faux": ["Une : M. Harley Davidson", "Trois", "Aucune, c’est un nom de rue"], "exp": "William Harley et les frères Davidson." },
+     { "q": "Que montre l’emblème de Harley-Davidson ?", "bonne": "Une barre et un bouclier", "faux": ["Un aigle seul", "Un cochon", "Une étoile"], "exp": "Le « Bar and Shield »." },
+     { "q": "Où les premières Harley ont-elles été construites ?", "bonne": "Dans une cabane en bois", "faux": ["Dans une usine d’avions", "Dans une église", "Dans une gare"], "exp": "Au fond du jardin des Davidson." }
+    ],
+    "mq-harley-histoire": [
+     { "q": "Quel groupe possédait Harley-Davidson de 1969 à 1981 ?", "bonne": "AMF", "faux": ["Ford", "Honda", "General Electric"], "exp": "La qualité a baissé pendant cette période." },
+     { "q": "Combien de cadres ont racheté Harley-Davidson en 1981 ?", "bonne": "Treize", "faux": ["Deux", "Cinq", "Cinquante"], "exp": "Dont Willie G. Davidson." },
+     { "q": "Quel problème avait la toute première machine de 1903 ?", "bonne": "Elle ne montait pas les côtes sans pédaler", "faux": ["Elle prenait feu", "Elle n’avait pas de selle", "Elle roulait trop vite"], "exp": "La suivante était une vraie moto." },
+     { "q": "Quel est le premier gros trail moderne de la marque ?", "bonne": "La Pan America", "faux": ["La Sportster", "La LiveWire", "La Fat Boy"], "exp": "En 2021." }
+    ],
+    "mq-harley-modeles": [],
+    "mq-harley-legendes": [
+     { "q": "Que veut dire « Knucklehead » ?", "bonne": "Tête en poing", "faux": ["Tête brûlée", "Tête de fer", "Tête de cochon"], "exp": "Ses couvercles ressemblent aux articulations d’un poing." },
+     { "q": "Dans quel film voit-on la moto « Captain America » ?", "bonne": "Easy Rider", "faux": ["L’Équipée sauvage", "Top Gun", "La Grande Évasion"], "exp": "En 1969, avec Peter Fonda." },
+     { "q": "À qui était destinée la WLA ?", "bonne": "À l’armée américaine", "faux": ["À la police de Paris", "Aux facteurs", "Aux coureurs"], "exp": "Environ 90 000 motos militaires pendant la guerre." },
+     { "q": "À quelles motos la Sportster de 1957 répondait-elle ?", "bonne": "Aux anglaises", "faux": ["Aux japonaises", "Aux italiennes", "Aux allemandes"], "exp": "Elles étaient plus légères et plus rapides." },
+     { "q": "D’où venait la moto d’Easy Rider ?", "bonne": "D’une vieille Harley de police transformée", "faux": ["Du catalogue de 1969", "D’une usine japonaise", "D’un musée"], "exp": "Un chopper construit pour le film." }
+    ],
+    "mq-harley-savoir": [
+     { "q": "Comment les Américains imitent-ils le bruit d’une Harley au ralenti ?", "bonne": "Potato, potato", "faux": ["Banana, banana", "Tomato, tomato", "Coconut, coconut"], "exp": "À cause des explosions irrégulières." },
+     { "q": "Qu’est-ce que Harley a essayé de déposer comme marque en 1994 ?", "bonne": "Le bruit de son moteur", "faux": ["La couleur noire", "Le mot « liberté »", "La forme du guidon"], "exp": "Elle a renoncé en 2000." },
+     { "q": "Combien de cylindres a le moteur Milwaukee-Eight ?", "bonne": "Deux", "faux": ["Quatre", "Six", "Huit"], "exp": "Le 8 compte les soupapes." },
+     { "q": "Que veut dire le nombre 117 sur un moteur Harley ?", "bonne": "Sa cylindrée en pouces cubes", "faux": ["Sa puissance en chevaux", "Son poids en kilos", "Son année de conception"], "exp": "117 pouces cubes font 1 923 cm³." },
+     { "q": "Que veut dire « hog » en anglais ?", "bonne": "Cochon", "faux": ["Aigle", "Tonnerre", "Route"], "exp": "La mascotte d’une équipe de course des années 1920." },
+     { "q": "Que cache une Softail ?", "bonne": "Sa suspension arrière", "faux": ["Son réservoir", "Son démarreur", "Son échappement"], "exp": "L’arrière a l’air rigide, comme sur les motos anciennes." }
+    ]
+   }
+  }
+ ]
+}

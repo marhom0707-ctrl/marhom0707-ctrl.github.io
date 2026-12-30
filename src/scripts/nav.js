@@ -15,6 +15,13 @@
   var GROUPS = {};
   PAGES.forEach(function (p) { GROUPS[p.id] = p.groupes || []; });
 
+  /* Familles (src/familles.json) : Mécanique > Auto ou Moto > une rubrique par cours */
+  var FAM = (window.SITE && window.SITE.familles) || [], FAMID = {}, PLACE = {};
+  FAM.forEach(function (f) {
+    FAMID[f.id] = f;
+    f.branches.forEach(function (b) { b.rubriques.forEach(function (r) { if (r.cours) PLACE[r.cours] = { f: f, b: b, r: r }; }); });
+  });
+
   var current = 'accueil';
   var idx = -2;           // chapitre en cours (-1 = avant le premier)
   var secs = [];          // sections de la page courante
@@ -29,6 +36,7 @@
     return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Suite';
   }
   function pageEl(id) { return $('p-' + id); }
+  function parSeance(id) { return !!(BYID[id] && BYID[id].vue === 'seances'); }
   function sectionsOf(id) {
     var pe = pageEl(id);
     if (!pe) return [];
@@ -53,12 +61,54 @@
           all.forEach(function (q) { if (q.getAttribute('data-apres') === sid && !used[q.id]) { list.push(q); used[q.id] = true; } });
         }
       });
-      if (list.length) out.push({ label: g[0], hue: gi % 5, secs: list });
+      if (list.length) out.push({ label: g[0], bloc: g[2] || '', hue: gi % 5, secs: list });
     });
     var rest = all.filter(function (s) { return !used[s.id]; });
-    if (rest.length) out.push({ label: 'Pour la suite', hue: 4, secs: rest });
+    if (rest.length) out.push({ label: 'Pour la suite', bloc: '', hue: 4, secs: rest });
+    if (parSeance(id)) blocsOf(out).forEach(function (b, i) { b.items.forEach(function (x) { x.g.hue = i % 5; }); });   /* une couleur par bloc */
     return out;
   }
+
+  /* ---------- cours affiché séance par séance ("vue": "seances" dans cours.json) ----------
+     La page montre soit le programme (seance = -1), soit une seule séance. Les autres sections restent dans la page, cachées. */
+  var seance = -1;
+  /* séances rangées par bloc : [{label, items:[{g, k}]}], k = numéro de la séance dans groupsOf */
+  function blocsOf(gs) {
+    var out = [];
+    gs.forEach(function (g, k) {
+      var b = out[out.length - 1];
+      if (!b || b.label !== g.bloc) { b = { label: g.bloc, items: [] }; out.push(b); }
+      b.items.push({ g: g, k: k });
+    });
+    return out;
+  }
+  function lienSec(id, s, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="#' + id + '" data-go="' + id + ':' + s.id + '"'; }
+  function programme(id, gs) {
+    return '<div class="pr">' + blocsOf(gs).map(function (b, bi) {
+      return '<div class="pr-b" data-hue="' + (bi % 5) + '">' + (b.label ? '<h2>' + esc(b.label) + '</h2>' : '') + '<ul>' + b.items.map(function (x) {
+        var t = x.g.secs.filter(function (s) { return !isRev(s); }).map(titleOf);
+        return '<li>' + lienSec(id, x.g.secs[0]) + '><b>' + esc(x.g.label) + '</b><small>' + t.map(function (y) { return '<span>' + esc(y) + '</span>'; }).join('') + '</small></a></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  function montrerSeance(id, k) {
+    var pe = pageEl(id), gs = groupsOf(id), haut = pe.querySelector(':scope > .sc-haut'), bas = pe.querySelector(':scope > .sc-bas');
+    seance = gs[k] ? k : -1;
+    pe.classList.toggle('en-seance', seance >= 0);
+    gs.forEach(function (g, i) { g.secs.forEach(function (s) { s.classList.toggle('sc-off', i !== seance); }); });
+    if (!haut) {
+      haut = D.createElement('div'); haut.className = 'sc-haut';
+      bas = D.createElement('nav'); bas.className = 'sc-bas'; bas.setAttribute('aria-label', 'Séance précédente ou suivante');
+      pe.insertBefore(haut, pe.querySelector(':scope > section')); pe.appendChild(bas);
+    }
+    gs.forEach(function (g) { g.secs[0].setAttribute('data-haut', ''); });   /* lien vers ce chapitre : haut de la page (aiguillage.js) */
+    if (seance < 0) { haut.innerHTML = bas.innerHTML = ''; return; }
+    var g = gs[k], av = gs[k - 1], ap = gs[k + 1];
+    haut.innerHTML = '<a href="#' + id + '" data-go="' + id + '">‹ Tout le programme</a>' + (g.bloc ? '<p>' + esc(g.bloc) + '</p>' : '') + '<h1>' + esc(g.label) + '</h1>';
+    bas.innerHTML = (av ? lienSec(id, av.secs[0], 'av') + '><small>Avant</small>' + esc(av.label) + '</a>' : '') +
+      (ap ? lienSec(id, ap.secs[0], 'ap') + '><small>Ensuite</small>' + esc(ap.label) + '</a>' : '');
+  }
+  function visibles(id) { return sectionsOf(id).filter(function (s) { return !s.classList.contains('sc-off'); }); }
 
   /* couleurs des sections, sommaire dans la page ; idempotent */
   function prepare(id) {
@@ -73,6 +123,11 @@
     var has = false;
     for (var j = 0; j < pe.children.length; j++) if (pe.children[j].classList && pe.children[j].classList.contains('toc')) has = true;
     if (has || !hd || !gs.length) return;
+    if (parSeance(id)) {
+      hd.insertAdjacentHTML('afterend', '<nav class="toc" aria-label="Programme du cours">' + programme(id, gs) + '</nav>');
+      montrerSeance(id, -1);
+      return;
+    }
     var h = '<nav class="toc" aria-label="Sommaire de la page"><p class="eyebrow">Au programme</p><div class="toc-grid">';
     gs.forEach(function (g) {
       h += '<div class="toc-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + '</h3><ul>';
@@ -104,7 +159,7 @@
       sectionsOf(p.id).forEach(function (s) {
         if (s.classList.contains('quiz')) return; /* les choix du quiz ne doivent pas sortir dans la recherche */
         var c = s.cloneNode(true);
-        Array.prototype.forEach.call(c.querySelectorAll('.ex, .xp'), function (x) { x.remove(); }); /* idem pour les exercices et « Explique avec tes mots » */
+        Array.prototype.forEach.call(c.querySelectorAll('.ex, .xp, .cg'), function (x) { x.remove(); }); /* idem pour les exercices et « Explique avec tes mots » */
         var t = titleOf(s), txt = c.textContent.replace(/\s+/g, ' ').trim();
         if (txt.indexOf(t) >= 0 && txt.indexOf(t) < 80) txt = txt.slice(txt.indexOf(t) + t.length).trim();
         IDX.push({ p: p, id: s.id, title: t, tn: norm(t), txt: txt, n: norm(txt) });
@@ -139,6 +194,31 @@
       return '<a href="#' + x.e.p.id + '" data-go="' + x.e.p.id + ':' + esc(x.e.id) + '" data-k="' + x.e.p.id + '"><span class="pg">' + ic(x.e.p.icone) + esc(x.e.p.label) + '</span><b>' + esc(x.e.title) + '</b><small>' + snippet(x, r.toks) + '</small></a>';
     }).join('') + (r.total > r.list.length ? '<p class="hm-none">Et ' + (r.total - r.list.length) + ' autres chapitres : précise ta recherche.</p>' : '');
   }
+  function meta(p) {
+    var n = groupsOf(p.id).reduce(function (a, g) { return a + g.secs.length; }, 0), gs = GROUPS[p.id] || [];
+    var real = (p.vue ? gs.filter(function (g) { return g[2]; }) : gs).length;   /* par séance : les sources n'ont pas de bloc, elles ne comptent pas */
+    return (p.unit && (real > 1 || p.vue) ? real + ' ' + (real > 1 ? p.unit : p.unit.replace(/s$/, '')) + ' · ' : '') + n + ' chapitre' + (n > 1 ? 's' : '');
+  }
+  function carte(p, titre) {
+    return '<a class="hm-card" data-k="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + ic(p.icone) + '</span><h2>' + esc(titre || p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + meta(p) + '</span></a>';
+  }
+  /* page d'une famille : une colonne par branche ; une rubrique sans cours est annoncée « à venir » */
+  function buildFamilles() {
+    FAM.forEach(function (f) {
+      var pe = pageEl(f.id);
+      if (!pe || pe.innerHTML) return;
+      pe.innerHTML = '<header><h1>' + esc(f.label) + '</h1><p class="lede">' + esc(f.tag) + '</p></header><div class="fam">' + f.branches.map(function (b) {
+        return '<div class="fam-b"><h2>' + ic(b.icone) + esc(b.nom) + '</h2>' + b.rubriques.map(function (r) {
+          return r.cours && BYID[r.cours] ? carte(BYID[r.cours], r.nom) : '<p class="fam-v">' + esc(r.nom) + '<small>à venir</small></p>';
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+    });
+  }
+  function filAriane(id) {
+    var x = PLACE[id], pe = pageEl(id);
+    if (!x || pe.querySelector(':scope > .fil')) return;
+    pe.insertAdjacentHTML('afterbegin', '<nav class="fil" aria-label="Où suis-je"><a href="#' + x.f.id + '" data-go="' + x.f.id + '">' + esc(x.f.label) + '</a><span>' + esc(x.b.nom) + '</span><span>' + esc(x.r.nom) + '</span></nav>');
+  }
   function buildHome() {
     var pe = $('p-accueil');
     if (!pe) return;
@@ -152,17 +232,16 @@
     }
     h += '<div id="hm-res" class="hm-res" aria-live="polite"></div>';
     h += '<h2 class="hm-h">Les cours</h2><div class="hm-grid">';
+    var faites = {};
     PAGES.forEach(function (p) {
-      var gs = groupsOf(p.id), n = 0;
-      gs.forEach(function (g) { n += g.secs.length; });
-      var real = (GROUPS[p.id] || []).length;
-      var meta = (p.unit && real > 1 ? real + ' ' + p.unit + ' · ' : '') + n + ' chapitre' + (n > 1 ? 's' : '');
-      var attr = 'data-k="' + p.id + '"';
-      if (p.hors) {
-        meta = D.querySelectorAll('#p-' + p.id + ' dt').length + ' mots';
-        attr = 'data-g="' + p.id + '"';
+      if (PLACE[p.id]) {   /* une seule carte pour toute la famille */
+        var f = PLACE[p.id].f;
+        if (!faites[f.id]) h += '<a class="hm-card" data-f="' + f.id + '" href="#' + f.id + '" data-go="' + f.id + '"><span class="ic">' + ic(f.icone) + '</span><h2>' + esc(f.label) + '</h2><p>' + esc(f.tag) + '</p><span class="meta">' + f.branches.map(function (b) { return esc(b.nom); }).join(' · ') + '</span></a>';
+        faites[f.id] = true;
+        return;
       }
-      h += '<a class="hm-card" ' + attr + ' href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + ic(p.icone) + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + meta + '</span></a>';
+      if (!p.hors) { h += carte(p); return; }
+      h += '<a class="hm-card" data-g="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + ic(p.icone) + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + D.querySelectorAll('#p-' + p.id + ' dt').length + ' mots</span></a>';
     });
     h += '</div>';
     pe.innerHTML = h;
@@ -261,7 +340,15 @@
     if (shMode === 'cours') {
       shTitle.textContent = 'Cours';
       h = '<div class="sh-courses">';
+      FAM.forEach(function (f) {
+        f.branches.forEach(function (b) {
+          h += '<h3>' + esc(f.label) + ' · ' + esc(b.nom) + '</h3>';
+          b.rubriques.forEach(function (r) { if (BYID[r.cours]) h += '<a href="#' + r.cours + '" data-go="' + r.cours + '" data-k="' + r.cours + '"' + (r.cours === current ? ' aria-current="page"' : '') + '>' + ic(BYID[r.cours].icone) + '<span>' + esc(r.nom) + '</span></a>'; });
+        });
+      });
+      if (FAM.length) h += '<h3>Autres cours</h3>';
       PAGES.forEach(function (p) {
+        if (PLACE[p.id]) return;
         h += '<a href="#' + p.id + '" data-go="' + p.id + '" data-k="' + p.id + '"' + (p.id === current ? ' aria-current="page"' : '') + '>' + ic(p.icone) + '<span>' + esc(p.label) + '</span></a>';
       });
       h += '</div>';
@@ -271,18 +358,23 @@
     var p = BYID[current];
     shTitle.textContent = 'Sommaire · ' + (p ? p.label : '');
     var cur = idx >= 0 && secs[idx] ? secs[idx].id : null;
-    groupsOf(current).forEach(function (g) {
+    groupsOf(current).forEach(function (g, k) {
+      if (parSeance(current) && k !== seance) {   /* les autres séances : un seul lien chacune */
+        h += '<div class="sh-g sh-s" data-hue="' + g.hue + '">' + lienSec(current, g.secs[0]) + '>' + esc(g.label) + '</a></div>';
+        return;
+      }
       h += '<div class="sh-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + '</h3>';
       g.secs.forEach(function (s) {
         h += '<a href="#' + current + '" data-go="' + current + ':' + s.id + '"' + (s.id === cur ? ' aria-current="true"' : '') + '>' + (isRev(s) ? '<span class="rv">' + ic('pencil') + '</span>' : '') + esc(titleOf(s)) + '</a>';
       });
       h += '</div>';
     });
+    if (parSeance(current) && seance >= 0) h = '<div class="sh-g sh-s"><a href="#' + current + '" data-go="' + current + '">‹ Tout le programme</a></div>' + h;
     shBody.innerHTML = h;
   }
   function openSheet(mode) {
     shMode = mode === 'cours' ? 'cours' : 'toc';
-    if (shMode === 'toc' && current === 'accueil') return;
+    if (shMode === 'toc' && !BYID[current]) return;
     if (spanel.classList.contains('on')) closeSearch(true);
     lastOpener = D.activeElement;
     fillSheet();
@@ -311,9 +403,10 @@
   function update(force) {
     var fab = $('fab'), y = window.pageYOffset || D.documentElement.scrollTop || 0;
     if (fab) fab.classList.toggle('on', y > 600);
-    if (current === 'accueil') return;
+    if (!BYID[current]) return;
     var off = barH() + 40, k = -1;
     for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= off) k = i; else break; }
+    if (k < 0 && secs.length && parSeance(current)) k = 0;   /* le titre de la séance compte avec son premier chapitre */
     var prog = D.querySelector('.sb-prog i');
     if (prog) {
       var max = Math.max(1, D.documentElement.scrollHeight - window.innerHeight);
@@ -322,10 +415,10 @@
     if (k === idx && !force) return;
     idx = k;
     var txt = $('sb-txt');
-    if (txt) txt.textContent = k < 0 ? 'Sommaire' : titleOf(secs[k]);
+    if (txt) txt.textContent = k < 0 ? (parSeance(current) && seance < 0 ? 'Programme' : 'Sommaire') : titleOf(secs[k]);
     var pv = $('sb-prev'), nx = $('sb-next');
-    if (pv) pv.disabled = k < 0;
-    if (nx) nx.disabled = k >= secs.length - 1;
+    if (pv) pv.disabled = k < 0 && !(parSeance(current) && seance >= 0);
+    if (nx) nx.disabled = k >= secs.length - 1 && !(parSeance(current) && groupsOf(current)[seance + 1]);
     markSide(k >= 0 ? secs[k].id : null);
     if (k >= 0) lsSet({ p: current, id: secs[k].id, t: titleOf(secs[k]) });
   }
@@ -335,7 +428,15 @@
     if (!box || !link) return;
     if (name === 'accueil' || !BYID[name]) { box.hidden = true; box.innerHTML = ''; return; }
     var h = '';
-    groupsOf(name).forEach(function (g) {
+    if (parSeance(name)) {
+      blocsOf(groupsOf(name)).forEach(function (b) {
+        if (b.label) h += '<h4>' + esc(b.label) + '</h4>';
+        b.items.forEach(function (x) {
+          h += lienSec(name, x.g.secs[0], x.k === seance ? 'sc on' : 'sc') + '>' + esc(x.g.label) + '</a>';
+          if (x.k === seance) x.g.secs.forEach(function (s) { h += lienSec(name, s, 'ch' + (isRev(s) ? ' rev' : '')) + ' data-sec="' + s.id + '">' + esc(titleOf(s)) + '</a>'; });
+        });
+      });
+    } else groupsOf(name).forEach(function (g) {
       h += '<h4>' + esc(g.label) + '</h4>';
       g.secs.forEach(function (s) {
         h += '<a href="#' + name + '" data-go="' + name + ':' + s.id + '" data-sec="' + s.id + '"' + (isRev(s) ? ' class="rev"' : '') + '>' + esc(titleOf(s)) + '</a>';
@@ -349,7 +450,7 @@
     var box = $('side-chap'), side = $('side');
     if (!box || box.hidden) return;
     var on = null;
-    Array.prototype.forEach.call(box.querySelectorAll('a'), function (a) {
+    Array.prototype.forEach.call(box.querySelectorAll('a[data-sec]'), function (a) {
       var is = a.getAttribute('data-sec') === id;
       if (is) { a.setAttribute('aria-current', 'true'); on = a; } else a.removeAttribute('aria-current');
     });
@@ -358,17 +459,26 @@
       if (r.top < sr.top + 60 || r.bottom > sr.bottom - 20) side.scrollTop += r.top - sr.top - sr.height / 3;
     }
   }
+  /* change de séance (-1 : le programme) et remonte en haut */
+  function allerSeance(k) {
+    montrerSeance(current, k);
+    secs = visibles(current);
+    buildSide(current);
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    idx = -2; update(true);
+  }
   var ticking = false;
   function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; update(false); }); }
 
   function onPage(name) {
-    if (name !== 'accueil' && !BYID[name]) name = 'accueil';
+    if (name !== 'accueil' && !BYID[name] && !FAMID[name]) name = 'accueil';
     current = name;
     if (sheet && sheet.classList.contains('on')) closeSheet(true);
     var sb = $('subbar');
-    if (sb) sb.hidden = (name === 'accueil');
+    if (sb) sb.hidden = !BYID[name];
     if (name === 'accueil') { buildHome(); secs = []; }
-    else { prepare(name); secs = sectionsOf(name); }
+    else if (FAMID[name]) secs = [];
+    else { filAriane(name); prepare(name); if (parSeance(name)) montrerSeance(name, -1); secs = visibles(name); }
     var crs = $('sb-crs'); if (crs) crs.textContent = BYID[name] ? BYID[name].label : '';
     var tb = $('tabbar'), ta = tb && tb.querySelector('[data-tab="accueil"]');
     if (ta) { if (name === 'accueil') ta.setAttribute('aria-current', 'page'); else ta.removeAttribute('aria-current'); }
@@ -385,21 +495,35 @@
       $('sb-title').addEventListener('click', function () { openSheet('toc'); });
       $('sb-prev').addEventListener('click', function () {
         if (idx > 0) jump(secs[idx - 1]);
+        else if (parSeance(current)) allerSeance(seance - 1);
         else { try { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
       });
-      $('sb-next').addEventListener('click', function () { if (idx + 1 < secs.length) jump(secs[idx + 1]); });
+      $('sb-next').addEventListener('click', function () { if (idx + 1 < secs.length) jump(secs[idx + 1]); else if (parSeance(current)) allerSeance(seance + 1); });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     D.addEventListener('cours:page', function (e) { onPage(e.detail); });
+    D.addEventListener('cours:section', function (e) {
+      if (!parSeance(e.detail.page) || e.detail.page !== current) return;
+      var k = -1;
+      groupsOf(current).forEach(function (g, i) { if (g.secs.some(function (s) { return s.id === e.detail.id; })) k = i; });
+      if (k !== seance || k < 0) allerSeance(k);
+    });
+    /* le nom du cours déjà ouvert, dans la barre latérale, ramène au programme */
+    var side = $('side');
+    if (side) side.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-page]');
+      if (a && a.getAttribute('data-page') === current && parSeance(current)) { e.preventDefault(); allerSeance(-1); }
+    });
     /* si une page est reconstruite par son propre script, on remet couleurs et sommaire */
     if (window.MutationObserver) {
       PAGES.forEach(function (p) {
         var pe = pageEl(p.id);
         if (!pe) return;
-        new MutationObserver(function () { prepare(p.id); if (p.id === current) secs = sectionsOf(p.id); }).observe(pe, { childList: true });
+        new MutationObserver(function () { prepare(p.id); if (p.id === current) secs = visibles(p.id); }).observe(pe, { childList: true });
       });
     }
+    buildFamilles();
     onPage(D.documentElement.getAttribute('data-page') || 'accueil');
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();

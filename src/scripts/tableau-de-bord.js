@@ -111,8 +111,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
     return out;
   }
   function nomCours(c) {
-    var h = D.querySelector('.hm-card[data-k="' + c + '"] h2');
-    return h ? h.textContent : c;
+    var p = ((window.SITE && window.SITE.cours) || []).filter(function (x) { return x.id === c; })[0];
+    return p ? p.label : c;
   }
   function eligible(carte, lus, regl) {
     if (carte.commence || (regl.tout && regl.tout[carte.c])) return true;
@@ -477,13 +477,16 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
     enrichirCartesCours(e);
   }
 
+  function surFamille(id) { return ((window.SITE && window.SITE.familles) || []).some(function (f) { return f.id === id; }); }
+  function demarrage() { rendre(); if (surFamille(D.documentElement.getAttribute('data-page'))) enrichirCartesCours(etat()); }
   function apresAccueil() { S = null; rendre(); }
   D.addEventListener('cours:page', function (ev) {
     if (ev.detail === 'accueil') apresAccueil();
+    else if (surFamille(ev.detail)) enrichirCartesCours(etat());
     else setTimeout(suivreLecture, 400);
   });
   window.addEventListener('scroll', surDefilement, { passive: true });
   /* nav.js construit l'accueil au chargement : on complète juste après */
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', function () { rendre(); }); else rendre();
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', demarrage); else demarrage();
   demarrerSynchro(CLES, function () { rendre(); });
 })();

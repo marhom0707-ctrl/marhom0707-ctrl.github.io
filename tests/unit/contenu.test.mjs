@@ -30,6 +30,20 @@ test('registre : chaque cours a son fichier, son icône, sa couleur', () => {
   }
 });
 
+test('familles : chaque rubrique mène à un cours, rangé une seule fois', () => {
+  const vus = new Set();
+  for (const f of JSON.parse(fs.readFileSync(path.join(racine, 'src/familles.json'), 'utf8'))) {
+    assert.ok(!registre.some((c) => c.id === f.id), `${f.id} : déjà le nom d’un cours`);
+    assert.ok(theme.includes(`[data-f="${f.id}"]`), `${f.id} : couleur absente de src/styles/theme.css`);
+    for (const b of f.branches) for (const x of [f, b]) assert.ok(sprite().includes(`id="i-${x.icone}"`), `icône « ${x.icone} » absente`);
+    for (const r of f.branches.flatMap((b) => b.rubriques)) {
+      if (!r.cours) continue;
+      assert.ok(registre.some((c) => c.id === r.cours), `${r.cours} : cours inconnu`);
+      assert.ok(!vus.has(r.cours), `${r.cours} : rangé deux fois`); vus.add(r.cours);
+    }
+  }
+});
+
 test('registre : les chapitres regroupés existent', () => {
   for (const c of registre.filter((x) => !x.hors)) {
     const presents = new Set([...ids(c.id), ...idsScripts]);

@@ -1,6 +1,26 @@
+import fs from 'node:fs';
 import { test, expect, ouvrir, registre, cours } from './base.mjs';
 
+const familles = JSON.parse(fs.readFileSync(new URL('../../src/familles.json', import.meta.url), 'utf8'));
+const dansFamille = familles.flatMap((f) => f.branches.flatMap((b) => b.rubriques.map((r) => r.cours).filter(Boolean)));
+
 test.describe('ordinateur', () => {
+  test('famille : accueil, Mécanique, Moto, puis retour par le fil', async ({ page }) => {
+    await ouvrir(page);
+    await page.locator('#p-accueil .hm-card[data-f="mecanique"]').click();
+    await expect(page.locator('#p-mecanique .fam-b')).toHaveCount(2);
+    await expect(page.locator('#p-mecanique .hm-card .db-prog')).toHaveCount(dansFamille.length);
+    await expect(page.locator('.sitebar a[aria-current=page]')).toHaveAttribute('data-page', 'mecanique');
+    await page.locator('#p-mecanique .hm-card[data-k="marques"]').click();
+    await expect(page.locator('#p-marques .fil')).toContainText('Moto');
+    await page.locator('#p-marques .fil a').click();
+    await expect(page.locator('#p-mecanique')).toBeVisible();
+    await page.goto('/#mecanique');
+    await page.reload();
+    await expect(page.locator('#p-mecanique .hm-card .db-prog')).toHaveCount(dansFamille.length);
+    await expect(page.locator('#p-mecanique .hm-card[data-k="marques"] .meta')).toContainText('9 marques ·');
+  });
+
   test('chaque page s’affiche sans erreur, avec son lien allumé dans la barre latérale', async ({ page }) => {
     for (const c of registre) {
       await ouvrir(page, c.id);
@@ -18,7 +38,8 @@ test.describe('ordinateur', () => {
 
   test('l’accueil montre une carte par cours, avec sa progression', async ({ page }) => {
     await ouvrir(page);
-    await expect(page.locator('.hm-card')).toHaveCount(registre.length);
+    /* les cours d'une famille ont leur carte sur la page de la famille, et une seule carte pour tous à l'accueil */
+    await expect(page.locator('#p-accueil .hm-card')).toHaveCount(registre.length - dansFamille.length + familles.length);
     await expect(page.locator('.hm-card[data-k]')).toHaveCount(cours.length);
     await expect(page.locator('.hm-card .db-prog')).toHaveCount(cours.length);
     await page.locator('.hm-card[data-k="echecs"]').click();
@@ -27,7 +48,7 @@ test.describe('ordinateur', () => {
   });
 
   test('la barre latérale liste les chapitres du cours ouvert et mène au chapitre', async ({ page }) => {
-    await ouvrir(page, 'moto');
+    await ouvrir(page, 'automobile');
     const liens = page.locator('#side-chap a');
     expect(await liens.count()).toBeGreaterThanOrEqual(10);
     const cible = liens.nth(3);
@@ -35,6 +56,35 @@ test.describe('ordinateur', () => {
     await cible.click();
     await expect(cible).toHaveAttribute('aria-current', 'true');
     await expect.poll(() => page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id)).toBeLessThan(200);
+  });
+
+  test('cours par séance : programme, une séance à la fois, suivante, retour', async ({ page }) => {
+    await ouvrir(page, 'moto');
+    const vues = page.locator('#p-moto > section:visible');
+    await expect(vues).toHaveCount(0);
+    await expect(page.locator('#p-moto .pr-b')).toHaveCount(6);
+    await page.locator('#p-moto .pr a', { hasText: 'Séance 3' }).click();
+    await expect(page.locator('.sc-haut h1')).toContainText('Séance 3');
+    await expect(page.locator('#mt-soupapes')).toBeVisible();
+    await expect(page.locator('#mt-embrayage')).toBeHidden();
+    await expect(page.locator('#side-chap a[aria-current=true]')).toHaveAttribute('data-sec', 'mt-soupapes');
+    await page.locator('.sc-bas .ap').click();
+    await expect(page.locator('#mt-embrayage')).toBeVisible();
+    await page.click('#sb-prev');
+    await expect(page.locator('.sc-haut h1')).toContainText('Séance 3');
+    await page.locator('.sitebar a[data-page="moto"]').click();
+    await expect(vues).toHaveCount(0);
+    await page.locator('#p-moto .pr a').first().click();
+    await page.locator('.sc-haut a').click();
+    await expect(page.locator('#p-moto .pr')).toBeVisible();
+  });
+
+  test('un lien d’un autre cours ouvre la bonne séance', async ({ page }) => {
+    await ouvrir(page, 'marques');
+    await page.locator('#p-marques .pr a', { hasText: 'Yamaha' }).click();
+    await page.locator('#mq-yamaha-savoir a[data-go="moto:mt-architectures"]').click();
+    await expect(page.locator('#mt-architectures')).toBeInViewport();
+    await expect(page.locator('.page.en-seance:not([hidden]) .sc-haut h1')).toContainText('Séance 2');
   });
 
   test('la recherche : touche /, résultats, Entrée ouvre le premier, Échap ferme', async ({ page }) => {
