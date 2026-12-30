@@ -1069,6 +1069,391 @@
      ]
     }
    ]
+  },
+  {
+   "id": "muet-clim",
+   "type": "muet",
+   "section": "revision4",
+   "titre": "La boucle de climatisation",
+   "schema": "cl",
+   "source": "au-climat",
+   "pieces": [
+    {
+     "texte": "condenseur",
+     "nom": "condenseur"
+    },
+    {
+     "texte": "évaporateur",
+     "nom": "évaporateur"
+    },
+    {
+     "texte": "compresseur",
+     "nom": "compresseur"
+    },
+    {
+     "texte": "détendeur",
+     "nom": "détendeur"
+    }
+   ],
+   "masquer": [
+    "gaz → liquide",
+    "liquide → gaz"
+   ]
+  },
+  {
+   "id": "muet-turbo",
+   "type": "muet",
+   "section": "au-revision10",
+   "titre": "Le turbo",
+   "schema": "tu",
+   "source": "au-turbo",
+   "pieces": [
+    {
+     "texte": "compresseur",
+     "nom": "compresseur"
+    },
+    {
+     "texte": "turbine",
+     "nom": "turbine"
+    },
+    {
+     "texte": "axe",
+     "nom": "axe"
+    },
+    {
+     "texte": "échangeur",
+     "nom": "échangeur",
+     "aussi": [
+      "intercooler"
+     ]
+    },
+    {
+     "texte": "wastegate",
+     "nom": "wastegate"
+    },
+    {
+     "texte": "moteur",
+     "nom": "moteur"
+    }
+   ]
+  },
+  {
+   "id": "muet-ve",
+   "type": "muet",
+   "section": "au-revision13",
+   "titre": "La chaîne électrique",
+   "schema": "ve",
+   "source": "au-electrique",
+   "pieces": [
+    {
+     "texte": "chargeur",
+     "nom": "chargeur",
+     "aussi": [
+      "chargeur embarqué"
+     ]
+    },
+    {
+     "texte": "batterie",
+     "nom": "batterie"
+    },
+    {
+     "texte": "onduleur",
+     "nom": "onduleur"
+    },
+    {
+     "texte": "moteur",
+     "nom": "moteur"
+    },
+    {
+     "texte": "réducteur",
+     "nom": "réducteur"
+    }
+   ],
+   "masquer": [
+    "alternatif → continu",
+    "continu → alternatif",
+    "recharge rapide (courant continu)"
+   ]
+  },
+  {
+   "id": "ordre-cables",
+   "type": "ordre",
+   "section": "revision9",
+   "titre": "Brancher des câbles de démarrage",
+   "consigne": "Remets les branchements dans l’ordre.",
+   "etapes": [
+    "Pince rouge sur le + de la batterie déchargée",
+    "Autre pince rouge sur le + de la batterie de secours",
+    "Pince noire sur le − de la batterie de secours",
+    "Autre pince noire sur une masse métallique de la voiture en panne",
+    "Démarrer la voiture de secours",
+    "Démarrer la voiture en panne"
+   ],
+   "source": "au-depollution"
+  },
+  {
+   "id": "ordre-turbo",
+   "type": "ordre",
+   "section": "au-revision10",
+   "titre": "Le trajet de l’air dans un moteur turbo",
+   "consigne": "Suis l’air, de l’extérieur jusqu’à l’échappement.",
+   "etapes": [
+    "Air extérieur",
+    "Compresseur",
+    "Échangeur",
+    "Moteur",
+    "Turbine",
+    "Sortie d’échappement"
+   ],
+   "source": "au-turbo"
+  },
+  {
+   "id": "ordre-ve",
+   "type": "ordre",
+   "section": "au-revision13",
+   "titre": "De la prise à la roue",
+   "consigne": "Suis l’énergie, pendant une recharge à la maison puis en roulant.",
+   "etapes": [
+    "Prise",
+    "Chargeur embarqué",
+    "Batterie",
+    "Onduleur",
+    "Moteur",
+    "Réducteur",
+    "Roues"
+   ],
+   "source": "au-electrique"
+  },
+  {
+   "id": "ordre-roue",
+   "type": "ordre",
+   "section": "au-revision14",
+   "titre": "Changer une roue",
+   "consigne": "Remets les gestes dans l’ordre.",
+   "etapes": [
+    "S’arrêter à l’abri et serrer le frein de stationnement",
+    "Débloquer les écrous, roue au sol",
+    "Lever la voiture avec le cric",
+    "Remplacer la roue et revisser à la main",
+    "Redescendre la voiture",
+    "Serrer en croix"
+   ],
+   "source": "au-entretien"
+  },
+  {
+   "id": "panne-joint",
+   "type": "panne",
+   "section": "revision4",
+   "cas": "De la fumée blanche sort de l’échappement.",
+   "indices": [
+    "Le moteur est chaud, et la fumée est épaisse.",
+    "Le niveau du liquide de refroidissement baisse sans fuite au sol.",
+    "Un test trouve du CO₂ dans le liquide de refroidissement."
+   ],
+   "choix": [
+    "Joint de culasse qui fuit",
+    "Condensation normale",
+    "Excès de carburant",
+    "Huile brûlée par des segments usés"
+   ],
+   "bonne": 0,
+   "cours": "fumée blanche épaisse qui persiste moteur chaud, niveau de liquide qui baisse",
+   "source": "au-climat"
+  },
+  {
+   "id": "panne-pneu",
+   "type": "panne",
+   "section": "au-revision12",
+   "cas": "Une voiture tient moins bien la route et consomme un peu plus.",
+   "indices": [
+    "L’usure est la même sur les deux pneus avant.",
+    "Les deux bords de chaque pneu sont plus usés que le centre.",
+    "La pression n’a pas été contrôlée depuis un an."
+   ],
+   "choix": [
+    "Pneus sous-gonflés",
+    "Pneus surgonflés",
+    "Pincement excessif",
+    "Roue mal équilibrée"
+   ],
+   "bonne": 0,
+   "cours": "La pression se contrôle tous les mois, à froid.",
+   "source": "au-pneus"
+  },
+  {
+   "id": "panne-equilibrage",
+   "type": "panne",
+   "section": "au-revision12",
+   "cas": "Le volant vibre.",
+   "indices": [
+    "Aucune vibration en ville.",
+    "La voiture va droit et l’usure des pneus est régulière.",
+    "La vibration commence vers 100 km/h, même sans freiner."
+   ],
+   "choix": [
+    "Équilibrage des roues à refaire",
+    "Géométrie déréglée",
+    "Disques de frein déformés",
+    "Cardan usé"
+   ],
+   "bonne": 0,
+   "cours": "Dans le volant, seulement à une certaine vitesse : équilibrage des roues.",
+   "source": "au-symptomes"
+  },
+  {
+   "id": "panne-roulement",
+   "type": "panne",
+   "section": "au-revision15",
+   "cas": "Un ronflement monte avec la vitesse.",
+   "indices": [
+    "Le bruit ne dépend pas du régime du moteur.",
+    "Il ne claque pas quand on braque à l’arrêt.",
+    "Il devient plus fort en virage à gauche."
+   ],
+   "choix": [
+    "Roulement de roue du côté droit",
+    "Roulement de roue du côté gauche",
+    "Cardan",
+    "Plaquettes usées"
+   ],
+   "bonne": 0,
+   "cours": "le roulement fautif est donc probablement à droite",
+   "source": "au-symptomes"
+  },
+  {
+   "id": "panne-rate",
+   "type": "panne",
+   "section": "au-revision15",
+   "cas": "Le moteur tremble et le voyant moteur clignote.",
+   "indices": [
+    "Le défaut est plus net quand on accélère.",
+    "Le lecteur affiche P0302.",
+    "La bobine du cylindre 2 est échangée avec celle du cylindre 3 : le code devient P0303."
+   ],
+   "choix": [
+    "Bobine d’allumage défectueuse",
+    "Bougie du cylindre 2 usée",
+    "Catalyseur usé",
+    "Capteur de vitesse défectueux"
+   ],
+   "bonne": 0,
+   "cours": "Une bougie usée ou une bobine fatiguée donnent des ratés : le moteur tremble, surtout à l’accélération.",
+   "source": "au-allumage"
+  },
+  {
+   "id": "erreur-octane",
+   "type": "erreur",
+   "section": "revision7",
+   "titre": "L’indice d’octane",
+   "phrases": [
+    "L’indice d’octane mesure la résistance au cliquetis, pas l’énergie contenue dans l’essence.",
+    "Le SP98 contient plus d’énergie que le SP95, donc il donne plus de puissance à tous les moteurs."
+   ],
+   "fausse": 1,
+   "cours": "Il n’apporte quelque chose que si le moteur est conçu pour en profiter.",
+   "source": "au-carburant"
+  },
+  {
+   "id": "erreur-diesel",
+   "type": "erreur",
+   "section": "au-revision10",
+   "titre": "Le diesel",
+   "phrases": [
+    "Le diesel comprime l’air si fort qu’il dépasse la température où le gazole s’enflamme seul.",
+    "Les bougies de préchauffage produisent l’étincelle qui allume le gazole.",
+    "Une petite pré-injection commence la combustion en douceur et réduit le claquement du diesel."
+   ],
+   "fausse": 1,
+   "cours": "Elles portent le même nom, mais ne font pas d’étincelle",
+   "source": "au-diesel"
+  },
+  {
+   "id": "erreur-bva",
+   "type": "erreur",
+   "section": "au-revision11",
+   "titre": "Boîtes et transmissions",
+   "phrases": [
+    "Entre les deux, une petite roue à ailettes, le stator, redirige l’huile pour qu’elle pousse encore.",
+    "Pour changer de rapport, un embrayage s’ouvre pendant que l’autre se ferme.",
+    "En panne, on peut remorquer une boîte automatique roues motrices au sol sans limite de distance."
+   ],
+   "fausse": 2,
+   "cours": "Moteur coupé, la pompe à huile de la boîte ne tourne plus",
+   "source": "au-bva"
+  },
+  {
+   "id": "erreur-ve",
+   "type": "erreur",
+   "section": "au-revision13",
+   "titre": "La voiture électrique",
+   "phrases": [
+    "Le kilowatt (kW) est une puissance, donc un débit.",
+    "Le chargeur embarqué limite aussi la puissance des bornes rapides en courant continu.",
+    "Le réducteur divise la vitesse du moteur par un rapport fixe."
+   ],
+   "fausse": 1,
+   "cours": "la recharge rapide ne passe pas par le chargeur de la voiture",
+   "source": "au-electrique"
+  },
+  {
+   "id": "guide-recharge",
+   "type": "guide",
+   "section": "au-revision13",
+   "titre": "Calculer un temps de recharge",
+   "source": "au-electrique",
+   "problemes": [
+    {
+     "enonce": "Une voiture consomme 15 kWh aux 100 km. Combien de temps faut-il pour récupérer 200 km sur une borne de 10 kW ? On ignore les pertes.",
+     "etapes": [
+      {
+       "consigne": "Énergie : on multiplie la distance par la consommation, puis on divise par 100.",
+       "ligne": "200 × 15 ÷ 100 = 30 kWh",
+       "reponse": "30",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Énergie à remettre ÷ puissance de la borne.",
+       "ligne": "30 ÷ 10 = 3 h",
+       "reponse": "3",
+       "unite": "h"
+      }
+     ]
+    },
+    {
+     "enonce": "Même voiture (15 kWh aux 100 km), 300 km à récupérer sur une borne de 7,5 kW.",
+     "etapes": [
+      {
+       "consigne": "Énergie : on multiplie la distance par la consommation, puis on divise par 100.",
+       "ligne": "300 × 15 ÷ 100 = 45 kWh",
+       "reponse": "45",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Énergie à remettre ÷ puissance de la borne.",
+       "ligne": "45 ÷ 7,5 = 6 h",
+       "reponse": "6",
+       "unite": "h"
+      }
+     ]
+    },
+    {
+     "enonce": "Une voiture consomme 18 kWh aux 100 km. Combien de temps pour récupérer 250 km sur une borne de 10 kW ?",
+     "etapes": [
+      {
+       "consigne": "Énergie : on multiplie la distance par la consommation, puis on divise par 100.",
+       "ligne": "250 × 18 ÷ 100 = 45 kWh",
+       "reponse": "45",
+       "unite": "kWh"
+      },
+      {
+       "consigne": "Énergie à remettre ÷ puissance de la borne.",
+       "ligne": "45 ÷ 10 = 4,5 h",
+       "reponse": "4,5",
+       "unite": "h"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

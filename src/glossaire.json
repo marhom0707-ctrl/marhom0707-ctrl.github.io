@@ -216,6 +216,186 @@
   "def": "Un pont de diodes (des composants qui ne laissent passer le courant que dans un sens) « redresse » les trois phases : à chaque instant, la tension continue suit la plus haute des différences entre phases."
  },
  {
+  "terme": "Taux de compression",
+  "cours": "automobile",
+  "section": "au-moteur",
+  "def": "Le taux de compression compare le volume au-dessus du piston quand il est en bas et quand il est en haut."
+ },
+ {
+  "terme": "Couple",
+  "cours": "automobile",
+  "section": "au-moteur",
+  "def": "Le couple est la force de rotation que le moteur exerce à un instant donné, en newtons mètres (N·m)."
+ },
+ {
+  "terme": "Arbre d’équilibrage",
+  "cours": "automobile",
+  "section": "au-moteur",
+  "def": "Un arbre d’équilibrage est un arbre lesté qui tourne à contretemps pour annuler les secousses qui restent."
+ },
+ {
+  "terme": "Croisement des soupapes",
+  "cours": "automobile",
+  "section": "au-calage",
+  "def": "Il existe même un moment où l’admission et l’échappement sont ouvertes ensemble : c’est le croisement des soupapes."
+ },
+ {
+  "terme": "Joint de culasse",
+  "cours": "automobile",
+  "section": "au-climat",
+  "def": "Le joint de culasse est pris en sandwich entre le bloc et la culasse."
+ },
+ {
+  "terme": "Rapport de pont",
+  "cours": "automobile",
+  "section": "au-pont",
+  "def": "Cette dernière réduction s’appelle le rapport de pont."
+ },
+ {
+  "terme": "Cardan",
+  "cours": "automobile",
+  "section": "au-pont",
+  "def": "Le cardan est un arbre avec une articulation à chaque bout."
+ },
+ {
+  "terme": "Volant bimasse",
+  "cours": "automobile",
+  "section": "au-pont",
+  "def": "Le volant bimasse absorbe les à-coups du moteur avant qu’ils n’arrivent à la boîte."
+ },
+ {
+  "terme": "DOT (liquide de frein)",
+  "cours": "automobile",
+  "section": "au-esp",
+  "def": "DOT est une norme américaine qui fixe des températures d’ébullition minimales."
+ },
+ {
+  "terme": "ESP",
+  "cours": "automobile",
+  "section": "au-esp",
+  "def": "L’ESP utilise les mêmes vannes pour autre chose : freiner une roue choisie, sans que tu touches à la pédale, pour ramener la voiture sur sa trajectoire."
+ },
+ {
+  "terme": "Indice d’octane",
+  "cours": "automobile",
+  "section": "au-carburant",
+  "def": "L’indice d’octane mesure la résistance au cliquetis, pas l’énergie contenue dans l’essence."
+ },
+ {
+  "terme": "Vanne EGR",
+  "cours": "automobile",
+  "section": "au-depollution",
+  "def": "La vanne EGR renvoie dans l’admission une partie des gaz d’échappement, de 5 à 40 % selon la situation."
+ },
+ {
+  "terme": "AdBlue",
+  "cours": "automobile",
+  "section": "au-depollution",
+  "def": "L’AdBlue est un mélange de 32,5 % d’urée et de 67,5 % d’eau déminéralisée."
+ },
+ {
+  "terme": "Bobine d’allumage",
+  "cours": "automobile",
+  "section": "au-allumage",
+  "def": "La bobine d’allumage élève la tension jusqu’à environ 30 000 V."
+ },
+ {
+  "terme": "Cliquetis",
+  "cours": "automobile",
+  "section": "au-allumage",
+  "def": "Trop d’avance provoque du cliquetis : une partie du mélange explose toute seule au lieu de brûler progressivement."
+ },
+ {
+  "terme": "Avance à l’allumage",
+  "cours": "automobile",
+  "section": "au-allumage",
+  "def": "Pour que la pression soit la plus forte juste après le point mort haut, il faut donc allumer un peu avant : c’est l’avance à l’allumage."
+ },
+ {
+  "terme": "Common rail",
+  "cours": "automobile",
+  "section": "au-diesel",
+  "def": "Une pompe haute pression remplit une rampe commune, sorte de réserve sous pression."
+ },
+ {
+  "terme": "Bougie de préchauffage",
+  "cours": "automobile",
+  "section": "au-diesel",
+  "def": "Elles portent le même nom, mais ne font pas d’étincelle : ce sont de petites résistances, une par cylindre."
+ },
+ {
+  "terme": "Turbo",
+  "cours": "automobile",
+  "section": "au-turbo",
+  "def": "La turbine entraîne, sur le même axe, un compresseur qui pousse l’air neuf vers le moteur."
+ },
+ {
+  "terme": "Wastegate",
+  "cours": "automobile",
+  "section": "au-turbo",
+  "def": "C’est une porte qui laisse une partie des gaz passer à côté de la turbine quand la pression d’air est suffisante."
+ },
+ {
+  "terme": "Convertisseur de couple",
+  "cours": "automobile",
+  "section": "au-bva",
+  "def": "La pompe, reliée au moteur, envoie l’huile sur la turbine, reliée à la boîte."
+ },
+ {
+  "terme": "Témoin d’usure",
+  "cours": "automobile",
+  "section": "au-pneus",
+  "def": "De petits ponts de caoutchouc au fond des rainures, les témoins d’usure, sont à cette hauteur : quand la gomme arrive à leur niveau, le pneu est à changer."
+ },
+ {
+  "terme": "Aquaplanage",
+  "cours": "automobile",
+  "section": "au-pneus",
+  "def": "Plus elles sont basses, plus la voiture risque de flotter sur l’eau : c’est l’aquaplanage."
+ },
+ {
+  "terme": "3PMSF",
+  "cours": "automobile",
+  "section": "au-pneus",
+  "def": "Le logo 3PMSF, une montagne avec un flocon, prouve que le pneu a réussi un test sur neige."
+ },
+ {
+  "terme": "Carrossage",
+  "cours": "automobile",
+  "section": "au-geometrie",
+  "def": "la roue penche, vue de face ; négatif si le haut va vers l’intérieur"
+ },
+ {
+  "terme": "Chasse (géométrie)",
+  "cours": "automobile",
+  "section": "au-geometrie",
+  "def": "l’axe de pivot penche, vu de côté ; positive si le haut va vers l’arrière"
+ },
+ {
+  "terme": "Freinage régénératif",
+  "cours": "automobile",
+  "section": "au-hybride",
+  "def": "Son moteur électrique devient générateur quand on ralentit : il freine la voiture et recharge la batterie."
+ },
+ {
+  "terme": "Onduleur",
+  "cours": "automobile",
+  "section": "au-electrique",
+  "def": "L’onduleur refait du courant alternatif, à la fréquence voulue : c’est ainsi qu’il règle la vitesse du moteur."
+ },
+ {
+  "terme": "Kilowattheure (kWh)",
+  "cours": "automobile",
+  "section": "au-electrique",
+  "def": "Le kilowattheure (kWh) est une quantité d’énergie, comme les litres dans un réservoir."
+ },
+ {
+  "terme": "Prise OBD",
+  "cours": "automobile",
+  "section": "au-voyants",
+  "def": "Un petit lecteur branché dessus affiche des codes de cinq caractères."
+ },
+ {
   "terme": "Transmission primaire",
   "cours": "moto",
   "section": "mo-transmission",

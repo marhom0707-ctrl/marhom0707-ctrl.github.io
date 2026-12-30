@@ -603,6 +603,408 @@
           "source": "electricite"
         }
       ]
+    },
+    {
+      "id": "auto-10",
+      "titre": "Séance 10 · Allumage, diesel et turbo",
+      "apres": "au-revision10",
+      "questions": [
+        {
+          "q": "Quelle pièce élève la tension jusqu’à environ 30 000 V ?",
+          "choix": [
+            "La batterie",
+            "L’alternateur",
+            "La bobine d’allumage",
+            "La bougie de préchauffage"
+          ],
+          "bonne": 2,
+          "explication": "Quand le calculateur coupe le courant dans son premier enroulement, une tension très haute apparaît dans le second.",
+          "source": "au-allumage"
+        },
+        {
+          "q": "Une bougie travaille en dessous de 450 °C environ. Que se passe-t-il ?",
+          "choix": [
+            "Elle allume le mélange avant l’étincelle",
+            "Elle s’encrasse, car la suie ne brûle plus",
+            "Elle se nettoie toute seule",
+            "Elle fond"
+          ],
+          "bonne": 1,
+          "explication": "La bonne plage va de 500 à 800 °C. En dessous, la suie reste et la bougie finit par rater des étincelles.",
+          "source": "au-allumage"
+        },
+        {
+          "q": "Qu’est-ce qui est comprimé dans un diesel avant l’injection ?",
+          "choix": [
+            "De l’air seul",
+            "De l’air et du gazole",
+            "Du gazole seul",
+            "Des gaz d’échappement seuls"
+          ],
+          "bonne": 0,
+          "explication": "Le gazole est injecté dans l’air déjà comprimé et très chaud, et s’enflamme.",
+          "source": "au-diesel"
+        },
+        {
+          "q": "À quoi sert la wastegate ?",
+          "choix": [
+            "À refroidir l’air comprimé",
+            "À graisser l’axe du turbo",
+            "À injecter le gazole",
+            "À laisser une partie des gaz éviter la turbine"
+          ],
+          "bonne": 3,
+          "explication": "C’est une porte qui s’ouvre quand la pression d’air est suffisante, pour que le turbo ne s’emballe pas.",
+          "source": "au-turbo"
+        },
+        {
+          "q": "Pourquoi place-t-on un échangeur après le compresseur ?",
+          "choix": [
+            "Pour chauffer l’air en hiver",
+            "Pour filtrer l’air",
+            "L’air comprimé est chaud : refroidi, il prend moins de place",
+            "Pour réduire le bruit de la turbine"
+          ],
+          "bonne": 2,
+          "explication": "Un air plus froid permet au moteur d’en recevoir davantage et réduit le risque de cliquetis.",
+          "source": "au-turbo"
+        }
+      ]
+    },
+    {
+      "id": "auto-11",
+      "titre": "Séance 11 · Boîtes automatiques et 4 roues motrices",
+      "apres": "au-revision11",
+      "questions": [
+        {
+          "q": "Qu’est-ce qui relie le moteur à la boîte dans un convertisseur de couple ?",
+          "choix": [
+            "Un disque d’embrayage sec",
+            "Une courroie",
+            "Un câble",
+            "De l’huile en mouvement"
+          ],
+          "bonne": 3,
+          "explication": "La pompe envoie l’huile sur la turbine, comme un ventilateur en fait tourner un autre.",
+          "source": "au-bva"
+        },
+        {
+          "q": "Dans une boîte à double embrayage, quels rapports sont sur le même arbre ?",
+          "choix": [
+            "Le 1 et le 2",
+            "Tous les rapports",
+            "Les rapports impairs ensemble, les pairs ensemble",
+            "Les trois premiers"
+          ],
+          "bonne": 2,
+          "explication": "Ainsi le rapport suivant est toujours sur l’autre arbre, déjà engagé.",
+          "source": "au-bva"
+        },
+        {
+          "q": "Que recommande ZF pour ses boîtes automatiques ?",
+          "choix": [
+            "Aucun entretien",
+            "Une vidange entre 80 000 et 120 000 km, ou tous les 8 ans",
+            "Une vidange tous les 10 000 km",
+            "Un changement de boîte à 100 000 km"
+          ],
+          "bonne": 1,
+          "explication": "Des constructeurs annoncent « sans entretien », mais le fabricant de la boîte recommande une vidange.",
+          "source": "au-bva"
+        },
+        {
+          "q": "Pourquoi l’intégrale n’aide-t-elle presque pas à freiner ?",
+          "choix": [
+            "Toutes les voitures freinent déjà sur leurs quatre roues",
+            "Elle n’a pas d’ABS",
+            "Ses pneus sont plus petits",
+            "Son moteur est trop lourd"
+          ],
+          "bonne": 0,
+          "explication": "L’intégrale répartit la poussée du moteur, pas le freinage.",
+          "source": "au-4x4"
+        },
+        {
+          "q": "Pourquoi ne pas rouler en 4x4 verrouillé sur route sèche ?",
+          "choix": [
+            "Le moteur surchauffe",
+            "Les freins se bloquent",
+            "La batterie se vide",
+            "L’avant et l’arrière ne parcourent pas le même chemin en virage"
+          ],
+          "bonne": 3,
+          "explication": "Si les essieux sont liés, l’un doit glisser. Le bitume sec l’en empêche, et la transmission force.",
+          "source": "au-4x4"
+        }
+      ]
+    },
+    {
+      "id": "auto-12",
+      "titre": "Séance 12 · Pneus et géométrie",
+      "apres": "au-revision12",
+      "questions": [
+        {
+          "q": "Dans 205/55 R16, que veut dire 55 ?",
+          "choix": [
+            "La hauteur du flanc, en pourcentage de la largeur",
+            "La hauteur du flanc, en millimètres",
+            "Le diamètre de la jante",
+            "La vitesse maximale"
+          ],
+          "bonne": 0,
+          "explication": "55 % de 205 mm font environ 113 mm.",
+          "source": "au-pneus"
+        },
+        {
+          "q": "Que dit DOT 2325 ?",
+          "choix": [
+            "Le pneu est usé à 23 %",
+            "La pression est de 2,3 bar",
+            "Le pneu expire en 2325 jours",
+            "Le pneu a été fabriqué la 23e semaine de 2025"
+          ],
+          "bonne": 3,
+          "explication": "Les deux premiers chiffres donnent la semaine, les deux derniers l’année.",
+          "source": "au-pneus"
+        },
+        {
+          "q": "Un pneu est usé surtout au centre. Quelle est la cause probable ?",
+          "choix": [
+            "Une pression trop basse",
+            "Un pincement excessif",
+            "Une pression trop haute",
+            "Un carrossage négatif"
+          ],
+          "bonne": 2,
+          "explication": "Surgonflé, le pneu porte surtout au centre. Sous-gonflé, il s’use sur les bords.",
+          "source": "au-pneus"
+        },
+        {
+          "q": "Où monte-t-on deux pneus neufs ?",
+          "choix": [
+            "À l’avant, toujours",
+            "À l’arrière",
+            "À l’avant sur une traction seulement",
+            "Un devant, un derrière"
+          ],
+          "bonne": 1,
+          "explication": "Une perte d’adhérence de l’arrière mène au tête-à-queue, plus difficile à rattraper.",
+          "source": "au-pneus"
+        },
+        {
+          "q": "Le volant vibre seulement à partir d’une certaine vitesse. Que fait-on vérifier d’abord ?",
+          "choix": [
+            "L’équilibrage des roues",
+            "La chasse",
+            "Le liquide de frein",
+            "La boîte de vitesses"
+          ],
+          "bonne": 0,
+          "explication": "Une géométrie déréglée fait plutôt tirer la voiture d’un côté.",
+          "source": "au-geometrie"
+        }
+      ]
+    },
+    {
+      "id": "auto-13",
+      "titre": "Séance 13 · Hybride et électrique",
+      "apres": "au-revision13",
+      "questions": [
+        {
+          "q": "Que devient le moteur électrique pendant un freinage régénératif ?",
+          "choix": [
+            "Un ventilateur",
+            "Un générateur",
+            "Un embrayage",
+            "Il est débranché"
+          ],
+          "bonne": 1,
+          "explication": "Il freine la voiture et recharge la batterie.",
+          "source": "au-hybride"
+        },
+        {
+          "q": "Quel hybride se branche sur une prise ?",
+          "choix": [
+            "L’hybride rechargeable (PHEV)",
+            "L’hybride léger",
+            "L’hybride complet",
+            "Tous les hybrides"
+          ],
+          "bonne": 0,
+          "explication": "L’hybride léger et l’hybride complet rechargent leur batterie en roulant.",
+          "source": "au-hybride"
+        },
+        {
+          "q": "Que fait l’onduleur ?",
+          "choix": [
+            "Il transforme l’essence en électricité",
+            "Il refroidit la batterie",
+            "Il multiplie la vitesse des roues",
+            "Il transforme le courant continu de la batterie en courant alternatif"
+          ],
+          "bonne": 3,
+          "explication": "Il règle aussi la fréquence, donc la vitesse du moteur.",
+          "source": "au-electrique"
+        },
+        {
+          "q": "À quoi ressemble le kWh dans une voiture à essence ?",
+          "choix": [
+            "À la puissance en chevaux",
+            "Au régime du moteur",
+            "À des litres dans le réservoir",
+            "À la pression des pneus"
+          ],
+          "bonne": 2,
+          "explication": "Le kWh est une quantité d’énergie. Le kW est un débit.",
+          "source": "au-electrique"
+        },
+        {
+          "q": "Combien de capacité une batterie perd-elle en moyenne par an, d’après Geotab ?",
+          "choix": [
+            "0,1 %",
+            "2,3 %",
+            "10 %",
+            "20 %"
+          ],
+          "bonne": 1,
+          "explication": "Le chiffre va d’environ 1,5 % à 3 % selon la façon de recharger.",
+          "source": "au-electrique"
+        }
+      ]
+    },
+    {
+      "id": "auto-14",
+      "titre": "Séance 14 · Entretenir sa voiture",
+      "apres": "au-revision14",
+      "questions": [
+        {
+          "q": "Tous les combien remplace-t-on en général le liquide de frein ?",
+          "choix": [
+            "6 mois",
+            "10 ans",
+            "2 ans",
+            "Jamais"
+          ],
+          "bonne": 2,
+          "explication": "Il absorbe l’eau de l’air, ce qui abaisse sa température d’ébullition.",
+          "source": "au-entretien"
+        },
+        {
+          "q": "Une flaque d’eau claire et sans odeur apparaît sous la voiture en été. Que penser ?",
+          "choix": [
+            "Fuite de liquide de frein",
+            "Condensation de la climatisation : c’est normal",
+            "Fuite d’huile de boîte",
+            "Joint de culasse percé"
+          ],
+          "bonne": 1,
+          "explication": "L’humidité de l’air a condensé sur l’évaporateur.",
+          "source": "au-entretien"
+        },
+        {
+          "q": "Quand débloque-t-on les écrous d’une roue ?",
+          "choix": [
+            "Quand la roue est encore au sol",
+            "Quand la roue est en l’air",
+            "Après avoir retiré le cric",
+            "Moteur tournant"
+          ],
+          "bonne": 0,
+          "explication": "En l’air, la roue tournerait et l’effort pourrait faire tomber la voiture du cric.",
+          "source": "au-entretien"
+        },
+        {
+          "q": "Que veut dire une défaillance critique au contrôle technique ?",
+          "choix": [
+            "On a 2 mois pour réparer sans autre limite",
+            "Il n’y a rien à faire",
+            "La voiture est détruite",
+            "On ne peut rouler que jusqu’à la fin du jour même"
+          ],
+          "bonne": 3,
+          "explication": "Pour une défaillance majeure, on peut rouler et on a 2 mois pour la contre-visite.",
+          "source": "au-controle"
+        },
+        {
+          "q": "Le contrôle technique garantit-il que la courroie de distribution est en bon état ?",
+          "choix": [
+            "Oui, c’est l’un des 133 points",
+            "Oui, si le résultat est favorable",
+            "Non, le contrôleur ne démonte rien",
+            "Seulement sur les diesels"
+          ],
+          "bonne": 2,
+          "explication": "Une voiture peut réussir le contrôle avec une courroie à bout.",
+          "source": "au-controle"
+        }
+      ]
+    },
+    {
+      "id": "auto-15",
+      "titre": "Séance 15 · Diagnostiquer",
+      "apres": "au-revision15",
+      "questions": [
+        {
+          "q": "Le voyant moteur orange clignote. Que fais-tu ?",
+          "choix": [
+            "Je continue jusqu’à la prochaine révision",
+            "J’accélère pour nettoyer le moteur",
+            "J’ajoute de l’huile en roulant",
+            "Je lève le pied et je m’arrête"
+          ],
+          "bonne": 3,
+          "explication": "Des ratés envoient du carburant non brûlé dans le catalyseur, qui surchauffe.",
+          "source": "au-voyants"
+        },
+        {
+          "q": "Dans le code P0301, que désigne 01 ?",
+          "choix": [
+            "La marque de la voiture",
+            "La gravité",
+            "Le cylindre 1",
+            "Le premier capteur"
+          ],
+          "bonne": 2,
+          "explication": "P0301 signale des ratés de combustion sur le cylindre 1.",
+          "source": "au-voyants"
+        },
+        {
+          "q": "De quoi vient une fumée bleue ?",
+          "choix": [
+            "De condensation",
+            "D’huile qui brûle",
+            "De trop de carburant",
+            "De liquide de refroidissement"
+          ],
+          "bonne": 1,
+          "explication": "Les pistes sont les segments, les joints de soupapes ou le turbo.",
+          "source": "au-symptomes"
+        },
+        {
+          "q": "Un ronflement augmente en virage à gauche. Quel roulement suspectes-tu ?",
+          "choix": [
+            "Celui d’un côté droit",
+            "Celui d’un côté gauche",
+            "Celui de l’alternateur",
+            "Aucun, c’est le vent"
+          ],
+          "bonne": 0,
+          "explication": "En virage à gauche, le poids passe sur les roues de droite. Un roulement usé s’entend plus quand il est chargé.",
+          "source": "au-symptomes"
+        },
+        {
+          "q": "Sur une voiture à injection, que se passe-t-il en descente, pied levé, vitesse engagée ?",
+          "choix": [
+            "Le moteur consomme plus qu’au ralenti",
+            "Le moteur s’éteint",
+            "La boîte passe au point mort",
+            "L’injection se coupe"
+          ],
+          "bonne": 3,
+          "explication": "Au point mort, il faut au contraire nourrir le ralenti, et on perd le frein moteur.",
+          "source": "au-debats"
+        }
+      ]
     }
   ]
 }
