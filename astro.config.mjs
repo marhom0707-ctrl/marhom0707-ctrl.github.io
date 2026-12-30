@@ -20,17 +20,20 @@ function serviceWorkerHorsLigne() {
             else fichiers.push(chemin);
           }
         })(racine);
-        const urls = fichiers
+        const estPhoto = (u) => u.startsWith('/img/motos/');
+        const tous = fichiers
           .map((f) => '/' + relative(racine, f).split('\\').join('/'))
           .filter((u) => u !== '/sw.js' && !u.endsWith('.woff'))
           .sort();
+        const urls = tous.filter((u) => !estPhoto(u));
+        const photos = tous.filter(estPhoto).map((u) => u + '?v=' + createHash('sha256').update(readFileSync(join(racine, u))).digest('hex').slice(0, 8));
         const h = createHash('sha256');
         for (const f of fichiers.sort()) h.update(f).update(readFileSync(f));
         const version = h.digest('hex').slice(0, 12);
         const modele = readFileSync(new URL('./src/sw.template.js', import.meta.url), 'utf8');
         writeFileSync(
           join(racine, 'sw.js'),
-          modele.replace('__VERSION__', version).replace('__FICHIERS__', JSON.stringify(['/', ...urls], null, 1)),
+          modele.replace('__VERSION__', version).replace('__FICHIERS__', JSON.stringify(['/', ...urls], null, 1)).replace('__PHOTOS__', JSON.stringify(photos, null, 1)),
         );
       },
     },

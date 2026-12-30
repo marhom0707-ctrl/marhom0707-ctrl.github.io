@@ -24,4 +24,11 @@ test('après une visite, le site s’ouvre sans réseau et ne sollicite aucun si
   await expect(page.locator('#p-majorsystem:not([hidden])')).toBeVisible();
   await page.locator('#p-majorsystem img').first().scrollIntoViewIfNeeded();
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#p-majorsystem img')].filter((i) => i.complete && i.naturalWidth > 0).length)).toBeGreaterThan(0);
+
+  /* les photos de motos, jamais ouvertes avant la coupure */
+  await page.goto('/#marques');
+  await page.locator('#p-marques .pr a', { hasText: 'Honda' }).click();
+  const photo = page.locator('#mq-honda-legendes .ph img').first();
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(300);
 });

@@ -71,6 +71,14 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - Ducati : poids sans essence (c'est écrit sous le tableau), car la marque n'en annonce pas d'autre.
 - Pour une nouvelle marque : une fiche dans `src/culture/marques.json` (`chapitres` : les questions écrites par section, tirées du texte, avec au moins trois `faux`). Les questions sur les dates, les modèles et les noms sont lues dans la page : `data-fait` sur chaque ligne de la frise (le fait en une phrase, sans l'année), tableau `.mq-mod`, `data-type` sur les vignettes de noms.
 
+## Photos de motos
+
+- `src/photos.json` : `photos` (nom, note, description, auteur, licence, adresse sur Wikimedia Commons, taille), `sousTitres` (une photo après chaque `h3` d'une section, dans l'ordre) et `galeries` (fin de section). `src/photos.mjs` les place au build : aucun texte de cours n'est modifié. Agrandissement : `src/scripts/photos.js`.
+- Fichiers : `public/img/motos/<id>.webp`, 600 px au plus. Seulement des licences libres (CC0, CC BY, CC BY-SA, domaine public), avec l'auteur sous la photo. Pas de capture d'une vidéo YouTube.
+- Si la moto photographiée n'est pas exactement celle du tableau, `note` le dit.
+- Hors ligne : cache `photos-motos` du service worker, gardé d'une version à l'autre.
+- `tests/unit/photos.test.mjs` vérifie fichiers, crédits et sections.
+
 ## Types de savoir
 
 - `src/savoirs.json` classe chaque chapitre : `comprendre`, `raconter`, `fait`, `coeur` (deux possibles : `"raconter fait"`). `defaut` par cours, puis les exceptions dans `chapitres` ; vide = pas d'étiquette. Choix de Marine : ne pas donner « Explique avec tes mots » à un chapitre de faits.

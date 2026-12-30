@@ -4,13 +4,25 @@ const VERSION = '__VERSION__';
 const CACHE = 'mes-cours-' + VERSION;
 const FICHIERS = __FICHIERS__;
 
+/* les photos de motos ont leur propre cache, gardé d'une version à l'autre : seules les nouvelles sont téléchargées.
+   Chaque adresse porte l'empreinte du fichier ; une photo qui manque n'empêche pas l'installation. */
+const PHOTOS = __PHOTOS__;
+const CACHE_PHOTOS = 'photos-motos';
+async function garderPhotos() {
+  const cache = await caches.open(CACHE_PHOTOS), voulues = new Set(PHOTOS.map((u) => new URL(u, self.location.origin).href));
+  const deja = new Set();
+  for (const r of await cache.keys()) { if (voulues.has(r.url)) deja.add(r.url); else await cache.delete(r); }
+  const reste = [...voulues].filter((u) => !deja.has(u));
+  while (reste.length) await Promise.all(reste.splice(0, 8).map((u) => cache.add(u).catch(() => {})));
+}
+
 /* les petites images du Pokédex viennent d'un autre site : celles déjà vues sont gardées, d'une version à l'autre */
 const IMAGES = 'images-pokemon';
 const VIGNETTE = /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/master\/sprites\/pokemon\/\d+\.png$/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(FICHIERS)).then(() => self.skipWaiting()),
+    caches.open(CACHE).then((cache) => cache.addAll(FICHIERS)).then(() => garderPhotos().catch(() => {})).then(() => self.skipWaiting()),
   );
 });
 
