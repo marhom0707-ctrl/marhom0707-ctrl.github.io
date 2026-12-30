@@ -134,6 +134,676 @@
           "source": "mo-mono"
         }
       ]
+    },
+    {
+      "id": "moto-3",
+      "titre": "Séance 3 · Embrayage, boîte et huile",
+      "apres": "mt-revision3",
+      "questions": [
+        {
+          "q": "Dans un embrayage multidisque, qu’est-ce qui tourne avec la boîte ?",
+          "choix": [
+            "La cloche et les disques garnis",
+            "Le barillet",
+            "La noix et les disques lisses",
+            "La cloche seule"
+          ],
+          "bonne": 2,
+          "explication": "La cloche et les disques garnis tournent avec le moteur.",
+          "source": "mt-embrayage"
+        },
+        {
+          "q": "Quand un embrayage anti-dribble laisse-t-il glisser les disques ?",
+          "choix": [
+            "Quand la roue arrière entraîne le moteur, au rétrogradage",
+            "À chaque accélération",
+            "Au point mort",
+            "Quand l’huile est froide"
+          ],
+          "bonne": 0,
+          "explication": "Ses rampes écartent le plateau de pression quand le couple vient de la roue.",
+          "source": "mt-embrayage"
+        },
+        {
+          "q": "Quelle pièce verrouille un pignon de boîte sur son voisin ?",
+          "choix": [
+            "Le barillet",
+            "Les ressorts",
+            "La noix",
+            "Les crabots"
+          ],
+          "bonne": 3,
+          "explication": "Le barillet guide les fourchettes, les fourchettes poussent les pignons, et les crabots les verrouillent.",
+          "source": "mt-boite"
+        },
+        {
+          "q": "Où est le point mort d’une boîte de moto ?",
+          "choix": [
+            "Avant la première",
+            "Entre la première et la deuxième",
+            "Après la sixième",
+            "Entre chaque rapport"
+          ],
+          "bonne": 1,
+          "explication": "On le trouve par un demi-coup de sélecteur.",
+          "source": "mt-boite"
+        },
+        {
+          "q": "Que cherches-tu sur un bidon d’huile pour une moto à embrayage humide ?",
+          "choix": [
+            "JASO MB",
+            "Energy Conserving",
+            "JASO MA",
+            "SAE 0W"
+          ],
+          "bonne": 2,
+          "explication": "La norme JASO MA garantit assez de frottement pour l’embrayage.",
+          "source": "mt-huile"
+        }
+      ]
+    },
+    {
+      "id": "moto-4",
+      "titre": "Séance 4 · Soupapes, essence et chaleur",
+      "apres": "mt-revision4",
+      "questions": [
+        {
+          "q": "Dans une distribution desmodromique, qu’est-ce qui referme la soupape ?",
+          "choix": [
+            "Un ressort",
+            "Une came",
+            "La pression des gaz",
+            "Une tige de culbuteur seule"
+          ],
+          "bonne": 1,
+          "explication": "Une came l’ouvre, une autre la referme : elle ne peut plus s’affoler.",
+          "source": "mt-soupapes"
+        },
+        {
+          "q": "Pourquoi un jeu aux soupapes trop petit est-il dangereux ?",
+          "choix": [
+            "Le moteur fait trop de bruit",
+            "La came s’use plus vite",
+            "L’huile ne passe plus",
+            "La soupape ne ferme plus tout à fait et brûle"
+          ],
+          "bonne": 3,
+          "explication": "Les gaz brûlants passent entre la soupape et son siège, sans bruit pour prévenir.",
+          "source": "mt-soupapes"
+        },
+        {
+          "q": "Que mesure la sonde lambda ?",
+          "choix": [
+            "L’oxygène dans l’échappement",
+            "La température de l’huile",
+            "La pression de l’essence",
+            "Le régime du moteur"
+          ],
+          "bonne": 0,
+          "explication": "Le calculateur s’en sert pour corriger la quantité d’essence.",
+          "source": "mt-alimentation"
+        },
+        {
+          "q": "Une moto à carburateur démarre au starter puis cale au ralenti après l’hiver. Que suspectes-tu ?",
+          "choix": [
+            "La chaîne détendue",
+            "Le stator",
+            "Le gicleur de ralenti bouché",
+            "Le joint spi"
+          ],
+          "bonne": 2,
+          "explication": "L’essence vieillie laisse un dépôt qui bouche ce trou minuscule.",
+          "source": "mt-alimentation"
+        },
+        {
+          "q": "Quel est le point faible du refroidissement par air ?",
+          "choix": [
+            "Il dépend de la vitesse de la moto",
+            "Il fuit souvent",
+            "Il demande une pompe",
+            "Il gèle en hiver"
+          ],
+          "bonne": 0,
+          "explication": "Dans un bouchon, plus rien ne souffle sur les ailettes.",
+          "source": "mt-refroidissement"
+        }
+      ]
+    },
+    {
+      "id": "moto-5",
+      "titre": "Séance 5 · La chaîne",
+      "apres": "mt-revision5",
+      "questions": [
+        {
+          "q": "Pourquoi une chaîne ne doit-elle pas être tendue à fond ?",
+          "choix": [
+            "Elle ferait trop de bruit",
+            "Elle graisserait mal les dents",
+            "Le compteur serait faux",
+            "La suspension la tend encore en s’enfonçant"
+          ],
+          "bonne": 3,
+          "explication": "Sans mou, elle tire sur la sortie de boîte et les roulements.",
+          "source": "mt-chaine"
+        },
+        {
+          "q": "Quelle flèche demande le manuel de la MT-125 de 2015 ?",
+          "choix": [
+            "5 à 10 mm",
+            "35 à 45 mm",
+            "25 à 35 cm",
+            "60 à 80 mm"
+          ],
+          "bonne": 1,
+          "explication": "Les autres sources donnent des valeurs proches mais différentes : le manuel a toujours raison.",
+          "source": "mt-chaine"
+        },
+        {
+          "q": "Où applique-t-on la graisse ?",
+          "choix": [
+            "Sur l’extérieur seulement",
+            "Sur le disque de frein",
+            "Sur la face intérieure de la chaîne",
+            "Sur les plaquettes"
+          ],
+          "bonne": 2,
+          "explication": "La force centrifuge la pousse ensuite vers l’extérieur.",
+          "source": "mt-chaine"
+        },
+        {
+          "q": "On passe de 14 à 13 dents au pignon. Que se passe-t-il ?",
+          "choix": [
+            "Plus de vitesse et plus de force",
+            "Plus de force à la roue, moins de vitesse au même régime",
+            "Moins de force, plus de vitesse",
+            "Rien, seule la couronne compte"
+          ],
+          "bonne": 1,
+          "explication": "Un pignon plus petit fait tourner la roue moins vite, mais avec plus de force.",
+          "source": "mt-demultiplication"
+        },
+        {
+          "q": "Que change-t-on quand la chaîne est usée ?",
+          "choix": [
+            "La chaîne seule",
+            "La couronne seule",
+            "Le bras oscillant",
+            "La chaîne, le pignon et la couronne"
+          ],
+          "bonne": 3,
+          "explication": "Des dents usées abîment vite une chaîne neuve.",
+          "source": "mt-chaine"
+        }
+      ]
+    },
+    {
+      "id": "moto-6",
+      "titre": "Séance 6 · Les freins",
+      "apres": "mt-revision6",
+      "questions": [
+        {
+          "q": "Qu’est-ce que le transfert de charge au freinage ?",
+          "choix": [
+            "Le poids passe vers la roue avant",
+            "L’essence se déplace dans le réservoir",
+            "Le poids passe vers la roue arrière",
+            "Le liquide passe d’un frein à l’autre"
+          ],
+          "bonne": 0,
+          "explication": "Le pneu avant, plus chargé, adhère plus et peut freiner plus fort.",
+          "source": "mt-freins"
+        },
+        {
+          "q": "Comment prend-on le frein avant ?",
+          "choix": [
+            "D’un coup sec, au maximum",
+            "Seulement à l’arrêt",
+            "Doucement d’abord, puis de plus en plus fort",
+            "Jamais, il fait tomber"
+          ],
+          "bonne": 2,
+          "explication": "Il faut laisser le poids passer devant avant de freiner fort.",
+          "source": "mt-freins"
+        },
+        {
+          "q": "Que fait un freinage combiné ?",
+          "choix": [
+            "Une seule commande freine les deux roues",
+            "Il empêche les roues de se bloquer",
+            "Il coupe le moteur",
+            "Il lit l’inclinaison"
+          ],
+          "bonne": 0,
+          "explication": "Il n’empêche pas le blocage : c’est le rôle de l’ABS.",
+          "source": "mt-abs"
+        },
+        {
+          "q": "Quelle est la règle européenne pour une 125 neuve ?",
+          "choix": [
+            "ABS obligatoire",
+            "Aucune aide n’est demandée",
+            "ABS en virage obligatoire",
+            "ABS ou freinage combiné, au choix du constructeur"
+          ],
+          "bonne": 3,
+          "explication": "L’ABS devient obligatoire au-dessus de la catégorie A1.",
+          "source": "mt-abs"
+        },
+        {
+          "q": "Quel capteur permet l’ABS en virage ?",
+          "choix": [
+            "La sonde lambda",
+            "La centrale inertielle",
+            "Le contacteur de béquille",
+            "Le capteur de papillon"
+          ],
+          "bonne": 1,
+          "explication": "Elle mesure l’inclinaison de la moto.",
+          "source": "mt-abs"
+        }
+      ]
+    },
+    {
+      "id": "moto-7",
+      "titre": "Séance 7 · Les suspensions",
+      "apres": "mt-revision7",
+      "questions": [
+        {
+          "q": "Quel est le rôle de l’hydraulique dans une suspension ?",
+          "choix": [
+            "Porter le poids de la moto",
+            "Refroidir la roue",
+            "Freiner le mouvement",
+            "Tendre la chaîne"
+          ],
+          "bonne": 2,
+          "explication": "Le ressort porte, l’huile freine. Sans elle, la moto rebondirait.",
+          "source": "mt-fourche"
+        },
+        {
+          "q": "Que fait la précharge ?",
+          "choix": [
+            "Elle durcit le ressort",
+            "Elle rehausse la moto",
+            "Elle freine la remontée",
+            "Elle épaissit l’huile"
+          ],
+          "bonne": 1,
+          "explication": "La raideur du ressort ne change pas.",
+          "source": "mt-reglages"
+        },
+        {
+          "q": "Pourquoi un joint spi qui fuit est-il urgent ?",
+          "choix": [
+            "La fourche rouille",
+            "Le guidon se bloque",
+            "Le compteur s’arrête",
+            "L’huile peut aller sur le frein"
+          ],
+          "bonne": 3,
+          "explication": "De l’huile sur les plaquettes supprime le freinage de cette roue.",
+          "source": "mt-fourche"
+        },
+        {
+          "q": "La moto rebondit après une bosse. Que règle-t-on ?",
+          "choix": [
+            "La détente",
+            "La précharge seulement",
+            "La chasse",
+            "La pression d’huile"
+          ],
+          "bonne": 0,
+          "explication": "La remontée n’est pas assez freinée.",
+          "source": "mt-reglages"
+        },
+        {
+          "q": "A = 600 mm, B = 588 mm, C = 570 mm. Quel est l’affaissement avec le pilote ?",
+          "choix": [
+            "12 mm",
+            "18 mm",
+            "30 mm",
+            "42 mm"
+          ],
+          "bonne": 2,
+          "explication": "A − C = 600 − 570 = 30 mm.",
+          "source": "mt-reglages"
+        }
+      ]
+    },
+    {
+      "id": "moto-8",
+      "titre": "Séance 8 · Équilibre et virage",
+      "apres": "mt-revision8",
+      "questions": [
+        {
+          "q": "Où l’axe de direction prolongé touche-t-il le sol ?",
+          "choix": [
+            "Devant le point de contact du pneu avant",
+            "Derrière le point de contact",
+            "Exactement au point de contact",
+            "Au milieu de l’empattement"
+          ],
+          "bonne": 0,
+          "explication": "L’écart est la chasse : le pneu est traîné derrière son axe.",
+          "source": "mt-geometrie"
+        },
+        {
+          "q": "Que se passe-t-il quand la fourche s’enfonce au freinage ?",
+          "choix": [
+            "La chasse augmente",
+            "L’empattement double",
+            "Rien ne change",
+            "La chasse diminue"
+          ],
+          "bonne": 3,
+          "explication": "L’axe se redresse. La moto tourne plus facilement, mais elle est moins stable.",
+          "source": "mt-geometrie"
+        },
+        {
+          "q": "De quoi dépend l’angle d’inclinaison en virage ?",
+          "choix": [
+            "Du poids de la moto",
+            "De la vitesse et du rayon",
+            "De la puissance du moteur",
+            "De la hauteur du guidon"
+          ],
+          "bonne": 1,
+          "explication": "tan(angle) = vitesse² ÷ (9,81 × rayon).",
+          "source": "mt-virage"
+        },
+        {
+          "q": "Pour pencher à droite, que fait-on ?",
+          "choix": [
+            "On pousse sur la poignée gauche",
+            "On tire la poignée droite vers soi",
+            "On pousse un instant sur la poignée droite",
+            "On serre le frein avant"
+          ],
+          "bonne": 2,
+          "explication": "La roue pointe brièvement à gauche, et la moto bascule à droite.",
+          "source": "mt-virage"
+        },
+        {
+          "q": "Pendant un guidonnage, que faut-il éviter ?",
+          "choix": [
+            "Serrer les genoux",
+            "Couper les gaz d’un coup",
+            "Avancer le poids",
+            "Garder les mains souples"
+          ],
+          "bonne": 1,
+          "explication": "Couper les gaz charge l’avant et aggrave l’oscillation.",
+          "source": "mt-equilibre"
+        }
+      ]
+    },
+    {
+      "id": "moto-9",
+      "titre": "Séance 9 · Les pneus",
+      "apres": "mt-revision9",
+      "questions": [
+        {
+          "q": "Dans 130/70-17, quelle est la hauteur du flanc ?",
+          "choix": [
+            "70 mm",
+            "130 mm",
+            "17 mm",
+            "91 mm"
+          ],
+          "bonne": 3,
+          "explication": "70 % de 130 mm font 91 mm.",
+          "source": "mt-pneus"
+        },
+        {
+          "q": "Pourquoi rode-t-on un pneu neuf ?",
+          "choix": [
+            "Sa surface neuve glisse",
+            "Il est trop gonflé",
+            "Il est trop lourd",
+            "Il n’est pas encore équilibré"
+          ],
+          "bonne": 0,
+          "explication": "On compte 100 à 200 km sans freiner fort, en penchant peu à peu.",
+          "source": "mt-pneus"
+        },
+        {
+          "q": "Quand mesure-t-on la pression ?",
+          "choix": [
+            "Juste après l’autoroute",
+            "Seulement en été",
+            "Pneus froids",
+            "Roues en l’air uniquement"
+          ],
+          "bonne": 2,
+          "explication": "En roulant, la pression monte d’environ 0,3 bar.",
+          "source": "mt-usure"
+        },
+        {
+          "q": "Quelle profondeur minimale de sculpture donne le TNPF pour une moto en France ?",
+          "choix": [
+            "1 mm",
+            "0,1 mm",
+            "3 mm",
+            "5 mm"
+          ],
+          "bonne": 0,
+          "explication": "Le manuel de la MT-125 est plus sévère : 1,6 mm.",
+          "source": "mt-usure"
+        },
+        {
+          "q": "Que donne un pneu arrière plat au centre ?",
+          "choix": [
+            "Une meilleure adhérence en virage",
+            "Une direction plus légère",
+            "Moins de bruit",
+            "Une moto qui hésite, puis tombe dans le virage"
+          ],
+          "bonne": 3,
+          "explication": "Le profil n’est plus rond : le passage sur le bord est brutal.",
+          "source": "mt-usure"
+        }
+      ]
+    },
+    {
+      "id": "moto-10",
+      "titre": "Séance 10 · Électricité et électronique",
+      "apres": "mt-revision10",
+      "questions": [
+        {
+          "q": "Dans quel ordre le courant circule-t-il ?",
+          "choix": [
+            "Batterie, stator, régulateur",
+            "Stator, régulateur, batterie",
+            "Régulateur, stator, batterie",
+            "Stator, batterie, régulateur"
+          ],
+          "bonne": 1,
+          "explication": "Le régulateur-redresseur se place entre le stator et la batterie.",
+          "source": "mt-charge"
+        },
+        {
+          "q": "Quelle tension de charge est normale, moteur tournant ?",
+          "choix": [
+            "12,2 V",
+            "16,5 V",
+            "14,2 V",
+            "20 V"
+          ],
+          "bonne": 2,
+          "explication": "On attend environ 13,5 à 14,7 V.",
+          "source": "mt-charge"
+        },
+        {
+          "q": "Quel fil débranche-t-on d’abord sur une batterie ?",
+          "choix": [
+            "Le +",
+            "Le −",
+            "Les deux ensemble",
+            "Peu importe"
+          ],
+          "bonne": 1,
+          "explication": "Le cadre est relié au −.",
+          "source": "mt-charge"
+        },
+        {
+          "q": "Vitesse engagée, béquille repliée, embrayage relâché. La MT-125 de 2015 démarre-t-elle ?",
+          "choix": [
+            "Oui, toujours",
+            "Oui, si le moteur est chaud",
+            "Non, il faut déplier la béquille",
+            "Non, il faut tirer l’embrayage"
+          ],
+          "bonne": 3,
+          "explication": "Sinon, le démarreur ferait bondir la moto.",
+          "source": "mt-securites"
+        },
+        {
+          "q": "Pourquoi une moto électrique a-t-elle en général un seul rapport ?",
+          "choix": [
+            "Le moteur pousse dès l’arrêt et monte très haut en régime",
+            "La batterie est trop lourde",
+            "La loi l’impose",
+            "Le moteur ne peut pas ralentir"
+          ],
+          "bonne": 0,
+          "explication": "Il n’a pas besoin de ralenti, donc ni d’embrayage ni de boîte.",
+          "source": "mt-electrique"
+        }
+      ]
+    },
+    {
+      "id": "moto-11",
+      "titre": "Séance 11 · Entretien et contrôle technique",
+      "apres": "mt-revision11",
+      "questions": [
+        {
+          "q": "Quand fait-on la première vidange de la MT-125 de 2015 ?",
+          "choix": [
+            "À 10 000 km",
+            "À 100 km",
+            "À 1 000 km",
+            "À 20 000 km"
+          ],
+          "bonne": 2,
+          "explication": "Les pièces neuves laissent de la limaille dans l’huile.",
+          "source": "mt-entretien"
+        },
+        {
+          "q": "Tous les combien change-t-on son liquide de frein ?",
+          "choix": [
+            "2 ans",
+            "10 ans",
+            "1 mois",
+            "Jamais"
+          ],
+          "bonne": 0,
+          "explication": "Il absorbe l’eau de l’air, même si la moto roule peu.",
+          "source": "mt-entretien"
+        },
+        {
+          "q": "Pourquoi remplir le réservoir avant l’hiver ?",
+          "choix": [
+            "L’essence augmente en hiver",
+            "Pour alourdir la moto",
+            "Pour protéger la batterie",
+            "Un réservoir vide rouille par la condensation"
+          ],
+          "bonne": 3,
+          "explication": "L’air humide laisse de l’eau sur les parois nues.",
+          "source": "mt-hiver"
+        },
+        {
+          "q": "Après le premier contrôle technique, tous les combien repasse-t-on une moto ?",
+          "choix": [
+            "1 an",
+            "3 ans",
+            "2 ans",
+            "5 ans"
+          ],
+          "bonne": 1,
+          "explication": "Le premier a lieu dans les 6 mois avant les 5 ans de la moto.",
+          "source": "mt-controle"
+        },
+        {
+          "q": "Une modification augmente la puissance de la moto. Que risque-t-on avec l’assurance ?",
+          "choix": [
+            "Rien si la moto roule bien",
+            "Une baisse de prix",
+            "Un refus de garantie après un accident",
+            "Un contrôle technique gratuit"
+          ],
+          "bonne": 2,
+          "explication": "Une modification qui augmente le risque doit être déclarée.",
+          "source": "mt-controle"
+        }
+      ]
+    },
+    {
+      "id": "moto-12",
+      "titre": "Séance 12 · Diagnostiquer",
+      "apres": "mt-revision12",
+      "questions": [
+        {
+          "q": "Le démarreur tourne vite mais le moteur ne part pas. Qu’est-ce qui est hors de cause ?",
+          "choix": [
+            "La bougie",
+            "La batterie",
+            "L’essence",
+            "La pompe à essence"
+          ],
+          "bonne": 1,
+          "explication": "Si elle entraîne bien le démarreur, elle a assez d’énergie.",
+          "source": "mt-demarrage"
+        },
+        {
+          "q": "Que veut dire une bougie noire et grasse ?",
+          "choix": [
+            "Le mélange est trop pauvre",
+            "Tout va bien",
+            "La bougie est trop neuve",
+            "De l’huile passe dans le cylindre"
+          ],
+          "bonne": 3,
+          "explication": "Noire et sèche, elle parlerait plutôt d’un excès d’essence.",
+          "source": "mt-demarrage"
+        },
+        {
+          "q": "Un clac dans la direction au freinage fait penser à quoi ?",
+          "choix": [
+            "Des roulements de direction desserrés",
+            "Une chaîne sale",
+            "Un filtre à air bouché",
+            "Un stator grillé"
+          ],
+          "bonne": 0,
+          "explication": "On confirme en poussant la moto, frein avant serré.",
+          "source": "mt-symptomes"
+        },
+        {
+          "q": "Les ampoules grillent souvent et les phares éclairent trop fort. Quelle pièce suspectes-tu ?",
+          "choix": [
+            "Le démarreur",
+            "L’embrayage",
+            "Le régulateur",
+            "Le barillet"
+          ],
+          "bonne": 2,
+          "explication": "Il laisse monter la tension.",
+          "source": "mt-symptomes"
+        },
+        {
+          "q": "Que vaut l’idée « l’huile noire est à changer » ?",
+          "choix": [
+            "La couleur ne suffit pas à le dire",
+            "Elle est toujours vraie",
+            "L’huile neuve est noire",
+            "Une huile noire est une huile de frein"
+          ],
+          "bonne": 0,
+          "explication": "Une huile qui noircit fait son travail de nettoyage.",
+          "source": "mt-debats"
+        }
+      ]
     }
   ]
 }

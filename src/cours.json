@@ -30,8 +30,18 @@
   "unit": "séances",
   "tag": "La moto reprise de zéro, avec des parallèles avec la voiture.",
   "groupes": [
-    ["Séance 1 · La moto d’ensemble",["mo-vue","mo-compare","mo-transmission","mo-revision1"]],
-    ["Séance 2 · Le moteur quatre-temps",["mo-moteur","mo-cycle","mo-regime","mo-mono","mo-revision2"]],
+    ["Séance 1 · La moto d’ensemble",["mo-vue","mo-compare","mo-transmission","mt-cadre","mo-revision1"]],
+    ["Séance 2 · Le moteur quatre-temps",["mo-moteur","mo-cycle","mo-regime","mo-mono","mt-architectures","mo-revision2"]],
+    ["Séance 3 · Embrayage, boîte et huile",["mt-embrayage","mt-boite","mt-huile","mt-revision3"]],
+    ["Séance 4 · Soupapes, essence et chaleur",["mt-soupapes","mt-alimentation","mt-refroidissement","mt-revision4"]],
+    ["Séance 5 · La chaîne",["mt-chaine","mt-demultiplication","mt-revision5"]],
+    ["Séance 6 · Les freins",["mt-freins","mt-abs","mt-revision6"]],
+    ["Séance 7 · Les suspensions",["mt-fourche","mt-reglages","mt-revision7"]],
+    ["Séance 8 · Équilibre et virage",["mt-geometrie","mt-equilibre","mt-virage","mt-revision8"]],
+    ["Séance 9 · Les pneus",["mt-pneus","mt-usure","mt-revision9"]],
+    ["Séance 10 · Électricité et électronique",["mt-charge","mt-securites","mt-electrique","mt-revision10"]],
+    ["Séance 11 · Entretien et contrôle technique",["mt-entretien","mt-hiver","mt-controle","mt-revision11"]],
+    ["Séance 12 · Diagnostiquer",["mt-demarrage","mt-symptomes","mt-debats","mt-revision12"]],
     ["Pour la suite",["mo-sources"]]
   ]
  },

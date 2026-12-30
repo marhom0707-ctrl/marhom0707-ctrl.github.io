@@ -1,1 +1,824 @@
-<header><p class="eyebrow">Mécanique moto · séances 1 et 2</p><h1>Comprendre la moto</h1><p class="lede">On repart de zéro : les grands ensembles, puis le moteur quatre-temps. Chaque idée est comparée à la voiture quand ça aide.</p><div class="mec-sw" role="group" aria-label="Choisir la mécanique auto ou moto"><a href="#automobile" data-go="automobile">🚗 1 · Auto</a><a href="#moto" data-go="moto" aria-current="page">🏍️ 2 · Moto</a></div></header><section id="mo-vue"><h2>Une moto, cinq grands ensembles</h2><p>Avant d’ouvrir quoi que ce soit, on apprend à voir la moto en blocs. Touche un bloc pour le mettre en valeur sur le schéma.</p><figure class="fig"><svg class="mo-bike" id="mo-bike" viewBox="0 0 340 200" role="img" aria-label="Schéma d’une moto vue de côté avec cinq ensembles numérotés : cadre, suspensions et roues, moteur, transmission par chaîne, freins et électricité"><g class="mo-decor"><path d="M158 66 Q160 46 192 46 L226 52 L224 66 Z"/><path d="M82 62 L154 64 L152 72 L86 72 Z"/></g><g class="mo-z mo-z1" data-z="1"><path class="mo-tube" d="M230 62 L124 68 L112 122 M230 62 L206 134 M112 124 L60 138"/><circle class="mo-bolt" cx="134" cy="104" r="3"/><circle class="mo-bolt" cx="198" cy="132" r="3"/></g><g class="mo-z mo-z2" data-z="2"><circle class="mo-tire" cx="60" cy="138" r="36"/><circle class="mo-rim" cx="60" cy="138" r="22"/><circle class="mo-hub" cx="60" cy="138" r="4"/><circle class="mo-tire" cx="282" cy="138" r="36"/><circle class="mo-rim" cx="282" cy="138" r="22"/><circle class="mo-hub" cx="282" cy="138" r="4"/><path class="mo-susp" d="M232 60 L282 138 M104 66 L88 130"/></g><g class="mo-z mo-z3" data-z="3"><rect class="mo-eng" x="132" y="100" width="68" height="40" rx="6"/><g transform="rotate(-10 167 104)"><rect class="mo-eng" x="152" y="68" width="30" height="34" rx="3"/><path class="mo-fin" d="M152 78 H182 M152 86 H182 M152 94 H182"/></g></g><g class="mo-z mo-z4" data-z="4"><circle class="mo-spk" cx="146" cy="128" r="8"/><circle class="mo-spk" cx="60" cy="138" r="17"/><path class="mo-chain" d="M146 120 L60 121 M146 136 L60 155"/></g><g class="mo-z mo-z5" data-z="5"><circle class="mo-disc" cx="282" cy="138" r="17"/><rect class="mo-cal" x="296" y="122" width="10" height="16" rx="2"/><rect class="mo-bat" x="96" y="76" width="28" height="14" rx="3"/><path class="mo-wire" d="M124 83 L140 83 L140 100"/></g><g class="mo-marks"><g class="mo-mk" data-m="1"><circle cx="232" cy="38" r="10"/><text x="232" y="42" text-anchor="middle">1</text></g><g class="mo-mk" data-m="2"><circle cx="258" cy="92" r="10"/><text x="258" y="96" text-anchor="middle">2</text></g><g class="mo-mk" data-m="3"><circle cx="170" cy="40" r="10"/><text x="170" y="44" text-anchor="middle">3</text></g><g class="mo-mk" data-m="4"><circle cx="100" cy="172" r="10"/><text x="100" y="176" text-anchor="middle">4</text></g><g class="mo-mk" data-m="5"><circle cx="312" cy="104" r="10"/><text x="312" y="108" text-anchor="middle">5</text></g></g></svg><figcaption class="cap">Moto vue de côté, très simplifiée. Les cinq ensembles ont chacun leur couleur et leur numéro.</figcaption></figure><div class="phases"><button type="button" class="pbtn mo-zb" data-zb="1" aria-pressed="false"><span>1 · Le cadre</span></button><button type="button" class="pbtn mo-zb" data-zb="2" aria-pressed="false"><span>2 · Suspensions et roues</span></button><button type="button" class="pbtn mo-zb" data-zb="3" aria-pressed="false"><span>3 · Le moteur</span></button><button type="button" class="pbtn mo-zb" data-zb="4" aria-pressed="false"><span>4 · La transmission</span></button><button type="button" class="pbtn mo-zb" data-zb="5" aria-pressed="false"><span>5 · Freins et électricité</span></button></div><div class="status" id="mo-zst" aria-live="polite"><div class="row"><strong id="mo-zt">Les cinq ensembles</strong></div><p id="mo-zd">Le cadre, les suspensions et les roues, le moteur, la transmission, puis les freins et l’électricité.</p></div></section><section id="mo-compare"><h2>Moto et voiture : ce qui change</h2><p>Le principe de base est le même : un moteur à pistons qui tourne, une boîte, des roues. Mais la moto est bien plus compacte, donc on mélange des pièces que la voiture garde séparées.</p><div class="mo-vs"><div class="mo-row"><h3>Moteur et structure</h3><p class="mo-m"><span>🏍️ Moto</span>Souvent boulonné au cadre, dont il fait partie : c’est un « élément porteur »</p><p class="mo-v"><span>🚗 Voiture</span>Posé sur des supports souples, la caisse porte tout</p></div><div class="mo-row"><h3>Boîte de vitesses</h3><p class="mo-m"><span>🏍️ Moto</span>Dans le même carter que le moteur, souvent avec la même huile</p><p class="mo-v"><span>🚗 Voiture</span>Bloc séparé, avec son propre lubrifiant</p></div><div class="mo-row"><h3>Embrayage</h3><p class="mo-m"><span>🏍️ Moto</span>Main gauche, en général multidisque dans un bain d’huile</p><p class="mo-v"><span>🚗 Voiture</span>Pédale, en général monodisque à sec</p></div><div class="mo-row"><h3>Transmission finale</h3><p class="mo-m"><span>🏍️ Moto</span>Surtout une chaîne ; sinon courroie ou cardan</p><p class="mo-v"><span>🚗 Voiture</span>Arbres de transmission et différentiel</p></div><div class="mo-row"><h3>Régime</h3><p class="mo-m"><span>🏍️ Moto</span>Fréquemment 9 000 à 15 000 tr/min</p><p class="mo-v"><span>🚗 Voiture</span>Autour de 6 000 tr/min</p></div><div class="mo-row"><h3>Cylindres</h3><p class="mo-m"><span>🏍️ Moto</span>Surtout de 1 à 4, rarement 6</p><p class="mo-v"><span>🚗 Voiture</span>3, 4, 6, 8 et plus</p></div></div><div class="note blue"><p>Pourquoi pas de V12 ? En moto, tout se joue sur le poids, la compacité et la largeur du moteur, qui limite l’angle d’inclinaison. Plus de cylindres ajoutent de la masse et de la largeur pour peu de bénéfice.</p></div><div class="note "><p>Il y a des exceptions : certaines motos (Harley-Davidson, anciens modèles) ont une boîte séparée, et des Ducati ou BMW ont un embrayage à sec. La règle ci-dessus vaut pour la grande majorité.</p></div></section><section id="mo-transmission"><h2>De la manivelle à la roue : la transmission</h2><p>La puissance suit un chemin en deux morceaux. La <b>transmission primaire</b> est cachée dans le moteur : elle relie le vilebrequin à l’embrayage et à la boîte. La <b>transmission finale</b> est la partie visible, qui va du pignon de sortie de boîte à la couronne de la roue arrière.</p><figure class="fig"><svg viewBox="0 0 340 330" role="img" aria-label="Chaîne de transmission d’une moto : vilebrequin, transmission primaire, embrayage, boîte de vitesses, tous dans le carter moteur ; puis la transmission finale par chaîne et la roue arrière, à l’extérieur"><defs><marker id="moA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs><rect class="bl-s" x="112" y="8" width="216" height="38" rx="8"/><text class="t tb" x="220" y="25" text-anchor="middle">Vilebrequin</text><text class="t ts mo-sub" x="220" y="39" text-anchor="middle">sortie du moteur</text><rect class="bl-s" x="112" y="62" width="216" height="38" rx="8"/><text class="t tb" x="220" y="79" text-anchor="middle">Transmission primaire</text><text class="t ts mo-sub" x="220" y="93" text-anchor="middle">pignons ou petite chaîne</text><rect class="bl-s" x="112" y="116" width="216" height="38" rx="8"/><text class="t tb" x="220" y="133" text-anchor="middle">Embrayage</text><text class="t ts mo-sub" x="220" y="147" text-anchor="middle">disques qui baignent dans l’huile</text><rect class="bl-s" x="112" y="170" width="216" height="38" rx="8"/><text class="t tb" x="220" y="187" text-anchor="middle">Boîte de vitesses</text><text class="t ts mo-sub" x="220" y="201" text-anchor="middle">5 ou 6 rapports</text><rect class="mo-out" x="112" y="224" width="216" height="38" rx="8"/><text class="t tb mo-ont" x="220" y="241" text-anchor="middle">Transmission finale</text><text class="t ts mo-sub mo-ont" x="220" y="255" text-anchor="middle">pignon, chaîne, couronne</text><rect class="mo-out" x="112" y="278" width="216" height="38" rx="8"/><text class="t tb mo-ont" x="220" y="295" text-anchor="middle">Roue arrière</text><text class="t ts mo-sub mo-ont" x="220" y="309" text-anchor="middle">elle pousse la moto</text><line class="mo-ar" x1="220" y1="46" x2="220" y2="62" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="100" x2="220" y2="116" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="154" x2="220" y2="170" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="208" x2="220" y2="224" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="262" x2="220" y2="278" marker-end="url(#moA)"/><path class="mo-brace" d="M104 10 H96 V206 H104"/><text class="t tm ts" transform="translate(84 108) rotate(-90)" text-anchor="middle">dans le carter moteur</text><text class="t tm ts" transform="translate(84 108) rotate(-90)" text-anchor="middle" dy="12">(même huile)</text><path class="mo-brace" d="M104 226 H96 V316 H104"/><text class="t tm ts" transform="translate(84 271) rotate(-90)" text-anchor="middle">à l’extérieur</text></svg><figcaption class="cap">Le chemin de la puissance. Les quatre premiers blocs partagent le carter moteur, donc souvent la même huile.</figcaption></figure><div class="grid2"><div class="card-t"><h3>La chaîne</h3><p>Le choix courant, surtout sur les petites cylindrées : légère, simple, pas chère. Elle demande un graissage et un réglage de la tension.</p></div><div class="card-t"><h3>Courroie et cardan</h3><p>La courroie est silencieuse et sans entretien, mais encombrante. Le cardan est très fiable et propre, mais plus lourd et plus coûteux.</p></div></div><div class="note"><p><b>Côté voiture :</b> le même rôle est tenu par l’arbre de transmission et le différentiel. Le différentiel laisse les deux roues d’un essieu tourner à des vitesses différentes dans un virage ; une moto n’en a pas besoin, elle n’a qu’une roue motrice.</p></div></section><section id="mo-revision1"><h2>Révision de la séance 1</h2><details><summary>Quels sont les cinq grands ensembles d’une moto ?</summary><p class="ans">Le cadre, les suspensions et les roues, le moteur, la transmission, les freins et l’électricité.</p></details><details><summary>Où se trouve la boîte de vitesses, et quelle huile la lubrifie ?</summary><p class="ans">Dans le carter moteur, avec le moteur. Sur la plupart des motos, c’est la même huile que pour le moteur, et c’est aussi celle qui baigne l’embrayage.</p></details><details><summary>Différence entre transmission primaire et finale ?</summary><p class="ans">La primaire relie le vilebrequin à l’embrayage et à la boîte, à l’intérieur du moteur. La finale va du pignon de sortie de boîte à la roue arrière : c’est la chaîne visible.</p></details><details><summary>Quel est l’équivalent de la transmission finale sur une voiture ?</summary><p class="ans">L’arbre de transmission et le différentiel.</p></details><details><summary>Pourquoi ne met-on pas de V12 sur une moto ?</summary><p class="ans">Poids, compacité, largeur. Ça n’apporterait pas grand-chose de plus et ça pénaliserait la maniabilité.</p></details></section><section id="mo-moteur"><h2>Le moteur quatre-temps, pas à pas</h2><p>Un « temps » est une course du piston : une montée ou une descente. Le cycle en compte quatre, donc <b>deux tours de vilebrequin</b> pour un cycle complet, soit 720°. Fais glisser le curseur pour faire tourner le moteur, ou lance la lecture.</p><figure class="fig"><svg id="mo-cyc" viewBox="0 30 340 286" role="img" aria-label="Coupe d’un cylindre de moto : piston, bielle, vilebrequin, deux soupapes et une bougie. Le piston bouge quand on fait glisser le curseur."><rect class="block" x="104" y="206" width="132" height="86" rx="12"/><rect class="block" x="112" y="40" width="116" height="56" rx="6"/><rect class="bore" x="120" y="96" width="100" height="112"/><rect class="mo-gas" id="mo-gas" x="120" y="96" width="100" height="40"/><path class="mo-plug" d="M170 40 V92 M166 52 H174"/><g id="mo-spark" opacity="0"><polyline class="mo-sp" points="170,96 164,104 174,108 166,116"/></g><g id="mo-vin"><rect class="mo-stem" x="144.5" y="62" width="3" height="30"/><rect class="mo-vhead" x="134" y="91" width="24" height="5" rx="2"/></g><g id="mo-vex"><rect class="mo-stem" x="192.5" y="62" width="3" height="30"/><rect class="mo-vhead" x="182" y="91" width="24" height="5" rx="2"/></g><g id="mo-ain" opacity=".25"><line class="mo-ar mo-ar-in" x1="78" y1="76" x2="112" y2="76" marker-end="url(#moB)"/><text class="t ts tm" x="78" y="66">Admission</text></g><g id="mo-aex" opacity=".25"><line class="mo-ar mo-ar-ex" x1="228" y1="76" x2="262" y2="76" marker-end="url(#moB)"/><text class="t ts tm" x="262" y="66" text-anchor="end">Échappement</text></g><defs><marker id="moB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs><circle class="ghostb" cx="170" cy="240" r="47"/><text class="t ts tm" x="170" y="308" text-anchor="middle">volant moteur (pointillés)</text><line class="rodl" id="mo-rod" x1="170" y1="150" x2="170" y2="210"/><g id="mo-pis"><rect class="pis" id="mo-pisr" x="121" y="114" width="98" height="30" rx="3"/><path class="mo-ring" id="mo-ring" d="M121 120 H219 M121 125 H219"/><circle class="dot" id="mo-pin" cx="170" cy="132" r="5"/></g><line class="mo-web" id="mo-web" x1="170" y1="240" x2="170" y2="210"/><circle class="crank" cx="170" cy="240" r="6"/><circle class="dot" id="mo-cp" cx="170" cy="210" r="6"/><text class="t tm ts" x="12" y="120">PMH</text><line class="lead" x1="38" y1="116" x2="120" y2="116"/><text class="t tm ts" x="12" y="180">PMB</text><line class="lead" x1="38" y1="176" x2="120" y2="176"/></svg><figcaption class="cap">Coupe d’un cylindre. PMH : point mort haut, là où le piston s’arrête en haut. PMB : point mort bas. Le tracé de l’ouverture des soupapes est simplifié ; leur vrai calage vient avec la distribution.</figcaption></figure><div class="phases" id="mo-ph"><button type="button" class="pbtn" data-a="90" style="--c:var(--intake)" aria-pressed="true"><span><i class="sw"></i>1 · Admission</span><small>0 à 180°</small></button><button type="button" class="pbtn" data-a="270" style="--c:var(--compress)" aria-pressed="false"><span><i class="sw"></i>2 · Compression</span><small>180 à 360°</small></button><button type="button" class="pbtn" data-a="450" style="--c:var(--power)" aria-pressed="false"><span><i class="sw"></i>3 · Combustion</span><small>360 à 540°</small></button><button type="button" class="pbtn" data-a="630" style="--c:var(--exhaust)" aria-pressed="false"><span><i class="sw"></i>4 · Échappement</span><small>540 à 720°</small></button></div><div class="lab"><label for="mo-ang">Angle du vilebrequin</label><output id="mo-angv" for="mo-ang">0°</output></div><div class="ctrl"><button type="button" class="btn" id="mo-play">Lecture</button><input type="range" id="mo-ang" min="0" max="719" step="1" value="0" aria-label="Angle du vilebrequin en degrés"></div><div class="status" aria-live="off"><div class="row"><strong id="mo-pn">Admission</strong><span class="tag" id="mo-pt">Consomme de l’énergie</span></div><div class="meta" id="mo-pm"></div><p id="mo-pd"></p></div><p style="margin-top:14px">Le principe est strictement le même que pour une voiture essence. Seuls changent le régime et la taille des pièces.</p><dl class="parts"><dt>Piston</dt><dd>coulisse dans le cylindre et reçoit la poussée</dd><dt>Bielle</dt><dd>relie le piston au vilebrequin</dd><dt>Vilebrequin</dt><dd>transforme le va-et-vient en rotation</dd><dt>Culasse</dt><dd>ferme le haut du cylindre, porte soupapes et bougie</dd><dt>Volant moteur</dt><dd>masse qui garde l’inertie entre deux explosions</dd></dl></section><section id="mo-cycle"><h2>Alésage, course et cylindrée</h2><p>Trois mots à retenir. L’<b>alésage</b> est le diamètre du cylindre. La <b>course</b> est la distance parcourue par le piston entre le PMH et le PMB. La <b>cylindrée</b> est le volume balayé par le piston :</p><div class="math"><div>cylindrée = π ÷ 4 × alésage² × course × nombre de cylindres</div></div><p>Exemple avec les cotes d’une 125 typique, la Yamaha MT-125 (2014 à 2019) : alésage 52 mm, course 58,6 mm, un seul cylindre.</p><div class="math"><div>π ÷ 4 × 5,2² × 5,86 ≈ <b>124,4 cm³</b></div><div>fiche constructeur : 124,7 cm³ (l’écart vient de l’arrondi des cotes)</div></div><div class="note "><p>Cette 125 a une course (58,6 mm) un peu plus longue que son alésage (52 mm). Les sportives très performantes font l’inverse : course courte et gros alésage. Plus la course est longue, plus le moteur est sollicité à haut régime, d’où une limite plus basse.</p></div></section><section id="mo-regime"><h2>Pourquoi une moto tourne plus haut</h2><p>À chaque course, le piston s’arrête et repart dans l’autre sens. Plus il est lourd et plus la course est longue, plus ces inversions fatiguent les pièces. Les moteurs de moto, avec des pièces légères et des courses courtes sur les sportives, supportent des régimes que peu de voitures atteignent.</p><figure class="fig"><svg viewBox="0 0 340 168" role="img" aria-label="Régimes de rotation : une voiture essence autour de 6 000 tours par minute, une 125 comme la MT-125 qui donne sa puissance maxi à 9 000, une superbike à environ 15 000"><text class="t tb" x="8" y="20">Voiture</text><text class="t ts tm" x="8" y="33">limite courante</text><rect class="mo-r-car" x="112" y="8" width="70.5" height="26" rx="4"/><text class="t tb" x="188.5" y="26">6 000</text><text class="t tb" x="8" y="68">125</text><text class="t ts tm" x="8" y="81">puissance maxi</text><rect class="mo-r-125" x="112" y="56" width="105.75" height="26" rx="4"/><text class="t tb" x="223.75" y="74">9 000</text><text class="t tb" x="8" y="116">Superbike</text><text class="t ts tm" x="8" y="129">relevé à 252 km/h</text><rect class="mo-r-sb" x="112" y="104" width="176.25" height="26" rx="4"/><text class="t tb" x="294.25" y="122">15 000</text><line class="axis" x1="112" y1="4" x2="112" y2="140"/><text class="t ts tm" x="112" y="158" text-anchor="middle">0</text><text class="t ts tm" x="300" y="158" text-anchor="end">16 000 tr/min</text></svg><figcaption class="cap">Ordres de grandeur, pas trois mesures identiques : la voiture est une limite courante, la 125 le régime de puissance maxi, la superbike un régime relevé à 252 km/h. Sources en bas de page.</figcaption></figure></section><section id="mo-mono"><h2>Un cylindre, une explosion tous les deux tours</h2><p>Sur un cycle de 720°, un monocylindre n’a qu’un seul temps moteur de 180°. Le reste du temps, c’est le <b>volant moteur</b> qui garde l’élan. Plus on ajoute de cylindres, plus les explosions se rapprochent, et plus le moteur est souple. Un quatre-cylindres en a une tous les 180°, sans trou.</p><figure class="fig"><svg viewBox="0 0 340 214" role="img" aria-label="Sur un cycle de 720 degrés de vilebrequin : un monocylindre a un seul temps moteur de 180 degrés, un bicylindre deux, un quatre-cylindres quatre qui se suivent sans trou"><text class="t ts tm" x="70" y="14">0°</text><text class="t ts tm" x="200" y="14" text-anchor="middle">360°</text><text class="t ts tm" x="330" y="14" text-anchor="end">720°</text><line class="axis" x1="70" y1="20" x2="330" y2="20"/><line class="axis" x1="200" y1="16" x2="200" y2="196"/><text class="t tb" x="8" y="52">1 cylindre</text><text class="t ts tm" x="8" y="66">1 explosion</text><rect class="mo-track" x="70" y="40" width="260" height="22" rx="3"/><rect class="mo-pow" x="200" y="40" width="65" height="22" rx="3"/><text class="t tb" x="8" y="112">2 cylindres</text><text class="t ts tm" x="8" y="126">2 explosions</text><rect class="mo-track" x="70" y="100" width="260" height="22" rx="3"/><rect class="mo-pow" x="70" y="100" width="65" height="22" rx="3"/><rect class="mo-pow" x="200" y="100" width="65" height="22" rx="3"/><text class="t tb" x="8" y="172">4 cylindres</text><text class="t ts tm" x="8" y="186">4 explosions</text><rect class="mo-track" x="70" y="160" width="260" height="22" rx="3"/><rect class="mo-pow" x="70" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="135" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="200" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="265" y="160" width="65" height="22" rx="3"/></svg><figcaption class="cap">Les barres rouges sont les temps moteur. Le bicylindre montré a ses explosions régulièrement espacées ; selon le calage du vilebrequin, d’autres motos les ont inégales.</figcaption></figure><h3 class="sub">L’étincelle perdue</h3><p>Sur beaucoup de monocylindres quatre-temps, la bougie étincelle à chaque tour de vilebrequin. Une seule de ces étincelles est utile, celle de la fin de compression. L’autre tombe en fin d’échappement et ne sert à rien : c’est l’étincelle perdue. Ce montage évite un capteur supplémentaire, et la bobine n’a qu’un fil vers la bougie.</p><figure class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="Sur un cycle de 720 degrés, la bougie étincelle à 360 degrés en fin de compression, ce qui est utile, et à 0 et 720 degrés en fin d’échappement, ce qui est perdu"><rect class="mo-ph mo-ph-in" x="70" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-co" x="135" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-po" x="200" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-ex" x="265" y="36" width="65" height="22" rx="3"/><text class="t ts mo-onin" x="102.5" y="51" text-anchor="middle">Admission</text><text class="t ts mo-onco" x="167.5" y="51" text-anchor="middle">Compression</text><text class="t ts mo-onpo" x="232.5" y="51" text-anchor="middle">Combustion</text><text class="t ts mo-onex" x="297.5" y="51" text-anchor="middle">Échappement</text><g class="mo-spk-ok"><line x1="200" y1="62" x2="200" y2="78"/><circle cx="200" cy="84" r="5"/></g><text class="t ts tb" x="200" y="106" text-anchor="middle">utile</text><g class="mo-spk-lost"><line x1="70" y1="62" x2="70" y2="78"/><circle cx="70" cy="84" r="5"/><line x1="330" y1="62" x2="330" y2="78"/><circle cx="330" cy="84" r="5"/></g><text class="t ts tm" x="76" y="106">perdue</text><text class="t ts tm" x="324" y="106" text-anchor="end">perdue</text><text class="t ts tm" x="70" y="24">0°</text><text class="t ts tm" x="200" y="24" text-anchor="middle">360°</text><text class="t ts tm" x="330" y="24" text-anchor="end">720°</text></svg><figcaption class="cap">Les deux étincelles du cycle d’un monocylindre à étincelle perdue.</figcaption></figure></section><section id="mo-revision2"><h2>Révision de la séance 2</h2><details><summary>Combien de tours de vilebrequin pour un cycle, et combien de temps moteur ?</summary><p class="ans">Deux tours, et un seul temps moteur sur quatre : la combustion-détente.</p></details><details><summary>Sur ton monocylindre, tous les combien de tours a lieu une combustion ?</summary><p class="ans">Une combustion tous les deux tours de vilebrequin, donc une demi-combustion par tour en moyenne.</p></details><details><summary>À quoi sert le volant moteur ?</summary><p class="ans">À stocker de l’énergie pendant le temps moteur et à la restituer pendant les trois autres temps, qui consomment de l’énergie. C’est lui qui fait passer le moteur d’une explosion à la suivante.</p></details><details><summary>Pourquoi un monocylindre vibre-t-il plus qu’un quatre-cylindres ?</summary><p class="ans">Il n’a qu’une explosion tous les 720° et le piston inverse son mouvement sans qu’un autre cylindre compense. Les explosions d’un quatre-cylindres sont beaucoup plus rapprochées et plus régulières.</p></details><details><summary>Qu’est-ce que l’étincelle perdue ?</summary><p class="ans">Une étincelle de bougie qui tombe en fin d’échappement, sans mélange à enflammer. Elle accompagne l’étincelle utile à chaque tour.</p></details><details><summary>Qu’est-ce qui change entre le moteur d’une moto et celui d’une voiture ?</summary><p class="ans">Le principe est identique. Le régime est plus haut, les pièces plus légères et le moteur plus compact, et il fait souvent partie de la structure.</p></details></section><section id="mo-sources"><h2>Sources</h2><p>Les chiffres de la MT-125 viennent de la fiche 2014 à 2019. Les régimes sont des ordres de grandeur.</p><ul class="src"><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/moteur-4-temps.php" target="_blank" rel="noopener">Le moteur 4 temps (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/fiches/tech-yamaha-mt-125.php" target="_blank" rel="noopener">Fiche technique Yamaha MT-125 (Le Repaire des motards)</a></li><li><a href="https://en.wikipedia.org/wiki/Trellis_frame" target="_blank" rel="noopener">Motorcycle frame : moteur élément porteur (Wikipédia, en anglais)</a></li><li><a href="https://www.speedway.fr/3047-huile-boite-de-vitesse" target="_blank" rel="noopener">Huile de boîte de vitesse moto et embrayage (Speedway)</a></li><li><a href="https://en.wikipedia.org/wiki/Wasted_spark_system" target="_blank" rel="noopener">Wasted spark system (Wikipédia, en anglais)</a></li><li><a href="https://www.fiches-auto.fr/articles-auto/notions-techniques/s-2537-pourquoi-y-a-t-il-un-regime-maximal-sur-les-moteurs-.php" target="_blank" rel="noopener">Pourquoi y a-t-il un régime maximal sur les moteurs ? (Fiches-auto)</a></li><li><a href="https://www.motorradonline.de/technik/motortechnik-verstaendlich-erklaert-fireblade-und-panigale/" target="_blank" rel="noopener">Régimes d’une Fireblade et d’une Panigale à 252 km/h (Motorrad, en allemand)</a></li></ul></section>
+<header><p class="eyebrow">Mécanique moto · séances 1 à 12</p><h1>Comprendre la moto</h1><p class="lede">On repart de zéro : les grands ensembles, puis le moteur quatre-temps. Chaque idée est comparée à la voiture quand ça aide.</p><div class="mec-sw" role="group" aria-label="Choisir la mécanique auto ou moto"><a href="#automobile" data-go="automobile">🚗 1 · Auto</a><a href="#moto" data-go="moto" aria-current="page">🏍️ 2 · Moto</a></div></header><section id="mo-vue"><h2>Une moto, cinq grands ensembles</h2><p>Avant d’ouvrir quoi que ce soit, on apprend à voir la moto en blocs. Touche un bloc pour le mettre en valeur sur le schéma.</p><figure class="fig"><svg class="mo-bike" id="mo-bike" viewBox="0 0 340 200" role="img" aria-label="Schéma d’une moto vue de côté avec cinq ensembles numérotés : cadre, suspensions et roues, moteur, transmission par chaîne, freins et électricité"><g class="mo-decor"><path d="M158 66 Q160 46 192 46 L226 52 L224 66 Z"/><path d="M82 62 L154 64 L152 72 L86 72 Z"/></g><g class="mo-z mo-z1" data-z="1"><path class="mo-tube" d="M230 62 L124 68 L112 122 M230 62 L206 134 M112 124 L60 138"/><circle class="mo-bolt" cx="134" cy="104" r="3"/><circle class="mo-bolt" cx="198" cy="132" r="3"/></g><g class="mo-z mo-z2" data-z="2"><circle class="mo-tire" cx="60" cy="138" r="36"/><circle class="mo-rim" cx="60" cy="138" r="22"/><circle class="mo-hub" cx="60" cy="138" r="4"/><circle class="mo-tire" cx="282" cy="138" r="36"/><circle class="mo-rim" cx="282" cy="138" r="22"/><circle class="mo-hub" cx="282" cy="138" r="4"/><path class="mo-susp" d="M232 60 L282 138 M104 66 L88 130"/></g><g class="mo-z mo-z3" data-z="3"><rect class="mo-eng" x="132" y="100" width="68" height="40" rx="6"/><g transform="rotate(-10 167 104)"><rect class="mo-eng" x="152" y="68" width="30" height="34" rx="3"/><path class="mo-fin" d="M152 78 H182 M152 86 H182 M152 94 H182"/></g></g><g class="mo-z mo-z4" data-z="4"><circle class="mo-spk" cx="146" cy="128" r="8"/><circle class="mo-spk" cx="60" cy="138" r="17"/><path class="mo-chain" d="M146 120 L60 121 M146 136 L60 155"/></g><g class="mo-z mo-z5" data-z="5"><circle class="mo-disc" cx="282" cy="138" r="17"/><rect class="mo-cal" x="296" y="122" width="10" height="16" rx="2"/><rect class="mo-bat" x="96" y="76" width="28" height="14" rx="3"/><path class="mo-wire" d="M124 83 L140 83 L140 100"/></g><g class="mo-marks"><g class="mo-mk" data-m="1"><circle cx="232" cy="38" r="10"/><text x="232" y="42" text-anchor="middle">1</text></g><g class="mo-mk" data-m="2"><circle cx="258" cy="92" r="10"/><text x="258" y="96" text-anchor="middle">2</text></g><g class="mo-mk" data-m="3"><circle cx="170" cy="40" r="10"/><text x="170" y="44" text-anchor="middle">3</text></g><g class="mo-mk" data-m="4"><circle cx="100" cy="172" r="10"/><text x="100" y="176" text-anchor="middle">4</text></g><g class="mo-mk" data-m="5"><circle cx="312" cy="104" r="10"/><text x="312" y="108" text-anchor="middle">5</text></g></g></svg><figcaption class="cap">Moto vue de côté, très simplifiée. Les cinq ensembles ont chacun leur couleur et leur numéro.</figcaption></figure><div class="phases"><button type="button" class="pbtn mo-zb" data-zb="1" aria-pressed="false"><span>1 · Le cadre</span></button><button type="button" class="pbtn mo-zb" data-zb="2" aria-pressed="false"><span>2 · Suspensions et roues</span></button><button type="button" class="pbtn mo-zb" data-zb="3" aria-pressed="false"><span>3 · Le moteur</span></button><button type="button" class="pbtn mo-zb" data-zb="4" aria-pressed="false"><span>4 · La transmission</span></button><button type="button" class="pbtn mo-zb" data-zb="5" aria-pressed="false"><span>5 · Freins et électricité</span></button></div><div class="status" id="mo-zst" aria-live="polite"><div class="row"><strong id="mo-zt">Les cinq ensembles</strong></div><p id="mo-zd">Le cadre, les suspensions et les roues, le moteur, la transmission, puis les freins et l’électricité.</p></div></section><section id="mo-compare"><h2>Moto et voiture : ce qui change</h2><p>Le principe de base est le même : un moteur à pistons qui tourne, une boîte, des roues. Mais la moto est bien plus compacte, donc on mélange des pièces que la voiture garde séparées.</p><div class="mo-vs"><div class="mo-row"><h3>Moteur et structure</h3><p class="mo-m"><span>🏍️ Moto</span>Souvent boulonné au cadre, dont il fait partie : c’est un « élément porteur »</p><p class="mo-v"><span>🚗 Voiture</span>Posé sur des supports souples, la caisse porte tout</p></div><div class="mo-row"><h3>Boîte de vitesses</h3><p class="mo-m"><span>🏍️ Moto</span>Dans le même carter que le moteur, souvent avec la même huile</p><p class="mo-v"><span>🚗 Voiture</span>Bloc séparé, avec son propre lubrifiant</p></div><div class="mo-row"><h3>Embrayage</h3><p class="mo-m"><span>🏍️ Moto</span>Main gauche, en général multidisque dans un bain d’huile</p><p class="mo-v"><span>🚗 Voiture</span>Pédale, en général monodisque à sec</p></div><div class="mo-row"><h3>Transmission finale</h3><p class="mo-m"><span>🏍️ Moto</span>Surtout une chaîne ; sinon courroie ou cardan</p><p class="mo-v"><span>🚗 Voiture</span>Arbres de transmission et différentiel</p></div><div class="mo-row"><h3>Régime</h3><p class="mo-m"><span>🏍️ Moto</span>Fréquemment 9 000 à 15 000 tr/min</p><p class="mo-v"><span>🚗 Voiture</span>Autour de 6 000 tr/min</p></div><div class="mo-row"><h3>Cylindres</h3><p class="mo-m"><span>🏍️ Moto</span>Surtout de 1 à 4, rarement 6</p><p class="mo-v"><span>🚗 Voiture</span>3, 4, 6, 8 et plus</p></div></div><div class="note blue"><p>Pourquoi pas de V12 ? En moto, tout se joue sur le poids, la compacité et la largeur du moteur, qui limite l’angle d’inclinaison. Plus de cylindres ajoutent de la masse et de la largeur pour peu de bénéfice.</p></div><div class="note "><p>Il y a des exceptions : certaines motos (Harley-Davidson, anciens modèles) ont une boîte séparée, et des Ducati ou BMW ont un embrayage à sec. La règle ci-dessus vaut pour la grande majorité.</p></div></section><section id="mo-transmission"><h2>De la manivelle à la roue : la transmission</h2><p>La puissance suit un chemin en deux morceaux. La <b>transmission primaire</b> est cachée dans le moteur : elle relie le vilebrequin à l’embrayage et à la boîte. La <b>transmission finale</b> est la partie visible, qui va du pignon de sortie de boîte à la couronne de la roue arrière.</p><figure class="fig"><svg viewBox="0 0 340 330" role="img" aria-label="Chaîne de transmission d’une moto : vilebrequin, transmission primaire, embrayage, boîte de vitesses, tous dans le carter moteur ; puis la transmission finale par chaîne et la roue arrière, à l’extérieur"><defs><marker id="moA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs><rect class="bl-s" x="112" y="8" width="216" height="38" rx="8"/><text class="t tb" x="220" y="25" text-anchor="middle">Vilebrequin</text><text class="t ts mo-sub" x="220" y="39" text-anchor="middle">sortie du moteur</text><rect class="bl-s" x="112" y="62" width="216" height="38" rx="8"/><text class="t tb" x="220" y="79" text-anchor="middle">Transmission primaire</text><text class="t ts mo-sub" x="220" y="93" text-anchor="middle">pignons ou petite chaîne</text><rect class="bl-s" x="112" y="116" width="216" height="38" rx="8"/><text class="t tb" x="220" y="133" text-anchor="middle">Embrayage</text><text class="t ts mo-sub" x="220" y="147" text-anchor="middle">disques qui baignent dans l’huile</text><rect class="bl-s" x="112" y="170" width="216" height="38" rx="8"/><text class="t tb" x="220" y="187" text-anchor="middle">Boîte de vitesses</text><text class="t ts mo-sub" x="220" y="201" text-anchor="middle">5 ou 6 rapports</text><rect class="mo-out" x="112" y="224" width="216" height="38" rx="8"/><text class="t tb mo-ont" x="220" y="241" text-anchor="middle">Transmission finale</text><text class="t ts mo-sub mo-ont" x="220" y="255" text-anchor="middle">pignon, chaîne, couronne</text><rect class="mo-out" x="112" y="278" width="216" height="38" rx="8"/><text class="t tb mo-ont" x="220" y="295" text-anchor="middle">Roue arrière</text><text class="t ts mo-sub mo-ont" x="220" y="309" text-anchor="middle">elle pousse la moto</text><line class="mo-ar" x1="220" y1="46" x2="220" y2="62" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="100" x2="220" y2="116" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="154" x2="220" y2="170" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="208" x2="220" y2="224" marker-end="url(#moA)"/><line class="mo-ar" x1="220" y1="262" x2="220" y2="278" marker-end="url(#moA)"/><path class="mo-brace" d="M104 10 H96 V206 H104"/><text class="t tm ts" transform="translate(84 108) rotate(-90)" text-anchor="middle">dans le carter moteur</text><text class="t tm ts" transform="translate(84 108) rotate(-90)" text-anchor="middle" dy="12">(même huile)</text><path class="mo-brace" d="M104 226 H96 V316 H104"/><text class="t tm ts" transform="translate(84 271) rotate(-90)" text-anchor="middle">à l’extérieur</text></svg><figcaption class="cap">Le chemin de la puissance. Les quatre premiers blocs partagent le carter moteur, donc souvent la même huile.</figcaption></figure><div class="grid2"><div class="card-t"><h3>La chaîne</h3><p>Le choix courant, des petites cylindrées aux grosses sportives : légère, simple, pas chère. Elle demande un graissage et un réglage de la tension.</p></div><div class="card-t"><h3>Courroie et cardan</h3><p>La courroie est silencieuse et ne se graisse pas, mais elle est encombrante, et il faut contrôler sa tension et son usure. Le cardan est très fiable et propre, mais plus lourd et plus coûteux.</p></div></div><div class="note"><p><b>Côté voiture :</b> le même rôle est tenu par l’arbre de transmission et le différentiel. Le différentiel laisse les deux roues d’un essieu tourner à des vitesses différentes dans un virage ; une moto n’en a pas besoin, elle n’a qu’une roue motrice.</p></div></section>
+<section id="mt-cadre">
+<h2>Pour aller plus loin : le cadre, et ce qu’il change</h2>
+<div class="note blue"><p><b>Comment lire les compléments.</b> Ils viennent de sources plus ou moins fiables. Une étiquette dit ce que vaut chaque point : <span class="tag open">Établi</span> physique, texte officiel, ou plusieurs sources techniques d’accord ; <span class="tag">Ordre de grandeur</span> vrai en général, mais le chiffre change d’une moto à l’autre ; <span class="tag warn">Débattu</span> des sources sérieuses se contredisent ; <span class="tag exh">Retour d’usage</span> forums et ateliers, sans mesure.</p></div>
+<p><span class="tag open">Établi</span> Le cadre relie deux points : la colonne de direction, qui porte la fourche, et l’axe du bras oscillant, qui porte la roue arrière. Si ces deux points bougent l’un par rapport à l’autre, les deux roues ne sont plus alignées et la moto devient floue. Tout l’art est de tenir cette liaison avec le moins de poids possible.</p>
+<p class="x-lab" id="mtCdL">Choisis un type de cadre</p>
+<div class="seg" id="mtCd" role="group" aria-labelledby="mtCdL">
+<button class="btn ghost" type="button" data-i="0" aria-pressed="true">Berceau</button>
+<button class="btn ghost" type="button" data-i="1" aria-pressed="false">Double longeron</button>
+<button class="btn ghost" type="button" data-i="2" aria-pressed="false">Treillis</button>
+<button class="btn ghost" type="button" data-i="3" aria-pressed="false">Coque</button>
+</div>
+<div class="x-msg" aria-live="polite"><p id="mtCdT" style="margin:0"></p></div>
+<p style="margin-top:14px"><span class="tag open">Établi</span> Plus rigide ne veut pas dire meilleur. D’après Le Repaire des motards, certains cadres à double longeron sont devenus trop raides, et les constructeurs les ont amincis dans les années 2000 à 2010 pour leur rendre un peu de souplesse. Moto penchée, les suspensions ne travaillent plus dans l’axe des bosses : c’est en partie le cadre qui absorbe.</p>
+<p>La Yamaha MT-125 a un cadre « Deltabox » en acier, donc un double longeron, avec un bras oscillant en aluminium.</p>
+<h3 style="margin-top:28px">Masse suspendue, masse non suspendue</h3>
+<p><span class="tag open">Établi</span> La masse non suspendue est tout ce qui monte et descend avec la roue : la roue, le pneu, le disque, l’étrier. Plus elle est légère, plus la roue suit vite les bosses et garde le contact. C’est pour cela qu’on gagne plus à alléger une jante qu’à alléger la selle.</p>
+</section>
+<section id="mo-revision1"><h2>Révision de la séance 1</h2><details><summary>Quels sont les cinq grands ensembles d’une moto ?</summary><p class="ans">Le cadre, les suspensions et les roues, le moteur, la transmission, les freins et l’électricité.</p></details><details><summary>Où se trouve la boîte de vitesses, et quelle huile la lubrifie ?</summary><p class="ans">Dans le carter moteur, avec le moteur. Sur la plupart des motos, c’est la même huile que pour le moteur, et c’est aussi celle qui baigne l’embrayage.</p></details><details><summary>Différence entre transmission primaire et finale ?</summary><p class="ans">La primaire relie le vilebrequin à l’embrayage et à la boîte, à l’intérieur du moteur. La finale va du pignon de sortie de boîte à la roue arrière : c’est la chaîne visible.</p></details><details><summary>Quel est l’équivalent de la transmission finale sur une voiture ?</summary><p class="ans">L’arbre de transmission et le différentiel.</p></details><details><summary>Pourquoi ne met-on pas de V12 sur une moto ?</summary><p class="ans">Poids, compacité, largeur. Ça n’apporterait pas grand-chose de plus et ça pénaliserait la maniabilité.</p></details><details><summary>Quels sont les deux points que relie le cadre d’une moto ?</summary><p class="ans">La colonne de direction, qui porte la fourche, et l’axe du bras oscillant, qui porte la roue arrière.</p></details><details><summary>Pourquoi alléger une roue plutôt que la selle ?</summary><p class="ans">La roue fait partie de la masse non suspendue. Plus légère, elle suit mieux les bosses et garde le contact.</p></details></section><section id="mo-moteur"><h2>Le moteur quatre-temps, pas à pas</h2><p>Un « temps » est une course du piston : une montée ou une descente. Le cycle en compte quatre, donc <b>deux tours de vilebrequin</b> pour un cycle complet, soit 720°. Fais glisser le curseur pour faire tourner le moteur, ou lance la lecture.</p><figure class="fig"><svg id="mo-cyc" viewBox="0 30 340 286" role="img" aria-label="Coupe d’un cylindre de moto : piston, bielle, vilebrequin, deux soupapes et une bougie. Le piston bouge quand on fait glisser le curseur."><rect class="block" x="104" y="206" width="132" height="86" rx="12"/><rect class="block" x="112" y="40" width="116" height="56" rx="6"/><rect class="bore" x="120" y="96" width="100" height="112"/><rect class="mo-gas" id="mo-gas" x="120" y="96" width="100" height="40"/><path class="mo-plug" d="M170 40 V92 M166 52 H174"/><g id="mo-spark" opacity="0"><polyline class="mo-sp" points="170,96 164,104 174,108 166,116"/></g><g id="mo-vin"><rect class="mo-stem" x="144.5" y="62" width="3" height="30"/><rect class="mo-vhead" x="134" y="91" width="24" height="5" rx="2"/></g><g id="mo-vex"><rect class="mo-stem" x="192.5" y="62" width="3" height="30"/><rect class="mo-vhead" x="182" y="91" width="24" height="5" rx="2"/></g><g id="mo-ain" opacity=".25"><line class="mo-ar mo-ar-in" x1="78" y1="76" x2="112" y2="76" marker-end="url(#moB)"/><text class="t ts tm" x="78" y="66">Admission</text></g><g id="mo-aex" opacity=".25"><line class="mo-ar mo-ar-ex" x1="228" y1="76" x2="262" y2="76" marker-end="url(#moB)"/><text class="t ts tm" x="262" y="66" text-anchor="end">Échappement</text></g><defs><marker id="moB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs><circle class="ghostb" cx="170" cy="240" r="47"/><text class="t ts tm" x="170" y="308" text-anchor="middle">volant moteur (pointillés)</text><line class="rodl" id="mo-rod" x1="170" y1="150" x2="170" y2="210"/><g id="mo-pis"><rect class="pis" id="mo-pisr" x="121" y="114" width="98" height="30" rx="3"/><path class="mo-ring" id="mo-ring" d="M121 120 H219 M121 125 H219"/><circle class="dot" id="mo-pin" cx="170" cy="132" r="5"/></g><line class="mo-web" id="mo-web" x1="170" y1="240" x2="170" y2="210"/><circle class="crank" cx="170" cy="240" r="6"/><circle class="dot" id="mo-cp" cx="170" cy="210" r="6"/><text class="t tm ts" x="12" y="120">PMH</text><line class="lead" x1="38" y1="116" x2="120" y2="116"/><text class="t tm ts" x="12" y="180">PMB</text><line class="lead" x1="38" y1="176" x2="120" y2="176"/></svg><figcaption class="cap">Coupe d’un cylindre. PMH : point mort haut, là où le piston s’arrête en haut. PMB : point mort bas. Le tracé de l’ouverture des soupapes est simplifié ; leur vrai calage vient avec la distribution.</figcaption></figure><div class="phases" id="mo-ph"><button type="button" class="pbtn" data-a="90" style="--c:var(--intake)" aria-pressed="true"><span><i class="sw"></i>1 · Admission</span><small>0 à 180°</small></button><button type="button" class="pbtn" data-a="270" style="--c:var(--compress)" aria-pressed="false"><span><i class="sw"></i>2 · Compression</span><small>180 à 360°</small></button><button type="button" class="pbtn" data-a="450" style="--c:var(--power)" aria-pressed="false"><span><i class="sw"></i>3 · Combustion</span><small>360 à 540°</small></button><button type="button" class="pbtn" data-a="630" style="--c:var(--exhaust)" aria-pressed="false"><span><i class="sw"></i>4 · Échappement</span><small>540 à 720°</small></button></div><div class="lab"><label for="mo-ang">Angle du vilebrequin</label><output id="mo-angv" for="mo-ang">0°</output></div><div class="ctrl"><button type="button" class="btn" id="mo-play">Lecture</button><input type="range" id="mo-ang" min="0" max="719" step="1" value="0" aria-label="Angle du vilebrequin en degrés"></div><div class="status" aria-live="off"><div class="row"><strong id="mo-pn">Admission</strong><span class="tag" id="mo-pt">Consomme de l’énergie</span></div><div class="meta" id="mo-pm"></div><p id="mo-pd"></p></div><p style="margin-top:14px">Le principe est strictement le même que pour une voiture essence. Seuls changent le régime et la taille des pièces.</p><dl class="parts"><dt>Piston</dt><dd>coulisse dans le cylindre et reçoit la poussée</dd><dt>Bielle</dt><dd>relie le piston au vilebrequin</dd><dt>Vilebrequin</dt><dd>transforme le va-et-vient en rotation</dd><dt>Culasse</dt><dd>ferme le haut du cylindre, porte soupapes et bougie</dd><dt>Volant moteur</dt><dd>masse qui garde l’inertie entre deux explosions</dd></dl></section><section id="mo-cycle"><h2>Alésage, course et cylindrée</h2><p>Trois mots à retenir. L’<b>alésage</b> est le diamètre du cylindre. La <b>course</b> est la distance parcourue par le piston entre le PMH et le PMB. La <b>cylindrée</b> est le volume balayé par le piston :</p><div class="math"><div>cylindrée = π ÷ 4 × alésage² × course × nombre de cylindres</div></div><p>Exemple avec les cotes d’une 125 typique, la Yamaha MT-125 (2014 à 2019) : alésage 52 mm, course 58,6 mm, un seul cylindre.</p><div class="math"><div>π ÷ 4 × 5,2² × 5,86 ≈ <b>124,4 cm³</b></div><div>fiche constructeur : 124,7 cm³ (l’écart vient de l’arrondi des cotes)</div></div><div class="note "><p>Cette 125 a une course (58,6 mm) un peu plus longue que son alésage (52 mm). Les sportives très performantes font l’inverse : course courte et gros alésage. Plus la course est longue, plus le moteur est sollicité à haut régime, d’où une limite plus basse.</p></div></section><section id="mo-regime"><h2>Pourquoi une moto tourne plus haut</h2><p>À chaque course, le piston s’arrête et repart dans l’autre sens. Plus il est lourd et plus la course est longue, plus ces inversions fatiguent les pièces. Les moteurs de moto, avec des pièces légères et des courses courtes sur les sportives, supportent des régimes que peu de voitures atteignent.</p><figure class="fig"><svg viewBox="0 0 340 168" role="img" aria-label="Régimes de rotation : une voiture essence autour de 6 000 tours par minute, une 125 comme la MT-125 qui donne sa puissance maxi à 9 000, une superbike à environ 15 000"><text class="t tb" x="8" y="20">Voiture</text><text class="t ts tm" x="8" y="33">limite courante</text><rect class="mo-r-car" x="112" y="8" width="70.5" height="26" rx="4"/><text class="t tb" x="188.5" y="26">6 000</text><text class="t tb" x="8" y="68">125</text><text class="t ts tm" x="8" y="81">puissance maxi</text><rect class="mo-r-125" x="112" y="56" width="105.75" height="26" rx="4"/><text class="t tb" x="223.75" y="74">9 000</text><text class="t tb" x="8" y="116">Superbike</text><text class="t ts tm" x="8" y="129">relevé à 252 km/h</text><rect class="mo-r-sb" x="112" y="104" width="176.25" height="26" rx="4"/><text class="t tb" x="294.25" y="122">15 000</text><line class="axis" x1="112" y1="4" x2="112" y2="140"/><text class="t ts tm" x="112" y="158" text-anchor="middle">0</text><text class="t ts tm" x="300" y="158" text-anchor="end">16 000 tr/min</text></svg><figcaption class="cap">Ordres de grandeur, pas trois mesures identiques : la voiture est une limite courante, la 125 le régime de puissance maxi, la superbike un régime relevé à 252 km/h. Sources en bas de page.</figcaption></figure></section><section id="mo-mono"><h2>Un cylindre, une explosion tous les deux tours</h2><p>Sur un cycle de 720°, un monocylindre n’a qu’un seul temps moteur de 180°. Le reste du temps, c’est le <b>volant moteur</b> qui garde l’élan. Plus on ajoute de cylindres, plus les explosions se rapprochent, et plus le moteur est souple. Un quatre-cylindres en a une tous les 180°, sans trou.</p><figure class="fig"><svg viewBox="0 0 340 214" role="img" aria-label="Sur un cycle de 720 degrés de vilebrequin : un monocylindre a un seul temps moteur de 180 degrés, un bicylindre deux, un quatre-cylindres quatre qui se suivent sans trou"><text class="t ts tm" x="70" y="14">0°</text><text class="t ts tm" x="200" y="14" text-anchor="middle">360°</text><text class="t ts tm" x="330" y="14" text-anchor="end">720°</text><line class="axis" x1="70" y1="20" x2="330" y2="20"/><line class="axis" x1="200" y1="16" x2="200" y2="196"/><text class="t tb" x="8" y="52">1 cylindre</text><text class="t ts tm" x="8" y="66">1 explosion</text><rect class="mo-track" x="70" y="40" width="260" height="22" rx="3"/><rect class="mo-pow" x="200" y="40" width="65" height="22" rx="3"/><text class="t tb" x="8" y="112">2 cylindres</text><text class="t ts tm" x="8" y="126">2 explosions</text><rect class="mo-track" x="70" y="100" width="260" height="22" rx="3"/><rect class="mo-pow" x="70" y="100" width="65" height="22" rx="3"/><rect class="mo-pow" x="200" y="100" width="65" height="22" rx="3"/><text class="t tb" x="8" y="172">4 cylindres</text><text class="t ts tm" x="8" y="186">4 explosions</text><rect class="mo-track" x="70" y="160" width="260" height="22" rx="3"/><rect class="mo-pow" x="70" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="135" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="200" y="160" width="65" height="22" rx="3"/><rect class="mo-pow" x="265" y="160" width="65" height="22" rx="3"/></svg><figcaption class="cap">Les barres rouges sont les temps moteur. Le bicylindre montré a ses explosions régulièrement espacées ; selon le calage du vilebrequin, d’autres motos les ont inégales.</figcaption></figure><h3 class="sub">L’étincelle perdue</h3><p>Sur beaucoup de monocylindres quatre-temps, la bougie étincelle à chaque tour de vilebrequin. Une seule de ces étincelles est utile, celle de la fin de compression. L’autre tombe en fin d’échappement et ne sert à rien : c’est l’étincelle perdue. Ce montage évite un capteur supplémentaire, et la bobine n’a qu’un fil vers la bougie.</p><figure class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="Sur un cycle de 720 degrés, la bougie étincelle à 360 degrés en fin de compression, ce qui est utile, et à 0 et 720 degrés en fin d’échappement, ce qui est perdu"><rect class="mo-ph mo-ph-in" x="70" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-co" x="135" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-po" x="200" y="36" width="65" height="22" rx="3"/><rect class="mo-ph mo-ph-ex" x="265" y="36" width="65" height="22" rx="3"/><text class="t ts mo-onin" x="102.5" y="51" text-anchor="middle">Admission</text><text class="t ts mo-onco" x="167.5" y="51" text-anchor="middle">Compression</text><text class="t ts mo-onpo" x="232.5" y="51" text-anchor="middle">Combustion</text><text class="t ts mo-onex" x="297.5" y="51" text-anchor="middle">Échappement</text><g class="mo-spk-ok"><line x1="200" y1="62" x2="200" y2="78"/><circle cx="200" cy="84" r="5"/></g><text class="t ts tb" x="200" y="106" text-anchor="middle">utile</text><g class="mo-spk-lost"><line x1="70" y1="62" x2="70" y2="78"/><circle cx="70" cy="84" r="5"/><line x1="330" y1="62" x2="330" y2="78"/><circle cx="330" cy="84" r="5"/></g><text class="t ts tm" x="76" y="106">perdue</text><text class="t ts tm" x="324" y="106" text-anchor="end">perdue</text><text class="t ts tm" x="70" y="24">0°</text><text class="t ts tm" x="200" y="24" text-anchor="middle">360°</text><text class="t ts tm" x="330" y="24" text-anchor="end">720°</text></svg><figcaption class="cap">Les deux étincelles du cycle d’un monocylindre à étincelle perdue.</figcaption></figure></section>
+<section id="mt-architectures">
+<h2>Pour aller plus loin : deux, trois, quatre cylindres</h2>
+<p>Le nombre de cylindres ne dit pas tout. Sur un bicylindre, ce qui change le bruit et les vibrations, c’est le <b>calage</b> : l’angle entre les deux manetons du vilebrequin, donc entre les deux pistons.</p>
+<p class="x-lab" id="mtFrL">Choisis un moteur : les barres rouges sont les temps moteur sur deux tours</p>
+<div class="seg" id="mtFr" role="group" aria-labelledby="mtFrL">
+<button class="btn ghost" type="button" data-i="0" aria-pressed="false">Mono</button>
+<button class="btn ghost" type="button" data-i="1" aria-pressed="false">Twin 360°</button>
+<button class="btn ghost" type="button" data-i="2" aria-pressed="false">Twin 180°</button>
+<button class="btn ghost" type="button" data-i="3" aria-pressed="true">Twin 270°</button>
+<button class="btn ghost" type="button" data-i="4" aria-pressed="false">3 en ligne</button>
+<button class="btn ghost" type="button" data-i="5" aria-pressed="false">4 en ligne</button>
+</div>
+<figure class="fig">
+<svg id="mtFrS" viewBox="0 0 340 92" role="img" aria-label="Temps moteur du moteur choisi, sur 720 degrés de vilebrequin">
+<text class="t ts tm" x="20" y="16">0°</text><text class="t ts tm" x="170" y="16" text-anchor="middle">360°</text><text class="t ts tm" x="320" y="16" text-anchor="end">720°</text>
+<rect class="mo-track" x="20" y="26" width="300" height="32" rx="4"/>
+<g id="mtFrG"></g>
+<line class="axis" x1="170" y1="20" x2="170" y2="64"/>
+<text class="t" id="mtFrI" x="170" y="82" text-anchor="middle"></text>
+</svg>
+<figcaption class="cap">Chaque barre dure 180°, un demi-tour. Quand deux barres se suivent sans trou, la poussée est continue.</figcaption>
+</figure>
+<div class="x-msg" aria-live="polite"><p id="mtFrT" style="margin:0"></p></div>
+<div class="scroll" style="margin-top:16px">
+<table class="tbl">
+<thead><tr><th>Moteur</th><th>Qualité</th><th>Prix à payer</th></tr></thead>
+<tbody>
+<tr><td>Monocylindre</td><td>léger, étroit, simple</td><td>vibre, régime limité quand il est gros</td></tr>
+<tr><td>Bicylindre en ligne</td><td>compact, pas cher, coupleux</td><td>demande souvent un arbre d’équilibrage</td></tr>
+<tr><td>Bicylindre en V à 90°</td><td>très bien équilibré, étroit</td><td>long, deux culasses à refroidir et à régler</td></tr>
+<tr><td>Bicylindre à plat (boxer)</td><td>les pistons se compensent, centre de gravité bas</td><td>large, un léger balancement reste</td></tr>
+<tr><td>Trois cylindres</td><td>compromis entre couple et régime</td><td>plus large et plus cher qu’un twin</td></tr>
+<tr><td>Quatre en ligne</td><td>doux, très puissant à haut régime</td><td>large, souvent moins vif à bas régime</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:12px">Un <b>arbre d’équilibrage</b> est un arbre lesté, entraîné par le vilebrequin, qui secoue à l’inverse du piston.</p>
+<p><span class="tag warn">Débattu</span> On dit souvent qu’un moteur aux explosions irrégulières donne plus de motricité à la roue arrière. Wikipédia ne trouve pas de mesure pour le prouver, et cite Jerry Burgess, ingénieur de course chez Honda, qui pensait le contraire. Ce qui est sûr, c’est que la sensation et le bruit changent.</p>
+<h3 style="margin-top:28px">Le deux-temps : une explosion à chaque tour</h3>
+<p><span class="tag open">Établi</span> Un moteur deux-temps fait tout son cycle en un seul tour de vilebrequin. Il n’a pas de soupapes : des ouvertures dans le cylindre, les <b>lumières</b>, sont découvertes puis cachées par le piston lui-même. Le mélange neuf passe d’abord par le bas du moteur, puis pousse dehors les gaz brûlés.</p>
+<ul>
+<li>Pour : deux fois plus d’explosions, peu de pièces, très léger.</li>
+<li>Contre : une partie du mélange neuf part à l’échappement sans avoir brûlé. Il consomme et pollue plus.</li>
+<li>L’huile est brûlée avec l’essence, car le bas du moteur sert de passage au mélange : il ne peut pas garder un bain d’huile.</li>
+</ul>
+<p>C’est la pollution qui l’a presque fait disparaître de la route. On le trouve encore en tout-terrain et sur d’anciennes petites motos.</p>
+</section>
+<section id="mo-revision2"><h2>Révision de la séance 2</h2><details><summary>Combien de tours de vilebrequin pour un cycle, et combien de temps moteur ?</summary><p class="ans">Deux tours, et un seul temps moteur sur quatre : la combustion-détente.</p></details><details><summary>Sur ton monocylindre, tous les combien de tours a lieu une combustion ?</summary><p class="ans">Une combustion tous les deux tours de vilebrequin, donc une demi-combustion par tour en moyenne.</p></details><details><summary>À quoi sert le volant moteur ?</summary><p class="ans">À stocker de l’énergie pendant le temps moteur et à la restituer pendant les trois autres temps, qui consomment de l’énergie. C’est lui qui fait passer le moteur d’une explosion à la suivante.</p></details><details><summary>Pourquoi un monocylindre vibre-t-il plus qu’un quatre-cylindres ?</summary><p class="ans">Il n’a qu’une explosion tous les 720° et le piston inverse son mouvement sans qu’un autre cylindre compense. Les explosions d’un quatre-cylindres sont beaucoup plus rapprochées et plus régulières.</p></details><details><summary>Qu’est-ce que l’étincelle perdue ?</summary><p class="ans">Une étincelle de bougie qui tombe en fin d’échappement, sans mélange à enflammer. Elle accompagne l’étincelle utile à chaque tour.</p></details><details><summary>Qu’est-ce qui change entre le moteur d’une moto et celui d’une voiture ?</summary><p class="ans">Le principe est identique. Le régime est plus haut, les pièces plus légères et le moteur plus compact, et il fait souvent partie de la structure.</p></details><details><summary>Qu’est-ce que le calage d’un bicylindre ?</summary><p class="ans">L’angle entre les deux manetons du vilebrequin. Il décide de l’écart entre les explosions, donc du bruit et des vibrations.</p></details><details><summary>Pourquoi un deux-temps pollue-t-il plus qu’un quatre-temps ?</summary><p class="ans">Une partie du mélange neuf part à l’échappement sans avoir brûlé, et il brûle son huile avec l’essence.</p></details></section>
+<section id="mt-embrayage">
+<h2>L’embrayage : un sandwich de disques dans l’huile</h2>
+<p>L’embrayage relie le moteur à la boîte, ou les sépare. Une voiture a un grand disque. Une moto n’a pas la place : elle empile plusieurs petits disques. Chaque face ajoute du frottement, donc l’ensemble transmet beaucoup de couple dans un petit diamètre.</p>
+<figure class="fig">
+<svg id="mt-emb" viewBox="0 0 360 250" role="img" aria-label="Coupe d’un embrayage multidisque : la cloche, reliée au moteur, entraîne les disques garnis ; les disques lisses entraînent la noix, reliée à la boîte ; le plateau de pression, poussé par des ressorts, serre l’ensemble.">
+<path d="M70 60 H250 V76 H86 V174 H250 V190 H70 Z" fill="var(--power)" fill-opacity=".35" stroke="var(--power)" stroke-width="1.5"/>
+<rect x="20" y="119" width="50" height="12" fill="var(--power)" fill-opacity=".35" stroke="var(--power)"/>
+<rect x="110" y="108" width="140" height="34" rx="3" fill="var(--intake)" fill-opacity=".35" stroke="var(--intake)" stroke-width="1.5"/>
+<rect x="250" y="119" width="92" height="12" fill="var(--intake)" fill-opacity=".35" stroke="var(--intake)"/>
+<g fill="var(--power)"><rect x="124" y="76" width="9" height="28"/><rect x="152" y="76" width="9" height="28"/><rect x="180" y="76" width="9" height="28"/><rect x="124" y="146" width="9" height="28"/><rect x="152" y="146" width="9" height="28"/><rect x="180" y="146" width="9" height="28"/></g>
+<g fill="var(--intake)"><rect x="138" y="82" width="9" height="26"/><rect x="166" y="82" width="9" height="26"/><rect x="194" y="82" width="9" height="26"/><rect x="138" y="142" width="9" height="26"/><rect x="166" y="142" width="9" height="26"/><rect x="194" y="142" width="9" height="26"/></g>
+<path d="M210 80 H222 V104 H210 Z M210 146 H222 V170 H210 Z" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<path d="M223 86 l4 8 l4 -8 l4 8 l4 -8 M223 164 l4 -8 l4 8 l4 -8 l4 8" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+<path class="lead" d="M96 60 V38 M156 76 V38 M170 168 V210 M216 170 V228 M233 160 L276 204"/>
+<text class="t tb" x="96" y="32" text-anchor="middle">cloche</text>
+<text class="t tb" x="186" y="32" text-anchor="middle">disques garnis</text>
+<text class="t tb" x="150" y="222" text-anchor="middle">disques lisses</text>
+<text class="t tb" x="216" y="242" text-anchor="middle">plateau de pression</text>
+<text class="t tb" x="304" y="212" text-anchor="middle">ressorts</text>
+<text class="t tb" x="180" y="129" text-anchor="middle">noix</text>
+<text class="t ts tm" x="20" y="112">moteur</text>
+<text class="t ts tm" x="342" y="112" text-anchor="end">boîte</text>
+</svg>
+<figcaption class="cap">En rouge, ce qui tourne avec le moteur. En bleu, ce qui tourne avec la boîte. Les ressorts serrent les deux familles de disques l’une contre l’autre.</figcaption>
+</figure>
+<p><span class="tag open">Établi</span> Les disques garnis sont accrochés à la <b>cloche</b>, qui tourne avec le moteur. Les disques lisses sont accrochés à la <b>noix</b>, qui tourne avec la boîte. Au repos, les ressorts serrent tout : moteur et boîte tournent ensemble. Quand tu tires le levier, le plateau de pression s’écarte, les disques glissent, et la boîte est libérée.</p>
+<h3 style="margin-top:28px">Le point de patinage</h3>
+<p>Entre « tout serré » et « tout libre », les disques frottent sans être collés. C’est ce qui permet de démarrer sans caler. L’huile emporte la chaleur de ce frottement : un embrayage humide supporte donc bien les manœuvres lentes, tant qu’on ne le fait pas patiner longtemps.</p>
+<h3 style="margin-top:28px">Anti-dribble et assistance</h3>
+<p><span class="tag open">Établi</span> Quand tu rétrogrades trop vite, c’est la roue arrière qui doit faire accélérer le moteur. Elle peut sautiller ou se bloquer : on dit qu’elle dribble. L’<b>embrayage anti-dribble</b> a des rampes inclinées. Quand la roue entraîne le moteur, ces rampes écartent le plateau et laissent les disques glisser un peu.</p>
+<p>D’autres rampes, orientées dans l’autre sens, serrent davantage les disques à l’accélération. On peut alors monter des ressorts plus souples, et le levier devient plus léger. La MT-125 a cet embrayage depuis 2020.</p>
+<h3 style="margin-top:28px">Quand il fatigue</h3>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Ce que tu sens</th><th>Ce qui se passe</th><th>À vérifier d’abord</th></tr></thead>
+<tbody>
+<tr><td>Le régime monte, la vitesse ne suit pas</td><td>il patine</td><td>la garde du levier, l’huile, puis les ressorts et les disques</td></tr>
+<tr><td>Les vitesses passent mal, le point mort est introuvable à l’arrêt</td><td>il ne débraye pas complètement</td><td>le câble trop détendu, ou de l’air dans la commande hydraulique</td></tr>
+<tr><td>À-coups au démarrage</td><td>les disques accrochent par endroits</td><td>les encoches marquées sur la cloche</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">La <b>garde</b> est le petit jeu au bout du levier avant qu’il ne tire vraiment. Le manuel de la MT-125 de 2015 demande 10 à 15 mm. Sans garde, le câble tire en permanence et l’embrayage patine.</p>
+</section>
+
+<section id="mt-boite">
+<h2>La boîte : un pied, un barillet, des crabots</h2>
+<p>Dans une boîte de moto, tous les pignons sont engrenés en permanence, par paires. Une seule paire transmet l’effort à la fois : les autres tournent dans le vide. Passer une vitesse, c’est choisir quelle paire est verrouillée sur son arbre.</p>
+<ol class="flow">
+<li>Ton pied fait tourner le <b>barillet</b>, un cylindre creusé de rainures.</li>
+<li>Des <b>fourchettes</b> suivent ces rainures et se déplacent de côté.</li>
+<li>Chaque fourchette pousse un pignon qui porte des <b>crabots</b>, de grosses dents sur son flanc.</li>
+<li>Les crabots entrent dans les trous du pignon voisin : la paire est verrouillée.</li>
+</ol>
+<figure class="fig">
+<svg id="mtBx" viewBox="0 0 340 214" role="img" aria-label="Boîte à six rapports simplifiée : six paires de pignons sur deux arbres, trois fourchettes et un barillet qui montre le rapport engagé">
+<text class="t ts tm" x="10" y="14">arbre venant de l’embrayage</text>
+<rect x="10" y="44" width="320" height="8" rx="3" fill="var(--metal)" stroke="var(--metal-edge)"/>
+<rect x="10" y="104" width="320" height="8" rx="3" fill="var(--metal)" stroke="var(--metal-edge)"/>
+<g id="mtBxG"></g><g id="mtBxF"></g>
+<text class="t ts tm" x="222" y="148" text-anchor="middle">arbre de sortie</text>
+<g id="mtBxB"></g>
+<text class="t ts tm" x="170" y="208" text-anchor="middle">barillet</text>
+</svg>
+<figcaption class="cap">Schéma simplifié. Sur une vraie boîte de moto, ce sont souvent les pignons eux-mêmes qui coulissent.</figcaption>
+</figure>
+<div class="ctrl"><button type="button" class="btn ghost" id="mtBxM">Descendre</button><button type="button" class="btn" id="mtBxP">Monter</button></div>
+<div class="x-msg" aria-live="polite"><p id="mtBxT" style="margin:0"></p></div>
+<h3 style="margin-top:28px">Pourquoi séquentielle</h3>
+<p><span class="tag open">Établi</span> Le barillet ne tourne que d’un cran à la fois. On ne peut donc pas passer de la cinquième à la deuxième d’un coup, comme avec le levier d’une voiture. En échange, un petit mouvement du pied suffit. Le point mort est entre la première et la deuxième : on le trouve par un demi-coup de sélecteur.</p>
+<p><span class="tag open">Établi</span> La boîte de moto n’a en général pas de synchroniseurs, ces bagues qui égalisent les vitesses dans une voiture. Le « clac » en passant la première à l’arrêt est normal : même débrayée, l’huile entraîne un peu les disques, et des crabots qui tournent rencontrent des crabots immobiles.</p>
+<h3 style="margin-top:28px">Le faux point mort</h3>
+<p>Si ton pied ne va pas au bout, la fourchette lâche un rapport sans prendre le suivant. Le moteur s’emballe et plus rien ne pousse. Débraye, repasse la vitesse franchement. Si cela arrive souvent, la tringlerie est mal réglée, ou les crabots et les fourchettes sont usés.</p>
+<h3 style="margin-top:28px">Changer sans débrayer</h3>
+<p><span class="tag open">Établi</span> Un <b>shifter</b> est un capteur sur le sélecteur. Quand tu montes un rapport, il coupe l’allumage ou l’injection un très court instant. Les crabots ne sont plus sous charge et glissent d’eux-mêmes. À la descente, les systèmes récents donnent un petit coup de gaz.</p>
+<p>La boîte à <b>double embrayage</b> (DCT chez Honda) garde les rapports pairs sur un embrayage et les impairs sur l’autre. Le rapport suivant est déjà prêt. Il n’y a plus de levier d’embrayage. Les scooters, eux, ont presque tous un <b>variateur</b> : une courroie entre deux poulies coniques, sans rapports du tout. C’est très simple à conduire, mais ses frottements font perdre du rendement.</p>
+</section>
+
+<section id="mt-huile">
+<h2>Une seule huile pour trois métiers</h2>
+<p><span class="tag open">Établi</span> Dans la plupart des motos, la même huile graisse le moteur, résiste à l’écrasement entre les dents de la boîte et baigne l’embrayage. Or ces métiers se contredisent : le moteur aime une huile très glissante, l’embrayage a besoin de frottement.</p>
+<p>D’où la norme japonaise <b>JASO</b>, écrite sur les bidons d’huile moto :</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Marque</th><th>Frottement</th><th>Pour quoi</th></tr></thead>
+<tbody>
+<tr><td>JASO MA, MA2</td><td>élevé</td><td>embrayage dans l’huile, donc presque toutes les motos</td></tr>
+<tr><td>JASO MB</td><td>faible</td><td>embrayage séparé de l’huile moteur, comme beaucoup de scooters</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><span class="tag warn">Débattu</span> Peut-on mettre de l’huile de voiture ? Motul répond non. Le distributeur Louis répond que c’est possible si la viscosité convient, tout en préférant l’huile moto. TotalEnergies renvoie aux normes du constructeur. <span class="tag exh">Retour d’usage</span> Sur un forum, un propriétaire de Yamaha YBR 125 roule depuis 15 000 km avec une huile de voiture sans problème. Le risque vient surtout des huiles « Energy Conserving », enrichies en additifs qui glissent : plusieurs manuels Yamaha les interdisent. Le plus simple reste de lire « JASO MA » sur le bidon.</p>
+<p><span class="tag warn">Débattu</span> L’huile de synthèse fait-elle patiner l’embrayage ? Louis l’affirme pour certains moteurs. Motul répond que l’origine de l’huile n’y est pour rien : seule compte la norme JASO MA.</p>
+<div class="note"><p><b>N’ajoute jamais d’additif dans l’huile.</b> Le manuel de la MT-125 le dit clairement : un additif peut faire patiner l’embrayage.</p></div>
+</section>
+
+<section id="mt-revision3">
+<h2>Révision de la séance 3</h2>
+<details><summary>Pourquoi une moto a-t-elle plusieurs disques d’embrayage ?</summary><p class="ans">Par manque de place. Chaque face de disque ajoute du frottement : plusieurs petits disques transmettent autant de couple qu’un grand.</p></details>
+<details><summary>À quoi sert un embrayage anti-dribble ?</summary><p class="ans">À laisser glisser un peu les disques quand la roue arrière entraîne le moteur, au rétrogradage. La roue ne sautille pas et ne se bloque pas.</p></details>
+<details><summary>Que fait le barillet d’une boîte de moto ?</summary><p class="ans">Il tourne d’un cran à chaque coup de sélecteur. Ses rainures déplacent les fourchettes, qui engagent les crabots.</p></details>
+<details><summary>Le régime monte mais la moto n’accélère pas. Que se passe-t-il ?</summary><p class="ans">L’embrayage patine. On vérifie d’abord la garde du levier et l’huile, puis les ressorts et les disques.</p></details>
+<details><summary>Que garantit « JASO MA » sur un bidon ?</summary><p class="ans">Une huile assez « accrocheuse » pour un embrayage qui baigne dedans.</p></details>
+<details><summary>Qu’est-ce qu’un faux point mort ?</summary><p class="ans">Un rapport lâché sans que le suivant soit engagé, souvent parce que le pied n’est pas allé au bout. On débraye et on repasse la vitesse.</p></details>
+</section>
+
+<section id="mt-soupapes">
+<h2>Ouvrir et fermer les soupapes, 75 fois par seconde</h2>
+<p>À 9 000 tr/min, le vilebrequin fait 150 tours par seconde. Chaque soupape s’ouvre une fois tous les deux tours, donc 75 fois par seconde. La distribution d’une moto est pensée pour suivre ce rythme.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Montage</th><th>Principe</th><th>Où on le trouve</th></tr></thead>
+<tbody>
+<tr><td>Culbuté</td><td>l’arbre à cames est en bas, de longues tiges poussent les soupapes</td><td>gros bicylindres à l’ancienne, comme chez Harley-Davidson</td></tr>
+<tr><td>Simple arbre (SOHC)</td><td>un seul arbre à cames dans la culasse</td><td>petites cylindrées, dont la MT-125 avec ses 4 soupapes</td></tr>
+<tr><td>Double arbre (DOHC)</td><td>un arbre pour l’admission, un pour l’échappement</td><td>sportives et routières qui montent haut en régime</td></tr>
+<tr><td>Desmodromique</td><td>une came ouvre la soupape, une autre la referme</td><td>Ducati</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">L’affolement, et l’idée du desmo</h3>
+<p><span class="tag open">Établi</span> D’habitude, un ressort referme la soupape. À très haut régime, il n’est plus assez rapide : la soupape flotte et peut toucher le piston. C’est l’<b>affolement des soupapes</b>. Le système desmodromique supprime le problème, puisqu’une came referme la soupape au lieu d’un ressort.</p>
+<p><span class="tag warn">Débattu</span> Est-ce encore utile ? Les ressorts ont beaucoup progressé. Ducati a lui-même choisi des ressorts pour le V4 de la Multistrada : le contrôle des soupapes passe à 60 000 km, contre 24 000 km environ sur son V4 desmo.</p>
+<h3 style="margin-top:28px">Le jeu aux soupapes</h3>
+<p><span class="tag open">Établi</span> À froid, on laisse un petit espace entre la came et la soupape, car le métal s’allonge en chauffant. Ce jeu évolue avec l’usure, dans deux sens. L’usure de la came l’agrandit. L’enfoncement de la soupape dans son siège le réduit.</p>
+<div class="cmp">
+<div class="x-role"><h3>Jeu trop grand</h3><p>La soupape claque et s’ouvre un peu moins. C’est bruyant, donc on le remarque.</p></div>
+<div class="x-role"><h3>Jeu trop petit</h3><p>La soupape ne ferme plus tout à fait. Les gaz brûlants passent et la brûlent. Il n’y a presque aucun bruit : c’est le cas dangereux.</p></div>
+</div>
+<p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> Sur une Kawasaki ZX-6R, le jeu va de 0,11 à 0,19 mm à l’admission et de 0,22 à 0,31 mm à l’échappement, qui chauffe plus. C’est l’épaisseur de quelques feuilles de papier. Sur beaucoup de motos, on le corrige en changeant une <b>pastille</b> d’épaisseur calibrée.</p>
+<p>Depuis 2020, la MT-125 a une distribution variable, appelée VVA. Deux cames d’admission se relaient : l’une donne du couple à bas régime, l’autre de la puissance à haut régime.</p>
+</section>
+
+<section id="mt-alimentation">
+<h2>Du carburateur à l’injection</h2>
+<p>Le moteur doit recevoir de l’air et de l’essence dans la bonne proportion. Deux solutions se sont succédé.</p>
+<div class="cmp">
+<div class="x-role"><h3>Le carburateur</h3><p>Tout est mécanique. L’air accélère dans un passage étroit, sa pression baisse, et l’essence est aspirée à travers un trou calibré, le gicleur. Un flotteur garde le niveau constant dans la cuve.</p></div>
+<div class="x-role"><h3>L’injection</h3><p>Un calculateur lit des capteurs (papillon, régime, températures, pression, oxygène dans l’échappement) et ouvre un injecteur pendant le temps qu’il faut.</p></div>
+</div>
+<p style="margin-top:12px"><span class="tag open">Établi</span> Le carburateur ne sait pas que l’air est moins dense en montagne ou que le moteur est froid. Il faut le régler, et tirer le starter le matin. L’injection corrige toute seule. Elle dose aussi assez finement pour qu’un catalyseur fonctionne : c’est la raison principale de sa victoire.</p>
+<h3 style="margin-top:28px">La sonde et la correction</h3>
+<p>La <b>sonde lambda</b> mesure l’oxygène qui reste dans l’échappement. S’il en reste trop, le calculateur ajoute de l’essence. S’il n’en reste pas assez, il en retire. À pleine charge, il cesse de suivre la sonde et enrichit le mélange : le moteur gagne en puissance et chauffe moins.</p>
+<h3 style="margin-top:28px">Le mal des motos qui dorment</h3>
+<p><span class="tag">Ordre de grandeur</span> L’essence vieillit et laisse un dépôt collant. Dans un carburateur, ce vernis bouche le gicleur de ralenti, qui est minuscule. D’où la panne classique : la moto démarre au starter, puis cale au ralenti. Le Repaire des motards parle de trois semaines d’arrêt pour que l’essence commence à se dégrader ; d’autres sources comptent en mois.</p>
+<h3 style="margin-top:28px">L’accélérateur sans câble</h3>
+<p><span class="tag open">Établi</span> Sur les motos équipées d’un accélérateur électronique, la poignée n’est plus qu’un capteur : un moteur électrique ouvre le papillon. C’est ce qui rend possibles les modes de conduite, l’antipatinage et le régulateur de vitesse.</p>
+</section>
+
+<section id="mt-refroidissement">
+<h2>Air, huile ou liquide : évacuer la chaleur</h2>
+<p>Une bonne partie de l’énergie de l’essence finit en chaleur dans le métal. Il faut l’évacuer, sinon l’huile perd son film et le piston gonfle jusqu’à serrer.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Système</th><th>Pour</th><th>Contre</th></tr></thead>
+<tbody>
+<tr><td>Air</td><td>simple, léger, rien ne fuit</td><td>dépend de la vitesse, chauffe dans les bouchons</td></tr>
+<tr><td>Air et huile</td><td>un radiateur d’huile aide, reste simple</td><td>moins efficace que l’eau près de la chambre de combustion</td></tr>
+<tr><td>Liquide</td><td>température stable, plus de puissance, moins de pollution</td><td>radiateur, pompe, durites, liquide à changer</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> Kevin Cameron, de Cycle World, estime que les anciennes Kawasaki Z1 à air donnaient environ les deux tiers de la puissance de motos comparables à eau. Une chambre plus froide supporte plus de compression sans cliquetis.</p>
+<p>Le circuit d’une moto ressemble à celui d’une voiture : pompe, thermostat, radiateur, ventilateur. Le ventilateur se déclenche à l’arrêt, car plus rien ne souffle dans le radiateur.</p>
+<div class="note red"><p><b>N’ouvre jamais un radiateur chaud.</b> Le liquide est sous pression, au-dessus de 100 °C. Il jaillit et brûle gravement. Attends que le moteur soit froid.</p></div>
+<p>Le manuel de la MT-125 de 2015 demande un liquide neuf tous les 3 ans. En dépannage, l’eau distillée vaut mieux que rien. L’eau dure ou salée est à éviter.</p>
+</section>
+
+<section id="mt-revision4">
+<h2>Révision de la séance 4</h2>
+<details><summary>Qu’est-ce que l’affolement des soupapes ?</summary><p class="ans">À très haut régime, le ressort ne referme plus la soupape assez vite. Elle flotte et peut toucher le piston.</p></details>
+<details><summary>Qu’a de particulier une distribution desmodromique ?</summary><p class="ans">La soupape est ouverte par une came et refermée par une autre came, sans compter sur un ressort.</p></details>
+<details><summary>Pourquoi un jeu aux soupapes trop petit est-il plus dangereux qu’un jeu trop grand ?</summary><p class="ans">La soupape ne ferme plus complètement et brûle, sans bruit pour prévenir. Un jeu trop grand claque.</p></details>
+<details><summary>Quel avantage de l’injection a fait disparaître le carburateur ?</summary><p class="ans">Un dosage assez précis pour que le catalyseur fonctionne. Elle s’adapte aussi seule au froid et à l’altitude.</p></details>
+<details><summary>Une moto à carburateur cale au ralenti après l’hiver. Quelle est la cause classique ?</summary><p class="ans">Le gicleur de ralenti est bouché par l’essence vieillie.</p></details>
+<details><summary>Pourquoi le ventilateur se déclenche-t-il surtout à l’arrêt ?</summary><p class="ans">Parce que l’air de la route ne traverse plus le radiateur.</p></details>
+</section>
+<section id="mt-chaine">
+<h2>La chaîne : l’entretien qui dépend le plus de toi</h2>
+<figure class="fig">
+<svg id="mt-ch" viewBox="0 0 360 176" role="img" aria-label="Transmission par chaîne vue de côté : pignon de sortie de boîte à droite, couronne sur la roue arrière à gauche, chaîne entre les deux, bras oscillant au milieu. Une double flèche montre la flèche du brin inférieur.">
+<path d="M92 81 L282 73 L282 92 L92 101 Z" fill="var(--surface2)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<circle cx="92" cy="91" r="50" fill="none" stroke="var(--compress)" stroke-width="5" stroke-dasharray="4 3"/>
+<circle cx="92" cy="91" r="8" fill="var(--metal)" stroke="var(--metal-edge)"/>
+<circle cx="296" cy="82" r="18" fill="none" stroke="var(--power)" stroke-width="5" stroke-dasharray="4 3"/>
+<circle cx="296" cy="82" r="5" fill="var(--metal)" stroke="var(--metal-edge)"/>
+<path d="M88 38 L298 61 M88 144 Q196 142 298 103" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="6 2"/>
+<path d="M196 116 V156 M191 122 L196 114 L201 122 M191 150 L196 158 L201 150" fill="none" stroke="var(--intake)" stroke-width="2.2"/>
+<text class="t tb" x="92" y="120" text-anchor="middle">couronne</text>
+<text class="t tb" x="318" y="120" text-anchor="middle">pignon</text>
+<text class="t tb" x="196" y="40" text-anchor="middle">chaîne</text>
+<text class="t tb" x="200" y="93" text-anchor="middle">bras oscillant</text>
+<text class="t tb" x="208" y="158">flèche</text>
+<text class="t ts tm" x="92" y="168" text-anchor="middle">roue arrière</text>
+<text class="t ts tm" x="318" y="134" text-anchor="middle">sortie de boîte</text>
+</svg>
+<figcaption class="cap">La flèche est la distance que parcourt le brin du bas quand on le pousse vers le bas puis vers le haut, au milieu.</figcaption>
+</figure>
+<h3 style="margin-top:28px">Pourquoi il faut du mou</h3>
+<p><span class="tag open">Établi</span> La roue arrière ne tourne pas autour du même point que le pignon. Quand la suspension s’enfonce, la distance entre le pignon et la couronne change, et la chaîne se tend. Si elle est déjà tendue à l’arrêt, elle tire sur l’arbre de sortie de boîte et sur les roulements à chaque bosse.</p>
+<div class="cmp">
+<div class="x-role"><h3>Trop tendue</h3><p>Elle use la chaîne, les roulements et la sortie de boîte. La suspension arrière ne travaille plus librement.</p></div>
+<div class="x-role"><h3>Trop détendue</h3><p>À-coups, claquements. Au pire, elle saute, casse le carter ou bloque la roue arrière.</p></div>
+</div>
+<p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> Les sources donnent des valeurs différentes : 25 à 35 mm pour Le Repaire des motards, 30 à 50 mm pour TotalEnergies. Le manuel de la MT-125 de 2015 dit 35 à 45 mm. C’est toujours le manuel qui a raison : la bonne valeur dépend de la géométrie de chaque moto.</p>
+<h3 style="margin-top:28px">Mesurer et régler</h3>
+<ol class="flow">
+<li>Moteur coupé, contact retiré, boîte au point mort. Mets la moto dans la position demandée par le manuel. Pour la MT-125 de 2015 : sur sa béquille, sans charge.</li>
+<li>Fais tourner la roue à la main et cherche l’endroit où la chaîne est la plus tendue. Mesure là.</li>
+<li>Pousse le brin du bas vers le bas, puis vers le haut. L’écart est la flèche.</li>
+<li>Si besoin, desserre l’axe de roue et tourne les deux tendeurs d’autant, par petits quarts de tour. Les repères gravés sur le bras oscillant gardent la roue droite.</li>
+<li>Resserre l’axe à la clé dynamométrique (85 N·m sur la MT-125 de 2015), puis remesure.</li>
+</ol>
+<div class="note red"><p><b>Ne nettoie jamais une chaîne moteur tournant, vitesse engagée.</b> Un doigt ou un chiffon pris entre la chaîne et la couronne est arraché en une fraction de seconde. On tourne la roue à la main.</p></div>
+<h3 style="margin-top:28px">Nettoyer et graisser</h3>
+<p>La plupart des chaînes ont de petits <b>joints toriques</b> qui gardent de la graisse à l’intérieur de chaque axe. Le graissage extérieur protège surtout de la rouille, et graisse le contact avec les dents. On l’applique sur la face intérieure de la chaîne, juste après avoir roulé, quand elle est tiède. La force centrifuge pousse ensuite le produit vers l’extérieur.</p>
+<p><span class="tag warn">Débattu</span> Tous les combien ? Le manuel de la MT-125 dit tous les 1 000 km. TotalEnergies dit 500 km, et 250 km sous la pluie. Speedway dit 400 à 600 km. Tous sont d’accord sur un point : après la pluie et après un lavage.</p>
+<p><span class="tag warn">Débattu</span> Le WD-40 abîme-t-il les joints ? Sur le forum Horizons Unlimited, l’un craint qu’il les fasse gonfler, un autre nettoie ses chaînes avec depuis plus de 100 000 miles sans dégât. Presque tous s’accordent sur ceci : il nettoie, mais il graisse mal. Le manuel Yamaha, lui, demande du pétrole et une brosse, puis un lubrifiant pour chaîne à joints toriques.</p>
+<h3 style="margin-top:28px">Quand la changer</h3>
+<ul>
+<li>On tire un maillon vers l’arrière au milieu de la couronne : s’il laisse voir plus de la moitié de la dent, la chaîne est allongée.</li>
+<li>Des dents pointues ou penchées, comme des vagues.</li>
+<li>Des maillons raides qui ne se plient plus, même après nettoyage.</li>
+<li>Un tendeur arrivé au bout de sa course.</li>
+</ul>
+<p>On change le <b>kit chaîne</b> complet : pignon, couronne et chaîne. Une chaîne neuve sur des dents usées s’use à leur image. <span class="tag">Ordre de grandeur</span> Comptes très variables : 10 000 à 15 000 km pour TotalEnergies, 20 000 à 30 000 km pour Speedway. <span class="tag exh">Retour d’usage</span> Un lecteur du Repaire annonce 45 000 km avec la même chaîne.</p>
+</section>
+
+<section id="mt-demultiplication">
+<h2>Une dent de plus, une dent de moins</h2>
+<p><span class="tag open">Établi</span> Le pignon et la couronne fixent le dernier rapport entre le moteur et la roue. Sur la MT-125 de 2015, c’est 48 dents derrière pour 14 devant : le pignon fait environ 3,4 tours quand la roue en fait un.</p>
+<div class="lab"><label for="mtChP">Dents du pignon (devant)</label><output id="mtChPo"></output></div>
+<input type="range" id="mtChP" min="12" max="17" step="1" value="14">
+<div class="lab"><label for="mtChC">Dents de la couronne (derrière)</label><output id="mtChCo"></output></div>
+<input type="range" id="mtChC" min="42" max="54" step="1" value="48">
+<div class="x-read">
+<div><small>Rapport final</small><b id="mtChR1"></b></div>
+<div><small>Vitesse au même régime</small><b id="mtChR2"></b></div>
+<div><small>Force à la roue</small><b id="mtChR3"></b></div>
+</div>
+<div class="x-msg" aria-live="polite"><p id="mtChT" style="margin:0"></p></div>
+<p style="margin-top:14px">Une dent au pignon change bien plus qu’une dent à la couronne : 1 sur 14 pèse plus que 1 sur 48. Les deux effets sont toujours opposés : on ne gagne pas de force et de vitesse à la fois. Plus de vitesse par tour ne veut pas dire non plus plus de vitesse maximale, car le moteur peut manquer de force pour vaincre l’air.</p>
+<p>Le nombre de dents fait partie de la moto homologuée. Un changement peut fausser le compteur s’il lit la vitesse à la boîte, et doit être signalé à l’assureur.</p>
+</section>
+
+<section id="mt-revision5">
+<h2>Révision de la séance 5</h2>
+<details><summary>Pourquoi une chaîne de moto doit-elle garder du mou ?</summary><p class="ans">La suspension la tend en s’enfonçant. Sans mou, elle tire sur la sortie de boîte et les roulements.</p></details>
+<details><summary>Qu’est-ce que la flèche d’une chaîne ?</summary><p class="ans">La distance entre le point le plus bas et le point le plus haut du brin inférieur, quand on le pousse au milieu.</p></details>
+<details><summary>Où mesure-t-on la tension si elle varie quand la roue tourne ?</summary><p class="ans">À l’endroit le plus tendu.</p></details>
+<details><summary>Comment repère-t-on une chaîne allongée sur la couronne ?</summary><p class="ans">On tire un maillon vers l’arrière. S’il découvre plus de la moitié de la dent, la chaîne est à changer.</p></details>
+<details><summary>On monte un pignon d’une dent de plus. Qu’est-ce qui change ?</summary><p class="ans">La moto va plus vite au même régime, mais la roue pousse moins fort.</p></details>
+<details><summary>Pourquoi changer le pignon et la couronne avec la chaîne ?</summary><p class="ans">Des dents usées abîment vite une chaîne neuve.</p></details>
+</section>
+
+<section id="mt-freins">
+<h2>Freiner : le poids passe devant</h2>
+<p>Le circuit est le même que sur une voiture : un levier, un maître-cylindre, du liquide, un étrier, des plaquettes, un disque. La grande différence, c’est qu’il y a en général deux commandes séparées. La main droite freine l’avant, le pied droit freine l’arrière. C’est donc toi qui fais la répartition.</p>
+<p><span class="tag open">Établi</span> Quand tu freines, l’inertie pousse vers l’avant, au niveau du centre de gravité, alors que le frein agit au niveau du sol. Ce décalage fait basculer du poids vers la roue avant : c’est le <b>transfert de charge</b>. Un pneu plus chargé adhère plus.</p>
+<div class="lab"><label for="mtFbA">Force du freinage</label><output id="mtFbAo"></output></div>
+<input type="range" id="mtFbA" min="0" max="1.2" step="0.05" value="0.6">
+<figure class="fig">
+<svg viewBox="0 0 340 96" role="img" aria-label="Barres montrant la part du poids portée par la roue arrière et par la roue avant pendant le freinage">
+<text class="t tb" x="10" y="26">roue avant</text><rect class="mo-track" x="90" y="12" width="230" height="22" rx="3"/><rect id="mtFbF" x="90" y="12" width="0" height="22" rx="3" fill="var(--intake)"/>
+<text class="t tb" x="10" y="66">roue arrière</text><rect class="mo-track" x="90" y="52" width="230" height="22" rx="3"/><rect id="mtFbR" x="90" y="52" width="0" height="22" rx="3" fill="var(--exhaust)"/>
+</svg>
+<figcaption class="cap">Calcul pour une moto de 1,36 m d’empattement, un centre de gravité à 60 cm du sol et un poids partagé en deux à l’arrêt. La hauteur est une estimation.</figcaption>
+</figure>
+<div class="x-read"><div><small>Avant</small><b id="mtFb1"></b></div><div><small>Arrière</small><b id="mtFb2"></b></div></div>
+<div class="x-msg" aria-live="polite"><p id="mtFbT" style="margin:0"></p></div>
+<p style="margin-top:14px"><span class="tag">Ordre de grandeur</span> En freinage appuyé, Le Repaire des motards donne 70 à 80 % du poids sur l’avant. Wikipédia dit que le frein avant fournit au moins 70 % du freinage. Un custom, long et bas, transfère moins : son frein arrière compte davantage.</p>
+<h3 style="margin-top:28px">La bonne séquence</h3>
+<ol class="flow">
+<li>Un peu de frein arrière pour stabiliser.</li>
+<li>Le frein avant, d’abord doucement : le poids passe devant, le pneu s’écrase et accroche.</li>
+<li>Puis de plus en plus fort sur l’avant, en relâchant l’arrière qui s’allège.</li>
+</ol>
+<p>Saisir le levier d’un coup bloque la roue avant <b>avant</b> que le poids n’y soit. C’est la chute la plus classique. Ces gestes s’apprennent sur un plateau, avec un moniteur, pas dans un livre.</p>
+<h3 style="margin-top:28px">Les mots des fiches techniques</h3>
+<ul>
+<li><b>Étrier radial</b> : il est vissé dans le sens de la marche, et non de côté. Il se tord moins, le levier est plus précis.</li>
+<li><b>Disque flottant</b> : la piste est montée sur des pastilles avec un léger jeu. Elle peut se dilater sans se voiler et reste centrée entre les plaquettes.</li>
+<li><b>Disque pétale</b> : son bord ondulé l’allège et l’aide à refroidir.</li>
+<li><b>Durite aviation</b> : gainée d’acier tressé, elle gonfle moins sous la pression qu’une durite en caoutchouc.</li>
+</ul>
+<h3 style="margin-top:28px">Entretenir</h3>
+<p><span class="tag open">Établi</span> Le liquide de frein absorbe l’eau de l’air, donc il se change même si la moto roule peu. Le manuel de la MT-125 de 2015 demande du DOT 4 neuf tous les 2 ans, et des durites neuves tous les 4 ans. Les plaquettes arrière se changent sous 1,5 mm de garniture.</p>
+<div class="note red"><p><b>Les freins sont une zone rouge.</b> Une erreur peut tuer. Regarder l’usure des plaquettes et le niveau, oui. Ouvrir le circuit sans avoir appris, non.</p></div>
+</section>
+
+<section id="mt-abs">
+<h2>ABS, freinage combiné et ABS en virage</h2>
+<p><span class="tag open">Établi</span> Une roue avant bloquée ne dirige plus et ne stabilise plus : la moto tombe en une fraction de seconde. L’<b>ABS</b> compare la vitesse des roues. Si l’une ralentit trop vite, il relâche un instant la pression dans l’étrier, puis la rétablit, plusieurs fois par seconde.</p>
+<p>Le <b>freinage combiné</b> (CBS) fait autre chose : une seule commande agit sur les deux roues. Il aide ceux qui oublient un frein, mais il n’empêche pas le blocage.</p>
+<p><span class="tag open">Établi</span> Dans l’Union européenne, le règlement 168/2013 impose l’ABS aux motos neuves au-dessus de la catégorie A1. Pour une 125, le constructeur choisit entre l’ABS et le freinage combiné. Les motos d’enduro et de trial sont exemptées.</p>
+<h3 style="margin-top:28px">Est-ce que ça marche ?</h3>
+<p>Le Repaire des motards rappelle que l’ABS « ne réduit pas les distances de freinage » : un pilote parfait, sur route sèche, peut faire aussi bien. Mais personne n’est parfait en urgence.</p>
+<p><span class="tag open">Établi</span> Les études sur de vrais accidents vont dans le même sens. Aux États-Unis, l’IIHS compte 22 % d’accidents mortels en moins sur les mêmes modèles avec ABS. La thèse de Matteo Rizzi trouve de 24 à 34 % d’accidents corporels en moins en Italie, en Espagne et en Suède.</p>
+<h3 style="margin-top:28px">Freiner en virage</h3>
+<p><span class="tag open">Établi</span> Un pneu a une quantité d’adhérence à partager. En virage, une partie sert déjà à tourner. Il en reste moins pour freiner. L’ABS classique ne sait pas que la moto est penchée. L’<b>ABS en virage</b> ajoute une centrale inertielle, un petit capteur qui mesure l’inclinaison. Il limite la pression selon l’angle.</p>
+<p>Même avec ces aides, la physique reste : on freine surtout avant le virage, moto droite.</p>
+</section>
+
+<section id="mt-revision6">
+<h2>Révision de la séance 6</h2>
+<details><summary>Pourquoi le frein avant est-il le plus efficace à moto ?</summary><p class="ans">Au freinage, le poids passe sur la roue avant. Son pneu, plus chargé, adhère plus.</p></details>
+<details><summary>Pourquoi ne faut-il pas saisir le levier avant d’un coup ?</summary><p class="ans">La roue peut se bloquer avant que le poids ne soit passé devant. On freine d’abord doucement, puis de plus en plus fort.</p></details>
+<details><summary>Quelle est la différence entre ABS et freinage combiné ?</summary><p class="ans">L’ABS empêche une roue de se bloquer. Le freinage combiné fait agir une seule commande sur les deux roues.</p></details>
+<details><summary>Que doit avoir une 125 neuve dans l’Union européenne ?</summary><p class="ans">L’ABS ou le freinage combiné, au choix du constructeur. Au-dessus, l’ABS est obligatoire.</p></details>
+<details><summary>Qu’ajoute l’ABS en virage à un ABS classique ?</summary><p class="ans">Une centrale inertielle qui mesure l’inclinaison, pour limiter le freinage selon l’angle.</p></details>
+<details><summary>Que gagne un étrier radial ?</summary><p class="ans">De la rigidité : il se tord moins, donc le freinage est plus précis.</p></details>
+</section>
+<section id="mt-fourche">
+<h2>La fourche et l’amortisseur</h2>
+<p>Une suspension a deux pièces qui font deux métiers. Le <b>ressort</b> porte la moto et stocke l’énergie de la bosse. L’<b>hydraulique</b> freine le mouvement, en forçant de l’huile à passer par de petits trous. Sans elle, la moto rebondirait comme un ballon.</p>
+<figure class="fig">
+<svg id="mt-fo" viewBox="0 0 340 286" role="img" aria-label="Coupe de deux bras de fourche. À gauche, fourche classique : tube fin en haut, fourreau en bas. À droite, fourche inversée : gros tube en haut, tube fin en bas. Chaque bras contient un ressort et de l’huile.">
+<text class="t ts tm" x="96" y="14" text-anchor="middle">classique</text><text class="t ts tm" x="246" y="14" text-anchor="middle">inversée</text>
+<rect x="62" y="24" width="68" height="14" rx="4" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<rect x="212" y="24" width="68" height="14" rx="4" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<rect x="84" y="38" width="24" height="132" fill="var(--surface2)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<rect x="76" y="136" width="40" height="112" rx="4" fill="var(--intake)" fill-opacity=".28" stroke="var(--intake)" stroke-width="1.5"/>
+<rect x="226" y="38" width="40" height="116" rx="4" fill="var(--intake)" fill-opacity=".28" stroke="var(--intake)" stroke-width="1.5"/>
+<rect x="234" y="124" width="24" height="124" fill="var(--surface2)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<rect x="87" y="158" width="18" height="86" fill="var(--compress)" fill-opacity=".6"/>
+<rect x="237" y="112" width="18" height="132" fill="var(--compress)" fill-opacity=".6"/>
+<path d="M90 60 L102 68 L90 76 L102 84 L90 92 L102 100 L90 108 L102 116 L90 124 L102 132 L90 140 L102 148 L90 156 L102 164 L90 172 L102 180 L96 188" fill="none" stroke="var(--power)" stroke-width="2.2"/>
+<path d="M240 60 L252 68 L240 76 L252 84 L240 92 L252 100 L240 108 L252 116 L240 124 L252 132 L240 140 L252 148 L240 156 L252 164 L240 172 L252 180 L246 188" fill="none" stroke="var(--power)" stroke-width="2.2"/>
+<path d="M76 134 H116 M226 156 H266" stroke="var(--ink)" stroke-width="5"/>
+<circle cx="96" cy="256" r="9" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/><circle cx="246" cy="256" r="9" fill="var(--metal)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<path class="lead" d="M130 31 H150 M194 31 H212 M118 134 L142 134 M200 142 L224 155 M104 90 H146 M196 90 H240 M106 216 H150 M192 216 H236 M107 256 H136 M206 256 H235"/>
+<text class="t tb" x="172" y="35" text-anchor="middle">té</text>
+<text class="t tb" x="171" y="94" text-anchor="middle">ressort</text>
+<text class="t tb" x="171" y="138" text-anchor="middle">joint spi</text>
+<text class="t tb" x="171" y="220" text-anchor="middle">huile</text>
+<text class="t tb" x="171" y="260" text-anchor="middle">axe de roue</text>
+<text class="t ts tm" x="40" y="196" text-anchor="middle">fourreau</text><text class="t ts tm" x="40" y="86" text-anchor="middle">tube</text>
+<text class="t ts tm" x="302" y="86" text-anchor="middle">fourreau</text><text class="t ts tm" x="302" y="196" text-anchor="middle">tube</text>
+</svg>
+<figcaption class="cap">Coupe simplifiée d’un bras de chaque sorte. Les deux font le même travail, seul le sens du montage change.</figcaption>
+</figure>
+<p><span class="tag open">Établi</span> Sur une <b>fourche inversée</b>, la partie épaisse est en haut, serrée dans les tés. C’est là que l’effort de freinage est le plus fort, donc la fourche plie moins. La partie qui suit la roue est aussi un peu plus légère. Son défaut : le niveau d’huile est au-dessus du joint. S’il fuit, elle peut se vider, et couler vers le disque de frein.</p>
+<h3 style="margin-top:28px">Le joint spi</h3>
+<p>Le <b>joint spi</b> retient l’huile autour du tube. Il s’use avec les insectes séchés, les gravillons et la rouille. Un anneau gras sur le tube est le premier signe. Une fuite se répare sans attendre : l’huile sur les plaquettes supprime le freinage de cette roue.</p>
+<h3 style="margin-top:28px">À l’arrière</h3>
+<p>Le <b>bras oscillant</b> pivote derrière le moteur et porte la roue. Un ou deux amortisseurs le retiennent. Le mono-amortisseur s’est imposé dans les années 1980 : il est près du centre de la moto et travaille mieux. Des <b>biellettes</b> peuvent le rendre progressif : souple au début, plus ferme en fin de course.</p>
+<p>Il existe d’autres trains avant. Le Telelever de BMW fait passer les efforts de freinage par un triangle relié au cadre : la moto plonge beaucoup moins.</p>
+</section>
+
+<section id="mt-reglages">
+<h2>Régler une suspension sans se perdre</h2>
+<p>Il y a trois réglages possibles. Toutes les motos ne les ont pas : sur la MT-125, seul l’amortisseur arrière se règle, en précharge.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Réglage</th><th>Ce qu’il fait</th><th>Trop peu</th><th>Trop</th></tr></thead>
+<tbody>
+<tr><td>Précharge</td><td>la hauteur de la moto</td><td>elle s’affaisse, talonne</td><td>elle est haute, décolle sur les creux</td></tr>
+<tr><td>Détente</td><td>la vitesse de remontée</td><td>elle rebondit</td><td>elle reste tassée de bosse en bosse</td></tr>
+<tr><td>Compression</td><td>la vitesse d’enfoncement</td><td>elle plonge au freinage</td><td>elle est sèche sur les chocs</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><span class="tag open">Établi</span> La précharge ne durcit pas le ressort. C’est l’erreur la plus répandue. Elle le comprime un peu à l’avance, donc la moto se tient plus haut. La raideur du ressort, elle, ne change pas : pour la changer, il faut changer de ressort.</p>
+<h3 style="margin-top:28px">L’affaissement, ou « sag »</h3>
+<p>Une roue doit pouvoir monter sur une bosse, mais aussi descendre dans un trou. Il faut donc que la suspension soit déjà un peu enfoncée quand tu es assis. On mesure trois hauteurs, entre l’axe de roue et un point fixe au-dessus.</p>
+<div class="lab"><label for="mtSgA">A : roue décollée du sol</label><output id="mtSgAo"></output></div>
+<input type="range" id="mtSgA" min="580" max="620" step="1" value="600">
+<div class="lab"><label for="mtSgB">B : moto posée, sans personne</label><output id="mtSgBo"></output></div>
+<input type="range" id="mtSgB" min="560" max="620" step="1" value="588">
+<div class="lab"><label for="mtSgC">C : avec le pilote équipé</label><output id="mtSgCo"></output></div>
+<input type="range" id="mtSgC" min="540" max="620" step="1" value="572">
+<div class="x-read"><div><small>Statique (A − B)</small><b id="mtSg1"></b></div><div><small>Avec pilote (A − C)</small><b id="mtSg2"></b></div></div>
+<div class="x-msg" aria-live="polite"><p id="mtSgT" style="margin:0"></p></div>
+<p style="margin-top:14px"><span class="tag">Ordre de grandeur</span> Caradisiac vise 10 à 15 mm à vide et 25 à 30 mm avec le pilote. Le Repaire des motards accepte 5 à 15 mm et 25 à 35 mm. Une moto de route souple ou un trail en demande souvent davantage.</p>
+<h3 style="margin-top:28px">La méthode</h3>
+<ol class="flow">
+<li>Vérifie d’abord la pression des pneus. Un pneu mou imite une mauvaise suspension.</li>
+<li>Note les réglages de départ, en clics ou en tours, pour pouvoir y revenir.</li>
+<li>Règle la précharge, puis la détente, puis la compression.</li>
+<li>Change un seul réglage à la fois, de deux clics au plus, et refais le même trajet.</li>
+</ol>
+</section>
+
+<section id="mt-revision7">
+<h2>Révision de la séance 7</h2>
+<details><summary>Quel est le rôle du ressort, et celui de l’hydraulique, dans une suspension de moto ?</summary><p class="ans">Le ressort porte la moto et absorbe la bosse. L’hydraulique freine le mouvement pour éviter les rebonds.</p></details>
+<details><summary>Quel est l’avantage d’une fourche inversée ?</summary><p class="ans">Sa partie épaisse est en haut, là où l’effort est le plus fort : elle plie moins au freinage.</p></details>
+<details><summary>Pourquoi réparer vite un joint spi de fourche qui fuit ?</summary><p class="ans">L’huile peut couler sur le disque et les plaquettes, et supprimer le freinage. La fourche perd aussi son amortissement.</p></details>
+<details><summary>La précharge durcit-elle le ressort ?</summary><p class="ans">Non. Elle rehausse la moto. La raideur du ressort ne change pas.</p></details>
+<details><summary>La moto rebondit après une bosse. Quel réglage est en cause ?</summary><p class="ans">La détente, trop peu freinée.</p></details>
+<details><summary>Que fait-on avant de toucher aux réglages de suspension ?</summary><p class="ans">On vérifie la pression des pneus et on note les réglages de départ.</p></details>
+</section>
+
+<section id="mt-geometrie">
+<h2>La chasse : pourquoi la roue avant se range toute seule</h2>
+<p><span class="tag open">Établi</span> L’axe de direction est penché. Prolonge-le jusqu’au sol : il touche la route <b>devant</b> le point où le pneu la touche. L’écart entre ces deux points s’appelle la <b>chasse</b>. Le pneu est donc toujours traîné derrière son axe, comme la roulette d’un chariot. Dès que la moto avance, il se remet dans l’axe.</p>
+<figure class="fig">
+<svg id="mtGe" viewBox="0 0 340 226" role="img" aria-label="Roue avant vue de côté, l’avant de la moto à droite. L’axe de direction penché touche le sol devant le point de contact du pneu ; l’écart est la chasse.">
+<line x1="10" y1="196" x2="330" y2="196" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="190" cy="122" r="74" fill="none" stroke="var(--ink)" stroke-width="7" opacity=".75"/>
+<circle cx="190" cy="122" r="5" fill="var(--metal-edge)"/>
+<line id="mtGeV" x1="0" y1="20" x2="0" y2="196" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<line id="mtGeL" stroke="var(--intake)" stroke-width="3"/>
+<line id="mtGeF" stroke="var(--metal-edge)" stroke-width="5" stroke-linecap="round"/>
+<line id="mtGeC" y1="204" y2="204" stroke="var(--power)" stroke-width="5"/>
+<text class="t tb" id="mtGeN" y="220" text-anchor="middle">chasse</text>
+<text class="t ts tm" x="326" y="188" text-anchor="end">avant →</text>
+<text class="t ts tm" x="10" y="16">axe de direction</text>
+</svg>
+<figcaption class="cap">En bleu, l’axe de direction. En rouge, la chasse, au sol. Roue de 17 pouces, comme sur la MT-125.</figcaption>
+</figure>
+<div class="lab"><label for="mtGeA">Angle de chasse (inclinaison de l’axe)</label><output id="mtGeAo"></output></div>
+<input type="range" id="mtGeA" min="18" max="36" step="0.5" value="25">
+<div class="lab"><label for="mtGeD">Déport (la roue avancée par les tés)</label><output id="mtGeDo"></output></div>
+<input type="range" id="mtGeD" min="20" max="60" step="1" value="44">
+<div class="x-read"><div><small>Chasse au sol</small><b id="mtGe1"></b></div></div>
+<div class="x-msg" aria-live="polite"><p id="mtGeT" style="margin:0"></p></div>
+<div class="note"><p><b>Attention aux mots.</b> En français, « angle de chasse » désigne l’inclinaison, en degrés, et « chasse » la distance au sol, en millimètres. L’anglais dit <i>rake</i> et <i>trail</i>.</p></div>
+<p><span class="tag open">Établi</span> La fiche de la MT-125 donne 25° et 89 mm pour les modèles 2014 à 2019, puis 26° et 95 mm en 2020. Elle est devenue un peu plus stable, tout en étant plus courte : 1 325 mm d’empattement au lieu de 1 355.</p>
+<p>L’<b>empattement</b> est la distance entre les deux axes de roue. Long, il stabilise. Court, il rend la moto plus vive. Rien n’est figé : au freinage, la fourche s’enfonce, l’axe se redresse, la chasse diminue. La moto tourne alors plus facilement, mais elle est moins stable.</p>
+</section>
+
+<section id="mt-equilibre">
+<h2>Pourquoi une moto tient debout</h2>
+<p>À l’arrêt, une moto tombe. En roulant, elle tient presque seule. L’explication habituelle est l’effet gyroscopique : une roue qui tourne résiste quand on veut l’incliner. C’est vrai, mais ce n’est pas toute l’histoire.</p>
+<p><span class="tag open">Établi</span> Le vrai mécanisme est une correction permanente. Quand la moto penche d’un côté, la roue avant tourne un peu de ce côté. Les pneus repassent alors sous le poids, comme ta main qui suit un balai en équilibre. La chasse et l’effet gyroscopique aident tous les deux la roue à tourner du bon côté.</p>
+<p><span class="tag open">Établi</span> En 2011, des chercheurs ont publié dans la revue Science un petit vélo expérimental dont ils avaient annulé l’effet gyroscopique et la chasse. Il se stabilisait quand même. Aucun des deux n’est donc indispensable à lui seul.</p>
+<h3 style="margin-top:28px">Le guidonnage</h3>
+<p>Le guidonnage est une oscillation rapide du guidon, de droite à gauche, <span class="tag">Ordre de grandeur</span> de 4 à 10 fois par seconde. Il arrive surtout à l’accélération sur une bosse, quand la roue avant est allégée. Un pneu usé, une charge lourde à l’arrière ou un jeu dans la direction le favorisent.</p>
+<div class="cmp">
+<div class="x-role"><h3>À faire</h3><p>Tenir le guidon sans le serrer, serrer les genoux, avancer le poids, ralentir en douceur.</p></div>
+<div class="x-role"><h3>À éviter</h3><p>Couper les gaz d’un coup, freiner fort de l’avant, se raidir sur le guidon ou le lâcher.</p></div>
+</div>
+</section>
+
+<section id="mt-virage">
+<h2>Tourner : pencher, et contre-braquer</h2>
+<p><span class="tag open">Établi</span> Dans un virage, la moto doit se pencher pour que son poids équilibre la force qui la pousse vers l’extérieur. L’angle dépend de deux choses seulement : la vitesse et le rayon du virage. Le poids de la moto n’y change rien.</p>
+<div class="math"><div>tan(angle) = vitesse² ÷ (9,81 × rayon)</div><div>vitesse en m/s, rayon en m</div></div>
+<div class="lab"><label for="mtInV">Vitesse</label><output id="mtInVo"></output></div>
+<input type="range" id="mtInV" min="20" max="130" step="5" value="50">
+<div class="lab"><label for="mtInR">Rayon du virage</label><output id="mtInRo"></output></div>
+<input type="range" id="mtInR" min="10" max="250" step="5" value="35">
+<figure class="fig">
+<svg viewBox="0 0 340 170" role="img" aria-label="Moto vue de derrière, inclinée de l’angle calculé">
+<line x1="30" y1="150" x2="310" y2="150" stroke="var(--ink)" stroke-width="2"/>
+<line class="lead" x1="170" y1="16" x2="170" y2="150"/>
+<g id="mtInG"><rect x="161" y="90" width="18" height="60" rx="9" fill="var(--ink)" opacity=".8"/><rect x="152" y="58" width="36" height="44" rx="8" fill="var(--power)" fill-opacity=".5" stroke="var(--power)" stroke-width="1.5"/><path d="M136 56 H204" stroke="var(--metal-edge)" stroke-width="5" stroke-linecap="round"/><path d="M156 58 Q156 26 170 26 Q184 26 184 58 Z" fill="var(--intake)" fill-opacity=".45" stroke="var(--intake)" stroke-width="1.5"/><circle cx="170" cy="16" r="10" fill="var(--intake)"/></g>
+</svg>
+<figcaption class="cap">Vue de derrière, dans un virage à droite.</figcaption>
+</figure>
+<div class="x-read"><div><small>Inclinaison</small><b id="mtInA"></b></div><div><small>Force latérale</small><b id="mtInF"></b></div></div>
+<div class="x-msg" aria-live="polite"><p id="mtInT" style="margin:0"></p></div>
+<p style="margin-top:14px">La vitesse compte au carré : aller 10 % plus vite demande environ 20 % de force en plus. Le calcul suppose des pneus infiniment fins. En vrai, un pneu large touche le sol sur son côté, et la moto doit pencher un peu plus.</p>
+<h3 style="margin-top:28px">Le contre-braquage</h3>
+<p><span class="tag open">Établi</span> Pour pencher à gauche, on pousse un court instant sur la poignée gauche. La roue avant pointe donc brièvement vers la droite. Les pneus partent à droite, le haut de la moto reste en arrière, et elle bascule à gauche. Ensuite la roue se tourne d’elle-même dans le virage.</p>
+<p>Essaie avec un balai debout sur ta paume : pour le faire tomber à gauche, tu déplaces la main à droite.</p>
+<p><span class="tag warn">Débattu</span> À partir de quelle vitesse ? Le Repaire des motards parle d’environ 40 km/h, à cause de l’effet gyroscopique. L’article de Wikipédia sur la dynamique des deux-roues dit que tout deux-roues doit contre-braquer pour s’incliner, même un vélo, et chiffre l’effet gyroscopique à environ 12 % de celui des pneus dans son exemple. Les deux se rejoignent en pratique : à faible vitesse, le geste est si petit qu’on ne le sent pas.</p>
+<div class="note red"><p><b>Comprendre n’est pas savoir faire.</b> L’évitement par contre-braquage s’apprend sur un plateau fermé, avec un moniteur.</p></div>
+</section>
+
+<section id="mt-revision8">
+<h2>Révision de la séance 8</h2>
+<details><summary>Qu’est-ce que la chasse d’une moto ?</summary><p class="ans">La distance, au sol, entre le prolongement de l’axe de direction et le point de contact du pneu avant. Elle remet la roue dans l’axe.</p></details>
+<details><summary>Que gagne-t-on, et que perd-on, avec plus de chasse ?</summary><p class="ans">Plus de stabilité, moins de vivacité.</p></details>
+<details><summary>L’effet gyroscopique suffit-il à expliquer l’équilibre d’une moto ?</summary><p class="ans">Non. La roue avant tourne du côté où la moto penche et ramène les pneus sous le poids. L’effet gyroscopique y aide, mais il n’est pas indispensable.</p></details>
+<details><summary>De quoi dépend l’angle d’inclinaison en virage ?</summary><p class="ans">De la vitesse, au carré, et du rayon du virage. Pas du poids de la moto.</p></details>
+<details><summary>Pour pencher à gauche, sur quelle poignée pousse-t-on ?</summary><p class="ans">Sur la gauche, un court instant : c’est le contre-braquage.</p></details>
+<details><summary>Que ne faut-il pas faire pendant un guidonnage ?</summary><p class="ans">Couper les gaz d’un coup, freiner fort de l’avant, se raidir sur le guidon ou le lâcher.</p></details>
+</section>
+<section id="mt-pneus">
+<h2>Lire un pneu de moto</h2>
+<p>Un pneu de voiture est plat, un pneu de moto est rond. Quand la moto penche, elle roule sur le côté du pneu et garde ainsi une surface de contact, grande à peu près comme une paume.</p>
+<p class="x-lab" id="mtPnL">Pneu arrière de la MT-125 de 2015 : touche une partie du marquage</p>
+<div class="seg" id="mtPn" role="group" aria-labelledby="mtPnL">
+<button class="btn ghost" type="button" data-i="0" aria-pressed="true">130</button>
+<button class="btn ghost" type="button" data-i="1" aria-pressed="false">/70</button>
+<button class="btn ghost" type="button" data-i="2" aria-pressed="false">-</button>
+<button class="btn ghost" type="button" data-i="3" aria-pressed="false">17</button>
+<button class="btn ghost" type="button" data-i="4" aria-pressed="false">M/C</button>
+<button class="btn ghost" type="button" data-i="5" aria-pressed="false">62</button>
+<button class="btn ghost" type="button" data-i="6" aria-pressed="false">H</button>
+</div>
+<div class="x-msg" aria-live="polite"><p id="mtPnT" style="margin:0"></p></div>
+<h3 style="margin-top:28px">Radial ou diagonal</h3>
+<p><span class="tag open">Établi</span> La carcasse est faite de nappes de fils. Croisées en biais, elles donnent un pneu <b>diagonal</b> : solide, bon marché, adapté aux motos légères ou lourdes et lentes. Posées presque droit d’un bord à l’autre, elles donnent un pneu <b>radial</b> : il chauffe moins à grande vitesse. On ne mélange pas les deux types, sauf si le constructeur le prévoit.</p>
+<h3 style="margin-top:28px">Gomme tendre, gomme dure</h3>
+<p>Une gomme tendre accroche mieux et s’use plus vite. Un pneu <b>bi-gomme</b> met de la gomme dure au centre, qui use en ligne droite, et de la gomme tendre sur les bords, pour les virages.</p>
+<div class="note red"><p><b>Un pneu neuf glisse.</b> Sa surface est lisse et garde des traces de fabrication. Roule 100 à 200 km sans freiner fort et en penchant peu à peu. Un pneu froid glisse aussi : les premiers kilomètres se font doucement.</p></div>
+</section>
+
+<section id="mt-usure">
+<h2>Pression et usure : ce qu’on contrôle soi-même</h2>
+<p><span class="tag open">Établi</span> La pression se mesure à froid. En roulant, elle monte d’environ 0,3 bar, et ce n’est pas un défaut. Le manuel de la MT-125 de 2015 demande :</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Charge</th><th>Avant</th><th>Arrière</th></tr></thead>
+<tbody><tr><td>jusqu’à 90 kg</td><td class="m">1,8 bar</td><td class="m">2,0 bar</td></tr><tr><td>de 90 kg au maximum (180 kg)</td><td class="m">1,8 bar</td><td class="m">2,25 bar</td></tr></tbody>
+</table></div>
+<p style="margin-top:12px">La charge compte le pilote, le passager, les bagages et les accessoires. <span class="tag">Ordre de grandeur</span> Une grosse routière demande plutôt 2,5 bar devant et 2,9 bar derrière. Contrôle tous les quinze jours, conseille le TNPF, l’organisme français du pneu. Moto-Net dit une fois par mois au moins.</p>
+<div class="cmp">
+<div class="x-role"><h3>Sous-gonflé</h3><p>Il chauffe, s’use vite, rend la direction lourde. À grande vitesse et chargé, il peut éclater.</p></div>
+<div class="x-role"><h3>Surgonflé</h3><p>Il touche moins le sol, s’use au centre, et la moto devient nerveuse sur les bosses.</p></div>
+</div>
+<h3 style="margin-top:28px">La limite d’usure</h3>
+<p><span class="tag open">Établi</span> En France, le TNPF donne 1 mm de sculpture au minimum pour une moto. Le manuel de la MT-125 est plus sévère : 1,6 mm. La loi fixe un plancher, pas un conseil : sous la pluie, un pneu presque lisse évacue mal l’eau.</p>
+<p>Le repère <b>TWI</b>, sur le flanc, montre où se trouvent les témoins d’usure au fond des rainures.</p>
+<h3 style="margin-top:28px">Lire l’usure</h3>
+<ul>
+<li><b>Plat au centre</b> : beaucoup d’autoroute ou de ligne droite. La moto hésite à pencher, puis tombe d’un coup dans le virage.</li>
+<li><b>En dents de scie</b> à l’avant : freinages répétés, pression trop basse ou fourche fatiguée.</li>
+<li><b>D’un seul côté</b> : roue mal alignée, ou routes toujours bombées dans le même sens.</li>
+<li><b>Craquelé</b> : gomme vieille. Un pneu vieillit même sans rouler.</li>
+</ul>
+<p><span class="tag">Ordre de grandeur</span> D’après une enquête du Repaire des motards, un pneu avant dure environ 12 000 km et un pneu arrière environ 10 000 km. Les extrêmes sont très éloignés.</p>
+<p>Une mèche ou une bombe anti-crevaison sert à rejoindre un garage doucement. Le TNPF rappelle qu’un pneu doit être démonté et examiné de l’intérieur avant une vraie réparation.</p>
+</section>
+
+<section id="mt-revision9">
+<h2>Révision de la séance 9</h2>
+<details><summary>Dans 130/70-17, que veut dire le tiret ?</summary><p class="ans">Une structure diagonale. Un pneu radial porte la lettre R à cette place.</p></details>
+<details><summary>Pourquoi un pneu de moto est-il rond ?</summary><p class="ans">Pour garder une surface de contact quand la moto penche.</p></details>
+<details><summary>Que fait-on pendant les premiers kilomètres avec un pneu de moto neuf ?</summary><p class="ans">On le rode, sur 100 à 200 km, sans freiner fort et en penchant peu à peu. Sa surface neuve glisse.</p></details>
+<details><summary>À quel moment mesure-t-on la pression d’un pneu de moto ?</summary><p class="ans">À froid. En roulant, elle monte d’environ 0,3 bar.</p></details>
+<details><summary>Que révèle un pneu arrière plat au centre ?</summary><p class="ans">Beaucoup de ligne droite. La moto tombe alors brusquement dans les virages.</p></details>
+<details><summary>Quelle est la profondeur minimale de sculpture pour une moto en France ?</summary><p class="ans">1 mm. Certains constructeurs demandent plus, comme 1,6 mm dans le manuel de la MT-125.</p></details>
+</section>
+
+<section id="mt-charge">
+<h2>Fabriquer le courant : stator, régulateur, batterie</h2>
+<p>La batterie démarre la moto. Ensuite, le moteur fabrique lui-même son courant. La moto n’a en général pas d’alternateur séparé, avec une courroie, comme une voiture : il est monté en bout de vilebrequin, dans le carter.</p>
+<figure class="fig">
+<svg id="mt-ci" viewBox="0 0 360 190" role="img" aria-label="Circuit de charge : le rotor aimanté tourne autour du stator, qui produit du courant alternatif ; le régulateur-redresseur le transforme en courant continu ; la batterie le stocke et alimente l’allumage, l’injection et l’éclairage.">
+<path class="x-pipe" d="M96 74 H138 M222 74 H262 M304 98 V136"/>
+<circle cx="56" cy="74" r="42" fill="var(--power)" fill-opacity=".3" stroke="var(--power)" stroke-width="1.5"/>
+<circle cx="56" cy="74" r="24" fill="var(--surface2)" stroke="var(--metal-edge)" stroke-width="1.5"/>
+<rect class="block" x="138" y="50" width="84" height="48" rx="6"/>
+<rect class="block" x="262" y="50" width="84" height="48" rx="6"/>
+<rect class="block" x="250" y="136" width="106" height="44" rx="6"/>
+<text class="t tb" x="56" y="78" text-anchor="middle">stator</text>
+<text class="t tb" x="56" y="134" text-anchor="middle">rotor aimanté</text>
+<text class="t tb" x="180" y="78" text-anchor="middle">régulateur</text>
+<text class="t tb" x="304" y="78" text-anchor="middle">batterie</text>
+<text class="t ts" x="304" y="154" text-anchor="middle">allumage, injection</text><text class="t ts" x="304" y="167" text-anchor="middle">éclairage</text>
+<text class="t ts tm" x="118" y="40" text-anchor="middle">alternatif</text>
+<text class="t ts tm" x="242" y="40" text-anchor="middle">continu</text>
+</svg>
+<figcaption class="cap">Le rotor porte des aimants et tourne avec le vilebrequin. Le stator est fait de bobines de cuivre et ne bouge pas.</figcaption>
+</figure>
+<ol class="flow">
+<li>Les aimants du <b>rotor</b> tournent autour des bobines du <b>stator</b>, et créent un courant alternatif.</li>
+<li>Le <b>régulateur-redresseur</b> le transforme en courant continu et limite la tension.</li>
+<li>La batterie se recharge, et tout le reste est alimenté.</li>
+</ol>
+<p><span class="tag open">Établi</span> Avec des aimants, on ne peut pas baisser la production quand on n’en a pas besoin. Beaucoup de régulateurs transforment donc le surplus en chaleur. Voilà pourquoi ils ont des ailettes, et pourquoi c’est une panne si classique.</p>
+<h3 style="margin-top:28px">Un multimètre suffit pour s’orienter</h3>
+<p>Mesure aux bornes de la batterie, moteur tournant, vers 4 000 à 5 000 tr/min. Déplace le curseur pour voir ce que veut dire la tension.</p>
+<div class="lab"><label for="mtCg">Tension, moteur tournant</label><output id="mtCgo"></output></div>
+<input type="range" id="mtCg" min="11.5" max="16.5" step="0.1" value="14.2">
+<div class="x-msg" aria-live="polite"><p id="mtCgT" style="margin:0"></p></div>
+<p style="margin-top:14px"><span class="tag">Ordre de grandeur</span> Moteur coupé, une batterie au plomb pleine affiche 12,6 à 12,8 V. Entre 12,0 et 12,3 V, elle est déchargée. Une batterie au lithium a d’autres seuils, et veut un chargeur fait pour elle.</p>
+<p>Le stator se teste à part, débranché : sur beaucoup de motos, on trouve autour de 20 V alternatifs par paire de fils au ralenti, et de 50 à plus de 70 V vers 5 000 tr/min. Si le stator est bon et que la batterie ne charge pas, le régulateur ou un connecteur est en cause.</p>
+<h3 style="margin-top:28px">Brancher et débrancher une batterie</h3>
+<p>On débranche d’abord le −, et on le rebranche en dernier. Le cadre est relié au − : si la clé touche le cadre en desserrant le + alors que le − est encore branché, c’est un court-circuit.</p>
+</section>
+
+<section id="mt-securites">
+<h2>Les sécurités et les aides électroniques</h2>
+<p>Une moto peut refuser de démarrer alors que rien n’est cassé. Trois contacteurs surveillent la vitesse engagée, le levier d’embrayage et la béquille latérale. Voici la logique du manuel de la MT-125 de 2015.</p>
+<p class="x-lab" id="mtBqL1">Boîte</p>
+<div class="seg" id="mtBq1" role="group" aria-labelledby="mtBqL1"><button class="btn ghost" type="button" data-i="0" aria-pressed="false">Point mort</button><button class="btn ghost" type="button" data-i="1" aria-pressed="true">Vitesse engagée</button></div>
+<p class="x-lab" id="mtBqL2">Levier d’embrayage</p>
+<div class="seg" id="mtBq2" role="group" aria-labelledby="mtBqL2"><button class="btn ghost" type="button" data-i="0" aria-pressed="true">Relâché</button><button class="btn ghost" type="button" data-i="1" aria-pressed="false">Tiré</button></div>
+<p class="x-lab" id="mtBqL3">Béquille latérale</p>
+<div class="seg" id="mtBq3" role="group" aria-labelledby="mtBqL3"><button class="btn ghost" type="button" data-i="0" aria-pressed="true">Repliée</button><button class="btn ghost" type="button" data-i="1" aria-pressed="false">Dépliée</button></div>
+<div class="x-msg" aria-live="polite"><p id="mtBqT" style="margin:0"></p></div>
+<p style="margin-top:14px">Le but est simple : empêcher de partir béquille dépliée. Elle toucherait le sol au premier virage à gauche et ferait décoller la roue. Ces contacteurs sont près du sol et prennent l’eau : un contacteur encrassé imite une vraie panne.</p>
+<h3 style="margin-top:28px">Les aides à la conduite</h3>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Aide</th><th>Ce qu’elle mesure</th><th>Ce qu’elle fait</th></tr></thead>
+<tbody>
+<tr><td>ABS</td><td>la vitesse des deux roues</td><td>relâche un frein qui bloque</td></tr>
+<tr><td>Antipatinage</td><td>la roue arrière tourne plus vite que l’avant</td><td>réduit la puissance</td></tr>
+<tr><td>Anti-cabrage</td><td>la roue avant se lève</td><td>réduit la puissance</td></tr>
+<tr><td>Aides en virage</td><td>l’angle, grâce à la centrale inertielle</td><td>adapte toutes les autres à l’inclinaison</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><span class="tag">Ordre de grandeur</span> D’après des chiffres cités par Cycle World dans sa présentation du système de Bosch, l’ensemble pourrait aider dans environ deux tiers des accidents mortels liés à une erreur en virage. C’est une estimation faite au lancement du produit, pas une mesure sur la route.</p>
+</section>
+
+<section id="mt-electrique">
+<h2>La moto électrique : plus de boîte, plus d’embrayage</h2>
+<p>Un moteur électrique pousse dès le premier tour et monte très haut en régime. Il n’a pas besoin de ralenti. La plupart des motos électriques n’ont donc ni embrayage ni boîte : une seule démultiplication, puis une courroie ou une chaîne.</p>
+<p>La poignée commande un onduleur, qui règle le courant du moteur. À la décélération, le moteur devient générateur et freine un peu la moto.</p>
+<p><span class="tag">Ordre de grandeur</span> L’exemple de la Zero SR/F, d’après Cleanrider : une batterie de 14,4 kWh, un couple de 190 N·m, environ 220 kg, et une autonomie qui change du simple au double.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Trajet</th><th>Autonomie annoncée</th></tr></thead>
+<tbody><tr><td>En ville</td><td class="m">259 km</td></tr><tr><td>À 89 km/h</td><td class="m">159 km</td></tr><tr><td>À 113 km/h</td><td class="m">132 km</td></tr></tbody>
+</table></div>
+<p style="margin-top:12px"><span class="tag open">Établi</span> C’est l’inverse d’une moto à essence, qui consomme beaucoup en ville. Une moto et son pilote sont mal profilés : la résistance de l’air augmente avec le carré de la vitesse. Et l’énergie d’une batterie est faible à côté d’un réservoir : 14,4 kWh, c’est à peu près l’énergie contenue dans un litre et demi d’essence. Le moteur électrique compense en partie par son excellent rendement.</p>
+<p>Il reste peu d’entretien : pneus, freins, transmission finale, liquide de frein. La batterie de traction est dangereuse et ne s’ouvre pas chez soi.</p>
+</section>
+
+<section id="mt-revision10">
+<h2>Révision de la séance 10</h2>
+<details><summary>Que fait le régulateur-redresseur d’une moto ?</summary><p class="ans">Il transforme le courant alternatif du stator en courant continu, et limite la tension.</p></details>
+<details><summary>Moteur tournant à 4 500 tr/min, la batterie de la moto est à 12,4 V. Qu’en penses-tu ?</summary><p class="ans">Elle ne charge pas. On vérifie les connecteurs, le stator, puis le régulateur.</p></details>
+<details><summary>Pourquoi débranche-t-on le − de la batterie en premier ?</summary><p class="ans">Le cadre est relié au −. Une fois le − débranché, toucher le cadre avec la clé posée sur le + ne fait plus de court-circuit.</p></details>
+<details><summary>Une vitesse est engagée et la béquille est dépliée. La moto démarre-t-elle ?</summary><p class="ans">Non, même embrayage tiré. La sécurité empêche de partir béquille dépliée.</p></details>
+<details><summary>Pourquoi l’autonomie d’une moto électrique chute-t-elle sur autoroute ?</summary><p class="ans">La résistance de l’air augmente avec le carré de la vitesse, et une moto est mal profilée.</p></details>
+<details><summary>Que mesure l’antipatinage ?</summary><p class="ans">La différence de vitesse entre les deux roues. Si l’arrière tourne plus vite, il réduit la puissance.</p></details>
+</section>
+<section id="mt-entretien">
+<h2>Le carnet d’entretien d’une 125</h2>
+<p>Un seul document fait foi : le manuel de <b>ta</b> moto, pour <b>son</b> année. Les valeurs ci-dessous viennent du manuel de la Yamaha MT-125 de 2015. Elles servent d’exemple.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Quoi</th><th>Tous les combien</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Première vidange</td><td>à 1 000 km</td><td>les pièces neuves laissent de la limaille</td></tr>
+<tr><td>Chaîne : tension et graissage</td><td>1 000 km, après la pluie, après un lavage</td><td>usure, sécurité</td></tr>
+<tr><td>Contrôles généraux</td><td>6 000 km, ou une fois par an</td><td>une moto vieillit même sans rouler</td></tr>
+<tr><td>Liquide de frein</td><td>2 ans</td><td>il absorbe l’eau</td></tr>
+<tr><td>Liquide de refroidissement</td><td>3 ans</td><td>ses protections contre la corrosion s’épuisent</td></tr>
+<tr><td>Durites de frein</td><td>4 ans</td><td>le caoutchouc se fissure</td></tr>
+<tr><td>Graissage du bras oscillant et de la direction</td><td>24 000 km</td><td>l’eau chasse la graisse</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Le jeu aux soupapes et la bougie se contrôlent aux échéances du tableau du manuel. <span class="tag">Ordre de grandeur</span> En général, les motos passent en révision tous les 6 000 à 12 000 km, plus souvent qu’une voiture.</p>
+<h3 style="margin-top:28px">Le tour de la moto, avant de partir</h3>
+<ol class="flow">
+<li><b>Pneus</b> : pression, clou, craquelure.</li>
+<li><b>Commandes</b> : les leviers reviennent, la poignée des gaz claque quand on la lâche.</li>
+<li><b>Lumières</b> : feux, clignotants, feu stop avec chaque frein.</li>
+<li><b>Liquides</b> : huile, frein, refroidissement, et aucune trace au sol.</li>
+<li><b>Chaîne</b> : tension, graisse.</li>
+<li><b>Béquille</b> : elle remonte et reste en haut.</li>
+</ol>
+<h3 style="margin-top:28px">Faire sa vidange</h3>
+<ol class="flow">
+<li>Fais tourner le moteur quelques minutes, puis coupe-le. L’huile tiède coule mieux, mais ne doit pas brûler.</li>
+<li>Pose un bac, dévisse le bouchon de vidange, laisse couler.</li>
+<li>Remets le bouchon avec un joint en bon état, serré au couple du manuel (32 N·m sur la MT-125 de 2015). Trop serré, il arrache le filetage du carter en aluminium.</li>
+<li>Change le filtre quand il est prévu.</li>
+<li>Remplis avec la quantité indiquée : 0,95 L, ou 1,00 L avec le filtre.</li>
+<li>Fais tourner, coupe, attends, puis contrôle le niveau, moto droite.</li>
+</ol>
+<div class="note"><p>L’huile usagée pollue énormément. On la rapporte en déchetterie, dans un bidon fermé.</p></div>
+<h3 style="margin-top:28px">Le rodage</h3>
+<p>Pour la MT-125 neuve, Yamaha demande de ne pas rester au-dessus de 6 000 tr/min pendant 500 km, puis de 8 000 tr/min jusqu’à 1 000 km. Les surfaces des pièces finissent de s’ajuster entre elles.</p>
+</section>
+
+<section id="mt-hiver">
+<h2>Endormir et réveiller une moto</h2>
+<p>Une moto souffre plus à l’arrêt qu’en roulant. Quatre choses s’abîment : la batterie, l’essence, la chaîne et les pneus.</p>
+<ol class="flow">
+<li>Lave et sèche la moto. Graisse la chaîne.</li>
+<li>Fais le plein, avec un stabilisant si l’arrêt est long. Un réservoir vide rouille par la condensation.</li>
+<li>Branche un chargeur qui maintient la charge, ou recharge la batterie une fois par mois. L’intensité normale est d’environ un dixième de sa capacité : 1 A pour 10 Ah.</li>
+<li>Gonfle les pneus et, si tu peux, soulève les roues.</li>
+<li>Couvre d’une housse qui laisse passer l’air.</li>
+</ol>
+<p><span class="tag warn">Débattu</span> Faut-il la faire tourner de temps en temps ? Le Repaire des motards conseille de la sortir tous les quinze jours. Caradisiac déconseille de la démarrer juste pour la faire tourner sur place. Les deux se complètent : rouler vraiment, oui ; cinq minutes au ralenti, non. Le démarrage vide la batterie, et l’eau de la combustion reste dans l’huile et l’échappement.</p>
+<h3 style="margin-top:28px">Au réveil</h3>
+<p>Contrôle la pression, les freins, les niveaux et la tension de la chaîne. Regarde si un animal a fait son nid dans la boîte à air. Puis roule doucement : les pneus sont froids, et tes réflexes aussi.</p>
+</section>
+
+<section id="mt-controle">
+<h2>Le contrôle technique moto, et ce qu’on a le droit de modifier</h2>
+<p><span class="tag open">Établi</span> En France, le contrôle technique concerne aussi les motos et les scooters, 125 comprises. Voici le calendrier de Service-Public :</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Première mise en circulation</th><th>Premier contrôle</th></tr></thead>
+<tbody>
+<tr><td>avant 2020</td><td>l’échéance est déjà passée</td></tr>
+<tr><td>2020 ou 2021</td><td>en 2026, au plus tard 4 mois après la date anniversaire, et avant le 31 décembre 2026</td></tr>
+<tr><td>à partir de 2022</td><td>dans les 6 mois avant les 5 ans de la moto</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Ensuite, c’est tous les 3 ans. Personne ne t’envoie de convocation. Pour vendre une moto de plus de 5 ans, il faut un contrôle de moins de 6 mois. L’inspecteur regarde 80 points, sans rien démonter : freins, direction, feux, roues, pneus, suspension, cadre, bruit et pollution.</p>
+<p>Un défaut majeur donne 2 mois pour réparer et repasser. Avec un défaut critique, la moto ne peut rouler que le jour même. Rouler sans contrôle valide coûte en général 135 €. <span class="tag">Ordre de grandeur</span> Le contrôle lui-même coûte de 45 à 110 €, environ 71 € en moyenne fin 2026, d’après le comparateur ViteContrôle.</p>
+<h3 style="margin-top:28px">Modifier sa moto</h3>
+<p><span class="tag open">Établi</span> Une 125 est limitée à 11 kW (15 ch). C’est ce qui permet de la conduire avec un permis A1, ou avec un permis B et la formation de 7 heures. La débrider la fait sortir de cette catégorie : elle n’est plus conforme, et le permis n’est peut-être plus le bon. La MAIF rappelle qu’une modification qui augmente le risque doit être déclarée. Sinon, l’assureur peut refuser sa garantie après un accident.</p>
+<p>Un pot d’échappement doit être homologué pour <b>ton</b> modèle, avec sa chicane. Le bruit est vérifié au contrôle technique.</p>
+<h3 style="margin-top:28px">Acheter une moto d’occasion</h3>
+<ol class="flow">
+<li>Demande le moteur froid. Touche le carter à ton arrivée.</li>
+<li>Regarde les traces de chute : bouts de leviers, repose-pieds, carters, butées de direction.</li>
+<li>Guidon tourné d’une butée à l’autre, roue levée : ni cran, ni point dur.</li>
+<li>Passe un doigt sur les tubes de fourche : ni huile, ni rouille.</li>
+<li>Regarde la chaîne, la couronne et la date des pneus. Un kit chaîne et deux pneus coûtent vite plusieurs centaines d’euros.</li>
+<li>Consulte le rapport HistoVec avec le vendeur, et compare les numéros de cadre.</li>
+</ol>
+</section>
+
+<section id="mt-revision11">
+<h2>Révision de la séance 11</h2>
+<details><summary>Pourquoi vidanger une moto neuve dès 1 000 km ?</summary><p class="ans">Les pièces s’ajustent et laissent de la limaille dans l’huile.</p></details>
+<details><summary>Que risque-t-on en serrant trop le bouchon de vidange ?</summary><p class="ans">D’arracher le filetage du carter, qui est en aluminium.</p></details>
+<details><summary>Pourquoi ne pas laisser une moto tourner cinq minutes au ralenti en hiver ?</summary><p class="ans">Le démarrage vide la batterie sans que le ralenti la recharge, et l’eau de la combustion reste dans le moteur et l’échappement.</p></details>
+<details><summary>Une moto est mise en circulation en 2022. Quand passe-t-elle son premier contrôle technique ?</summary><p class="ans">Dans les 6 mois avant ses 5 ans, puis tous les 3 ans.</p></details>
+<details><summary>Quelle est la puissance maximale d’une 125 ?</summary><p class="ans">11 kW, soit 15 ch.</p></details>
+<details><summary>Que vérifie-t-on sur la fourche d’une moto d’occasion ?</summary><p class="ans">Pas d’huile ni de rouille sur les tubes, et une direction sans cran ni point dur.</p></details>
+</section>
+
+<section id="mt-demarrage">
+<h2>Elle ne démarre pas : l’enquête</h2>
+<p>Un moteur a besoin de quatre choses : un démarreur qui tourne, de l’essence, une étincelle au bon moment, et de la compression. Écoute d’abord ce que fait la moto : le bruit élimine la moitié des causes.</p>
+<p class="x-lab" id="mtDmL">Que se passe-t-il quand tu appuies sur le bouton ?</p>
+<div class="seg" id="mtDm" role="group" aria-labelledby="mtDmL">
+<button class="btn ghost" type="button" data-i="0" aria-pressed="true">Rien du tout</button>
+<button class="btn ghost" type="button" data-i="1" aria-pressed="false">Un clic, ou des clics rapides</button>
+<button class="btn ghost" type="button" data-i="2" aria-pressed="false">Il tourne lentement</button>
+<button class="btn ghost" type="button" data-i="3" aria-pressed="false">Il tourne bien, sans partir</button>
+<button class="btn ghost" type="button" data-i="4" aria-pressed="false">Elle part, puis cale</button>
+</div>
+<div class="x-msg" aria-live="polite"><p id="mtDmT" style="margin:0"></p></div>
+<div class="note" style="margin-top:16px"><p><b>Avant de chercher loin</b> : coupe-circuit rouge sur « marche », point mort, béquille repliée, embrayage tiré, essence dans le réservoir. Un gant suffit à basculer le coupe-circuit.</p></div>
+<h3 style="margin-top:28px">Lire une bougie</h3>
+<ul>
+<li><b>Beige ou grise, sèche</b> : tout va bien.</li>
+<li><b>Noire et sèche</b> : trop d’essence, ou trop de petits trajets.</li>
+<li><b>Noire et grasse</b> : de l’huile passe dans le cylindre.</li>
+<li><b>Mouillée d’essence</b> : l’essence arrive, mais l’étincelle manque, ou le moteur est noyé.</li>
+<li><b>Blanche, avec des cloques</b> : elle a trop chauffé.</li>
+</ul>
+<p><span class="tag exh">Retour d’usage</span> Sur un forum, une Honda CBF 1000 refusait de démarrer béquille sortie, témoin de point mort allumé. Tous les avis pointaient le contacteur de béquille ou la détection du point mort. Le fil s’arrête sans la réponse : un forum donne des pistes, pas toujours la solution.</p>
+</section>
+
+<section id="mt-symptomes">
+<h2>Bruits, vibrations et comportement</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Symptôme</th><th>Pistes, de la plus simple à la plus grave</th></tr></thead>
+<tbody>
+<tr><td>Claquement à l’accélération et à la décélération</td><td>chaîne détendue, kit usé, amortisseurs de couple dans la roue</td></tr>
+<tr><td>Cliquetis régulier en haut du moteur, à froid</td><td>jeu aux soupapes trop grand, tendeur de chaîne de distribution</td></tr>
+<tr><td>Le guidon tremble en décélérant</td><td>pneu avant usé ou mal équilibré, roulements de direction</td></tr>
+<tr><td>La moto tire d’un côté</td><td>pression, roue arrière mal alignée, fourche tordue après une chute</td></tr>
+<tr><td>Clac dans la direction au freinage</td><td>roulements de direction desserrés</td></tr>
+<tr><td>Le levier de frein devient mou</td><td>air ou eau dans le liquide, fuite : on ne roule plus</td></tr>
+<tr><td>Le levier pulse au freinage</td><td>disque voilé ou usé inégalement</td></tr>
+<tr><td>Fumée bleue</td><td>de l’huile brûle : joints de soupapes ou segments</td></tr>
+<tr><td>Phares trop forts, ampoules qui grillent</td><td>le régulateur laisse monter la tension</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Deux tests faciles</h3>
+<p><b>La direction.</b> Frein avant serré, pousse et tire la moto. Un petit choc senti sous les doigts, à la jonction du cadre et de la fourche, trahit du jeu dans les roulements.</p>
+<p><b>L’embrayage.</b> En roulant doucement sur un rapport élevé, ouvre les gaz franchement. Si le régime bondit alors que la vitesse reste la même, l’embrayage patine. On fait ce test sur une route vide, en ligne droite.</p>
+</section>
+
+<section id="mt-debats">
+<h2>Idées reçues sur la moto</h2>
+<p>Les ateliers et les forums en sont pleins. L’échelle est la même que partout dans ce cours.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>On entend</th><th>Ce qu’on sait</th></tr></thead>
+<tbody>
+<tr><td>« Le frein avant fait tomber »</td><td><span class="tag open">Établi</span> C’est le blocage qui fait tomber, pas le frein. L’avant fournit la plus grande part du freinage.</td></tr>
+<tr><td>« Durcir la précharge durcit la suspension »</td><td><span class="tag open">Établi</span> Non : elle rehausse la moto.</td></tr>
+<tr><td>« Une moto lourde doit pencher plus »</td><td><span class="tag open">Établi</span> Non : à même vitesse et même rayon, l’angle est presque le même. Seule la largeur des pneus le change un peu.</td></tr>
+<tr><td>« C’est l’effet gyroscopique qui tient la moto debout »</td><td><span class="tag open">Établi</span> Il aide, mais il ne suffit pas et n’est pas indispensable.</td></tr>
+<tr><td>« Chaîne bien tendue, chaîne bien réglée »</td><td><span class="tag open">Établi</span> Non : trop tendue, elle détruit les roulements.</td></tr>
+<tr><td>« L’huile noire est à changer »</td><td><span class="tag">Ordre de grandeur</span> La couleur ne suffit pas : une huile qui noircit fait son travail de nettoyage. On suit l’échéance.</td></tr>
+<tr><td>« Passer les vitesses sans débrayer casse la boîte »</td><td><span class="tag warn">Débattu</span> Un shifter le fait à chaque fois, en coupant la charge au bon moment. Fait à la main et mal synchronisé, cela use les crabots.</td></tr>
+<tr><td>« Les pneus à la limite légale suffisent »</td><td><span class="tag open">Établi</span> Pas sous la pluie. Yamaha demande plus que la loi.</td></tr>
+<tr><td>« Un pot libre donne beaucoup de chevaux »</td><td><span class="tag exh">Retour d’usage</span> Surtout du bruit, sur une petite cylindrée. Sans réglage de l’injection, le gain est faible ou nul. Aucune mesure fiable trouvée pour une 125.</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Une bonne habitude.</b> Devant un conseil, demande-toi trois choses : est-ce que le manuel en parle ? est-ce que la personne a mesuré ? est-ce qu’elle vend quelque chose ?</p></div>
+</section>
+
+<section id="mt-revision12">
+<h2>Révision de la séance 12</h2>
+<details><summary>De quoi un moteur de moto a-t-il besoin pour démarrer ?</summary><p class="ans">Un démarreur qui tourne, de l’essence, une étincelle au bon moment et de la compression.</p></details>
+<details><summary>Le démarreur tourne bien mais la moto ne part pas. Où cherches-tu ?</summary><p class="ans">Du côté de l’essence et de l’étincelle. La batterie est hors de cause.</p></details>
+<details><summary>Que raconte une bougie mouillée d’essence ?</summary><p class="ans">L’essence arrive, mais l’étincelle manque, ou le moteur est noyé.</p></details>
+<details><summary>Comment repère-t-on du jeu dans la direction ?</summary><p class="ans">Frein avant serré, on pousse et on tire la moto. Un petit choc à la jonction du cadre et de la fourche trahit le jeu.</p></details>
+<details><summary>Le levier de frein de la moto devient mou. Que fais-tu ?</summary><p class="ans">Je ne roule plus. Il y a de l’air ou de l’eau dans le liquide, ou une fuite.</p></details>
+<details><summary>Une moto plus lourde doit-elle pencher plus dans le même virage ?</summary><p class="ans">Non. À même vitesse et même rayon, l’angle est presque le même.</p></details>
+</section>
+<section id="mo-sources"><h2>Sources</h2><p>Les chiffres de la MT-125 viennent de la fiche 2014 à 2019. Les régimes sont des ordres de grandeur.</p><ul class="src"><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/moteur-4-temps.php" target="_blank" rel="noopener">Le moteur 4 temps (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/fiches/tech-yamaha-mt-125.php" target="_blank" rel="noopener">Fiche technique Yamaha MT-125 (Le Repaire des motards)</a></li><li><a href="https://en.wikipedia.org/wiki/Trellis_frame" target="_blank" rel="noopener">Motorcycle frame : moteur élément porteur (Wikipédia, en anglais)</a></li><li><a href="https://www.speedway.fr/3047-huile-boite-de-vitesse" target="_blank" rel="noopener">Huile de boîte de vitesse moto et embrayage (Speedway)</a></li><li><a href="https://en.wikipedia.org/wiki/Wasted_spark_system" target="_blank" rel="noopener">Wasted spark system (Wikipédia, en anglais)</a></li><li><a href="https://www.fiches-auto.fr/articles-auto/notions-techniques/s-2537-pourquoi-y-a-t-il-un-regime-maximal-sur-les-moteurs-.php" target="_blank" rel="noopener">Pourquoi y a-t-il un régime maximal sur les moteurs ? (Fiches-auto)</a></li><li><a href="https://www.motorradonline.de/technik/motortechnik-verstaendlich-erklaert-fireblade-und-panigale/" target="_blank" rel="noopener">Régimes d’une Fireblade et d’une Panigale à 252 km/h (Motorrad, en allemand)</a></li></ul><h3 style="margin-top:24px">Compléments et séances 3 à 12 : textes officiels, études et constructeurs</h3><ul class="src"><li><a href="https://www.pieces-yam.com/thumbs/y/pdf/pbr3f8199f0f.pdf" target="_blank" rel="noopener">Manuel du propriétaire Yamaha MT-125, 2015 (PDF)</a></li><li><a href="https://www.pieces-yam.com/thumbs/y/pdf/5d7-f8199-f0.pdf" target="_blank" rel="noopener">Manuel du propriétaire Yamaha YZF-R125, 2007 (PDF)</a></li><li><a href="https://cdn.yamaha-motor.eu/owner-manuals/Motorcycles/U3MWF3.PDF" target="_blank" rel="noopener">Manuel du propriétaire Yamaha SR125, 2001 (PDF)</a></li><li><a href="https://cdn2.yamaha-motor.eu/prod/product-assets/2021/MT125/Factsheets/2021-MT125_fr-FR.pdf" target="_blank" rel="noopener">Fiche Yamaha MT-125, 2021 : VVA et embrayage anti-dribble (PDF)</a></li><li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37538?lang=en" target="_blank" rel="noopener">Contrôle technique des deux-roues (Service-Public, version anglaise)</a></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048245860" target="_blank" rel="noopener">Article R323-27 du Code de la route (Légifrance)</a></li><li><a href="https://www.legislation.gov.uk/eur/2013/168/annex/VIII/data.pdf" target="_blank" rel="noopener">Règlement européen 168/2013, annexe VIII : ABS et freinage combiné (PDF, en anglais)</a></li><li><a href="https://www.tnpf.fr/motos_scooters/pneumatiques-pour-motos-et-scooters/?print=pdf" target="_blank" rel="noopener">Pneumatiques pour motos et scooters (TNPF)</a></li><li><a href="https://www.iihs.org/research-topics/motorcycles" target="_blank" rel="noopener">Effet de l’ABS sur les accidents mortels (IIHS, en anglais)</a></li><li><a href="https://publications.lib.chalmers.se/records/fulltext/235886/235886.pdf" target="_blank" rel="noopener">Thèse de Matteo Rizzi sur la sécurité à moto, 2016 (Chalmers, en anglais)</a></li><li><a href="https://repository.tudelft.nl/record/uuid:c4ea3469-55d9-46d6-9536-3a9b39fcc26c" target="_blank" rel="noopener">A bicycle can be self-stable without gyroscopic or caster effects (TU Delft, 2011)</a></li><li><a href="https://www.honda.fr/content/dam/local/france/motorcycles/proprietaires/guides/ABS-D_CBS.pdf" target="_blank" rel="noopener">ABS et freinage combiné (Honda, PDF)</a></li></ul><h3 style="margin-top:24px">Compléments et séances 3 à 12 : encyclopédies et presse spécialisée</h3><ul class="src"><li><a href="https://en.wikipedia.org/wiki/Bicycle_and_motorcycle_dynamics" target="_blank" rel="noopener">Dynamique des deux-roues (Wikipédia, en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Big-bang_firing_order" target="_blank" rel="noopener">Ordres d’allumage (Wikipédia, en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Slipper_clutch" target="_blank" rel="noopener">Embrayage anti-dribble (Wikipédia, en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Motorcycle_brakes" target="_blank" rel="noopener">Freins de moto (Wikipédia, en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Motorcycle_fork" target="_blank" rel="noopener">Fourches de moto (Wikipédia, en anglais)</a></li><li><a href="https://en.wikipedia.org/wiki/Motorcycle_frame" target="_blank" rel="noopener">Cadres de moto (Wikipédia, en anglais)</a></li><li><a href="https://cycleworld.com/story/blogs/ask-kevin/motorcycle-engine-twin-cylinder-explained" target="_blank" rel="noopener">Les bicylindres (Cycle World, en anglais)</a></li><li><a href="https://cycleworld.com/how-does-motorcycle-gearbox-work" target="_blank" rel="noopener">La boîte de vitesses (Cycle World, en anglais)</a></li><li><a href="https://www.cycleworld.com/ask-kevin-valve-clearance-check-and-adjustment" target="_blank" rel="noopener">Le jeu aux soupapes (Cycle World, en anglais)</a></li><li><a href="https://www.cycleworld.com/is-air-cooling-better-than-liquid-cooling/" target="_blank" rel="noopener">Refroidissement par air ou par liquide (Cycle World, en anglais)</a></li><li><a href="https://www.cycleworld.com/2015/02/26/bosch-motorcycle-stability-control-all-in-one-motorcycle-safety-system-explained/" target="_blank" rel="noopener">Le contrôle de stabilité Bosch (Cycle World, en anglais)</a></li><li><a href="https://www.motorcyclistonline.com/motorcycle-transmissions-and-false-neutrals-mc-garage-videos" target="_blank" rel="noopener">Les faux points morts (Motorcyclist, en anglais)</a></li><li><a href="https://www.visordown.com/features/guides/what-270-degree-crankshaft-parallel-twin-and-why-are-they-so-popular" target="_blank" rel="noopener">Le bicylindre calé à 270° (Visordown, en anglais)</a></li><li><a href="https://bennetts.co.uk/bikesocial/news-and-views/advice/bike-maintenance/how-to-check-adjust-valve-clearances-motorcycle" target="_blank" rel="noopener">Régler le jeu aux soupapes d’une ZX-6R (BikeSocial, en anglais)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/cadre.php" target="_blank" rel="noopener">Les cadres (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/moteur-2-temps.php" target="_blank" rel="noopener">Le moteur 2 temps (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/carburateur.php" target="_blank" rel="noopener">Le carburateur (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/mecanique/injection-electronique.php" target="_blank" rel="noopener">L’injection électronique (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/transmission-automatique.php" target="_blank" rel="noopener">Les transmissions automatiques (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/double-embrayage.php" target="_blank" rel="noopener">Le double embrayage (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/huile-moteur-moto-synthetique-minerale-lubrifiant.php" target="_blank" rel="noopener">L’huile moteur, et ses commentaires de lecteurs (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/pratique/retendre-sa-chaine.php" target="_blank" rel="noopener">Retendre sa chaîne (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/conseils/savoir-freiner.php" target="_blank" rel="noopener">Savoir freiner (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/amortisseurs.php" target="_blank" rel="noopener">Les amortisseurs (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/conseils/guidonnage.php" target="_blank" rel="noopener">Le guidonnage (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/conseils/pilotage.php" target="_blank" rel="noopener">Pilotage et contre-braquage (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/pneumatiques.php" target="_blank" rel="noopener">Les pneumatiques (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/technique/remisage.php" target="_blank" rel="noopener">Le remisage (Le Repaire des motards)</a></li><li><a href="https://www.lerepairedesmotards.com/conseils/10-choses-a-verifier-quand-sa-moto-ne-demarre-pas.php" target="_blank" rel="noopener">10 choses à vérifier quand sa moto ne démarre pas (Le Repaire des motards)</a></li><li><a href="https://www.caradisiac.com/procedure-de-reglage-123864.htm" target="_blank" rel="noopener">Régler ses suspensions (Caradisiac)</a></li><li><a href="https://www.caradisiac.com/comment-faire-durer-sa-batterie-moto-qu-en-faire-en-fin-de-vie-les-conseils-d-un-pro-pour-tout-savoir-223375.htm" target="_blank" rel="noopener">Faire durer sa batterie (Caradisiac)</a></li><li><a href="https://www.moto-net.com/article/pneus-motos-les-conseils-pratiques-pour-bien-rouler.html" target="_blank" rel="noopener">Pneus moto : conseils pratiques, 2010 (Moto-Net)</a></li><li><a href="https://www.cleanrider.com/catalogue/moto-electrique/zero-motorcycles/zero-motorcycles-sr-f/" target="_blank" rel="noopener">Zero SR/F (Cleanrider)</a></li></ul><h3 style="margin-top:24px">Compléments et séances 3 à 12 : vendeurs, garages et assureurs</h3><ul class="src"><li><a href="https://www.motul.com/en-DE/discover-motul/Oelmythen" target="_blank" rel="noopener">Les idées reçues sur l’huile (Motul, en anglais)</a></li><li><a href="https://cdn1.louis.de/content/catalogue/articles/zusatz/anl/Oeltipp_FR_14.pdf" target="_blank" rel="noopener">Conseils sur l’huile (Louis, PDF)</a></li><li><a href="https://services.totalenergies.fr/faq/q/entretien-vehicule-peut-mettre-de-lhuile-de-voiture-dans-une-moto" target="_blank" rel="noopener">Huile de voiture dans une moto (TotalEnergies)</a></li><li><a href="https://services.totalenergies.fr/mon-vehicule/conseils-entretien/entretien-kit-chaine" target="_blank" rel="noopener">Entretien du kit chaîne (TotalEnergies)</a></li><li><a href="https://www.speedway.fr/pages/10-blog/33-conseil-tuto/1103-quand-changer-son-kit-chaine-moto.html" target="_blank" rel="noopener">Quand changer son kit chaîne (Speedway)</a></li><li><a href="https://www.speedway.fr/pages/10-blog/33-conseil-tuto/1062-graisser-chaine-moto-guide-entretien.html" target="_blank" rel="noopener">Graisser sa chaîne (Speedway)</a></li><li><a href="https://www.tvsmotor.com/media/blog/assist-and-slipper-clutch-how-it-works-and-why-its-important" target="_blank" rel="noopener">Embrayage assisté et anti-dribble (TVS, en anglais)</a></li><li><a href="https://www.motoplanete.com/actualite-moto/articles/18751/kit-dembrayage-moto-les-idees-recues-et-vrais-symptomes/page.html" target="_blank" rel="noopener">Embrayage : idées reçues et symptômes (Motoplanète)</a></li><li><a href="https://www.revzilla.com/common-tread/why-things-are-the-way-they-are-desmodromic-valves" target="_blank" rel="noopener">La distribution desmodromique (RevZilla, en anglais)</a></li><li><a href="https://www.revzilla.com/common-tread/bye-desmo-hello-granturismo-ducatis-radical-new-v4-engine" target="_blank" rel="noopener">Le V4 Granturismo de Ducati (RevZilla, en anglais)</a></li><li><a href="https://www.revzilla.com/common-tread/how-does-a-quickshifter-work" target="_blank" rel="noopener">Le shifter (RevZilla, en anglais)</a></li><li><a href="https://www.revzilla.com/common-tread/how-to-test-your-motorcycles-stator-and-regulator-rectifier" target="_blank" rel="noopener">Tester le stator et le régulateur (RevZilla, en anglais)</a></li><li><a href="https://www.jdpower.com/motorcycles/shopping-guides/how-to-know-if-regulator-rectifier-is-bad" target="_blank" rel="noopener">Régulateur en panne : tensions et symptômes (J.D. Power, en anglais)</a></li><li><a href="https://www.allopneus.com/guide-pratique/moto/guide-achat/lire-un-pneu-moto/" target="_blank" rel="noopener">Lire un pneu moto (Allopneus)</a></li><li><a href="https://www.vitecontrole.fr/guide/type-vehicule/moto" target="_blank" rel="noopener">Contrôle technique moto : prix et calendrier (ViteContrôle)</a></li><li><a href="https://www.maif.fr/conseils-prevention/la-route/deux-roues/debridage-deux-roues.html" target="_blank" rel="noopener">Le débridage des deux-roues (MAIF)</a></li></ul><h3 style="margin-top:24px">Compléments et séances 3 à 12 : forums (témoignages, sans mesure)</h3><ul class="src"><li><a href="https://horizonsunlimited.com/hubb/tech/is-wd40-actually-harmful-chain-67747" target="_blank" rel="noopener">Le WD-40 abîme-t-il une chaîne ? (Horizons Unlimited, en anglais)</a></li><li><a href="https://forum-auto.matmut.fr/forum/YAMAHA/YBR-125/MECA-RUN-P18250-BONNE-HUILE-MOTEUR--/5075390/678" target="_blank" rel="noopener">Huile moteur d’une YBR 125 (forum Matmut)</a></li><li><a href="https://forum-auto.matmut.fr/forum/HONDA/CBF-1000-F/PROBLEME-DE-DEMARRAGE-AVEC-BEQUILLE/5161349/385" target="_blank" rel="noopener">Une CBF 1000 qui ne démarre pas sur béquille (forum Matmut)</a></li></ul></section>

@@ -38,7 +38,7 @@ test('parties d’un cours : une seule séance du cours peut être révisée', a
   await puce(page, 'Mécanique moto').click();
   await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
   await page.locator('.db-parties .db-puce', { hasText: 'Séance 2' }).click();
-  await expect(page.locator('.db-jour')).toContainText(/6\s*cartes/);
+  await expect(page.locator('.db-jour')).toContainText(/8\s*cartes/);
   await page.locator('.db-parties .db-puce', { hasText: 'Tout le cours' }).click();
   await puce(page, 'Tous').click();
   await expect(page.locator('.db-parties')).toHaveCount(0);
