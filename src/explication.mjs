@@ -3,7 +3,7 @@
 const HORS = /^ms-|(^|-)(exo|suivi|sources|revision\d*|reviser|quiz|lecture|final|parties|p|dex|depannage)(-|$)/;
 const MOTS = 30;        /* en dessous, le chapitre n'a pas assez de texte pour être expliqué */
 const POINTS = 10;
-const OUTILS = 'details,.xp,.nd,.so-exo,.seg,.ctrl,.x-msg,.x-read,.x-pills,.status,[aria-live],button,input,select,textarea,label,svg,canvas,script,style';
+const OUTILS = 'details,.xp,.cg,.sr,.savoir,.nd,.so-exo,.seg,.ctrl,.x-msg,.x-read,.x-pills,.status,[aria-live],button,input,select,textarea,label,svg,canvas,script,style';
 
 const propre = (t) => t.replace(/\s+/g, ' ').trim();
 

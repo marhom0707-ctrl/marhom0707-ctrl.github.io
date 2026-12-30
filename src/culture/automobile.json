@@ -1,0 +1,57 @@
+{
+ "cours": "automobile",
+ "fiches": [
+  {
+   "nom": "la voiture",
+   "chapitres": {
+    "au-bidon": [
+     {"q": "Dans « 5W-30 », que veut dire le W ?", "bonne": "Winter, l’hiver", "faux": ["Water, l’eau", "Weight, le poids", "Work, le travail"], "exp": "Le nombre avant le W décrit l’huile au démarrage par grand froid."},
+     {"q": "Dans « 5W-30 », que décrit le nombre 30 ?", "bonne": "L’épaisseur de l’huile à 100 °C", "faux": ["Sa fluidité au grand froid", "Le nombre de mois avant la vidange", "La contenance du bidon"], "exp": "Le nombre après le tiret dit si l’huile reste assez épaisse à chaud."},
+     {"q": "Quelle norme indique pour quel moteur une huile est faite ?", "bonne": "ACEA", "faux": ["OBD", "ABS", "AdBlue"], "exp": "La norme compte plus que la marque."},
+     {"q": "Quelles classes ACEA sont faites pour les moteurs avec un système de dépollution ?", "bonne": "Les classes C", "faux": ["Les classes A", "Les classes B", "Les classes W"], "exp": "Les classes A et B sont pour l’essence et le diesel sans filtre à particules."},
+     {"q": "Selon le Touring Club Suisse, quelle consommation d’huile est normale pour 10 000 km ?", "bonne": "Un demi-litre à un litre et demi", "faux": ["Aucune", "Trois à quatre litres", "Cinq litres"], "exp": "Au-delà d’un litre pour 2 000 km, il y a un défaut à réparer."},
+     {"q": "Pour une voiture qui ne roule qu’en ville, quelle fréquence de vidange est prudente ?", "bonne": "Une fois par an", "faux": ["Une fois par mois", "Tous les cinq ans", "Jamais"], "exp": "Les trajets courts abîment l’huile plus vite."},
+     {"q": "Que bouche peu à peu une huile inadaptée, qui laisse trop de cendres ?", "bonne": "Le filtre à particules", "faux": ["Le radiateur", "Le filtre d’habitacle", "Le réservoir"], "exp": "La bonne référence est celle du carnet d’entretien."}
+    ],
+    "au-carburant": [
+     {"q": "Que mesure l’indice d’octane ?", "bonne": "La résistance au cliquetis", "faux": ["L’énergie contenue dans l’essence", "La part d’éthanol", "La propreté de l’essence"], "exp": "Le SP98 ne contient pas plus d’énergie que le SP95."},
+     {"q": "Combien d’éthanol le SP95-E10 contient-il au plus ?", "bonne": "10 %", "faux": ["5 %", "25 %", "85 %"], "exp": "Le SP95 et le SP98 E5 en contiennent jusqu’à 5 %."},
+     {"q": "Quelle part d’éthanol y a-t-il dans l’E85 ?", "bonne": "60 à 85 %", "faux": ["5 à 10 %", "20 à 30 %", "100 %"], "exp": "Il est réservé aux voitures Flex Fuel ou équipées d’un boîtier."},
+     {"q": "Environ combien consomme-t-on en plus avec l’E85 qu’avec le SP95 ?", "bonne": "20 %", "faux": ["1 à 2 %", "50 %", "100 %"], "exp": "L’éthanol contient moins d’énergie par litre que l’essence."},
+     {"q": "Pour savoir quel carburant revient le moins cher, que faut-il comparer ?", "bonne": "Le prix aux 100 km", "faux": ["Le prix au litre", "L’indice d’octane", "Le prix du plein"], "exp": "Coût aux 100 km = prix du litre × consommation."},
+     {"q": "Tu t’es trompé de pompe. Que faut-il éviter à tout prix ?", "bonne": "Mettre le contact", "faux": ["Ouvrir le capot", "Appeler un garage", "Laisser la voiture sur place"], "exp": "La pompe électrique enverrait le mauvais carburant dans tout le circuit."},
+     {"q": "Quelle erreur de carburant est la plus dangereuse ?", "bonne": "De l’essence dans un diesel", "faux": ["Du SP98 dans une voiture au SP95", "Du SP95 (E5) à la place du SP95-E10", "Un plein de gazole dans un diesel"], "exp": "Le gazole graisse aussi la pompe haute pression, l’essence non."}
+    ],
+    "au-entretien": [
+     {"q": "Quand deux limites sont données, en kilomètres et en années, laquelle compte ?", "bonne": "La première atteinte", "faux": ["La dernière atteinte", "Toujours les kilomètres", "Toujours les années"], "exp": "Le carnet d’entretien de la voiture passe toujours avant les repères."},
+     {"q": "Tous les combien change-t-on le liquide de frein ?", "bonne": "2 ans", "faux": ["6 mois", "5 ans", "10 ans"], "exp": "Sinon, la pédale devient molle à chaud."},
+     {"q": "Combien de temps dure environ une batterie 12 V ?", "bonne": "5 ans", "faux": ["1 an", "2 ans", "15 ans"], "exp": "Une vieille batterie lâche surtout en hiver."},
+     {"q": "À quelle épaisseur de garniture faut-il changer les plaquettes avant ?", "bonne": "Dès 2 mm", "faux": ["Dès 5 mm", "Dès 10 mm", "Quand il n’en reste plus"], "exp": "Elles durent en général 30 000 à 40 000 km."},
+     {"q": "Dans quelle fourchette change-t-on la courroie de distribution ?", "bonne": "100 000 à 160 000 km", "faux": ["10 000 à 20 000 km", "30 000 à 50 000 km", "300 000 à 400 000 km"], "exp": "Il y a aussi une limite en années. Si on oublie : moteur détruit."},
+     {"q": "Une tache claire à jaune, glissante, près d’une roue : quel liquide est-ce ?", "bonne": "Du liquide de frein", "faux": ["Du lave-glace", "De l’eau de la climatisation", "De l’huile moteur"], "exp": "Il ne faut pas rouler."},
+     {"q": "L’été, une flaque d’eau claire et sans odeur sous la voiture : d’où vient-elle ?", "bonne": "De la climatisation", "faux": ["Du radiateur", "Des freins", "Du réservoir"], "exp": "C’est de la condensation : rien à faire."},
+     {"q": "Tous les combien change-t-on le filtre d’habitacle quand on roule en ville ?", "bonne": "10 000 km", "faux": ["1 000 km", "60 000 km", "100 000 km"], "exp": "25 000 km à la campagne."},
+     {"q": "Comment serre-t-on les écrous d’une roue ?", "bonne": "En croix", "faux": ["En suivant le cercle", "Un seul sur deux", "Roue en l’air"], "exp": "On redescend d’abord la voiture, puis on contrôle le serrage après quelques dizaines de kilomètres."}
+    ],
+    "au-controle": [
+     {"q": "Quand une voiture neuve passe-t-elle son premier contrôle technique ?", "bonne": "Dans les six mois avant ses quatre ans", "faux": ["Dès la première année", "Dans les six mois avant ses deux ans", "À ses dix ans"], "exp": "Ensuite, c’est tous les deux ans."},
+     {"q": "Tous les combien repasse-t-on ensuite le contrôle technique d’une voiture ?", "bonne": "Tous les deux ans", "faux": ["Tous les ans", "Tous les trois ans", "Tous les cinq ans"], "exp": "Le premier a lieu dans les six mois avant les quatre ans."},
+     {"q": "Combien de points le contrôleur vérifie-t-il sur une voiture ?", "bonne": "133", "faux": ["33", "80", "500"], "exp": "Il ne démonte rien et ne juge pas l’état du moteur."},
+     {"q": "Avec une défaillance majeure, combien de temps a-t-on pour la contre-visite ?", "bonne": "Deux mois", "faux": ["Une semaine", "Six mois", "Un an"], "exp": "On peut rouler pendant ce temps."},
+     {"q": "Avec une défaillance critique, jusqu’à quand peut-on rouler ?", "bonne": "Jusqu’à la fin du jour même", "faux": ["Deux mois", "Une semaine", "Aussi longtemps qu’on veut"], "exp": "C’est la plus grave des trois catégories."},
+     {"q": "Combien coûte l’amende forfaitaire si on roule sans contrôle valide ?", "bonne": "135 €", "faux": ["35 €", "68 €", "1 500 €"], "exp": "Le montant est le même en général pour une moto."},
+     {"q": "Comment s’appelle le rapport gratuit et officiel sur l’histoire d’une voiture d’occasion ?", "bonne": "HistoVec", "faux": ["Argus", "DEKRA", "OBD"], "exp": "C’est le vendeur qui peut te le partager."}
+    ],
+    "au-voyants": [
+     {"q": "Un voyant rouge s’allume. Que faire ?", "bonne": "S’arrêter dès que c’est sûr et couper le moteur", "faux": ["Rouler jusqu’au garage le plus proche", "Attendre le prochain entretien", "Rien, c’est une information"], "exp": "Exemples : pression d’huile, température, freins, batterie."},
+     {"q": "Que signale le voyant moteur orange qui clignote ?", "bonne": "Des ratés de combustion", "faux": ["Un réservoir presque vide", "Une porte mal fermée", "Un pneu dégonflé"], "exp": "Du carburant non brûlé peut faire fondre le catalyseur : lève le pied et arrête-toi."},
+     {"q": "Où se trouve le plus souvent la prise de diagnostic OBD ?", "bonne": "Sous le volant", "faux": ["Dans le coffre", "Sous le siège arrière", "Près de la batterie"], "exp": "Un petit lecteur branché dessus affiche les codes."},
+     {"q": "Combien de caractères compte un code de diagnostic ?", "bonne": "Cinq", "faux": ["Trois", "Huit", "Dix"], "exp": "Par exemple P0301."},
+     {"q": "Un code de diagnostic commence par P. Quelle famille désigne-t-il ?", "bonne": "Le moteur et la transmission", "faux": ["Le châssis", "La carrosserie", "La communication entre calculateurs"], "exp": "C : châssis. B : carrosserie. U : communication."},
+     {"q": "Un code de diagnostic commence par C. Quelle famille désigne-t-il ?", "bonne": "Le châssis", "faux": ["Le moteur", "La carrosserie", "La climatisation"], "exp": "Les freins et la direction en font partie."},
+     {"q": "Que désigne un code de diagnostic ?", "bonne": "Un symptôme", "faux": ["Une pièce à changer", "Une date d’entretien", "Un prix de réparation"], "exp": "Un même code peut avoir plusieurs causes."}
+    ]
+   }
+  }
+ ]
+}

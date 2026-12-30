@@ -1,0 +1,12 @@
+{
+ "cours": "cryptographie",
+ "recits": {
+  "c-enigma": [
+   { "mot": "rotors", "texte": "Dans les années 1930, l’armée allemande chiffre ses messages avec Enigma et la croit indéchiffrable." },
+   { "mot": "Rejewski", "texte": "En 1932, le Polonais Marian Rejewski reconstitue le câblage interne d’Enigma avec des maths, sans avoir la machine." },
+   { "mot": "Bomba", "texte": "En 1938, les Polonais construisent la Bomba, une machine pour tester les réglages." },
+   { "mot": "partage", "texte": "À l’été 1939, ils transmettent leurs travaux aux Français et aux Britanniques." },
+   { "mot": "Bletchley Park", "texte": "Fin 1939, début 1940, Alan Turing conçoit la Bombe avec Gordon Welchman pour retrouver la clé du jour." }
+  ]
+ }
+}

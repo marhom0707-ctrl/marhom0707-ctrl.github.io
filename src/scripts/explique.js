@@ -1,6 +1,7 @@
-/* « Explique avec tes mots », en bas des chapitres : on explique, on compare avec le cours, on se note soi-même.
+/* « Explique avec tes mots », en bas des chapitres à comprendre (src/savoirs.json) : on explique, on compare avec le cours, on se note soi-même.
    La note crée une carte (mes-cours-cartes, clé exp:<section>) : le chapitre revient ensuite dans les révisions. */
 import { seExplique, pointsChapitre, titreChapitre, idExplication } from '../explication.mjs';
+import { estType } from '../savoirs.mjs';
 import { suites } from '../memoire.mjs';
 import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTES, K_REGL } from '../revisions-commun.mjs';
 
@@ -56,8 +57,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
   }
 
   ((window.SITE && window.SITE.cours) || []).forEach(function (c) {
-    if (c.hors || !c.explique) return;   /* "explique": false dans cours.json : fiches de marque (culture.js à la place) */
     var pe = D.getElementById('p-' + c.id);
-    if (pe) Array.prototype.filter.call(pe.children, seExplique).forEach(monter);
+    if (pe) Array.prototype.filter.call(pe.children, function (s) { return estType(c.id, s.id, 'comprendre') && seExplique(s); }).forEach(monter);
   });
 })();

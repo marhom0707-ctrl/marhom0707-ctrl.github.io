@@ -1,0 +1,42 @@
+{
+ "cours": "bricolage",
+ "fiches": [
+  {
+   "nom": "le bricolage",
+   "chapitres": {
+    "br-outils": [
+     {"q": "À quoi sert le ruban PTFE (téflon) ?", "bonne": "À l’étanchéité d’un raccord fileté sans joint", "faux": ["À isoler un fil électrique", "À coller du bois", "À reboucher un trou"], "exp": "Il comble le jeu entre les filets."},
+     {"q": "Un raccord a un joint torique. Faut-il ajouter du ruban PTFE ?", "bonne": "Non, c’est le joint qui fait l’étanchéité", "faux": ["Oui, toujours", "Oui, trois tours", "Seulement pour l’eau chaude"], "exp": "Le ruban ne sert que s’il n’y a pas de joint."},
+     {"q": "Quel produit fait un joint souple entre une baignoire et le mur ?", "bonne": "Le silicone sanitaire", "faux": ["Le mastic acrylique", "L’enduit de lissage", "La colle à bois"], "exp": "Le mastic acrylique sert aux petites fentes à l’intérieur, à peindre ensuite."},
+     {"q": "Quel produit bouche une petite fente à l’intérieur, à peindre ensuite ?", "bonne": "Le mastic acrylique", "faux": ["Le silicone sanitaire", "Le ruban PTFE", "Le dégrippant"], "exp": "Le silicone sanitaire sert aux joints souples d’une baignoire ou d’un évier."},
+     {"q": "Quel autre nom donne-t-on aux clés six pans ?", "bonne": "Clés Allen", "faux": ["Clés à molette", "Clés à pipe", "Clés plates"], "exp": "Elles font partie de la caisse à outils de départ."},
+     {"q": "Quel enduit passe-t-on en dernier sur un trou rebouché ?", "bonne": "L’enduit de lissage", "faux": ["L’enduit de rebouchage", "Le mastic acrylique", "Le silicone"], "exp": "Le rebouchage remplit le trou, le lissage rend la surface lisse."},
+     {"q": "Pour un outil utilisé une fois par an, qu’est-ce qui suffit ?", "bonne": "L’emprunter ou le louer", "faux": ["L’acheter neuf", "Le fabriquer", "S’en passer"], "exp": "Inutile d’acheter une mallette de cent pièces."}
+    ],
+    "br-qui": [
+     {"q": "En location, qui paie en général les ampoules, les prises et les interrupteurs ?", "bonne": "Le locataire", "faux": ["Le propriétaire", "L’assurance", "Le syndic"], "exp": "Le petit entretien revient au locataire."},
+     {"q": "Qui prend en charge ce qui est usé par le temps ?", "bonne": "Le propriétaire", "faux": ["Le locataire", "Le voisin", "L’assurance"], "exp": "C’est la vétusté."},
+     {"q": "Comment appelle-t-on l’usure normale due au temps ?", "bonne": "La vétusté", "faux": ["La caution", "Le préavis", "La malfaçon"], "exp": "Elle est à la charge du propriétaire, comme les grosses réparations."},
+     {"q": "Qui paie en général l’entretien annuel d’une chaudière individuelle ?", "bonne": "Le locataire", "faux": ["Le propriétaire", "La mairie", "Le fournisseur de gaz"], "exp": "Sauf si le bail dit autre chose."},
+     {"q": "Une fuite vient d’un tuyau usé. Qui doit la faire réparer ?", "bonne": "Le propriétaire", "faux": ["Le locataire", "Le voisin du dessous", "Le plombier de l’immeuble"], "exp": "Signale-la par écrit, avec des photos."},
+     {"q": "Que veut dire « à ta charge » ?", "bonne": "Que tu paies", "faux": ["Que tu dois le faire toi-même", "Que c’est interdit", "Que l’assurance rembourse"], "exp": "Tu peux faire appel à un professionnel."}
+    ],
+    "br-calendrier": [
+     {"q": "Tous les combien appuie-t-on sur le bouton test du différentiel ?", "bonne": "Chaque mois", "faux": ["Chaque semaine", "Chaque année", "Tous les cinq ans"], "exp": "Avec la manette du groupe de sécurité et le détecteur de fumée."},
+     {"q": "À quelle saison purge-t-on les radiateurs ?", "bonne": "En automne", "faux": ["Au printemps", "En été", "En plein hiver"], "exp": "C’est aussi le moment d’entretenir la chaudière."},
+     {"q": "Pourquoi manœuvrer un robinet d’arrêt deux fois par an ?", "bonne": "Pour qu’il ne se grippe pas", "faux": ["Pour économiser l’eau", "Pour enlever le calcaire des tuyaux", "Pour régler la pression"], "exp": "Il marchera ainsi le jour de la fuite."},
+     {"q": "Tous les combien nettoie-t-on les mousseurs des robinets ?", "bonne": "Tous les trois mois", "faux": ["Tous les jours", "Tous les deux ans", "Tous les dix ans"], "exp": "Comme le siphon de la douche et le filtre de la hotte."},
+     {"q": "Que vérifie-t-on chaque année sur les tuyaux de gaz ?", "bonne": "Leur date", "faux": ["Leur couleur", "Leur poids", "Leur température"], "exp": "On vérifie en même temps les flexibles et les joints de silicone."},
+     {"q": "À quelle fréquence nettoie-t-on le filtre du lave-vaisselle ?", "bonne": "Chaque mois", "faux": ["Chaque année", "Tous les deux ans", "À chaque lavage"], "exp": "En même temps que les boutons test."}
+    ],
+    "br-pro": [
+     {"q": "Dans quel cas faut-il appeler un professionnel sans hésiter ?", "bonne": "Une odeur de brûlé au tableau électrique", "faux": ["Un robinet qui goutte", "Un gond qui grince", "Un trou laissé par un cadre"], "exp": "Comme une odeur de gaz, une prise noircie ou une fuite dans un mur."},
+     {"q": "Pour une urgence, que demande-t-on avant le déplacement ?", "bonne": "Le prix du déplacement, de l’heure et des majorations", "faux": ["La marque des outils", "Le nom du fournisseur", "Rien, on paie après"], "exp": "Puis on se limite à la mise en sécurité."},
+     {"q": "En urgence, à quoi limite-t-on l’intervention ?", "bonne": "À la mise en sécurité", "faux": ["À un simple avis", "À la rénovation complète", "Au changement de toutes les pièces"], "exp": "Le reste se fait plus tard, avec un devis."},
+     {"q": "De quoi faut-il se méfier dans la boîte aux lettres ?", "bonne": "Des prospectus qui ressemblent à des numéros officiels", "faux": ["Des factures d’eau", "Des lettres du propriétaire", "Des avis de la mairie"], "exp": "Prépare ta propre liste de numéros à l’avance."},
+     {"q": "Quand ce n’est pas urgent, que demande-t-on ?", "bonne": "Plusieurs devis écrits et détaillés", "faux": ["Un seul prix au téléphone", "Une facture d’avance", "Un accord oral"], "exp": "Des photos aident à décrire la panne."}
+    ]
+   }
+  }
+ ]
+}

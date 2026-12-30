@@ -48,7 +48,6 @@
  },
  {
   "id": "marques",
-  "explique": false,
   "label": "Marques de moto",
   "icone": "list",
   "unit": "marques",
@@ -69,7 +68,6 @@
  },
  {
   "id": "histoiremoto",
-  "explique": false,
   "label": "Histoire de la moto",
   "icone": "horloge",
   "unit": "périodes",

@@ -4,7 +4,8 @@ import { test, expect, ouvrir } from './base.mjs';
 test('fiche de marque : questions au hasard à la place de « Explique avec tes mots »', async ({ page }) => {
   await ouvrir(page, 'marques');
   await page.locator('#p-marques .pr a', { hasText: 'Yamaha' }).click();
-  await expect(page.locator('#p-marques .xp')).toHaveCount(0);
+  await expect(page.locator('#p-marques .xp:not(.rc)')).toHaveCount(0);
+  await expect(page.locator('#p-marques .rc')).toHaveCount(9);
   await expect(page.locator('#p-marques .cg')).toHaveCount(9 * 6);
   for (const sid of ['mq-yamaha', 'mq-yamaha-histoire', 'mq-yamaha-modeles', 'mq-yamaha-revision']) {
     const b = page.locator('#' + sid + ' .cg');
@@ -22,7 +23,8 @@ test('fiche de marque : questions au hasard à la place de « Explique avec tes 
 
 test('histoire de la moto : questions au hasard dans chaque période', async ({ page }) => {
   await ouvrir(page, 'histoiremoto');
-  await expect(page.locator('#p-histoiremoto .xp')).toHaveCount(0);
+  await expect(page.locator('#p-histoiremoto .xp:not(.rc)')).toHaveCount(0);
+  await expect(page.locator('#p-histoiremoto .rc')).toHaveCount(5);
   await expect(page.locator('#p-histoiremoto .cg')).toHaveCount(7);
   await page.locator('#p-histoiremoto .pr a', { hasText: 'La révolution japonaise' }).click();
   const b = page.locator('#hm-japonais .cg');
@@ -34,5 +36,5 @@ test('histoire de la moto : questions au hasard dans chaque période', async ({ 
 test('la mécanique moto garde « Explique avec tes mots »', async ({ page }) => {
   await ouvrir(page, 'moto');
   expect(await page.locator('#p-moto .xp').count()).toBeGreaterThan(10);
-  await expect(page.locator('#p-moto .cg')).toHaveCount(0);
+  await expect(page.locator('#p-moto .cg')).toHaveCount(2);   /* carnet d'entretien et contrôle technique */
 });

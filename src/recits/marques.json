@@ -1,0 +1,14 @@
+{
+ "cours": "marques",
+ "recits": {
+  "mq-yamaha-histoire": { "1955": "entreprise à part", "1964": "premiers titres", "1970": "quatre-temps", "1979": "Paris-Dakar", "1986": "Motobécane", "1998": "R1", "2004": "Rossi", "2021": "Quartararo", "2026": "moteur en V" },
+  "mq-honda-histoire": { "1948": "Soichiro", "1949": "Dream", "1958": "Super Cub", "1961": "île de Man", "1969": "CB750", "1974": "Gold Wing", "1979": "pistons ovales, en course", "1992": "pistons ovales, sur route", "2006": "airbag", "2017": "cent millions" },
+  "mq-kawasaki-histoire": { "1954": "Meihatsu", "1960": "Meguro", "1969": "trois-cylindres et vert", "1972": "Z1", "1984": "Ninja", "1990": "air forcé", "1993": "Superbike", "2015": "compresseur et Rea" },
+  "mq-suzuki-histoire": { "1909": "métiers à tisser", "1952": "vélo à moteur", "1954": "nouveau nom", "1962": "premier titre", "1976": "Sheene", "1985": "GSX-R", "1993": "Schwantz", "1999": "Hayabusa", "2020": "Mir", "2022": "départ" },
+  "mq-bmw-histoire": { "1923": "R32", "1935": "fourche", "1980": "G/S", "1981": "Paris-Dakar", "1983": "quatre cylindres", "1988": "ABS", "2009": "sportive", "2013": "boxer refroidi par liquide", "2020": "R 18" },
+  "mq-ducati-histoire": { "1926": "radio", "1946": "Cucciolo", "1954": "Taglioni", "1972": "Imola", "1985": "Castiglioni", "1993": "Monster", "1994": "916", "2007": "Stoner", "2012": "Audi", "2022": "Bagnaia" },
+  "mq-triumph-histoire": { "1902": "première moto", "1937": "Speed Twin", "1940": "bombardements", "1959": "Bonneville", "1973": "usine occupée", "1983": "faillite et rachat", "1990": "Hinckley", "2002": "incendie", "2019": "Moto2", "2023": "Bajaj" },
+  "mq-ktm-histoire": { "1934": "atelier", "1953": "R100", "1974": "motocross", "1992": "Pierer", "1994": "Duke", "2001": "Dakar", "2007": "arrivée de Bajaj", "2013": "Husqvarna", "2020": "Binder", "2024": "dettes", "2025": "Bajaj aux commandes" },
+  "mq-harley-histoire": { "1903": "cabane", "1909": "bicylindre en V", "1920": "numéro un", "1936": "Knucklehead", "1957": "Sportster", "1969": "AMF", "1981": "treize cadres", "1983": "club", "2019": "LiveWire", "2021": "Pan America" }
+ }
+}

@@ -3,6 +3,7 @@ import { ecart } from './memoire.mjs';
 
 export const K_CARTES = 'mes-cours-cartes';    /* { idCarte: carte } : voir memoire.mjs */
 export const K_REGL = 'mes-cours-reglages';    /* { nouvelles, retention, ordre, choix, tout: { cours: true }, intro: { d, n } } */
+export const K_SERIES = 'mes-cours-series';   /* { série: { élément: { t, v } } } : voir serie.mjs */
 export const NOTES = ['À revoir', 'Difficile', 'Moyen', 'Facile'];
 
 export function lire(cle, defaut) {
@@ -29,3 +30,11 @@ export function libelleIntervalle(i) {
   if (i < 60) return i + ' j';
   return i >= 360 ? '1 an' : Math.round(i / 30) + ' mois';
 }
+export function empreinte(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+/* récits : les mots-clés donnés pour raconter, puis les épisodes pour comparer */
+export const htmlMots = (E) => '<ol class="rc-mots">' + E.map((e) => '<li>' + esc(e.mot) + '</li>').join('') + '</ol>';
+export const htmlEpisodes = (E) => '<ol class="rc-ok">' + E.map((e) => '<li>' + (e.an ? '<b>' + e.an + '</b> · ' : '') + esc(e.texte) + '</li>').join('') + '</ol>';

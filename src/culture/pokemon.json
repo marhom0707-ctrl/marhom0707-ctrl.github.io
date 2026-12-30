@@ -1,0 +1,51 @@
+{
+ "cours": "pokemon",
+ "fiches": [
+  {
+   "nom": "les Pokémon",
+   "chapitres": {
+    "pk-intro": [
+     {"q": "Quelle est la région de la première génération ?", "bonne": "Kanto", "faux": ["Johto", "Hoenn", "Unys", "Galar"], "exp": "Jeux Rouge, Bleu, en 1996."},
+     {"q": "Avec quels jeux commence la première génération ?", "bonne": "Rouge, Bleu", "faux": ["Or, Argent", "Rubis, Saphir", "Noir, Blanc", "Épée, Bouclier"], "exp": "Région de Kanto, en 1996."},
+     {"q": "Dans quelle région choisit-on Bulbizarre, Salamèche ou Carapuce ?", "bonne": "Kanto", "faux": ["Johto", "Hoenn", "Unys", "Galar"], "exp": "Ce sont les trois Pokémon de départ de la première génération."},
+     {"q": "Quelle est la région de la deuxième génération ?", "bonne": "Johto", "faux": ["Hoenn", "Sinnoh", "Kalos", "Paldea"], "exp": "Jeux Or, Argent, en 1999."},
+     {"q": "Avec quels jeux commence la deuxième génération ?", "bonne": "Or, Argent", "faux": ["Rubis, Saphir", "Diamant, Perle", "X, Y", "Écarlate, Violet"], "exp": "Région de Johto, en 1999."},
+     {"q": "Dans quelle région choisit-on Germignon, Héricendre ou Kaiminus ?", "bonne": "Johto", "faux": ["Hoenn", "Sinnoh", "Kalos", "Paldea"], "exp": "Ce sont les trois Pokémon de départ de la deuxième génération."},
+     {"q": "Quelle est la région de la troisième génération ?", "bonne": "Hoenn", "faux": ["Sinnoh", "Unys", "Alola", "Kanto"], "exp": "Jeux Rubis, Saphir, en 2002."},
+     {"q": "Avec quels jeux commence la troisième génération ?", "bonne": "Rubis, Saphir", "faux": ["Diamant, Perle", "Noir, Blanc", "Soleil, Lune", "Rouge, Bleu"], "exp": "Région de Hoenn, en 2002."},
+     {"q": "Dans quelle région choisit-on Arcko, Poussifeu ou Gobou ?", "bonne": "Hoenn", "faux": ["Sinnoh", "Unys", "Alola", "Kanto"], "exp": "Ce sont les trois Pokémon de départ de la troisième génération."},
+     {"q": "Quelle est la région de la quatrième génération ?", "bonne": "Sinnoh", "faux": ["Unys", "Kalos", "Galar", "Johto"], "exp": "Jeux Diamant, Perle, en 2006."},
+     {"q": "Avec quels jeux commence la quatrième génération ?", "bonne": "Diamant, Perle", "faux": ["Noir, Blanc", "X, Y", "Épée, Bouclier", "Or, Argent"], "exp": "Région de Sinnoh, en 2006."},
+     {"q": "Dans quelle région choisit-on Tortipouss, Ouisticram ou Tiplouf ?", "bonne": "Sinnoh", "faux": ["Unys", "Kalos", "Galar", "Johto"], "exp": "Ce sont les trois Pokémon de départ de la quatrième génération."},
+     {"q": "Quelle est la région de la cinquième génération ?", "bonne": "Unys", "faux": ["Kalos", "Alola", "Paldea", "Hoenn"], "exp": "Jeux Noir, Blanc, en 2010."},
+     {"q": "Avec quels jeux commence la cinquième génération ?", "bonne": "Noir, Blanc", "faux": ["X, Y", "Soleil, Lune", "Écarlate, Violet", "Rubis, Saphir"], "exp": "Région d’Unys, en 2010."},
+     {"q": "Dans quelle région choisit-on Vipélierre, Gruikui ou Moustillon ?", "bonne": "Unys", "faux": ["Kalos", "Alola", "Paldea", "Hoenn"], "exp": "Ce sont les trois Pokémon de départ de la cinquième génération."},
+     {"q": "Quelle est la région de la sixième génération ?", "bonne": "Kalos", "faux": ["Alola", "Galar", "Kanto", "Sinnoh"], "exp": "Jeux X, Y, en 2013."},
+     {"q": "Avec quels jeux commence la sixième génération ?", "bonne": "X, Y", "faux": ["Soleil, Lune", "Épée, Bouclier", "Rouge, Bleu", "Diamant, Perle"], "exp": "Région de Kalos, en 2013."},
+     {"q": "Dans quelle région choisit-on Marisson, Feunnec ou Grenousse ?", "bonne": "Kalos", "faux": ["Alola", "Galar", "Kanto", "Sinnoh"], "exp": "Ce sont les trois Pokémon de départ de la sixième génération."},
+     {"q": "Quelle est la région de la septième génération ?", "bonne": "Alola", "faux": ["Galar", "Paldea", "Johto", "Unys"], "exp": "Jeux Soleil, Lune, en 2016."},
+     {"q": "Avec quels jeux commence la septième génération ?", "bonne": "Soleil, Lune", "faux": ["Épée, Bouclier", "Écarlate, Violet", "Or, Argent", "Noir, Blanc"], "exp": "Région d’Alola, en 2016."},
+     {"q": "Dans quelle région choisit-on Brindibou, Flamiaou ou Otaquin ?", "bonne": "Alola", "faux": ["Galar", "Paldea", "Johto", "Unys"], "exp": "Ce sont les trois Pokémon de départ de la septième génération."},
+     {"q": "Quelle est la région de la huitième génération ?", "bonne": "Galar", "faux": ["Paldea", "Kanto", "Hoenn", "Kalos"], "exp": "Jeux Épée, Bouclier, en 2019."},
+     {"q": "Avec quels jeux commence la huitième génération ?", "bonne": "Épée, Bouclier", "faux": ["Écarlate, Violet", "Rouge, Bleu", "Rubis, Saphir", "X, Y"], "exp": "Région de Galar, en 2019."},
+     {"q": "Dans quelle région choisit-on Ouistempo, Flambino ou Larméléon ?", "bonne": "Galar", "faux": ["Paldea", "Kanto", "Hoenn", "Kalos"], "exp": "Ce sont les trois Pokémon de départ de la huitième génération."},
+     {"q": "Quelle est la région de la neuvième génération ?", "bonne": "Paldea", "faux": ["Kanto", "Johto", "Sinnoh", "Alola"], "exp": "Jeux Écarlate, Violet, en 2022."},
+     {"q": "Avec quels jeux commence la neuvième génération ?", "bonne": "Écarlate, Violet", "faux": ["Rouge, Bleu", "Or, Argent", "Diamant, Perle", "Soleil, Lune"], "exp": "Région de Paldea, en 2022."},
+     {"q": "Dans quelle région choisit-on Poussacha, Chochodile ou Coiffeton ?", "bonne": "Paldea", "faux": ["Kanto", "Johto", "Sinnoh", "Alola"], "exp": "Ce sont les trois Pokémon de départ de la neuvième génération."},
+     {"q": "Quel est le numéro de Pikachu dans le Pokédex national ?", "bonne": "25", "faux": ["1", "7", "151"], "exp": "Bulbizarre est le numéro 1."},
+     {"q": "Quel Pokémon porte le numéro 1 ?", "bonne": "Bulbizarre", "faux": ["Pikachu", "Salamèche", "Mew"], "exp": "Pikachu est le 25."},
+     {"q": "Combien de Pokémon compte la première génération ?", "bonne": "151", "faux": ["100", "251", "1 025"], "exp": "Ils viennent de la région de Kanto."}
+    ],
+    "pk-cartes": [
+     {"q": "Quelle énergie des cartes regroupe les types Eau et Glace ?", "bonne": "Eau", "faux": ["Incolore", "Métal", "Psy"], "exp": "Les cartes ont moins d’énergies que les jeux vidéo n’ont de types."},
+     {"q": "Quelle énergie des cartes regroupe Psy, Spectre et Fée ?", "bonne": "Psy", "faux": ["Obscurité", "Incolore", "Dragon"], "exp": "Depuis la série Épée et Bouclier."},
+     {"q": "Quelle énergie des cartes regroupe Combat, Roche et Sol ?", "bonne": "Combat", "faux": ["Métal", "Plante", "Feu"], "exp": "Depuis la série Épée et Bouclier."},
+     {"q": "Quelle énergie des cartes regroupe Ténèbres et Poison ?", "bonne": "Obscurité", "faux": ["Psy", "Plante", "Métal"], "exp": "Sur des cartes plus anciennes, le Poison était avec la Plante, puis avec Psy."},
+     {"q": "Quelle énergie des cartes regroupe Normal et Vol ?", "bonne": "Incolore", "faux": ["Combat", "Dragon", "Électrique"], "exp": "Depuis la série Épée et Bouclier."},
+     {"q": "Dans quelle énergie des cartes range-t-on le type Insecte ?", "bonne": "Plante", "faux": ["Combat", "Obscurité", "Incolore"], "exp": "Avec le type Plante."},
+     {"q": "Où lit-on la faiblesse d’un Pokémon sur sa carte ?", "bonne": "En bas de la carte", "faux": ["En haut à gauche", "Au dos", "Dans son nom"], "exp": "La table des 18 types ne s’applique pas telle quelle aux cartes."}
+    ]
+   }
+  }
+ ]
+}

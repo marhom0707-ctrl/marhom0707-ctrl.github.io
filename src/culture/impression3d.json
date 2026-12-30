@@ -1,0 +1,29 @@
+{
+ "cours": "impression3d",
+ "fiches": [
+  {
+   "nom": "l’impression 3D",
+   "chapitres": {
+    "i3-familles": [
+     {"q": "Combien y a-t-il de familles de machines d’impression 3D ?", "bonne": "Sept", "faux": ["Deux", "Quatre", "Douze"], "exp": "À la maison, on croise surtout le fil fondu et la résine."},
+     {"q": "Quelles sont les deux familles qu’on trouve à la maison ?", "bonne": "Le fil fondu et la résine", "faux": ["La poudre et le métal", "Le papier et le bois", "Le métal et la résine"], "exp": "FDM pour le fil, SLA ou DLP pour la résine."},
+     {"q": "Quelle technique dépose un filament ramolli par une buse chauffée ?", "bonne": "FDM / FFF", "faux": ["SLA / DLP", "SLS / SLM / EBM", "LOM"], "exp": "C’est la technique la moins chère."},
+     {"q": "Quelle technique durcit une résine liquide avec de la lumière ?", "bonne": "SLA / DLP", "faux": ["FDM / FFF", "DED", "LOM"], "exp": "Elle donne de très bons détails."},
+     {"q": "Quelle technique fond ou fritte une poudre étalée en fines couches ?", "bonne": "SLS / SLM / EBM", "faux": ["SLA / DLP", "FDM / FFF", "PolyJet"], "exp": "Avec un laser, un faisceau d’électrons ou une lampe infrarouge."},
+     {"q": "Quelle technique colle ou soude des feuilles découpées ?", "bonne": "LOM", "faux": ["DED", "PolyJet", "FDM / FFF"], "exp": "C’est la stratification de couches."},
+     {"q": "Quelle technique permet de réparer des pièces métalliques ?", "bonne": "DED", "faux": ["LOM", "SLA / DLP", "PolyJet"], "exp": "Elle est réservée à l’industrie, notamment l’aéronautique."},
+     {"q": "Quelle technique projette un liquide « colle » sur un lit de poudre ?", "bonne": "Binder jetting", "faux": ["DED", "SLA / DLP", "LOM"], "exp": "Rapide et sans supports, mais les pièces sont plutôt fragiles."}
+    ],
+    "i3-materiaux": [
+     {"q": "Par quel filament commencer ?", "bonne": "Le PLA", "faux": ["L’ABS", "Le TPU", "Le PETG"], "exp": "Le PETG est le deuxième à essayer."},
+     {"q": "Vers quelle température le PLA se ramollit-il ?", "bonne": "60 °C", "faux": ["20 °C", "120 °C", "200 °C"], "exp": "Pas dans une voiture au soleil, ni près d’une source chaude."},
+     {"q": "Quel filament est souple ?", "bonne": "Le TPU", "faux": ["Le PLA", "Le PETG", "L’ASA"], "exp": "Pour des patins, des joints ou des coques. On l’imprime lentement."},
+     {"q": "Pour quel filament un caisson est-il recommandé ?", "bonne": "L’ABS ou l’ASA", "faux": ["Le PLA", "Le PETG", "Le TPU"], "exp": "Ils se déforment facilement."},
+     {"q": "Quel filament est apprécié en extérieur ?", "bonne": "L’ASA", "faux": ["Le PLA", "Le TPU", "Aucun"], "exp": "Il sert aussi aux pièces qui chauffent."},
+     {"q": "À quelle température de plateau imprime-t-on le PLA ?", "bonne": "50 à 60 °C", "faux": ["0 à 10 °C", "90 à 110 °C", "185 à 235 °C"], "exp": "185 à 235 °C, c’est la température de la buse."},
+     {"q": "Qu’est-ce qui fait crépiter le filament et donne une surface granuleuse ?", "bonne": "L’humidité", "faux": ["La poussière", "Le froid", "La lumière"], "exp": "L’eau absorbée se vaporise à la chauffe."}
+    ]
+   }
+  }
+ ]
+}

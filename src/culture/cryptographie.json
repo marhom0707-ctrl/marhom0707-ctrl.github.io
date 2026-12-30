@@ -1,0 +1,20 @@
+{
+ "cours": "cryptographie",
+ "fiches": [
+  {
+   "nom": "la cryptographie",
+   "chapitres": {
+    "c-enigma": [
+     {"q": "Qui a reconstitué le câblage interne d’Enigma ?", "bonne": "Marian Rejewski", "faux": ["Alan Turing", "Gordon Welchman", "Adi Shamir"], "exp": "En 1932, avec des maths et sans avoir la machine sous les yeux."},
+     {"q": "De quel pays était Marian Rejewski ?", "bonne": "De Pologne", "faux": ["De France", "De Grande-Bretagne", "D’Allemagne"], "exp": "Les Polonais ont transmis leurs travaux aux Français et aux Britanniques."},
+     {"q": "En quelle année Rejewski reconstitue-t-il le câblage d’Enigma ?", "bonne": "1932", "faux": ["1914", "1940", "1945"], "exp": "Avec la théorie des permutations."},
+     {"q": "Comment s’appelle la machine construite par les Polonais en 1938 ?", "bonne": "La Bomba", "faux": ["La Bombe", "Colossus", "Enigma"], "exp": "La Bombe, avec un e, est celle de Turing et Welchman."},
+     {"q": "Où Alan Turing a-t-il travaillé sur Enigma ?", "bonne": "À Bletchley Park", "faux": ["À Cambridge", "À Varsovie", "À Berlin"], "exp": "Il y conçoit la Bombe avec Gordon Welchman."},
+     {"q": "Avec qui Alan Turing a-t-il conçu la Bombe ?", "bonne": "Gordon Welchman", "faux": ["Marian Rejewski", "Peter Shor", "Blaise de Vigenère"], "exp": "Fin 1939, début 1940."},
+     {"q": "Comment appelle-t-on un bout de texte probable, comme « rien à signaler » ?", "bonne": "Un crib", "faux": ["Une clé", "Un rotor", "Un qubit"], "exp": "Les messages allemands contenaient des formules prévisibles."},
+     {"q": "Quel défaut d’Enigma a aidé à la casser ?", "bonne": "Une lettre n’est jamais chiffrée en elle-même", "faux": ["Elle ne chiffre pas les chiffres", "Elle n’a que trois lettres", "Elle oublie la fin des messages"], "exp": "Cela permet d’éliminer des positions du crib."}
+    ]
+   }
+  }
+ ]
+}

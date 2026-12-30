@@ -5,7 +5,10 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
 import { suites, souvenir, stabilite, melanger, choisirNouvelles, ordonner, RETENTION, RETENTIONS } from '../memoire.mjs';
 import { titreChapitre, texteChapitre, pointsChapitre } from '../explication.mjs';
 import { WORDS, NOIMG, CENT, MILL, imageDe, compter } from '../major.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTES, K_REGL } from '../revisions-commun.mjs';
+import { estType } from '../savoirs.mjs';
+import { episodes } from '../recit.mjs';
+import { cartesRatees } from '../culture-page.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, empreinte, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -16,7 +19,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ];
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES];
   var NOUVELLES_PAR_JOUR = 10;
   var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */
@@ -52,11 +55,6 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
 
   /* ---------- cartes de révision : les questions « Questions de révision » des cours ---------- */
   var cartes = null, ordreCours = [];
-  function empreinte(s) {
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return (h >>> 0).toString(36);
-  }
   function listerCartes() {
     cartes = [];
     ordreCours = Array.prototype.map.call(D.querySelectorAll('.hm-card[data-k]'), function (a) { return a.getAttribute('data-k'); });
@@ -98,16 +96,20 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
     var g = p && (p.groupes || []).filter(function (x) { return x[1].indexOf(sec) >= 0; })[0];
     return g ? g[0] : '';
   }
-  /* chapitres déjà expliqués une fois (explique.js) : ils reviennent comme des cartes */
+  /* chapitres déjà expliqués ou racontés une fois (explique.js, recit.js) : ils reviennent comme des cartes.
+     Un chapitre reclassé en faits ou en par cœur ne revient plus sous cette forme ; sa carte reste dans la progression. */
   function explications(store) {
     var out = [];
     Object.keys(store).forEach(function (id) {
       if (id.indexOf('exp:') !== 0) return;
       var sec = $(id.slice(4)), pe = sec && sec.closest('.page');
       if (!pe) return;
-      var c = pe.id.slice(2);
-      out.push({ id: id, c: c, sec: sec.id, g: groupeDe(c, sec.id), exp: sec, q: esc(titreChapitre(sec)) });
+      var c = pe.id.slice(2), rec = estType(c, sec.id, 'raconter') ? episodes(sec) : null;
+      if (!rec && !estType(c, sec.id, 'comprendre')) return;
+      out.push({ id: id, c: c, sec: sec.id, g: groupeDe(c, sec.id), exp: sec, rec: rec, q: esc(titreChapitre(sec)) });
     });
+    /* questions au hasard ratées (culture.js) */
+    cartesRatees(store).forEach(function (x) { out.push({ id: x.id, c: x.c, sec: x.sec, g: groupeDe(x.c, x.sec), q: esc(x.q), a: esc(x.a) }); });
     return out;
   }
   function nomCours(c) {
@@ -187,12 +189,13 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
     }
     var c = S.file[S.pos], st = lire(K_CARTES, {})[c.id];
     var pct = Math.round(S.pos / S.file.length * 100);
-    var h = '<div class="db-top"><span class="db-mut">' + esc(nomCours(c.c)) + (c.exp ? ' · explication ' : ' · carte ') + (S.pos + 1) + ' sur ' + S.file.length + '</span>' +
+    var h = '<div class="db-top"><span class="db-mut">' + esc(nomCours(c.c)) + (c.rec ? ' · récit ' : c.exp ? ' · explication ' : ' · carte ') + (S.pos + 1) + ' sur ' + S.file.length + '</span>' +
       '<button type="button" class="db-quit" id="db-quit">Quitter</button></div>' +
       '<div class="db-bar"><i style="width:' + pct + '%"></i></div>' +
-      (c.exp || c.ms ? '<p class="eyebrow db-exp">' + (c.exp ? 'Explique avec tes mots' : c.titre) + '</p>' : '') + '<div class="db-q">' + c.q + '</div>';
+      (c.exp || c.ms ? '<p class="eyebrow db-exp">' + (c.rec ? 'Raconte de mémoire' : c.exp ? 'Explique avec tes mots' : c.titre) + '</p>' : '') + '<div class="db-q">' + c.q + '</div>';
     if (!S.montre) {
-      if (c.exp) h += '<p class="db-mut">Comme à quelqu’un qui n’y connaît rien. À voix haute, sur papier ou ici.</p><textarea class="xp-in" id="db-brouillon" rows="5" aria-label="Mon explication (facultatif, non enregistrée)" placeholder="Facultatif. Ce texte n’est pas enregistré.">' + esc(S.brouillon) + '</textarea>';
+      if (c.rec) h += '<p class="db-mut">Raconte l’histoire avec ces mots-clés. À voix haute, sur papier ou ici.</p>' + htmlMots(c.rec) + '<textarea class="xp-in" id="db-brouillon" rows="5" aria-label="Mon récit (facultatif, non enregistré)" placeholder="Facultatif. Ce texte n’est pas enregistré.">' + esc(S.brouillon) + '</textarea>';
+      else if (c.exp) h += '<p class="db-mut">Comme à quelqu’un qui n’y connaît rien. À voix haute, sur papier ou ici.</p><textarea class="xp-in" id="db-brouillon" rows="5" aria-label="Mon explication (facultatif, non enregistrée)" placeholder="Facultatif. Ce texte n’est pas enregistré.">' + esc(S.brouillon) + '</textarea>';
       h += '<button type="button" class="btn db-show" id="db-show">' + (c.exp ? 'Comparer avec le cours' : 'Montrer la réponse') + '</button>';
     } else {
       h += c.exp ? htmlComparer(c) : '<div class="db-a">' + c.a + '</div>';
@@ -214,9 +217,9 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
     });
   }
   function htmlComparer(c) {
-    var pts = pointsChapitre(c.exp);
+    var pts = c.rec || pointsChapitre(c.exp);
     return (S.brouillon.trim() ? '<p class="xp-moi">' + esc(S.brouillon.trim()) + '</p>' : '') +
-      (pts.length ? '<p class="db-mut">As-tu parlé de ces points du chapitre ?</p><ul class="xp-pts">' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      (c.rec ? '<p class="db-mut">As-tu raconté tous ces épisodes, dans cet ordre ?</p>' + htmlEpisodes(c.rec) : pts.length ? '<p class="db-mut">As-tu parlé de ces points du chapitre ?</p><ul class="xp-pts">' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
       '<details class="xp-cours"' + (pts.length ? '' : ' open') + '><summary>Relire le texte du chapitre</summary><div class="db-a">' + texteChapitre(c.exp).innerHTML + '</div></details>';
   }
   function focusRate() { var b = D.querySelector('#db-seance .db-r2'); if (b) b.focus(); }

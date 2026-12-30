@@ -1,6 +1,7 @@
 /* Page Pokémon : table des types, Pokédex par génération et global, exercices (noms, types, points forts et faibles).
    Données : src/pokemon.json, fabriqué par outils/pokemon-donnees.mjs. */
 import D from '../pokemon.json';
+import { serie, quatre } from '../serie.mjs';
 
 (function () {
   'use strict';
@@ -34,7 +35,7 @@ import D from '../pokemon.json';
   }
   function ligne(titre, l) { return l.length ? '<div class="pk-l"><b>' + titre + '</b><span>' + tys(l) + '</span></div>' : ''; }
   function defense(def) {
-    return [[4, 'Très faible (× 4)'], [2, 'Faible (× 2)'], [0.5, 'Résiste (× ½)'], [0.25, 'Résiste beaucoup (× ¼)'], [0, 'Insensible (× 0)']].map(function (x) {
+    return [[4, 'Très faible (× 4)'], [2, 'Faible (× 2)'], [0.5, 'Résiste (× ½)'], [0.25, 'Résiste beaucoup (× ¼)'], [0, 'Insensible (× 0)']].map(function (x) {
       return ligne(x[1], tous(function (a) { return mult(a, def) === x[0]; }));
     }).join('');
   }
@@ -87,8 +88,8 @@ import D from '../pokemon.json';
   function fiche(i) {
     var nb = L.filter(function (p) { return p.t.indexOf(i) >= 0; }).length;
     $('pk-fiche').innerHTML = '<div class="row"><strong>' + ty(i) + '</strong><span class="meta">' + nb + ' Pokémon sur ' + L.length + '</span></div>' +
-      '<h3>Quand il attaque</h3>' + (ligne('Super efficace (× 2)', tous(function (d) { return X[i][d] === 2; })) || '<p>Super efficace contre aucun type.</p>') +
-      ligne('Pas très efficace (× ½)', tous(function (d) { return X[i][d] === 0.5; })) + ligne('Aucun effet (× 0)', tous(function (d) { return X[i][d] === 0; })) +
+      '<h3>Quand il attaque</h3>' + (ligne('Super efficace (× 2)', tous(function (d) { return X[i][d] === 2; })) || '<p>Super efficace contre aucun type.</p>') +
+      ligne('Pas très efficace (× ½)', tous(function (d) { return X[i][d] === 0.5; })) + ligne('Aucun effet (× 0)', tous(function (d) { return X[i][d] === 0; })) +
       '<h3 style="margin-top:14px">Quand il défend</h3>' + defense([i]);
   }
   $('pk-choix').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { presser(this, b); fiche(+b.getAttribute('data-i')); } });
@@ -129,7 +130,7 @@ import D from '../pokemon.json';
     b.addEventListener('click', function (e) {
       var x = e.target.closest('button'); if (!x) return;
       gen = prog.g = +x.getAttribute('data-g'); garder();
-      marquerGen(); limite = PAGE; filtrer(); noms.zero(); types.zero(); if (modeForces === 3) forces.zero();
+      marquerGen(); limite = PAGE; filtrer(); noms.zero(); types.zero(); sNoms.zero(); sTypes.zero(); if (modeForces === 3) forces.zero();
     });
   });
   function marquerGen() { boites.forEach(function (b) { presser(b, b.querySelector('[data-g="' + gen + '"]')); }); }
@@ -308,7 +309,7 @@ import D from '../pokemon.json';
       c = Math.random() < 0.2 ? rnd(neutres) : choisir('f', paires, ex.dernier); ex.dernier = c;
       var q = c.split('>').map(Number);
       ex.q = { cle: c, a: q[0], d: q[1], bonne: EFFETS.indexOf(X[q[0]][q[1]]) };
-      return '<p class="pk-ask">Attaque ' + ty(q[0]) + ' sur un Pokémon ' + ty(q[1]) + '</p>' + boutons(['Super efficace (× 2)', 'Dégâts normaux (× 1)', 'Pas très efficace (× ½)', 'Aucun effet (× 0)']);
+      return '<p class="pk-ask">Attaque ' + ty(q[0]) + ' sur un Pokémon ' + ty(q[1]) + '</p>' + boutons(['Super efficace (× 2)', 'Dégâts normaux (× 1)', 'Pas très efficace (× ½)', 'Aucun effet (× 0)']);
     }
     if (modeForces === 3) {
       var id;
@@ -341,6 +342,23 @@ import D from '../pokemon.json';
     } else cocher(b);
   });
   surSeg('pk-mode-forces', function (i) { modeForces = i; forces.zero(); });
+
+  /* ---------- séries rapides : ne comptent pas dans « Mon avancée » ---------- */
+  function nomsTypes(id) { return P(id).t.map(function (i) { return T[i]; }).join(' · '); }
+  var sNoms = serie($('pk-exo-noms'), { cle: 'pk-noms', titre: 'Le nom de chaque Pokémon de la génération choisie', vise: 3000,
+    elements: function () { return idsDe(gen).map(String); }, nom: function (e) { return P(e).n; },
+    question: function (e) { var q = quatre(P(e).n, idsDe(gen).map(function (i) { return P(i).n; }), melange); q.html = image(e, '', 'Pokémon à reconnaître'); return q; } });
+  var sTypes = serie($('pk-exo-types'), { cle: 'pk-types', titre: 'Le type de chaque Pokémon de la génération choisie', vise: 3500,
+    elements: function () { return idsDe(gen).map(String); }, nom: function (e) { return P(e).n + ' = ' + nomsTypes(e); },
+    question: function (e) { var q = quatre(nomsTypes(e), idsDe(gen).map(nomsTypes), melange); q.html = image(e, '', '') + '<p class="sr-r">' + P(e).n + '</p>'; return q; } });
+  /* l'effet le plus rare n'est pas noyé : tous les effets marqués, et autant de cas neutres qu'il en faut pour ne pas les deviner */
+  var DUELS = melange(paires.concat(neutres.filter(function (c, k) { return k % 4 === 0; })));
+  serie($('pk-exo-forces'), { cle: 'pk-effets', titre: 'L’effet d’une attaque', vise: 3000, elements: function () { return DUELS; },
+    nom: function (e) { var q = e.split('>'); return T[q[0]] + ' sur ' + T[q[1]] + ' ' + fois(X[q[0]][q[1]]); },
+    question: function (e) {
+      var q = e.split('>');
+      return { html: '<p class="pk-ask">Attaque ' + ty(+q[0]) + ' sur ' + ty(+q[1]) + '</p>', choix: ['Super efficace (× 2)', 'Dégâts normaux (× 1)', 'Pas très efficace (× ½)', 'Aucun effet (× 0)'], bonne: EFFETS.indexOf(X[q[0]][q[1]]) };
+    } });
 
   /* ---------- avancée ---------- */
   function barre(titre, n, total) { return '<div class="pk-bl"><span>' + titre + '</span><span>' + n + ' / ' + total + '</span><span class="db-bar"><i style="width:' + Math.round(n / total * 100) + '%"></i></span></div>'; }

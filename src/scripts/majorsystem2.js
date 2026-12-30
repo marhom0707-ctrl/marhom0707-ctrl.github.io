@@ -1,6 +1,8 @@
 /* Page Major System, partie 2 : centaines (personnages) et milliers (lieux).
    Tables, exercices pour identifier un chiffre à partir d'un personnage ou d'un lieu (et l'inverse), suivi local. */
 import { CENT, MILL, EVENEMENT } from '../major.mjs';
+import { serie } from '../serie.mjs';
+import { melanger } from '../memoire.mjs';
 
 (function () {
   'use strict';
@@ -226,4 +228,10 @@ import { CENT, MILL, EVENEMENT } from '../major.mjs';
   });
 
   syncChips(); drawSuivi(); next();
+
+  /* ---------- série rapide : ne compte pas dans le suivi ---------- */
+  var ORDRE = melanger([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce(function (l, d) { return l.concat('c' + d, 'k' + d); }, []));
+  serie($('ms-ck-exo'), { cle: 'major-ck', titre: 'Centaines et milliers, de mémoire', vise: 3000, elements: function () { return ORDRE; },
+    nom: function (e) { return KIND[e[0]].one + ' ' + e[1] + ' = ' + name(e[0], +e[1]); },
+    question: function (e) { return { html: '<p class="sr-m">' + cap(KIND[e[0]].one) + '</p><p class="sr-g">' + e[1] + '</p>', reponse: html(e[0], +e[1]) }; } });
 })();

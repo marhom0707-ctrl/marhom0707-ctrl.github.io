@@ -43,6 +43,11 @@ test('Pokémon : par exercice, le plus travaillé ; la génération de l’appar
     f('pk-progress-v1', { n: { 1: { c: 2, v: 2, s: 2 }, 4: { c: 1, v: 5, s: 0 } }, g: 1 }, { n: { 1: { c: 1, v: 1, s: 1 }, 4: { c: 5, v: 6, s: 3 } }, f: { '9>11': { c: 1, v: 1, s: 1 } }, g: 3 }),
     { n: { 1: { c: 2, v: 2, s: 2 }, 4: { c: 5, v: 6, s: 3 } }, f: { '9>11': { c: 1, v: 1, s: 1 } }, g: 1 });
 });
+test('séries rapides : par élément, le plus travaillé', () => {
+  assert.deepEqual(
+    f('mes-cours-series', { sol: { E4: { t: 900, v: 5 }, F4: { t: 0, v: 1 } } }, { sol: { E4: { t: 2000, v: 2 }, F4: { t: 1200, v: 3 } }, fa: { G3: { t: 800, v: 1 } } }),
+    { sol: { E4: { t: 900, v: 5 }, F4: { t: 1200, v: 3 } }, fa: { G3: { t: 800, v: 1 } } });
+});
 test('réglages : ceux de l’appareil, plus les cours cochés ailleurs', () => {
   assert.deepEqual(f('mes-cours-reglages', { nouvelles: 5, tout: { moto: true } }, { nouvelles: 10, tout: { echecs: true } }), { nouvelles: 5, tout: { moto: true, echecs: true } });
 });

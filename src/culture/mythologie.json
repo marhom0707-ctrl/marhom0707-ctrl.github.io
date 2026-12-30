@@ -1,0 +1,44 @@
+{
+ "cours": "mythologie",
+ "fiches": [
+  {
+   "nom": "la mythologie",
+   "chapitres": {
+    "my-titans": [
+     {"q": "Combien y a-t-il de Titans, garçons et filles réunis ?", "bonne": "Douze", "faux": ["Trois", "Sept", "Vingt"], "exp": "Six garçons et six filles."},
+     {"q": "Qui est l’épouse de Cronos ?", "bonne": "Rhéa", "faux": ["Théia", "Téthys", "Phœbé"], "exp": "Ce sont les parents de Zeus et des premiers Olympiens."},
+     {"q": "Qui est l’épouse d’Océan ?", "bonne": "Téthys", "faux": ["Rhéa", "Thémis", "Théia"], "exp": "Ce sont les parents des fleuves et des Océanides."},
+     {"q": "Qui sont les parents du Soleil, de la Lune et de l’Aurore ?", "bonne": "Hypérion et Théia", "faux": ["Cronos et Rhéa", "Océan et Téthys", "Céos et Phœbé"], "exp": "Hélios, Séléné et Éos."},
+     {"q": "Qui sont les grands-parents d’Apollon et d’Artémis ?", "bonne": "Céos et Phœbé", "faux": ["Hypérion et Théia", "Océan et Téthys", "Japet et Thémis"], "exp": "Ce sont les parents de Léto."},
+     {"q": "De qui Japet est-il le père ?", "bonne": "De Prométhée et d’Atlas", "faux": ["De Zeus et d’Hadès", "Des Muses", "D’Apollon et d’Artémis"], "exp": "Après la guerre, Atlas est condamné à porter la voûte du ciel."},
+     {"q": "Quelle Titanide représente la justice ?", "bonne": "Thémis", "faux": ["Mnémosyne", "Théia", "Rhéa"], "exp": "On lui rattache la balance de la justice."},
+     {"q": "Quelle Titanide représente la mémoire ?", "bonne": "Mnémosyne", "faux": ["Thémis", "Phœbé", "Téthys"], "exp": "Son nom a donné « mnémotechnique »."},
+     {"q": "Quel Titan reste neutre pendant la guerre contre Zeus ?", "bonne": "Océan", "faux": ["Cronos", "Crios", "Japet"], "exp": "Il représente le fleuve immense qui entoure le monde."},
+     {"q": "Combien y a-t-il de Muses ?", "bonne": "Neuf", "faux": ["Trois", "Sept", "Douze"], "exp": "Ce sont les filles de Mnémosyne et de Zeus."}
+    ],
+    "my-olympe": [
+     {"q": "De quoi Poséidon est-il le dieu ?", "bonne": "De la mer et des séismes", "faux": ["De la guerre", "De la forge", "Des moissons"], "exp": "Et aussi des chevaux. Son arme est le trident."},
+     {"q": "Quelle déesse est née tout armée de la tête de Zeus ?", "bonne": "Athéna", "faux": ["Artémis", "Aphrodite", "Héra"], "exp": "Sagesse et stratégie militaire."},
+     {"q": "Qui est la sœur jumelle d’Apollon ?", "bonne": "Artémis", "faux": ["Athéna", "Hestia", "Aphrodite"], "exp": "Déesse de la chasse et de la lune."},
+     {"q": "Quel dieu forge et travaille le feu ?", "bonne": "Héphaïstos", "faux": ["Arès", "Hermès", "Apollon"], "exp": "C’est aussi le seul dieu boiteux."},
+     {"q": "Qui est le messager des dieux ?", "bonne": "Hermès", "faux": ["Arès", "Apollon", "Dionysos"], "exp": "Il protège aussi les voyageurs et les voleurs."},
+     {"q": "Qui est la déesse de l’agriculture et des moissons ?", "bonne": "Déméter", "faux": ["Héra", "Hestia", "Artémis"], "exp": "C’est la mère de Perséphone."},
+     {"q": "De quoi Hestia est-elle la déesse ?", "bonne": "Du foyer", "faux": ["De la chasse", "De l’amour", "De la sagesse"], "exp": "Dans certaines listes, Dionysos prend sa place."},
+     {"q": "À qui Aphrodite est-elle mariée ?", "bonne": "À Héphaïstos", "faux": ["À Arès", "À Hermès", "À Zeus"], "exp": "Elle le trompe avec Arès."},
+     {"q": "Qui est la mère d’Apollon et d’Artémis ?", "bonne": "Léto", "faux": ["Maïa", "Héra", "Dioné"], "exp": "Leur père est Zeus."},
+     {"q": "Pourquoi Hadès n’est-il pas compté parmi les douze ?", "bonne": "Il vit aux Enfers", "faux": ["Il n’est pas un dieu", "Il est trop jeune", "Zeus l’a tué"], "exp": "Il est pourtant le frère de Zeus."}
+    ],
+    "my-enfers": [
+     {"q": "Quel fleuve sépare les vivants des morts ?", "bonne": "Le Styx", "faux": ["L’Océan", "Le Nil", "Le Labyrinthe"], "exp": "Les morts le traversent avec Charon."},
+     {"q": "Comment s’appelle le passeur des morts ?", "bonne": "Charon", "faux": ["Cerbère", "Sisyphe", "Éaque"], "exp": "Il se fait payer par une pièce."},
+     {"q": "Combien de têtes a Cerbère ?", "bonne": "Trois", "faux": ["Une", "Deux", "Cent"], "exp": "Ce chien empêche les morts de ressortir."},
+     {"q": "Qui sont les trois juges des Enfers ?", "bonne": "Minos, Rhadamanthe et Éaque", "faux": ["Zeus, Poséidon et Hadès", "Charon, Cerbère et Hadès", "Sisyphe, Tantale et Minos"], "exp": "Ils décident où va chaque âme."},
+     {"q": "Où vont les justes ?", "bonne": "Aux Champs Élysées", "faux": ["Au Tartare", "Dans les Prairies d’Asphodèles", "Sur l’Olympe"], "exp": "Les gens ordinaires vont dans les Prairies d’Asphodèles."},
+     {"q": "Où finit la grande majorité des morts ?", "bonne": "Dans les Prairies d’Asphodèles", "faux": ["Au Tartare", "Aux Champs Élysées", "Dans le Styx"], "exp": "Sans récompense ni punition."},
+     {"q": "Quel est le supplice de Sisyphe ?", "bonne": "Rouler un rocher sans fin", "faux": ["Ne jamais boire ni manger", "Porter le ciel", "Être changé en pierre"], "exp": "Ne jamais boire ni manger, c’est celui de Tantale."},
+     {"q": "Quel est le supplice de Tantale ?", "bonne": "Ne jamais pouvoir ni boire ni manger", "faux": ["Rouler un rocher sans fin", "Porter le ciel", "Garder l’entrée des Enfers"], "exp": "Le rocher, c’est Sisyphe."}
+    ]
+   }
+  }
+ ]
+}

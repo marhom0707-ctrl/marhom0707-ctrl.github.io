@@ -1,7 +1,10 @@
-/* « Questions au hasard » : culture générale en bas des chapitres d'une fiche de marque ou d'une page d'histoire.
-   Les dates et les modèles sont lus dans la page, les autres questions dans src/culture/<cours>.json. Rien n'est enregistré. */
+/* « Questions au hasard » : en bas des chapitres de faits (marques, histoire, dates, noms, chiffres).
+   Une question ratée devient une carte (mes-cours-cartes, clé cg:<section>:<empreinte>) et revient dans les révisions.
+   Les bonnes réponses ne sont pas enregistrées : c'est un entraînement libre. */
 import { tireur } from '../culture.mjs';
-var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'default' });
+import { fiches, idCarte } from '../culture-page.mjs';
+import { suites } from '../memoire.mjs';
+import { aujourdhui, quand, lire, ecrire, K_CARTES, K_REGL } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -10,18 +13,11 @@ var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'def
   function txt(e) { return e.textContent.replace(/\s+/g, ' ').trim(); }
   function tous(z, s) { return Array.prototype.slice.call(z.querySelectorAll(s)); }
 
-  function lireChapitre(s, ecrites) {
-    var ch = { ecrites: ecrites || [] };
-    var dates = tous(s, 'tr[data-fait]').map(function (tr) { return { an: +txt(tr.cells[0]), fait: tr.getAttribute('data-fait') }; });
-    var modeles = tous(s, '.mq-mod tbody tr').map(function (tr) {
-      var c = Array.prototype.map.call(tr.cells, txt);
-      return { nom: c[0], moteur: c[1], puissance: c[2], poids: c[3], selle: c[4], permis: c[5] };
-    });
-    var familles = tous(s, '[data-type]').map(function (e) { return { nom: txt(e.querySelector('b')), type: e.getAttribute('data-type') }; });
-    if (dates.length) ch.dates = dates;
-    if (modeles.length) ch.modeles = modeles;
-    if (familles.length) ch.familles = familles;
-    return ch;
+  /* question ratée : à revoir demain ; une seule fois par jour, comme dans les révisions */
+  function aRevoir(q) {
+    var id = idCarte(q.sid, q.carte.q), store = lire(K_CARTES, {}), t = aujourdhui();
+    if (!store[id] || store[id].l !== t) { store[id] = suites(store[id], t, id, lire(K_REGL, {}).retention)[0]; ecrire(K_CARTES, store); }
+    return quand(store[id].d);
   }
 
   function monter(section, tirer, sujet) {
@@ -45,7 +41,7 @@ var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'def
             if (m === q.bonne) { x.classList.add('ok'); x.insertAdjacentHTML('afterbegin', '<span class="qz-m" aria-hidden="true">✔ </span>'); }
             else if (m === k) { x.classList.add('ko'); x.insertAdjacentHTML('afterbegin', '<span class="qz-m" aria-hidden="true">✘ </span>'); }
           });
-          z.querySelector('.qz-fb').innerHTML = '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.exp) + '</p><button type="button" class="btn cg-go">Autre question</button>';
+          z.querySelector('.qz-fb').innerHTML = '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.exp) + '</p>' + (juste ? '' : '<p class="cg-r">Cette question reviendra ' + aRevoir(q) + ' dans tes révisions.</p>') + '<button type="button" class="btn cg-go">Autre question</button>';
           z.querySelector('.cg-go').addEventListener('click', poser);
           z.querySelector('.cg-go').focus({ preventScroll: true });
         });
@@ -55,25 +51,25 @@ var FICHIERS = import.meta.glob('../culture/*.json', { eager: true, import: 'def
     z.querySelector('.cg-go').addEventListener('click', poser);
   }
 
-  Object.keys(FICHIERS).forEach(function (f) {
-    FICHIERS[f].fiches.forEach(function (fiche) {
-      var tireurs = [];
-      Object.keys(fiche.chapitres).forEach(function (sid) {
-        var s = D.getElementById(sid);
-        if (!s) return;
-        var ch = lireChapitre(s, fiche.chapitres[sid]), t = tireur(fiche.nom, ch), h = s.querySelector('h2');
-        if (!t) return;
-        tireurs.push(tireur(fiche.nom, ch));
-        monter(s, t, txt(h));
-      });
-      /* bas de la fiche : tous les chapitres mélangés */
-      var fin = D.getElementById(fiche.melange), dernier = -1;
-      if (fin && tireurs.length) monter(fin, function () {
-        var k;
-        do { k = Math.floor(Math.random() * tireurs.length); } while (tireurs.length > 1 && k === dernier);
-        dernier = k;
-        return tireurs[k]();
-      }, fiche.tout || 'Toute la fiche ' + fiche.nom);
+  fiches().forEach(function (fiche) {
+    var tireurs = [];
+    fiche.chapitres.forEach(function (c) {
+      function nouveau() {
+        var t = tireur(fiche.nom, c.ch);
+        return t && function () { return Object.assign(t(), { sid: c.section.id }); };
+      }
+      var t = nouveau();
+      if (!t) return;
+      tireurs.push(nouveau());
+      monter(c.section, t, txt(c.section.querySelector('h2')));
     });
+    /* bas de la fiche : tous les chapitres mélangés */
+    var fin = fiche.melange && D.getElementById(fiche.melange), dernier = -1;
+    if (fin && tireurs.length) monter(fin, function () {
+      var k;
+      do { k = Math.floor(Math.random() * tireurs.length); } while (tireurs.length > 1 && k === dernier);
+      dernier = k;
+      return tireurs[k]();
+    }, fiche.tout || 'Toute la fiche ' + fiche.nom);
   });
 })();
