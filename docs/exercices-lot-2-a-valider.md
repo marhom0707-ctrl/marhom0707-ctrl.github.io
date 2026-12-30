@@ -43,7 +43,7 @@ Remets le cycle dans l’ordre. Pars du piston en haut, soupape d’admission ou
 
 - Fausse : **La moto a besoin d’un différentiel dans les virages.**
 - Juste : « La transmission primaire est cachée dans le moteur : elle relie le vilebrequin à l’embrayage et à la boîte. »
-- Juste : « La courroie est silencieuse et sans entretien, mais encombrante. »
+- Juste : « La courroie est silencieuse et ne se graisse pas, mais elle est encombrante, et il faut contrôler sa tension et son usure. »
 - Correction, `mo-transmission` : « une moto n’en a pas besoin, elle n’a qu’une roue motrice. »
 
 **Le nombre de cylindres** (`moto-erreur-cylindres`, section `mo-revision1`)

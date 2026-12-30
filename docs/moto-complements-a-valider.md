@@ -45,10 +45,10 @@ Ajouts du 30 décembre 2026. Le texte d’origine des séances 1 et 2 n’a pas 
 
 Deux questions de révision ont aussi été ajoutées à la fin des séances 1 et 2.
 
-## Deux phrases d’origine à préciser (non modifiées)
+## Deux phrases d’origine corrigées (avec l’accord de Marine, le 30 décembre 2026)
 
-- `mo-transmission`, « Le choix courant, surtout sur les petites cylindrées » (la chaîne) : la plupart des grosses sportives et des roadsters ont aussi une chaîne.
-- `mo-transmission`, « La courroie est silencieuse et sans entretien » : elle ne se graisse pas, mais sa tension et son usure se contrôlent. L’exercice `moto-erreur-differentiel` cite cette phrase : il faudrait le mettre à jour en même temps.
+- `mo-transmission`, la chaîne : « Le choix courant, surtout sur les petites cylindrées » est devenu « Le choix courant, des petites cylindrées aux grosses sportives ».
+- `mo-transmission`, la courroie : « silencieuse et sans entretien, mais encombrante » est devenu « silencieuse et ne se graisse pas, mais elle est encombrante, et il faut contrôler sa tension et son usure ». L’exercice `moto-erreur-differentiel`, qui cite cette phrase, a été mis à jour.
 
 ## Points débattus ou fragiles à relire en premier
 
