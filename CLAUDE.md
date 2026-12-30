@@ -65,6 +65,9 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - `src/cours/marques.html` : une marque = un groupe de `cours.json`, rangé par pays. Sections `mq-<marque>` (en bref), `-histoire`, `-modeles`, `-legendes`, `-savoir`, `-revision`. Sources par marque dans `mq-sources`.
 - Tableau des modèles : gamme routière de l'année, avec le millésime écrit. Poids tous pleins faits. Les prix ne sont pas notés, ils changent trop vite.
 
+- **Questions au hasard** (`.cg`, à la place de « Explique avec tes mots », coupé par `"explique": false` dans `cours.json`) : en bas de chaque chapitre d'une fiche, et tous chapitres mélangés dans `-revision`. `src/culture.mjs` fabrique les questions, `src/scripts/culture.js` les affiche. Rien n'est enregistré.
+- Pour une nouvelle marque : une fiche dans `src/culture/marques.json` (`chapitres` : les questions écrites par section, tirées du texte, avec au moins trois `faux`). Les questions sur les dates, les modèles et les noms sont lues dans la page : `data-fait` sur chaque ligne de la frise (le fait en une phrase, sans l'année), tableau `.mq-mod`, `data-type` sur les vignettes de noms.
+
 ## Installation et hors ligne
 
 - Le site s'installe (« Ajouter à l'écran d'accueil ») et s'ouvre sans réseau après une première visite : tous les fichiers sont gardés par le service worker. Les polices sont dans le site (`@fontsource`), pas chargées depuis Internet.

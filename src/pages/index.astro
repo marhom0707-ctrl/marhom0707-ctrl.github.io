@@ -25,6 +25,7 @@ import '../styles/glossaire.css';
 import '../styles/seances.css';
 import '../styles/familles.css';
 import '../styles/marques.css';
+import '../styles/culture.css';
 
 import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
@@ -75,7 +76,7 @@ const enteteHtml = entete
 // Données du site pour les scripts (aiguillage.js, nav.js).
 const site = JSON.stringify({
   familles,
-  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, vue: c.vue ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
+  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, vue: c.vue ?? null, explique: c.explique !== false, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -161,6 +162,9 @@ const site = JSON.stringify({
     </script>
     <script>
       import '../scripts/explique.js';
+    </script>
+    <script>
+      import '../scripts/culture.js';
     </script>
     <script>
       import '../scripts/nav.js';

@@ -56,7 +56,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
   }
 
   ((window.SITE && window.SITE.cours) || []).forEach(function (c) {
-    if (c.hors) return;
+    if (c.hors || !c.explique) return;   /* "explique": false dans cours.json : fiches de marque (culture.js à la place) */
     var pe = D.getElementById('p-' + c.id);
     if (pe) Array.prototype.filter.call(pe.children, seExplique).forEach(monter);
   });

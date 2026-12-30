@@ -1,0 +1,5 @@
+/* « Questions au hasard » en bas des chapitres (culture.js) ; les choix reprennent les styles du quiz. */
+.cg{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cg-t{margin:0 0 4px;font-weight:600}
+.cg-m{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.cg .qz-q:focus{outline:none}

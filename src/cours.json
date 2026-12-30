@@ -48,6 +48,7 @@
  },
  {
   "id": "marques",
+  "explique": false,
   "label": "Marques de moto",
   "icone": "list",
   "unit": "marques",
