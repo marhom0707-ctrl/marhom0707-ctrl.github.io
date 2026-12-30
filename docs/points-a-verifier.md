@@ -13,10 +13,10 @@
 - **Cryptographie** : état de l'art quantique mis à jour (estimation de Gidney 2025 : moins d'un million de qubits pour RSA-2048 ; réseau de 6 100 atomes de Caltech, 2025). Sources ajoutées.
 - **Cryptographie** : le chiffre de Vigenère a d'abord été décrit par Bellaso (1553). Source ajoutée.
 
-## À décider par l'auteur (signalés le 29 décembre 2026, non corrigés)
+## Corrigés le 30 décembre 2026, avec l'accord de l'auteur
 
-- **Mécanique auto, séance 5** : « les roues tournent plus vite que le moteur (3 750 tr/min pour 3 000) », et la question de révision « À quelle vitesse tournent les roues ? » (1 000 tr/min). C'est la vitesse à la sortie de la boîte : le pont la divise encore par environ 4 avant les roues. Le nouveau chapitre `au-pont` l'explique.
-- **Mécanique auto, séance 8** : « biellette (ou « rotule de direction ») ». La rotule est l'articulation au bout de la biellette, pas la biellette elle-même.
+- **Mécanique auto, séance 5** : 3 750 tr/min (cinquième) et 1 000 tr/min (rapport de 3 : 1) sont des vitesses à la sortie de la boîte, pas aux roues, qui tournent environ 4 fois moins vite à cause du pont. Texte et question de révision mis à jour.
+- **Mécanique auto, séance 8** : la rotule de direction est l'articulation au bout de la biellette, pas un autre nom de la biellette.
 
 ## Laissés tels quels
 
