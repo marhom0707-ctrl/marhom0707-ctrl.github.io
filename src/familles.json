@@ -7,8 +7,8 @@
   "branches": [
     { "nom": "Auto", "icone": "auto", "rubriques": [
       { "nom": "Comment ça marche", "cours": "automobile" },
-      { "nom": "Marques et modèles" },
-      { "nom": "Histoire générale" }
+      { "nom": "Marques et modèles", "cours": "marquesauto" },
+      { "nom": "Histoire générale", "cours": "histoireauto" }
     ] },
     { "nom": "Moto", "icone": "moto", "rubriques": [
       { "nom": "Comment ça marche", "cours": "moto" },

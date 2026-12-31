@@ -24,6 +24,46 @@
   ]
  },
  {
+  "id": "marquesauto",
+  "label": "Marques auto",
+  "icone": "list",
+  "unit": "marques",
+  "vue": "seances",
+  "tag": "Douze marques, leur histoire, leurs modèles et les petits trucs à savoir.",
+  "groupes": [
+    ["Renault",["ma-renault","ma-renault-histoire","ma-renault-modeles","ma-renault-legendes","ma-renault-savoir","ma-renault-revision"],"France"],
+    ["Peugeot",["ma-peugeot","ma-peugeot-histoire","ma-peugeot-modeles","ma-peugeot-legendes","ma-peugeot-savoir","ma-peugeot-revision"],"France"],
+    ["Citroën",["ma-citroen","ma-citroen-histoire","ma-citroen-modeles","ma-citroen-legendes","ma-citroen-savoir","ma-citroen-revision"],"France"],
+    ["Volkswagen",["ma-volkswagen","ma-volkswagen-histoire","ma-volkswagen-modeles","ma-volkswagen-legendes","ma-volkswagen-savoir","ma-volkswagen-revision"],"Allemagne"],
+    ["Mercedes-Benz",["ma-mercedes","ma-mercedes-histoire","ma-mercedes-modeles","ma-mercedes-legendes","ma-mercedes-savoir","ma-mercedes-revision"],"Allemagne"],
+    ["BMW",["ma-bmw","ma-bmw-histoire","ma-bmw-modeles","ma-bmw-legendes","ma-bmw-savoir","ma-bmw-revision"],"Allemagne"],
+    ["Porsche",["ma-porsche","ma-porsche-histoire","ma-porsche-modeles","ma-porsche-legendes","ma-porsche-savoir","ma-porsche-revision"],"Allemagne"],
+    ["Fiat",["ma-fiat","ma-fiat-histoire","ma-fiat-modeles","ma-fiat-legendes","ma-fiat-savoir","ma-fiat-revision"],"Italie"],
+    ["Ferrari",["ma-ferrari","ma-ferrari-histoire","ma-ferrari-modeles","ma-ferrari-legendes","ma-ferrari-savoir","ma-ferrari-revision"],"Italie"],
+    ["Toyota",["ma-toyota","ma-toyota-histoire","ma-toyota-modeles","ma-toyota-legendes","ma-toyota-savoir","ma-toyota-revision"],"Japon"],
+    ["Ford",["ma-ford","ma-ford-histoire","ma-ford-modeles","ma-ford-legendes","ma-ford-savoir","ma-ford-revision"],"États-Unis"],
+    ["Tesla",["ma-tesla","ma-tesla-histoire","ma-tesla-modeles","ma-tesla-legendes","ma-tesla-savoir","ma-tesla-revision"],"États-Unis"],
+    ["Sources",["ma-sources"]]
+  ]
+ },
+ {
+  "id": "histoireauto",
+  "label": "Histoire de l’auto",
+  "icone": "horloge",
+  "unit": "périodes",
+  "vue": "seances",
+  "tag": "Du chariot à vapeur au retour de l’électrique : cinq périodes à savoir raconter.",
+  "groupes": [
+    ["1769-1900 · Les inventeurs",["ha-origines"],"Les débuts"],
+    ["1901-1945 · La grande série",["ha-serie"],"Les débuts"],
+    ["1946-1972 · La voiture pour tous",["ha-populaire"],"L’âge d’or"],
+    ["1973-1999 · Économiser et protéger",["ha-crises"],"L’âge d’or"],
+    ["2000-2026 · Le retour de l’électrique",["ha-electrique"],"Aujourd’hui"],
+    ["Anecdotes et révision",["ha-savoir","ha-revision"]],
+    ["Sources",["ha-sources"]]
+  ]
+ },
+ {
   "id": "moto",
   "label": "Mécanique moto",
   "icone": "moto",

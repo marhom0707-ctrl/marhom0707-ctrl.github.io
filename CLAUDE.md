@@ -51,7 +51,7 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 ## Familles de cours
 
-- `src/familles.json` range des cours en arbre : famille (Mécanique), branches (Auto, Moto), rubriques (Comment ça marche, Marques et modèles, Histoire générale). Une rubrique sans `cours` s'affiche « à venir ». Un cours absent de ce fichier reste seul sur l'accueil.
+- `src/familles.json` range des cours en arbre : famille (Mécanique), branches (Auto, Moto), rubriques (Comment ça marche, Marques et modèles, Histoire générale). Une rubrique sans `cours` s'affiche « à venir » (aucune en ce moment). Un cours absent de ce fichier reste seul sur l'accueil.
 - La famille a une seule carte à l'accueil, sa page (`#mecanique`, fabriquée par `buildFamilles` dans `nav.js`), un fil d'Ariane en haut de ses cours et un arbre dans la barre latérale (`index.astro`). Styles : `src/styles/familles.css`, couleur dans `theme.css` (`data-f`).
 
 ## Cours affiché séance par séance
@@ -71,10 +71,16 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - Ducati : poids sans essence (c'est écrit sous le tableau), car la marque n'en annonce pas d'autre.
 - Pour une nouvelle marque : une fiche dans `src/culture/marques.json` (`chapitres` : les questions écrites par section, tirées du texte, avec au moins trois `faux`). Les questions sur les dates, les modèles et les noms sont lues dans la page : `data-fait` sur chaque ligne de la frise (le fait en une phrase, sans l'année), tableau `.mq-mod`, `data-type` sur les vignettes de noms.
 
-## Photos de motos
+## Marques auto et histoire de l'auto
+
+- `src/cours/marquesauto.html` (sections `ma-<marque>…`, `ma-sources`) et `src/cours/histoireauto.html` (sections `ha-…`) : même construction que les marques et l'histoire de la moto (frise `data-fait`, noms `data-type`, questions dans `src/culture/`, mots-clés dans `src/recits/`).
+- Douze marques, rangées par pays. Le tableau des modèles est `.ma-mod` : modèle, genre, énergie, puissance de la version la plus puissante, longueur, coffre. `surVoitures()` dans `culture.mjs` en tire des questions. Un « – » : valeur inconnue, jamais demandée.
+- Relevé des chiffres : décembre 2026. Pas de prix. Liste de relecture : `docs/marques-auto-a-valider.md`.
+
+## Photos de motos et de voitures
 
 - `src/photos.json` : `photos` (nom, note, description, auteur, licence, adresse sur Wikimedia Commons, taille), `sousTitres` (une photo après chaque `h3` d'une section, dans l'ordre) et `galeries` (fin de section). `src/photos.mjs` les place au build : aucun texte de cours n'est modifié. Agrandissement : `src/scripts/photos.js`.
-- Fichiers : `public/img/motos/<id>.webp`, 600 px au plus. Seulement des licences libres (CC0, CC BY, CC BY-SA, domaine public), avec l'auteur sous la photo. Pas de capture d'une vidéo YouTube.
+- Fichiers : `public/img/motos/<id>.webp`, ou `public/img/autos/<id>.webp` si la photo a `"dossier": "autos"` (identifiants en `a-…`). 600 px au plus. Seulement des licences libres (CC0, CC BY, CC BY-SA, domaine public), avec l'auteur sous la photo. Pas de capture d'une vidéo YouTube.
 - Si la moto photographiée n'est pas exactement celle du tableau, `note` le dit.
 - Hors ligne : cache `photos-motos` du service worker, gardé d'une version à l'autre.
 - `tests/unit/photos.test.mjs` vérifie fichiers, crédits et sections.

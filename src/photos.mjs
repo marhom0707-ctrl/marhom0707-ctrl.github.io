@@ -1,11 +1,11 @@
-/* Photos de motos : placées au build dans les fiches de marque et l'histoire, d'après src/photos.json.
+/* Photos de motos et de voitures (dossier "autos") : placées au build dans les fiches de marque et l'histoire, d'après src/photos.json.
    Le texte des cours (src/cours/*.html) n'est pas modifié. Chaque photo garde son auteur et sa licence dessous. */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const fichier = (id) => `/img/motos/${id}.webp`;
+export const fichier = (id, p) => `/img/${p.dossier || 'motos'}/${id}.webp`;
 
 export function figure(id, p) {
   const licence = p.lien ? `<a href="${esc(p.lien)}" target="_blank" rel="noopener license">${esc(p.licence)}</a>` : esc(p.licence);
-  return `<figure class="ph"><button type="button" class="ph-b" aria-label="Agrandir la photo : ${esc(p.nom)}"><img src="${fichier(id)}" alt="${esc(p.alt)}" width="${p.l}" height="${p.h}" loading="lazy" decoding="async"></button>` +
+  return `<figure class="ph"><button type="button" class="ph-b" aria-label="Agrandir la photo : ${esc(p.nom)}"><img src="${fichier(id, p)}" alt="${esc(p.alt)}" width="${p.l}" height="${p.h}" loading="lazy" decoding="async"></button>` +
     `<figcaption><b>${esc(p.nom)}</b>${p.note ? `<span>${esc(p.note)}</span>` : ''}<small><a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.auteur)}</a> · ${licence}</small></figcaption></figure>`;
 }
 const MENTION = '<p class="cap ph-m">Photos de Wikimedia Commons, réduites ou recadrées. Auteur et licence sous chaque photo.</p>';
