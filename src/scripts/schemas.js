@@ -247,44 +247,180 @@
       }
       return null;
     }
+    /* clé : [nom, chapitre, début de la phrase du cours, fin (facultative), nom de la carte dans « Les douze dieux », sorte]
+       sorte : p (force des origines), t (Titan), d (dieu ou déesse), h (mortel ou héros), m (monstre ou géant), l (lieu ou gardien des Enfers) */
     var N = {
-      chaos: ['Chaos', 'my-origines', 'Au départ, il y a le Chaos'],
-      gaia: ['Gaïa', 'my-origines', 'Gaïa, la Terre'],
-      tartare: ['Tartare', 'my-origines', 'Tartare, les profondeurs sous la terre'],
-      eros: ['Éros', 'my-origines', 'Éros, le désir'],
-      ouranos: ['Ouranos', 'my-origines', 'Gaïa fait ensuite naître toute seule Ouranos'],
-      titans: ['Titans', 'my-titans', 'Les Titans sont les six garçons'],
-      cyclopes: ['Cyclopes', 'my-origines', 'les trois Cyclopes', 'au milieu du front'],
-      hecato: ['Hécatonchires', 'my-origines', 'les trois Hécatonchires'],
-      cronos: ['Cronos', 'my-cronos', 'Alors il prend les devants'],
-      rhea: ['Rhéa', 'my-titans', 'Sœur et épouse de Cronos'],
-      hestia: ['Hestia', 'my-olympe', null, null, 'Hestia'],
-      demeter: ['Déméter', 'my-olympe', null, null, 'Déméter'],
-      hera: ['Héra', 'my-olympe', null, null, 'Héra'],
-      hades: ['Hadès', 'my-olympe', 'Il est frère de Zeus, mais il vit aux Enfers'],
-      poseidon: ['Poséidon', 'my-olympe', null, null, 'Poséidon'],
-      zeus: ['Zeus', 'my-olympe', null, null, 'Zeus'],
-      styx: ['Styx', 'my-enfers', 'Pour y entrer, les morts traversent le Styx'],
-      charon: ['Charon', 'my-enfers', 'Le passeur Charon se fait payer'],
-      cerbere: ['Cerbère', 'my-enfers', 'À l’entrée, Cerbère'],
-      elysees: ['Champs Élysées', 'my-enfers', 'Les justes vont aux Champs Élysées.'],
-      asphodeles: ['Prairies d’Asphodèles', 'my-enfers', 'La grande majorité, les gens ordinaires']
+      chaos: ['Chaos', 'my-origines', 'Au départ, il y a le Chaos', null, null, 'p'],
+      gaia: ['Gaïa', 'my-origines', 'Gaïa, la Terre', null, null, 'p'],
+      tartare: ['Tartare', 'my-origines', 'Tartare, les profondeurs sous la terre', null, null, 'p'],
+      eros: ['Éros', 'my-origines', 'Éros, le désir', null, null, 'p'],
+      ouranos: ['Ouranos', 'my-origines', 'Gaïa fait ensuite naître toute seule Ouranos', null, null, 'p'],
+      cyclopes: ['Les trois Cyclopes', 'my-origines', 'les trois Cyclopes', 'au milieu du front', null, 'm'],
+      hecato: ['Les trois Hécatonchires', 'my-origines', 'les trois Hécatonchires', 'cinquante têtes chacun', null, 'm'],
+      ocean: ['Océan', 'my-titans', 'Reste neutre pendant la guerre contre Zeus', null, null, 't'],
+      cronos: ['Cronos', 'my-cronos', 'Alors il prend les devants', null, null, 't'],
+      japet: ['Japet', 'my-titans', 'Père de Prométhée et d’Atlas', null, null, 't'],
+      hyperion: ['Hypérion', 'my-titans', 'Avec sa sœur Théia', null, null, 't'],
+      crios: ['Crios', 'my-titans', 'Presque aucune histoire propre', null, null, 't'],
+      ceos: ['Céos', 'my-titans', 'Père de Léto', null, null, 't'],
+      rhea: ['Rhéa', 'my-titans', 'Sœur et épouse de Cronos', null, null, 't'],
+      theia: ['Théia', 'my-titans', 'Épouse d’Hypérion', null, null, 't'],
+      themis: ['Thémis', 'my-titans', 'Conseillère puis épouse de Zeus', null, null, 't'],
+      mnemosyne: ['Mnémosyne', 'my-titans', 'S’unit à Zeus pendant neuf nuits', null, null, 't'],
+      phoebe: ['Phœbé', 'my-titans', 'Épouse de Céos', null, null, 't'],
+      tethys: ['Téthys', 'my-titans', 'Épouse d’Océan', null, null, 't'],
+      hestia: ['Hestia', 'my-olympe', null, null, 'Hestia', 'd'],
+      demeter: ['Déméter', 'my-olympe', null, null, 'Déméter', 'd'],
+      hera: ['Héra', 'my-olympe', null, null, 'Héra', 'd'],
+      hades: ['Hadès', 'my-olympe', 'Il est frère de Zeus, mais il vit aux Enfers', null, null, 'd'],
+      poseidon: ['Poséidon', 'my-olympe', null, null, 'Poséidon', 'd'],
+      zeus: ['Zeus', 'my-olympe', null, null, 'Zeus', 'd'],
+      leto: ['Léto', 'my-titans', 'Père de Léto', null, null, 'd'],
+      helios: ['Hélios, le Soleil', 'my-sirenes', 'Hélios se plaint', null, null, 'd'],
+      selene: ['Séléné, la Lune', 'my-titans', 'Avec sa sœur Théia', null, null, 'd'],
+      eos: ['Éos, l’Aurore', 'my-titans', 'Avec sa sœur Théia', null, null, 'd'],
+      oceanides: ['Les Océanides', 'my-titans', 'Épouse d’Océan', null, null, 'd'],
+      promethee: ['Prométhée', 'my-promethee', 'Prométhée vole le feu', null, null, 't'],
+      epimethee: ['Épiméthée', 'my-promethee', 'Son frère Épiméthée est l’inverse', null, null, 't'],
+      atlas: ['Atlas', 'my-titans', 'Après la guerre, Zeus condamne Atlas', null, null, 't'],
+      athena: ['Athéna', 'my-olympe', null, null, 'Athéna', 'd'],
+      ares: ['Arès', 'my-olympe', null, null, 'Arès', 'd'],
+      hephaistos: ['Héphaïstos', 'my-olympe', null, null, 'Héphaïstos', 'd'],
+      hebe: ['Hébé', 'my-nessos', 'Il devient un dieu, se réconcilie avec Héra', null, null, 'd'],
+      apollon: ['Apollon', 'my-olympe', null, null, 'Apollon', 'd'],
+      artemis: ['Artémis', 'my-olympe', null, null, 'Artémis', 'd'],
+      maia: ['Maïa', 'my-hermes', 'Hermès est le fils de Zeus et de la nymphe Maïa', null, null, 'd'],
+      hermes: ['Hermès', 'my-olympe', null, null, 'Hermès', 'd'],
+      muses: ['Les neuf Muses', 'my-titans', 'S’unit à Zeus pendant neuf nuits', null, null, 'd'],
+      persephone: ['Perséphone', 'my-persephone', 'Perséphone est la fille de Déméter', null, null, 'd'],
+      aphrodite: ['Aphrodite', 'my-olympe', null, null, 'Aphrodite', 'd'],
+      eros2: ['Éros, l’archer', 'my-psyche', 'Aphrodite envoie son fils Éros', null, null, 'd'],
+      semele: ['Sémélé', 'my-dionysos', 'Jalouse, Héra pousse Sémélé', null, null, 'h'],
+      dionysos: ['Dionysos', 'my-dionysos', 'Dionysos (Bacchus chez les Romains)', null, null, 'd'],
+      europe: ['Europe', 'my-minos', 'Minos est d’abord un roi de Crète', null, null, 'h'],
+      minos: ['Minos', 'my-minos', 'Minos est d’abord un roi de Crète', null, null, 'h'],
+      rhadamanthe: ['Rhadamanthe', 'my-minos', 'Réputé très juste', null, null, 'h'],
+      danae: ['Danaé', 'my-persee', 'Il enferme sa fille Danaé', null, null, 'h'],
+      persee: ['Persée', 'my-persee', 'Persée approche', null, null, 'h'],
+      alcmene: ['Alcmène', 'my-heracles', 'Zeus désire Alcmène', null, null, 'h'],
+      heracles: ['Héraclès', 'my-heracles', 'Héraclès (Hercule chez les Romains)', null, null, 'h'],
+      leda: ['Léda', 'my-pomme', 'Zeus avait séduit Léda', null, null, 'h'],
+      helene: ['Hélène', 'my-pomme', 'La plus belle femme du monde, c’est Hélène', null, null, 'h'],
+      meduse: ['Méduse', 'my-persee', 'C’est l’une des trois Gorgones', null, null, 'm'],
+      pegase: ['Pégase', 'my-persee', 'De son cou jaillissent Pégase', null, null, 'm'],
+      chrysaor: ['Chrysaor', 'my-persee', 'De son cou jaillissent Pégase', null, null, 'm'],
+      polypheme: ['Polyphème', 'my-cyclope', 'C’est celle de Polyphème', null, null, 'm'],
+      eetes: ['Éétès', 'my-toison', 'En Colchide règne le roi Éétès', null, null, 'h'],
+      circe: ['Circé', 'my-circe', 'Sur l’île suivante vit Circé', null, null, 'd'],
+      medee: ['Médée', 'my-toison', 'Mais sa fille Médée', null, null, 'h'],
+      pandore: ['Pandore', 'my-pandore', 'On l’appelle Pandore', null, null, 'h'],
+      deucalion: ['Deucalion', 'my-deluge', 'Le héros s’appelle Deucalion', null, null, 'h'],
+      pyrrha: ['Pyrrha', 'my-deluge', 'Sa femme Pyrrha', null, null, 'h'],
+      hellen: ['Hellen', 'my-deluge', 'C’est de lui que les Grecs tirent leur nom', null, null, 'h'],
+      calliope: ['Calliope', 'my-orphee', 'Orphée est le plus grand musicien', null, null, 'd'],
+      orphee: ['Orphée', 'my-orphee', 'Orphée est le plus grand musicien', null, null, 'h'],
+      acrisios: ['Acrisios', 'my-persee', 'Un oracle annonce à Acrisios', null, null, 'h'],
+      andromede: ['Andromède', 'my-persee', 'Sur le chemin du retour, il sauve Andromède', null, null, 'h'],
+      egee: ['Égée', 'my-thesee', 'Égée voit des voiles noires', null, null, 'h'],
+      aethra: ['Aethra', 'my-thesee', 'Thésée est le fils d’Égée', null, null, 'h'],
+      thesee: ['Thésée', 'my-thesee', 'Thésée est le grand héros d’Athènes', null, null, 'h'],
+      ariane: ['Ariane', 'my-thesee', 'En Crète, Ariane', null, null, 'h'],
+      dedale: ['Dédale', 'my-icare', 'Dédale est l’inventeur', null, null, 'h'],
+      icare: ['Icare', 'my-icare', 'Grisé, Icare monte trop haut', 'il se noie.', null, 'h'],
+      laios: ['Laïos', 'my-oedipe', 'Un oracle annonce à Laïos', null, null, 'h'],
+      jocaste: ['Jocaste', 'my-oedipe', 'La scène est à Thèbes', null, null, 'h'],
+      oedipe: ['Œdipe', 'my-oedipe-roi', 'Œdipe est à la fois le père', null, null, 'h'],
+      eteocle: ['Étéocle', 'my-antigone', 'Étéocle refuse de rendre le trône', null, null, 'h'],
+      polynice: ['Polynice', 'my-antigone', 'Polynice revient', null, null, 'h'],
+      antigone: ['Antigone', 'my-antigone', 'Antigone recouvre le corps', null, null, 'h'],
+      ismene: ['Ismène', 'my-oedipe-roi', 'Il a quatre enfants avec Jocaste', null, null, 'h'],
+      pelee: ['Pélée', 'my-pomme', 'On marie Pélée', null, null, 'h'],
+      thetis: ['Thétis', 'my-pomme', 'On marie Pélée', null, null, 'd'],
+      achille: ['Achille', 'my-aulis', 'Achille, le fils de Pélée', null, null, 'h'],
+      agamemnon: ['Agamemnon', 'my-aulis', 'Le chef de l’armée est Agamemnon', null, null, 'h'],
+      clytemnestre: ['Clytemnestre', 'my-atrides', 'À Mycènes, Clytemnestre attend', null, null, 'h'],
+      iphigenie: ['Iphigénie', 'my-aulis', 'Le devin Calchas donne le prix', null, null, 'h'],
+      electre: ['Électre', 'my-atrides', 'Leur fille Électre', null, null, 'h'],
+      oreste: ['Oreste', 'my-atrides', 'Oreste tue Égisthe', null, null, 'h'],
+      ulysse: ['Ulysse', 'my-aulis', 'Ulysse, roi d’Ithaque', null, null, 'h'],
+      penelope: ['Pénélope', 'my-ithaque', 'Cent huit prétendants', null, null, 'h'],
+      telemaque: ['Télémaque', 'my-ithaque', 'Il retrouve son fils Télémaque', null, null, 'h'],
+      priam: ['Priam', 'my-achille', 'La nuit, le vieux roi Priam', null, null, 'h'],
+      hector: ['Hector', 'my-achille', 'Hector, le fils aîné du roi Priam', null, null, 'h'],
+      paris: ['Pâris', 'my-pomme', 'Il envoie les déesses devant Pâris', null, null, 'h'],
+      cassandre: ['Cassandre', 'my-cheval', 'Cassandre voit tout', null, null, 'h'],
+      anchise: ['Anchise', 'my-enee', 'Énée part avec son vieux père Anchise', null, null, 'h'],
+      enee: ['Énée', 'my-enee', 'Son héros, Énée', null, null, 'h'],
+      ascagne: ['Ascagne', 'my-latium', 'Son fils Ascagne fonde', null, null, 'h'],
+      numitor: ['Numitor', 'my-romulus', 'À Albe la Longue, Amulius', null, null, 'h'],
+      silvia: ['Rhéa Silvia', 'my-romulus', 'Pour qu’aucun héritier', null, null, 'h'],
+      romulus: ['Romulus', 'my-romulus', 'Romulus trace la limite', null, null, 'h'],
+      remus: ['Rémus', 'my-romulus', 'Pour se moquer, Rémus', null, null, 'h'],
+      styx: ['Styx', 'my-enfers', 'Pour y entrer, les morts traversent le Styx', null, null, 'l'],
+      charon: ['Charon', 'my-enfers', 'Le passeur Charon se fait payer', null, null, 'l'],
+      cerbere: ['Cerbère', 'my-enfers', 'À l’entrée, Cerbère', null, null, 'l'],
+      elysees: ['Champs Élysées', 'my-enfers', 'Les justes vont aux Champs Élysées.', null, null, 'l'],
+      asphodeles: ['Prairies d’Asphodèles', 'my-enfers', 'La grande majorité, les gens ordinaires', null, null, 'l']
     };
-    var ROWS = [
-      ['Au départ', ['chaos']], ['', ['gaia', 'tartare', 'eros']], ['', ['ouranos']], ['Leurs enfants', ['titans', 'cyclopes', 'hecato']],
-      ['Parmi les Titans', ['cronos', 'rhea']], ['Les enfants de Cronos et Rhéa', ['hestia', 'demeter', 'hera', 'hades', 'poseidon', 'zeus']],
-      ['Les Enfers', ['styx', 'charon', 'cerbere', 'elysees', 'asphodeles']]
+    /* étages de l'arbre : [titre, familles]. Une famille : [parents, enfants, précision (facultative), lien éloigné (facultatif)] */
+    var ETAGES = [
+      ['Les origines', [[['chaos'], ['tartare', 'gaia', 'eros']], [['gaia'], ['ouranos'], 'toute seule']]],
+      ['Les Titans, leurs frères et sœurs', [[['gaia', 'ouranos'], ['cronos', 'rhea', 'ocean', 'tethys', 'hyperion', 'theia', 'ceos', 'phoebe', 'japet', 'crios', 'themis', 'mnemosyne', 'cyclopes', 'hecato'], 'douze Titans et six géants']]],
+      ['Les enfants des Titans', [[['cronos', 'rhea'], ['hestia', 'demeter', 'hera', 'hades', 'poseidon', 'zeus']], [['ceos', 'phoebe'], ['leto']], [['hyperion', 'theia'], ['helios', 'selene', 'eos']],
+        [['japet'], ['promethee', 'epimethee', 'atlas']], [['ocean', 'tethys'], ['oceanides'], 'et les trois mille fleuves']]],
+      ['Zeus et les déesses', [[['zeus', 'hera'], ['ares', 'hephaistos', 'hebe']], [['zeus', 'leto'], ['apollon', 'artemis'], 'des jumeaux'], [['zeus', 'demeter'], ['persephone']], [['zeus', 'maia'], ['hermes']],
+        [['zeus', 'mnemosyne'], ['muses']], [['zeus'], ['athena'], 'sortie de sa tête']]],
+      ['Zeus et les mortelles', [[['zeus', 'semele'], ['dionysos']], [['zeus', 'europe'], ['minos', 'rhadamanthe']], [['zeus', 'danae'], ['persee']], [['zeus', 'alcmene'], ['heracles']], [['zeus', 'leda'], ['helene']]]],
+      ['Les autres enfants des dieux', [[['ouranos'], ['aphrodite'], 'née de l’écume, chez Hésiode'], [['aphrodite'], ['eros2'], 'une autre version d’Éros'], [['poseidon', 'meduse'], ['pegase', 'chrysaor']], [['poseidon'], ['polypheme']],
+        [['helios'], ['eetes', 'circe']], [['calliope'], ['orphee'], 'une des Muses']]],
+      ['Les premiers humains', [[['promethee'], ['deucalion']], [['epimethee', 'pandore'], ['pyrrha']], [['deucalion', 'pyrrha'], ['hellen']]]],
+      ['Les familles de héros', [[['acrisios'], ['danae']], [['persee', 'andromede'], ['heracles'], 'trois générations plus tard', 'Arrière-petit-fils'], [['minos'], ['ariane']], [['egee', 'aethra'], ['thesee']], [['dedale'], ['icare']], [['eetes'], ['medee']],
+        [['laios', 'jocaste'], ['oedipe']], [['oedipe', 'jocaste'], ['eteocle', 'polynice', 'antigone', 'ismene'], 'il ignore que c’est sa mère']]],
+      ['La guerre de Troie', [[['pelee', 'thetis'], ['achille']], [['agamemnon', 'clytemnestre'], ['iphigenie', 'electre', 'oreste']], [['ulysse', 'penelope'], ['telemaque']], [['priam'], ['hector', 'paris', 'cassandre']]]],
+      ['De Troie à Rome', [[['aphrodite', 'anchise'], ['enee'], 'Aphrodite s’appelle ici Vénus'], [['enee'], ['ascagne']], [['numitor'], ['silvia'], 'des siècles plus tard'], [['ares', 'silvia'], ['romulus', 'remus'], 'Arès s’appelle ici Mars']]],
+      ['Les Enfers', [[[], ['styx', 'charon', 'cerbere', 'elysees', 'asphodeles'], 'pas une famille : les lieux et les gardiens']]]
     ];
-    var h = '<div class="nd-arbre">' + ROWS.map(function (r, i) {
-      return (i ? '<div class="nd-fl" aria-hidden="true">↓</div>' : '') + '<div class="nd-rang">' + (r[0] ? '<span class="nd-rl">' + esc(r[0]) + '</span>' : '') +
-        '<div class="nd-opts">' + r[1].map(function (k) { return '<button type="button" class="nd-b" data-k="' + k + '" aria-pressed="false">' + esc(N[k][0]) + '</button>'; }).join('') + '</div></div>';
-    }).join('') + '</div><div class="nd-out" aria-live="polite"><p class="nd-ph">Choisis un nom.</p></div>';
-    var b = bloc('nd-arbre', 'L’arbre des dieux', h);
-    hd.appendChild(b);
+    function nom(k) { return N[k][0]; }
+    function court(k) { return nom(k).split(',')[0].replace(/^Les /, 'les '); }
+    function et(l) { return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
+    function bouton(k) { return '<button type="button" class="nd-b" data-k="' + k + '" data-s="' + N[k][5] + '" aria-pressed="false">' + esc(nom(k)) + '</button>'; }
+    /* parents, conjoints et enfants d'une personne, lus dans les familles */
+    function proches(k) {
+      var li = [], par = [], enf = [];
+      ETAGES.forEach(function (e) {
+        e[1].forEach(function (f) {
+          var p = f[0], i = p.indexOf(k);
+          if (!p.length) return;
+          if (f[1].indexOf(k) >= 0) { if (f[3]) par.push(f[3] + ' de ' + et(p.map(court))); else par.unshift((p.length > 1 ? 'Parents : ' : 'Parent : ') + et(p.map(court))); }
+          if (i >= 0) enf.push((p.length > 1 ? 'Avec ' + court(p[1 - i]) + ' : ' : (f[2] === 'toute seule' ? 'Toute seule : ' : (f[1].length > 1 ? 'Enfants : ' : 'Enfant : '))) + (f[3] ? f[3].toLowerCase() + ', ' : '') + et(f[1].map(court)));
+        });
+      });
+      par.concat(enf).forEach(function (x) { li.push('<li>' + esc(x) + '</li>'); });
+      return li.length ? '<ul class="fa-pr">' + li.join('') + '</ul>' : '';
+    }
+    var SORTES = [['p', 'Forces des origines'], ['t', 'Titans et leurs fils'], ['d', 'Dieux et déesses'], ['h', 'Mortels et héros'], ['m', 'Monstres et géants']];
+    var h = '<p class="nd-aide">Lis de haut en bas : les parents, puis leurs enfants. Un nom peut revenir plus bas, quand il devient parent à son tour.</p>' +
+      '<p class="fa-lg">' + SORTES.map(function (s) { return '<span data-s="' + s[0] + '">' + s[1] + '</span>'; }).join('') + '</p>' +
+      '<div class="nd-out" aria-live="polite"><p class="nd-ph">Choisis un nom.</p></div>' +
+      '<div class="fa">' + ETAGES.map(function (e) {
+        return '<div class="fa-et"><h4>' + esc(e[0]) + '</h4><div class="fa-fs">' + e[1].map(function (f) {
+          return '<div class="fa-f" style="--n:' + Math.max(f[0].length, Math.min(f[1].length, 6)) + '">' + (f[0].length ? '<div class="fa-p">' + f[0].map(bouton).join('<span class="fa-x" aria-label="et">+</span>') + '</div>' : '') +
+            (f[2] ? '<p class="fa-n">' + esc(f[2]) + '</p>' : '') + '<div class="fa-k' + (f[0].length ? '' : ' fa-seul') + '">' + f[1].map(bouton).join('') + '</div></div>';
+        }).join('') + '</div></div>';
+      }).join('') + '</div>';
+    var b = bloc('nd-arbre', 'L’arbre des dieux et des héros', h);
+    pe.appendChild(b);   /* sous le programme ; caché pendant une séance (seances.css) */
+    var aller = D.createElement('button');
+    aller.type = 'button'; aller.className = 'fa-aller'; aller.textContent = 'Voir l’arbre des dieux et des héros';
+    aller.addEventListener('click', function () { b.scrollIntoView({ block: 'start' }); });
+    hd.appendChild(aller);
     var out = b.querySelector('.nd-out');
-    boutons(b.querySelector('.nd-arbre'), function (k) {
+    boutons(b.querySelector('.fa'), function (k, bt) {
       var n = N[k], t = n[4] ? carte(n[4]) : phrase(n[1], n[2], n[3]);
-      out.innerHTML = '<p class="nd-ph"><b>' + esc(n[0]) + ' : </b>' + (t ? esc(t) : '') + '</p><p class="nd-lk">' + lien('mythologie', n[1], 'Relire le chapitre') + '</p>';
+      /* la même personne s'allume partout où elle apparaît ; la réponse s'affiche sous l'étage touché */
+      Array.prototype.forEach.call(b.querySelectorAll('.fa button[data-k="' + k + '"]'), function (x) { x.setAttribute('aria-pressed', 'true'); });
+      out.innerHTML = '<p class="nd-ph"><b>' + esc(n[0]) + ' : </b>' + (t ? esc(t) : '') + '</p>' + proches(k) + '<p class="nd-lk">' + lien('mythologie', n[1], 'Relire le chapitre') + '</p>';
+      bt.closest('.fa-et').appendChild(out);
     });
   });
 
