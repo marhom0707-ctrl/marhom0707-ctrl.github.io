@@ -109,8 +109,9 @@
     var l = vis.filter(function (e) { return e.m; }), auj = new Date(), mj = (auj.getMonth() + 1) * 100 + auj.getDate();
     var jours = l.filter(function (e) { return e.j; }).sort(function (a, b) { return a.m * 100 + a.j - b.m * 100 - b.j; });
     var pro = jours.filter(function (e) { return e.m * 100 + e.j >= mj; })[0] || jours[0];
-    var h = '<p class="ch-aide">Peu de cours donnent le jour ou le mois : ' + l.length + ' date' + (l.length > 1 ? 's' : '') + ' sur ' + vis.length + ' ' + (l.length > 1 ? 'sont' : 'est') + ' ici.' +
-      (pro ? ' Prochain anniversaire, le <b>' + esc(pro.d.replace(/ \d{4}$/, '')) + '</b> : ' + esc(pro.fait) + ' (' + pro.a + ').' : '') + '</p><div class="ch-cal">';
+    var sans = vis.length - l.length;
+    var h = (pro ? '<p class="ch-aide">Prochain anniversaire, le <b>' + esc(pro.d.replace(/ \d{4}$/, '')) + '</b> : ' + esc(pro.fait) + ' (' + pro.a + ').</p>' : '') +
+      (sans ? '<p class="ch-sans"><b>' + sans + ' date' + (sans > 1 ? 's' : '') + '</b> sans mois connu : seulement l’année. <button type="button" data-vue="decennies">Voir par année</button></p>' : '') + '<div class="ch-cal">';
     MOIS.forEach(function (nom, i) {
       var du = l.filter(function (e) { return e.m === i + 1; }).sort(function (a, b) { return (a.j || 99) - (b.j || 99) || a.a - b.a; });
       h += '<div class="ch-mo"><h3>' + nom + '</h3><div class="ch-js" aria-hidden="true">';
@@ -118,7 +119,8 @@
         var la = du.filter(function (e) { return e.j === j; });
         h += '<span class="' + (la.length ? 'on' : '') + ((i + 1) * 100 + j === mj ? ' auj' : '') + '">' + la.map(pastille).join('') + '<em>' + j + '</em></span>';
       }
-      h += '</div>' + du.map(fiche).join('') + '</div>';
+      var pile = du.filter(function (e) { return e.j; }), flou = du.filter(function (e) { return !e.j; });
+      h += '</div>' + pile.map(fiche).join('') + (flou.length ? '<div class="ch-flou"><h4>Dans le mois, jour non précisé</h4>' + flou.map(fiche).join('') + '</div>' : '') + '</div>';
     });
     boite.innerHTML = h + '</div>';
   }

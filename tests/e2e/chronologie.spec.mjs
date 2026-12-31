@@ -12,12 +12,14 @@ test('les cinq vues, le filtre par matière et par mot', async ({ page }) => {
   await expect(page.locator(P + '.ch-li')).toHaveCount(1);
   await page.click('[data-vue="fil"]');
   await expect(page.locator(P + 'li.ch-e:visible')).toHaveCount(n);
-  await page.click('[data-vue="decennies"]');
+  await page.click('.ch-vues [data-vue="decennies"]');
   await page.click(P + '.ch-c[data-a="1932"]');
   await expect(page.locator(P + '.ch-det')).toContainText('Rejewski');
   await page.click('[data-vue="calendrier"]');
   await expect(page.locator(P + '.ch-mo')).toHaveCount(12);
   await expect(page.locator(P + '.ch-mo .ch-e')).toHaveCount(1);
+  await expect(page.locator(P + '.ch-flou')).toContainText('NIST');
+  await expect(page.locator(P + '.ch-sans')).toContainText(`${n - 1} dates`);
   await page.click('#ch-tout');
   await page.click('[data-vue="ensemble"]');
   await page.locator('#ch-annee').fill('1984');
