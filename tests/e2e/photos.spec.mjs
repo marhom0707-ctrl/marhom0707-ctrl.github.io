@@ -19,3 +19,14 @@ test('photos : dans l’histoire de la moto', async ({ page }) => {
   await page.locator('#p-histoiremoto .pr a').first().click();
   await expect(page.locator('#hm-origines .ph')).not.toHaveCount(0);
 });
+test('photos : fiches auto et histoire de l’auto', async ({ page }) => {
+  await ouvrir(page, 'marquesauto');
+  await page.locator('#p-marquesauto .pr a', { hasText: 'Renault' }).click();
+  await expect(page.locator('#ma-renault-legendes .ph')).toHaveCount(4);
+  const ph = page.locator('#ma-renault-modeles .ph').first();
+  await ph.scrollIntoViewIfNeeded();
+  await expect.poll(() => ph.locator('img').evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(300);
+  await ouvrir(page, 'histoireauto');
+  await page.locator('#p-histoireauto .pr a').first().click();
+  await expect(page.locator('#ha-origines .ph')).toHaveCount(4);
+});

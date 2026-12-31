@@ -1,0 +1,402 @@
+{
+ "cours": "marquesauto",
+ "fiches": [
+  {
+   "nom": "Renault",
+   "melange": "ma-renault-revision",
+   "chapitres": {
+    "ma-renault": [
+     {"q": "Quel est l’emblème de Renault ?", "bonne": "Un losange", "faux": ["Un lion", "Deux chevrons", "Un trident"], "exp": "Le losange, depuis 1925."},
+     {"q": "Combien de frères ont fondé Renault ?", "bonne": "Trois", "faux": ["Un", "Deux", "Cinq"], "exp": "Louis, Marcel et Fernand."},
+     {"q": "Quelle marque appartient au groupe Renault ?", "bonne": "Dacia", "faux": ["Skoda", "Opel", "Seat"], "exp": "Le groupe Renault possède Dacia et Alpine."},
+     {"q": "Comment s’appelle la première voiture de Louis Renault ?", "bonne": "La Voiturette", "faux": ["La 4CV", "La Traction", "La Frégate"], "exp": "La Voiturette, en 1898."},
+     {"q": "Quel genre de voiture l’Espace a-t-il lancé en Europe ?", "bonne": "Le monospace", "faux": ["Le SUV", "Le cabriolet", "Le pick-up"], "exp": "Il est présenté comme le premier monospace européen."}
+    ],
+    "ma-renault-histoire": [
+     {"q": "Quel soir Louis Renault a-t-il fait essayer sa première voiture ?", "bonne": "Le 24 décembre 1898", "faux": ["Le 14 juillet 1898", "Le 1er janvier 1900", "Le 1er avril 1899"], "exp": "La veille de Noël 1898."},
+     {"q": "Quel frère Renault est mort dans la course Paris-Madrid ?", "bonne": "Marcel", "faux": ["Louis", "Fernand", "Aucun"], "exp": "Marcel, en 1903."},
+     {"q": "Avec quel pilote Renault est-il champion de Formule 1 en 2005 ?", "bonne": "Fernando Alonso", "faux": ["Michael Schumacher", "Alain Prost", "Lewis Hamilton"], "exp": "Fernando Alonso, en 2005 et en 2006."}
+    ],
+    "ma-renault-modeles": [],
+    "ma-renault-legendes": [
+     {"q": "Combien d’Espace ont été vendus le premier mois ?", "bonne": "Neuf", "faux": ["Quatre-vingt-dix", "Neuf cents", "Neuf mille"], "exp": "Neuf seulement, avant un long succès."},
+     {"q": "Où était placé le moteur de la 4CV ?", "bonne": "À l’arrière", "faux": ["À l’avant", "Au milieu du toit", "Sous le siège du passager"], "exp": "À l’arrière, comme sur la Coccinelle."},
+     {"q": "Qui a dessiné la Renault 5 ?", "bonne": "Michel Boué", "faux": ["Giorgetto Giugiaro", "Flaminio Bertoni", "Louis Renault"], "exp": "Michel Boué, sur son temps libre."},
+     {"q": "Avec quelle entreprise l’Espace a-t-il été conçu ?", "bonne": "Matra", "faux": ["Peugeot", "Dassault", "Nissan"], "exp": "Matra a fabriqué les trois premières générations."},
+     {"q": "Qu’a de bizarre la Renault 4 ?", "bonne": "L’écart entre ses roues change d’un côté à l’autre", "faux": ["Elle a trois roues", "Son volant est au centre", "Elle n’a pas de portes arrière"], "exp": "Environ 5 cm de différence entre la gauche et la droite."}
+    ],
+    "ma-renault-savoir": [
+     {"q": "Pourquoi l’ancien emblème de Renault était-il percé ?", "bonne": "Pour laisser passer le son du klaxon", "faux": ["Pour refroidir le moteur", "Pour alléger la voiture", "Pour glisser la manivelle"], "exp": "Le klaxon était placé derrière."},
+     {"q": "Quel nom portait la Renault 5 aux États-Unis ?", "bonne": "Le Car", "faux": ["Frenchy", "The Five", "Little Paris"], "exp": "« Le Car », tout simplement."},
+     {"q": "Quel artiste a travaillé sur le losange de 1972 ?", "bonne": "Victor Vasarely", "faux": ["Pablo Picasso", "Salvador Dalí", "Henri Matisse"], "exp": "Le maître de l’art optique."},
+     {"q": "Que montrait l’emblème de Renault après la Première Guerre mondiale ?", "bonne": "Un char", "faux": ["Un avion", "Un canon", "Un taxi"], "exp": "Le char FT, fabriqué par Renault."},
+     {"q": "Quel a été l’effet reconnu des taxis de la Marne ?", "bonne": "Un effet sur le moral", "faux": ["La victoire à eux seuls", "L’invention du camion", "La fin de la guerre"], "exp": "Leur rôle militaire a été très limité."}
+    ]
+   }
+  },
+  {
+   "nom": "Peugeot",
+   "melange": "ma-peugeot-revision",
+   "chapitres": {
+    "ma-peugeot": [
+     {"q": "Quel animal est l’emblème de Peugeot ?", "bonne": "Un lion", "faux": ["Un cheval", "Un taureau", "Un jaguar"], "exp": "Un lion, déposé en 1858."},
+     {"q": "Que fabriquait Peugeot avant les voitures ?", "bonne": "Des moulins à café", "faux": ["Des pianos", "Des montres", "Des avions"], "exp": "Et aussi des scies et des vélos."},
+     {"q": "De quelle région vient la famille Peugeot ?", "bonne": "Du pays de Montbéliard", "faux": ["De Bretagne", "De Provence", "De Normandie"], "exp": "Dans l’est de la France, près de Sochaux."},
+     {"q": "Avec quelle énergie roulait la première Peugeot ?", "bonne": "La vapeur", "faux": ["L’essence", "L’électricité", "Le gazole"], "exp": "Un tricycle à vapeur, en 1889."},
+     {"q": "À quel groupe appartient Peugeot ?", "bonne": "Stellantis", "faux": ["Volkswagen", "Renault", "Toyota"], "exp": "Avec Citroën, Fiat, Opel et d’autres."}
+    ],
+    "ma-peugeot-histoire": [
+     {"q": "Que vendait-on d’abord avec le lion de Peugeot ?", "bonne": "Des scies", "faux": ["Des vélos", "Des voitures", "Des cafetières"], "exp": "Le lion évoquait les qualités des lames."},
+     {"q": "Combien de fois de suite Peugeot gagne-t-il le Dakar à partir de 1987 ?", "bonne": "Quatre", "faux": ["Une", "Deux", "Dix"], "exp": "De 1987 à 1990."},
+     {"q": "Combien de fois Peugeot a-t-il gagné les 24 Heures du Mans ?", "bonne": "Trois", "faux": ["Jamais", "Une", "Dix-neuf"], "exp": "En 1992, 1993 et 2009."}
+    ],
+    "ma-peugeot-modeles": [],
+    "ma-peugeot-legendes": [
+     {"q": "Quel détective de télévision roule en 403 cabriolet ?", "bonne": "Columbo", "faux": ["Hercule Poirot", "Maigret", "Sherlock Holmes"], "exp": "Le lieutenant Columbo."},
+     {"q": "Sur quel continent la 504 a-t-elle continué sa carrière ?", "bonne": "L’Afrique", "faux": ["L’Océanie", "L’Asie", "L’Antarctique"], "exp": "Assemblée au Nigeria jusqu’en 2006."},
+     {"q": "Qui a dessiné la 403 ?", "bonne": "Pininfarina", "faux": ["Giugiaro", "Bertone", "Michel Boué"], "exp": "Le carrossier italien Pininfarina."},
+     {"q": "Où est le moteur de la 205 Turbo 16 ?", "bonne": "Au milieu", "faux": ["À l’avant", "Dans le coffre, tout à l’arrière", "Sur le toit"], "exp": "Au milieu, avec quatre roues motrices."},
+     {"q": "Dans quel sport la 205 Turbo 16 est-elle championne du monde ?", "bonne": "Le rallye", "faux": ["La Formule 1", "L’endurance", "Le karting"], "exp": "En 1985 et en 1986."}
+    ],
+    "ma-peugeot-savoir": [
+     {"q": "Quel nom Peugeot a-t-il empêché Porsche d’utiliser ?", "bonne": "901", "faux": ["911", "917", "356"], "exp": "La 901 est devenue la 911."},
+     {"q": "Par quel chiffre finissent presque toutes les Peugeot d’aujourd’hui ?", "bonne": "8", "faux": ["5", "7", "9"], "exp": "Le dernier chiffre est bloqué depuis les années 2010."},
+     {"q": "À quoi servait vraiment le zéro central ?", "bonne": "À relier le premier et le dernier chiffre", "faux": ["À cacher la manivelle", "À loger le klaxon", "À indiquer le prix"], "exp": "L’histoire de la manivelle est une légende."},
+     {"q": "Quel objet Peugeot trouve-t-on encore sur les tables ?", "bonne": "Un moulin à poivre", "faux": ["Un grille-pain", "Une carafe", "Une salière électrique"], "exp": "Il est fabriqué par une entreprise séparée."},
+     {"q": "De quand date le premier moulin à café Peugeot ?", "bonne": "1840", "faux": ["1740", "1910", "1955"], "exp": "Bien avant la première voiture."}
+    ]
+   }
+  },
+  {
+   "nom": "Citroën",
+   "melange": "ma-citroen-revision",
+   "chapitres": {
+    "ma-citroen": [
+     {"q": "Quel est l’emblème de Citroën ?", "bonne": "Deux chevrons", "faux": ["Un losange", "Un lion", "Trois losanges"], "exp": "Deux chevrons, les dents d’un engrenage."},
+     {"q": "Qui a fondé Citroën ?", "bonne": "André Citroën", "faux": ["Pierre Citroën", "Louis Renault", "Édouard Michelin"], "exp": "En 1919."},
+     {"q": "Quelle est la première Citroën ?", "bonne": "La Type A", "faux": ["La 2CV", "La DS", "La Traction Avant"], "exp": "La Type A, en 1919."},
+     {"q": "Pour quoi Citroën est-elle réputée ?", "bonne": "Son confort et ses inventions", "faux": ["Ses moteurs V12", "Ses camions", "Ses pick-up"], "exp": "La marque ose des solutions que les autres évitent."},
+     {"q": "À quel groupe appartient Citroën ?", "bonne": "Stellantis", "faux": ["Renault", "BMW", "Hyundai"], "exp": "Avec Peugeot, Fiat et Opel."}
+    ],
+    "ma-citroen-histoire": [
+     {"q": "Que fabriquait l’usine de Citroën pendant la Première Guerre mondiale ?", "bonne": "Des obus", "faux": ["Des avions", "Des uniformes", "Des bateaux"], "exp": "L’usine du quai de Javel est ensuite passée aux voitures."},
+     {"q": "Qui reprend Citroën après la faillite de 1934 ?", "bonne": "Michelin", "faux": ["Peugeot", "Renault", "L’État"], "exp": "Michelin était son principal créancier."},
+     {"q": "Combien de titres mondiaux Sébastien Loeb a-t-il gagnés avec Citroën ?", "bonne": "Neuf", "faux": ["Deux", "Quatre", "Quinze"], "exp": "Neuf de suite, de 2004 à 2012."},
+     {"q": "Sur quel monument Citroën affiche-t-elle son nom en 1925 ?", "bonne": "La tour Eiffel", "faux": ["L’Arc de triomphe", "Notre-Dame", "Le Sacré-Cœur"], "exp": "Avec plus de 200 000 ampoules."}
+    ],
+    "ma-citroen-modeles": [],
+    "ma-citroen-legendes": [
+     {"q": "Quel aliment la 2CV devait-elle transporter sans dégât ?", "bonne": "Des œufs", "faux": ["Des tomates", "Du vin", "Des gâteaux"], "exp": "À travers un champ labouré."},
+     {"q": "Combien de chevaux avait la première 2CV ?", "bonne": "9", "faux": ["2", "25", "50"], "exp": "9 ch, pour environ 65 km/h."},
+     {"q": "Qu’est-ce qu’un méhari ?", "bonne": "Un dromadaire de course", "faux": ["Un vent du désert", "Une tente", "Une danse"], "exp": "Le nom annonce une voiture qui passe partout."},
+     {"q": "Quel était le métier de Flaminio Bertoni, qui a dessiné la DS ?", "bonne": "Sculpteur", "faux": ["Coiffeur", "Pilote", "Architecte naval"], "exp": "Il a sculpté la ligne de la DS."},
+     {"q": "Que font les phares de la DS à partir de 1967 ?", "bonne": "Ils tournent avec le volant", "faux": ["Ils changent de couleur", "Ils se cachent sous le capot", "Ils s’allument au claquement de mains"], "exp": "Ils éclairent l’intérieur du virage."}
+    ],
+    "ma-citroen-savoir": [
+     {"q": "Comment se prononce « DS » ?", "bonne": "Déesse", "faux": ["Désir", "Dix", "Diesse"], "exp": "Un jeu de mots voulu."},
+     {"q": "Quel président a échappé à un attentat dans une DS ?", "bonne": "Charles de Gaulle", "faux": ["Georges Pompidou", "François Mitterrand", "René Coty"], "exp": "Au Petit-Clamart, en 1962."},
+     {"q": "Que sont devenues les 2CV d’essai pendant la guerre ?", "bonne": "Elles ont été cachées", "faux": ["Elles ont été vendues", "Elles ont servi de taxis", "Elles ont couru au Mans"], "exp": "Certaines ont même été enterrées."},
+     {"q": "Dans quel pays André Citroën a-t-il acheté son brevet d’engrenages ?", "bonne": "La Pologne", "faux": ["L’Italie", "Les États-Unis", "La Suisse"], "exp": "Il avait 22 ans."},
+     {"q": "Une DS neuve est-elle une Citroën ?", "bonne": "Non, DS est une marque à part", "faux": ["Oui, toujours", "Oui, sauf en France", "Seulement les électriques"], "exp": "Depuis les années 2010."}
+    ]
+   }
+  },
+  {
+   "nom": "Volkswagen",
+   "melange": "ma-volkswagen-revision",
+   "chapitres": {
+    "ma-volkswagen": [
+     {"q": "Que veut dire « Volkswagen » ?", "bonne": "Voiture du peuple", "faux": ["Voiture solide", "Voiture de demain", "Voiture allemande"], "exp": "C’est de l’allemand."},
+     {"q": "Quelle marque appartient au groupe Volkswagen ?", "bonne": "Audi", "faux": ["BMW", "Opel", "Volvo"], "exp": "Avec Seat, Cupra, Skoda, Porsche, Bentley et Lamborghini."},
+     {"q": "Quelles lettres forment l’emblème ?", "bonne": "Un V et un W", "faux": ["Un V et un A", "Deux V", "Un W et un M"], "exp": "Le V est posé sur le W."},
+     {"q": "Quel ingénieur est à l’origine de la première Volkswagen ?", "bonne": "Ferdinand Porsche", "faux": ["Karl Benz", "Rudolf Diesel", "Gottlieb Daimler"], "exp": "Il a ensuite donné son nom à une autre marque."},
+     {"q": "Quelle est la première voiture de Volkswagen ?", "bonne": "La Coccinelle", "faux": ["La Golf", "La Polo", "Le Combi"], "exp": "Conçue dans les années 1930."}
+    ],
+    "ma-volkswagen-histoire": [
+     {"q": "Combien d’épargnants allemands ont reçu leur voiture avant la guerre ?", "bonne": "Aucun", "faux": ["Une centaine", "Environ mille", "Tous"], "exp": "La guerre a éclaté avant."},
+     {"q": "Qui a eu l’idée du Combi ?", "bonne": "Un importateur néerlandais", "faux": ["Un garagiste brésilien", "Un surfeur californien", "Un officier britannique"], "exp": "Ben Pon, avec un croquis sur un carnet."},
+     {"q": "Que faisait le logiciel du Dieselgate ?", "bonne": "Il trichait aux tests de pollution", "faux": ["Il volait des données", "Il trafiquait le compteur", "Il bloquait les freins"], "exp": "Environ 11 millions de moteurs étaient concernés."}
+    ],
+    "ma-volkswagen-modeles": [],
+    "ma-volkswagen-legendes": [
+     {"q": "Dans quel pays la dernière Coccinelle d’origine a-t-elle été fabriquée ?", "bonne": "Le Mexique", "faux": ["L’Allemagne", "Le Brésil", "L’Afrique du Sud"], "exp": "À Puebla, en 2003."},
+     {"q": "Quel objet sert de pommeau de vitesses dans la Golf GTI ?", "bonne": "Une balle de golf", "faux": ["Une bille de billard", "Un dé", "Une pomme de pin"], "exp": "Un clin d’œil au nom de la voiture."},
+     {"q": "Comment le moteur de la Coccinelle est-il refroidi ?", "bonne": "Par air", "faux": ["Par eau", "Par huile seulement", "Il ne l’est pas"], "exp": "Il est placé à l’arrière."},
+     {"q": "Combien de Golf GTI Volkswagen pensait-il vendre au départ ?", "bonne": "5 000", "faux": ["50", "50 000", "500 000"], "exp": "Le minimum pour pouvoir courir."},
+     {"q": "Qui a dessiné la première Golf ?", "bonne": "Giorgetto Giugiaro", "faux": ["Ferdinand Porsche", "Pininfarina", "Flaminio Bertoni"], "exp": "L’Italien a aussi dessiné la première Fiat Panda."}
+    ],
+    "ma-volkswagen-savoir": [
+     {"q": "Quel aliment Volkswagen fabrique-t-il dans son usine ?", "bonne": "Des saucisses", "faux": ["Des bretzels", "De la bière", "Du chocolat"], "exp": "Des currywursts, depuis 1973."},
+     {"q": "Où se trouve la grande usine historique de Volkswagen ?", "bonne": "À Wolfsburg", "faux": ["À Munich", "À Stuttgart", "À Hambourg"], "exp": "Wolfsburg, dans le nord de l’Allemagne."},
+     {"q": "Que disait la célèbre publicité américaine de la Coccinelle ?", "bonne": "Pensez petit", "faux": ["Roulez vite", "Voyez grand", "Achetez allemand"], "exp": "Think Small."},
+     {"q": "Quelle voiture partage beaucoup de pièces avec la Golf ?", "bonne": "La Seat Leon", "faux": ["La Renault Mégane", "La Fiat Panda", "La Toyota Yaris"], "exp": "Les deux marques sont dans le même groupe."},
+     {"q": "Quel autre produit porte un numéro de pièce Volkswagen ?", "bonne": "Du ketchup", "faux": ["Du café", "Un parapluie", "Du savon"], "exp": "Il accompagne les saucisses."}
+    ]
+   }
+  },
+  {
+   "nom": "Mercedes-Benz",
+   "melange": "ma-mercedes-revision",
+   "chapitres": {
+    "ma-mercedes": [
+     {"q": "Combien de branches a l’étoile de Mercedes ?", "bonne": "Trois", "faux": ["Quatre", "Cinq", "Six"], "exp": "La terre, l’eau et l’air."},
+     {"q": "Quelles entreprises ont fusionné pour créer Mercedes-Benz ?", "bonne": "Benz et Daimler", "faux": ["Benz et BMW", "Daimler et Porsche", "Audi et Benz"], "exp": "En 1926."},
+     {"q": "Quelle est la berline la plus luxueuse de Mercedes ?", "bonne": "La Classe S", "faux": ["La Classe A", "La Classe C", "La Classe E"], "exp": "L’ordre est A, C, E, S."},
+     {"q": "De qui la marque descend-elle ?", "bonne": "De l’inventeur de l’automobile", "faux": ["De l’inventeur du pneu", "D’un fabricant de pianos", "D’un fabricant d’avions"], "exp": "Karl Benz, en 1886."},
+     {"q": "De quel pays vient Mercedes-Benz ?", "bonne": "D’Allemagne", "faux": ["De Suisse", "D’Autriche", "De Suède"], "exp": "C’est une marque allemande."}
+    ],
+    "ma-mercedes-histoire": [
+     {"q": "Pourquoi Mercedes a-t-elle quitté la course après 1955 ?", "bonne": "À cause d’un accident mortel au Mans", "faux": ["Faute de pilotes", "À cause d’une tricherie", "Faute de pneus"], "exp": "Plus de 80 morts dans le public."},
+     {"q": "Qui accompagnait Bertha Benz en 1888 ?", "bonne": "Ses deux fils", "faux": ["Son mari", "Un journaliste", "Personne"], "exp": "Eugen et Richard."},
+     {"q": "Combien de titres des constructeurs de suite Mercedes gagne-t-elle à partir de 2014 ?", "bonne": "Huit", "faux": ["Deux", "Quatre", "Douze"], "exp": "De 2014 à 2021."}
+    ],
+    "ma-mercedes-modeles": [],
+    "ma-mercedes-legendes": [
+     {"q": "Avec quoi Bertha Benz a-t-elle débouché un tuyau ?", "bonne": "Une épingle à chapeau", "faux": ["Une aiguille à tricoter", "Un tire-bouchon", "Un peigne"], "exp": "Pendant son voyage de 1888."},
+     {"q": "Combien de roues avait la première voiture de Karl Benz ?", "bonne": "Trois", "faux": ["Deux", "Quatre", "Six"], "exp": "Une devant, deux derrière."},
+     {"q": "Que cherche-t-on à éviter dans le test qui a fait chuter la Classe A ?", "bonne": "Un élan", "faux": ["Un piéton", "Un arbre", "Un nid-de-poule"], "exp": "Le test vient de Suède."},
+     {"q": "Que veut dire le S de Classe S ?", "bonne": "Sonderklasse, classe spéciale", "faux": ["Sport", "Sécurité", "Stuttgart"], "exp": "Le nom officiel date de 1972."},
+     {"q": "Dans quel sens s’ouvrent les portes de la 300 SL coupé ?", "bonne": "Vers le haut", "faux": ["Vers l’arrière", "En coulissant", "Vers le bas"], "exp": "Comme des ailes de mouette."}
+    ],
+    "ma-mercedes-savoir": [
+     {"q": "Qui était Mercédès ?", "bonne": "La fille d’un client de Daimler", "faux": ["La femme de Karl Benz", "Une pilote de course", "Une chanteuse d’opéra"], "exp": "La fille d’Emil Jellinek."},
+     {"q": "Quel souverain a suggéré la Classe G ?", "bonne": "Le chah d’Iran", "faux": ["Le roi d’Espagne", "L’empereur du Japon", "Le prince de Monaco"], "exp": "Elle est fabriquée depuis 1979."},
+     {"q": "Où fabrique-t-on la Classe G ?", "bonne": "À Graz, en Autriche", "faux": ["À Stuttgart, en Allemagne", "À Turin, en Italie", "À Molsheim, en France"], "exp": "Depuis 1979."},
+     {"q": "À quoi sert une zone déformable ?", "bonne": "À s’écraser pour protéger les passagers", "faux": ["À gagner de la place", "À refroidir le moteur", "À plier la voiture au garage"], "exp": "L’idée date de 1951 chez Mercedes."},
+     {"q": "Qui a aidé Karl Benz à financer son invention ?", "bonne": "Sa femme Bertha", "faux": ["L’empereur", "Gottlieb Daimler", "Une banque suisse"], "exp": "Avec l’argent de sa dot."}
+    ]
+   }
+  },
+  {
+   "nom": "BMW",
+   "melange": "ma-bmw-revision",
+   "chapitres": {
+    "ma-bmw": [
+     {"q": "Que fabriquait BMW à ses débuts ?", "bonne": "Des moteurs d’avion", "faux": ["Des vélos", "Des armes", "Des machines à écrire"], "exp": "À partir de 1916."},
+     {"q": "Dans quelle région allemande BMW est-elle née ?", "bonne": "La Bavière", "faux": ["La Saxe", "La Prusse", "La Rhénanie"], "exp": "À Munich."},
+     {"q": "Quelle marque appartient à BMW ?", "bonne": "Mini", "faux": ["Smart", "Jaguar", "Mazda"], "exp": "Et aussi Rolls-Royce."},
+     {"q": "Quelles sont les couleurs de l’emblème de BMW ?", "bonne": "Bleu et blanc", "faux": ["Rouge et blanc", "Vert et blanc", "Bleu et jaune"], "exp": "Les couleurs de la Bavière."},
+     {"q": "Quel autre véhicule BMW fabrique-t-elle ?", "bonne": "Des motos", "faux": ["Des tracteurs", "Des bateaux", "Des camions"], "exp": "Depuis 1923."}
+    ],
+    "ma-bmw-histoire": [
+     {"q": "Quelle entreprise a failli racheter BMW en 1959 ?", "bonne": "Daimler-Benz", "faux": ["Volkswagen", "Ford", "Fiat"], "exp": "La maison mère de Mercedes."},
+     {"q": "Quelle marque BMW a-t-elle gardée de Rover ?", "bonne": "Mini", "faux": ["Land Rover", "MG", "Jaguar"], "exp": "Le reste a été vendu en 2000."},
+     {"q": "Quelle voiture BMW a-t-elle fabriquée sous licence en 1928 ?", "bonne": "Une petite Austin anglaise", "faux": ["Une Ford T", "Une Fiat 500", "Une Citroën Type A"], "exp": "La Dixi était une Austin Seven."}
+    ],
+    "ma-bmw-modeles": [],
+    "ma-bmw-legendes": [
+     {"q": "Par où entre-t-on dans une Isetta ?", "bonne": "Par l’avant", "faux": ["Par le toit", "Par l’arrière", "Par le coffre"], "exp": "Toute la face avant s’ouvre."},
+     {"q": "Quelle première européenne la 2002 Turbo a-t-elle apportée ?", "bonne": "Un turbo sur une voiture de série", "faux": ["Un airbag", "Quatre roues motrices", "Un écran"], "exp": "En 1973."},
+     {"q": "Pourquoi la M3 a-t-elle été vendue au public ?", "bonne": "Pour avoir le droit de courir", "faux": ["Pour l’armée", "Pour un film", "Pour remplacer la Série 5"], "exp": "Il fallait 5 000 voitures de série."},
+     {"q": "Dans quel sens s’ouvrent les portes arrière de l’i3 de 2013 ?", "bonne": "À l’envers", "faux": ["Vers le haut", "En coulissant", "Elle n’en a pas"], "exp": "Elles s’ouvrent vers l’arrière."},
+     {"q": "Quel événement a coupé l’élan de la 2002 Turbo ?", "bonne": "Le choc pétrolier", "faux": ["Une guerre", "Un rappel", "Un incendie d’usine"], "exp": "Il ne s’en est fait que 1 672."}
+    ],
+    "ma-bmw-savoir": [
+     {"q": "D’où vient la légende de l’hélice ?", "bonne": "D’une publicité de 1929", "faux": ["D’un film", "D’un brevet de 1916", "D’un pilote célèbre"], "exp": "Le logo est plus ancien."},
+     {"q": "À quoi ressemble la tour du siège de BMW ?", "bonne": "À quatre cylindres", "faux": ["À une hélice", "À une roue", "À un volant"], "exp": "À Munich."},
+     {"q": "Qu’ont accompagné les BMW électriques de 1972 ?", "bonne": "Le marathon des Jeux de Munich", "faux": ["Le Tour de France", "Une course de bateaux", "La visite du pape"], "exp": "Avec une trentaine de kilomètres d’autonomie."},
+     {"q": "Quel est le surnom de la calandre des BMW ?", "bonne": "Les haricots", "faux": ["Les moustaches", "Les ailes", "Les lunettes"], "exp": "Deux formes arrondies, côte à côte."},
+     {"q": "Qu’a fabriqué BMW en premier ?", "bonne": "Des motos, avant les voitures", "faux": ["Des voitures, avant les motos", "Les deux la même année", "Aucune des deux avant 1950"], "exp": "Motos en 1923, voitures en 1928."}
+    ]
+   }
+  },
+  {
+   "nom": "Porsche",
+   "melange": "ma-porsche-revision",
+   "chapitres": {
+    "ma-porsche": [
+     {"q": "À quel groupe appartient Porsche ?", "bonne": "Volkswagen", "faux": ["BMW", "Mercedes", "Stellantis"], "exp": "Un lien aussi ancien que la Coccinelle."},
+     {"q": "Quel animal est au centre du blason de Porsche ?", "bonne": "Un cheval", "faux": ["Un lion", "Un aigle", "Un cerf"], "exp": "C’est le cheval de Stuttgart."},
+     {"q": "Quelle est la première voiture nommée Porsche ?", "bonne": "La 356", "faux": ["La 911", "La 917", "La 944"], "exp": "En 1948."},
+     {"q": "Quel genre de voiture Porsche vend-elle le plus ?", "bonne": "Des SUV", "faux": ["Des coupés", "Des breaks", "Des cabriolets"], "exp": "Le Macan et le Cayenne."},
+     {"q": "Dans quelle ville est installée Porsche ?", "bonne": "Stuttgart", "faux": ["Munich", "Wolfsburg", "Berlin"], "exp": "La ville est aussi celle de Mercedes."}
+    ],
+    "ma-porsche-histoire": [
+     {"q": "Que faisait l’entreprise de Ferdinand Porsche à ses débuts ?", "bonne": "Elle dessinait des voitures pour les autres", "faux": ["Elle réparait des avions", "Elle vendait des pneus", "Elle fabriquait des montres"], "exp": "C’était un bureau d’études."},
+     {"q": "Où les premières 356 ont-elles été fabriquées ?", "bonne": "Dans une ancienne scierie", "faux": ["Dans une gare", "Dans un château", "Dans une école"], "exp": "À Gmünd, en Autriche."},
+     {"q": "Sous quel nom la 911 a-t-elle été présentée ?", "bonne": "901", "faux": ["910", "356 B", "917"], "exp": "Peugeot a protesté."}
+    ],
+    "ma-porsche-modeles": [],
+    "ma-porsche-legendes": [
+     {"q": "Quel acteur est la vedette du film Le Mans ?", "bonne": "Steve McQueen", "faux": ["Paul Newman", "Alain Delon", "Clint Eastwood"], "exp": "On y voit des 917."},
+     {"q": "Quel animal a inspiré la 917 rose ?", "bonne": "Le cochon", "faux": ["Le flamant", "La crevette", "La panthère"], "exp": "Ses morceaux sont dessinés sur la carrosserie."},
+     {"q": "Quel type de moteur a la 911 ?", "bonne": "Six cylindres à plat", "faux": ["V8", "Quatre cylindres en ligne", "V12"], "exp": "Placé tout à l’arrière."},
+     {"q": "Quel cousin du Cayenne Volkswagen a-t-il vendu ?", "bonne": "Le Touareg", "faux": ["Le Tiguan", "Le Touran", "La Passat"], "exp": "Ils ont été conçus ensemble."},
+     {"q": "Comment le moteur des 911 était-il refroidi jusqu’en 1998 ?", "bonne": "Par air", "faux": ["Par eau", "Par de la glace", "Par du liquide de frein"], "exp": "La génération de 1998 est passée à l’eau."}
+    ],
+    "ma-porsche-savoir": [
+     {"q": "Combien de fois Porsche a-t-elle gagné les 24 Heures du Mans ?", "bonne": "19", "faux": ["3", "9", "40"], "exp": "C’est le record."},
+     {"q": "Quelle marque a empêché Porsche d’appeler sa voiture 901 ?", "bonne": "Peugeot", "faux": ["Renault", "Ferrari", "Citroën"], "exp": "Elle avait réservé les noms à zéro central."},
+     {"q": "Que veut dire « Turbo » sur une Taycan ?", "bonne": "Version haut de gamme", "faux": ["Elle a deux turbos", "Elle roule au gazole", "Elle a un compresseur"], "exp": "Une électrique n’a pas de turbo."},
+     {"q": "Quel engin agricole a porté le nom de Porsche ?", "bonne": "Un tracteur", "faux": ["Une moissonneuse", "Une charrue", "Une pompe"], "exp": "Jusque dans les années 1960."},
+     {"q": "À quoi la ville de Stuttgart doit-elle son nom ?", "bonne": "À un élevage de chevaux", "faux": ["À une rivière", "À un roi", "À une usine"], "exp": "D’où le cheval du blason."}
+    ]
+   }
+  },
+  {
+   "nom": "Fiat",
+   "melange": "ma-fiat-revision",
+   "chapitres": {
+    "ma-fiat": [
+     {"q": "Dans quelle ville Fiat est-elle née ?", "bonne": "Turin", "faux": ["Milan", "Rome", "Modène"], "exp": "Le T de Fiat veut dire Torino."},
+     {"q": "Que veut dire le F de Fiat ?", "bonne": "Fabbrica, l’usine", "faux": ["Ferrari", "Famille", "Fer"], "exp": "Fabbrica Italiana Automobili Torino."},
+     {"q": "Quelle famille a dirigé Fiat pendant plus d’un siècle ?", "bonne": "Les Agnelli", "faux": ["Les Ferrari", "Les Quandt", "Les Medicis"], "exp": "Depuis Giovanni Agnelli."},
+     {"q": "Dans quel groupe est Fiat aujourd’hui ?", "bonne": "Stellantis", "faux": ["Renault", "Volkswagen", "Toyota"], "exp": "Avec Peugeot et Citroën."},
+     {"q": "Pour quel genre de voitures Fiat est-elle connue ?", "bonne": "Les petites voitures", "faux": ["Les limousines", "Les tout-terrain", "Les camping-cars"], "exp": "Avec la 500 et la Panda."}
+    ],
+    "ma-fiat-histoire": [
+     {"q": "Que trouve-t-on sur le toit de l’usine du Lingotto ?", "bonne": "Une piste d’essai", "faux": ["Une piscine", "Un jardin zoologique", "Un aéroport"], "exp": "Elle date de 1923."},
+     {"q": "Avec quelle marque américaine Fiat s’est-elle unie en 2014 ?", "bonne": "Chrysler", "faux": ["Ford", "Tesla", "Cadillac"], "exp": "Avant la création de Stellantis."},
+     {"q": "Quelle marque de sport Fiat achète-t-elle à moitié en 1969 ?", "bonne": "Ferrari", "faux": ["Lamborghini", "Porsche", "Maserati"], "exp": "Ferrari est redevenue indépendante depuis."}
+    ],
+    "ma-fiat-modeles": [],
+    "ma-fiat-legendes": [
+     {"q": "Que veut dire Topolino ?", "bonne": "Petite souris", "faux": ["Petit pot", "Petite étoile", "Petit cochon"], "exp": "C’est aussi le nom italien de Mickey."},
+     {"q": "Combien de places y a-t-il à l’avant d’une Multipla ?", "bonne": "Trois", "faux": ["Une", "Deux", "Quatre"], "exp": "Et trois autres derrière."},
+     {"q": "À quel vêtement son dessinateur comparait-il la Panda ?", "bonne": "Un jean", "faux": ["Un smoking", "Un imperméable", "Un pyjama"], "exp": "Simple, solide, sans chichi."},
+     {"q": "En quoi la banquette de la première Panda peut-elle se transformer ?", "bonne": "En lit", "faux": ["En table", "En échelle", "En remorque"], "exp": "Une voiture faite pour tout."},
+     {"q": "Où est le moteur de la 500 de 1957 ?", "bonne": "À l’arrière", "faux": ["À l’avant", "Au milieu", "Sous le toit"], "exp": "Un bicylindre de 479 cm³."}
+    ],
+    "ma-fiat-savoir": [
+     {"q": "Quel est le surnom français de la petite Fiat 500 ?", "bonne": "Le pot de yaourt", "faux": ["La coccinelle", "Le crapaud", "La tortue"], "exp": "Pour sa taille et sa forme."},
+     {"q": "Quelle voiture soviétique est issue d’une Fiat ?", "bonne": "La Lada", "faux": ["La Trabant", "La Volga", "La Moskvitch"], "exp": "Elle vient de la Fiat 124."},
+     {"q": "Comment appelle-t-on des portes qui s’ouvrent vers l’arrière ?", "bonne": "Des portes suicide", "faux": ["Des portes papillon", "Des portes ciseaux", "Des portes de grange"], "exp": "La 500 en avait jusqu’en 1965."},
+     {"q": "Quel animal est l’emblème d’Abarth ?", "bonne": "Un scorpion", "faux": ["Un taureau", "Un serpent", "Un trident"], "exp": "Abarth prépare des Fiat sportives."},
+     {"q": "Combien mesure environ la piste du Lingotto ?", "bonne": "1,5 km", "faux": ["150 m", "5 km", "12 km"], "exp": "On peut s’y promener."}
+    ]
+   }
+  },
+  {
+   "nom": "Ferrari",
+   "melange": "ma-ferrari-revision",
+   "chapitres": {
+    "ma-ferrari": [
+     {"q": "Quel animal est l’emblème de Ferrari ?", "bonne": "Un cheval cabré", "faux": ["Un taureau", "Un lion", "Un jaguar"], "exp": "Noir, sur fond jaune."},
+     {"q": "Dans quelle ville est installée Ferrari ?", "bonne": "Maranello", "faux": ["Turin", "Milan", "Monza"], "exp": "Près de Modène."},
+     {"q": "Depuis quand Ferrari court-elle en Formule 1 ?", "bonne": "Depuis la première saison, en 1950", "faux": ["Depuis 1929", "Depuis 1969", "Depuis 2000"], "exp": "C’est la seule équipe dans ce cas."},
+     {"q": "Quel moteur avait la première Ferrari ?", "bonne": "Un V12", "faux": ["Un V6", "Un quatre-cylindres", "Un moteur à plat"], "exp": "La 125 S, en 1947."},
+     {"q": "Quel était le prénom du fondateur de Ferrari ?", "bonne": "Enzo", "faux": ["Ferruccio", "Giovanni", "Ettore"], "exp": "Ferruccio, c’est Lamborghini. Ettore, c’est Bugatti."}
+    ],
+    "ma-ferrari-histoire": [
+     {"q": "Quelles voitures la Scuderia Ferrari faisait-elle courir au début ?", "bonne": "Des Alfa Romeo", "faux": ["Des Fiat", "Des Maserati", "Des Bugatti"], "exp": "Avant la création de la marque."},
+     {"q": "Combien de titres de suite Schumacher a-t-il gagnés avec Ferrari ?", "bonne": "Cinq", "faux": ["Deux", "Trois", "Sept"], "exp": "De 2000 à 2004."},
+     {"q": "Que veut dire Luce, le nom de la première Ferrari électrique ?", "bonne": "Lumière", "faux": ["Louve", "Silence", "Éclair"], "exp": "Elle a été présentée en 2026."}
+    ],
+    "ma-ferrari-modeles": [],
+    "ma-ferrari-legendes": [
+     {"q": "Combien de Ferrari 250 GTO ont été fabriquées ?", "bonne": "36", "faux": ["3", "360", "3 600"], "exp": "D’où leur prix."},
+     {"q": "Que manque-t-il à une F40 ?", "bonne": "Un autoradio", "faux": ["Des ceintures", "Un toit", "Des phares"], "exp": "Pas de moquette non plus."},
+     {"q": "Dans quelle série voit-on une Testarossa ?", "bonne": "Deux flics à Miami", "faux": ["K 2000", "Magnum", "Starsky et Hutch"], "exp": "Dans les années 1980."},
+     {"q": "Qui était Dino ?", "bonne": "Le fils d’Enzo Ferrari", "faux": ["Son chien", "Son pilote", "Son frère"], "exp": "Alfredo, dit Dino, est mort à 24 ans."},
+     {"q": "Quel moteur a la Dino ?", "bonne": "Un V6", "faux": ["Un V12", "Un V8", "Un quatre-cylindres"], "exp": "Trop petit pour porter le nom de Ferrari."}
+    ],
+    "ma-ferrari-savoir": [
+     {"q": "Qui a proposé à Enzo Ferrari de prendre le cheval cabré ?", "bonne": "La mère d’un aviateur", "faux": ["Le pape", "Un vétérinaire", "Un dessinateur de Milan"], "exp": "La mère de Francesco Baracca."},
+     {"q": "Quelle couleur avaient les voitures françaises en course ?", "bonne": "Le bleu", "faux": ["Le rouge", "Le vert", "Le blanc"], "exp": "Le rouge était pour l’Italie."},
+     {"q": "Que fabriquait Ferruccio Lamborghini avant les voitures ?", "bonne": "Des tracteurs", "faux": ["Des bateaux", "Des pianos", "Des avions"], "exp": "Il se plaignait de sa Ferrari."},
+     {"q": "Comment s’appellent les supporters de Ferrari ?", "bonne": "Les tifosi", "faux": ["Les paparazzi", "Les ragazzi", "Les cavallini"], "exp": "On les voit surtout à Monza."},
+     {"q": "Pourquoi le fond de l’emblème est-il jaune ?", "bonne": "C’est la couleur de Modène", "faux": ["C’est la couleur de l’or", "C’était moins cher", "C’est la couleur du soleil"], "exp": "La ville d’Enzo Ferrari."}
+    ]
+   }
+  },
+  {
+   "nom": "Toyota",
+   "melange": "ma-toyota-revision",
+   "chapitres": {
+    "ma-toyota": [
+     {"q": "Quelle est la marque de luxe de Toyota ?", "bonne": "Lexus", "faux": ["Infiniti", "Acura", "Mazda"], "exp": "Lancée en 1989."},
+     {"q": "Où la Yaris vendue en France est-elle fabriquée ?", "bonne": "Près de Valenciennes", "faux": ["Près de Bordeaux", "À Tokyo", "À Turin"], "exp": "Dans le Nord."},
+     {"q": "Pour quelle technique Toyota est-elle connue ?", "bonne": "L’hybride", "faux": ["Le diesel", "Le moteur à vapeur", "Le moteur à plat"], "exp": "Depuis 1997."},
+     {"q": "Quelle place Toyota occupe-t-elle dans le monde ?", "bonne": "Premier constructeur", "faux": ["Cinquième constructeur", "Dixième constructeur", "Dernier constructeur"], "exp": "Devant Volkswagen."},
+     {"q": "De quel pays vient Toyota ?", "bonne": "Du Japon", "faux": ["De Corée du Sud", "De Chine", "De Taïwan"], "exp": "Comme Honda, Nissan et Mazda."}
+    ],
+    "ma-toyota-histoire": [
+     {"q": "Que fait le métier à tisser des Toyoda quand un fil casse ?", "bonne": "Il s’arrête tout seul", "faux": ["Il change de couleur", "Il sonne une cloche", "Il répare le fil"], "exp": "L’idée est restée dans les usines Toyota."},
+     {"q": "Que rejette la Mirai ?", "bonne": "De l’eau", "faux": ["Du gaz carbonique", "De la fumée", "Du sable"], "exp": "Elle roule à l’hydrogène."},
+     {"q": "Où la marque Lexus a-t-elle été lancée ?", "bonne": "Aux États-Unis", "faux": ["Au Japon", "En Allemagne", "En France"], "exp": "En 1989."}
+    ],
+    "ma-toyota-modeles": [],
+    "ma-toyota-legendes": [
+     {"q": "Dans quel film voit-on une Toyota 2000GT ?", "bonne": "Un James Bond", "faux": ["Un Indiana Jones", "Un Mad Max", "Un Star Wars"], "exp": "On ne vit que deux fois, avec Sean Connery."},
+     {"q": "Quelle émission a essayé de détruire un Hilux ?", "bonne": "Top Gear", "faux": ["Turbo", "Des chiffres et des lettres", "Auto-Moto"], "exp": "Le Hilux a redémarré."},
+     {"q": "Que veut dire Corolla ?", "bonne": "Petite couronne", "faux": ["Petite fleur", "Petite route", "Petit cheval"], "exp": "C’est du latin."},
+     {"q": "Quelle autre entreprise a aidé à créer la 2000GT ?", "bonne": "Yamaha", "faux": ["Honda", "Sony", "Nissan"], "exp": "Le fabricant de motos et de pianos."},
+     {"q": "Quand la batterie d’une Prius de 1997 se recharge-t-elle ?", "bonne": "Au freinage", "faux": ["Sur une prise", "Au soleil", "Avec une manivelle"], "exp": "Elle ne se branche pas."}
+    ],
+    "ma-toyota-savoir": [
+     {"q": "Combien de coups de pinceau faut-il pour écrire Toyota en japonais ?", "bonne": "Huit", "faux": ["Trois", "Dix", "Treize"], "exp": "Huit porte bonheur."},
+     {"q": "Qu’est-ce que le juste-à-temps ?", "bonne": "Les pièces arrivent au moment où il les faut", "faux": ["Les ouvriers pointent à la minute", "Les voitures sont livrées en un jour", "Les trains arrivent à l’usine"], "exp": "Une méthode copiée partout."},
+     {"q": "Que peut faire un ouvrier de Toyota qui voit un défaut ?", "bonne": "Arrêter la chaîne", "faux": ["Garder la voiture", "Appeler la police", "Rien"], "exp": "Il tire sur une corde."},
+     {"q": "Qu’est-ce que Toyota, à part une marque ?", "bonne": "Une ville du Japon", "faux": ["Un volcan", "Une danse", "Un poisson"], "exp": "Elle s’appelait Koromo."},
+     {"q": "De quels mots anglais vient Hilux ?", "bonne": "Grand et luxe", "faux": ["Colline et lumière", "Haut et camion", "Bonjour et chance"], "exp": "High et luxury."}
+    ]
+   }
+  },
+  {
+   "nom": "Ford",
+   "melange": "ma-ford-revision",
+   "chapitres": {
+    "ma-ford": [
+     {"q": "Quel est le prénom du fondateur de Ford ?", "bonne": "Henry", "faux": ["Walter", "Louis", "John"], "exp": "Henry Ford, en 1903."},
+     {"q": "De quelle couleur est l’ovale de Ford ?", "bonne": "Bleu", "faux": ["Rouge", "Vert", "Noir"], "exp": "Le nom est écrit dedans."},
+     {"q": "Quelle voiture a fait la fortune de Ford ?", "bonne": "La Ford T", "faux": ["La Mustang", "La Fiesta", "La GT40"], "exp": "Sortie en 1908."},
+     {"q": "Quel genre de véhicule Ford vend-elle le plus aux États-Unis ?", "bonne": "Des pick-up", "faux": ["Des citadines", "Des cabriolets", "Des monospaces"], "exp": "La Série F."},
+     {"q": "Quelle petite Ford n’est plus vendue neuve en Europe ?", "bonne": "La Fiesta", "faux": ["Le Puma", "La Capri", "Le Kuga"], "exp": "La Focus non plus."}
+    ],
+    "ma-ford-histoire": [
+     {"q": "Que fait la voiture sur une chaîne de montage mobile ?", "bonne": "Elle avance vers les ouvriers", "faux": ["Elle reste fixe", "Elle tourne sur elle-même", "Elle est montée à l’envers"], "exp": "Chacun fait toujours le même geste."},
+     {"q": "Quelle marque la GT40 a-t-elle battue au Mans en 1966 ?", "bonne": "Ferrari", "faux": ["Porsche", "Jaguar", "Peugeot"], "exp": "Les trois premières places étaient pour Ford."},
+     {"q": "Qu’avait de nouveau la Ford de 1932 ?", "bonne": "Un V8 abordable", "faux": ["Un toit ouvrant", "Un moteur électrique", "Quatre roues motrices"], "exp": "Jusque-là, le V8 était un luxe."}
+    ],
+    "ma-ford-modeles": [],
+    "ma-ford-legendes": [
+     {"q": "Quel est l’acteur au volant de la Mustang de Bullitt ?", "bonne": "Steve McQueen", "faux": ["James Dean", "Elvis Presley", "Robert Redford"], "exp": "La poursuite est célèbre."},
+     {"q": "Quelle hauteur fait la GT40 ?", "bonne": "À peine plus d’un mètre", "faux": ["40 centimètres", "Un mètre cinquante", "Deux mètres"], "exp": "40 pouces."},
+     {"q": "De quelle couleur était la Ford T de 1914 à 1925 ?", "bonne": "Noire", "faux": ["Rouge", "Blanche", "Verte"], "exp": "Les autres couleurs existaient avant et après."},
+     {"q": "Combien de fois de suite la GT40 a-t-elle gagné Le Mans ?", "bonne": "Quatre", "faux": ["Une", "Deux", "Neuf"], "exp": "De 1966 à 1969."},
+     {"q": "À quoi sert d’abord un F-150 ?", "bonne": "À travailler et transporter", "faux": ["À faire des courses de vitesse", "À transporter dix passagers", "À rouler sans permis"], "exp": "C’est un pick-up."}
+    ],
+    "ma-ford-savoir": [
+     {"q": "Que produisait Ford avec ses chutes de bois ?", "bonne": "Du charbon de barbecue", "faux": ["Des crayons", "Des guitares", "Du papier"], "exp": "C’est l’origine de la marque Kingsford."},
+     {"q": "Pourquoi Ford a-t-il presque doublé les salaires en 1914 ?", "bonne": "Les ouvriers partaient trop vite", "faux": ["Une loi l’obligeait", "Il avait gagné un pari", "Pour fêter Noël"], "exp": "Le travail à la chaîne était pénible."},
+     {"q": "Quel était le surnom de la Ford T ?", "bonne": "Tin Lizzie", "faux": ["Beetle", "Betsy", "Old Bill"], "exp": "« Lisette en fer-blanc »."},
+     {"q": "Quel engin a peut-être donné son nom à la Mustang ?", "bonne": "Un avion de chasse", "faux": ["Un sous-marin", "Un tracteur", "Un train"], "exp": "Le P-51 Mustang."},
+     {"q": "Quel bandit aurait félicité Henry Ford pour son V8 ?", "bonne": "Clyde Barrow", "faux": ["Al Capone", "Jesse James", "Billy the Kid"], "exp": "Du couple Bonnie et Clyde."}
+    ]
+   }
+  },
+  {
+   "nom": "Tesla",
+   "melange": "ma-tesla-revision",
+   "chapitres": {
+    "ma-tesla": [
+     {"q": "À qui le nom Tesla rend-il hommage ?", "bonne": "À un inventeur", "faux": ["À un pilote", "À une ville", "À une déesse"], "exp": "Nikola Tesla."},
+     {"q": "Quelle énergie utilisent toutes les Tesla ?", "bonne": "L’électricité", "faux": ["L’essence", "L’hydrogène", "Le gazole"], "exp": "Tesla n’a jamais vendu de voiture à essence."},
+     {"q": "Qui dirige Tesla depuis 2008 ?", "bonne": "Elon Musk", "faux": ["Jeff Bezos", "Tim Cook", "Mary Barra"], "exp": "Il est arrivé comme investisseur en 2004."},
+     {"q": "Quel équipement Tesla a-t-elle installé elle-même le long des routes ?", "bonne": "Des bornes de recharge", "faux": ["Des péages", "Des radars", "Des garages souterrains"], "exp": "Les Superchargeurs."},
+     {"q": "Quelle lettre voit-on sur l’emblème de Tesla ?", "bonne": "Un T", "faux": ["Un S", "Un E", "Un X"], "exp": "La lettre est stylisée."}
+    ],
+    "ma-tesla-histoire": [
+     {"q": "Qui a fondé Tesla ?", "bonne": "Deux ingénieurs, Eberhard et Tarpenning", "faux": ["Elon Musk seul", "Nikola Tesla", "Henry Ford"], "exp": "Elon Musk est arrivé un an après."},
+     {"q": "Quelle entreprise dépasse Tesla en 2025 pour les ventes d’électriques ?", "bonne": "BYD", "faux": ["Renault", "Ford", "Lucid"], "exp": "Un constructeur chinois."},
+     {"q": "Quelle usine fournit les Tesla européennes ?", "bonne": "Celle de Berlin", "faux": ["Celle de Turin", "Celle de Lyon", "Celle de Varsovie"], "exp": "Ouverte en 2022."}
+    ],
+    "ma-tesla-modeles": [],
+    "ma-tesla-legendes": [
+     {"q": "Où le Roadster d’Elon Musk a-t-il été envoyé en 2018 ?", "bonne": "Dans l’espace", "faux": ["Au pôle Nord", "Au fond de l’océan", "Au Louvre"], "exp": "Avec un mannequin au volant."},
+     {"q": "En quoi est la carrosserie du Cybertruck ?", "bonne": "En acier inoxydable", "faux": ["En plastique", "En bois", "En carbone peint"], "exp": "Elle n’est pas peinte."},
+     {"q": "Que s’est-il passé pendant la présentation du Cybertruck ?", "bonne": "Les vitres se sont brisées", "faux": ["Il a pris feu", "Il a démarré tout seul", "Un pneu a éclaté"], "exp": "Elles étaient annoncées incassables."},
+     {"q": "Sur la base de quelle marque le Roadster est-il construit ?", "bonne": "Lotus", "faux": ["Ferrari", "Mazda", "Porsche"], "exp": "Un petit constructeur anglais de voitures de sport."},
+     {"q": "Qu’avait de surprenant l’intérieur de la Model S en 2012 ?", "bonne": "Un écran de 17 pouces", "faux": ["Un volant carré", "Aucun siège arrière", "Un piano"], "exp": "Il remplace presque tous les boutons."}
+    ],
+    "ma-tesla-savoir": [
+     {"q": "Quel mot les noms des Tesla devaient-ils former ?", "bonne": "SEXY", "faux": ["EASY", "SAFE", "FAST"], "exp": "S, 3, X, Y."},
+     {"q": "Quelle marque possédait déjà le nom Model E ?", "bonne": "Ford", "faux": ["Fiat", "BMW", "Toyota"], "exp": "Tesla a donc choisi le 3."},
+     {"q": "À quoi sert le mode chien ?", "bonne": "À garder l’habitacle à bonne température", "faux": ["À aboyer contre les voleurs", "À ouvrir le coffre", "À bloquer les vitres"], "exp": "Un message s’affiche pour les passants."},
+     {"q": "Avec Autopilot, qui est responsable de la conduite ?", "bonne": "Le conducteur", "faux": ["La voiture", "Le fabricant", "Personne"], "exp": "Ce n’est qu’une aide."},
+     {"q": "En quelle année Nikola Tesla est-il mort ?", "bonne": "1943", "faux": ["1899", "2003", "2010"], "exp": "Soixante ans avant la création de la marque."}
+    ]
+   }
+  }
+ ]
+}

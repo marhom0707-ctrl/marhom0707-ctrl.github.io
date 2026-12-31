@@ -14,9 +14,14 @@ function lireChapitre(s, ecrites) {
     const c = Array.from(tr.cells, txt);
     return { nom: c[0], moteur: c[1], puissance: c[2], poids: c[3], selle: c[4], permis: c[5] };
   });
+  const voitures = tous(s, '.ma-mod tbody tr').map((tr) => {
+    const c = Array.from(tr.cells, txt);
+    return { nom: c[0], genre: c[1], energie: c[2], puissance: c[3], longueur: c[4], coffre: c[5] };
+  });
   const familles = tous(s, '[data-type]').map((e) => ({ nom: txt(e.querySelector('b')), type: e.getAttribute('data-type') }));
   if (dates.length) ch.dates = dates;
   if (modeles.length) ch.modeles = modeles;
+  if (voitures.length) ch.voitures = voitures;
   if (familles.length) ch.familles = familles;
   return ch;
 }

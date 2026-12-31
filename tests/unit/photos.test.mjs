@@ -6,7 +6,7 @@ import { avecPhotos } from '../../src/photos.mjs';
 const lire = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const donnees = JSON.parse(lire('src/photos.json'));
 const { photos, sousTitres, galeries } = donnees;
-const cours = lire('src/cours/marques.html') + lire('src/cours/histoiremoto.html');
+const cours = lire('src/cours/marques.html') + lire('src/cours/histoiremoto.html') + lire('src/cours/marquesauto.html') + lire('src/cours/histoireauto.html');
 const LIBRES = /^(CC0|CC BY(-SA)? \d\.\d|Domaine public)( [a-z]{2})?$/;
 
 test('chaque photo a un nom, une description, un auteur, une licence libre et son adresse', () => {
@@ -18,10 +18,12 @@ test('chaque photo a un nom, une description, un auteur, une licence libre et so
   }
 });
 test('chaque photo a son fichier, léger, et aucun fichier ne reste sans photo', () => {
-  const dossier = new URL('../../public/img/motos/', import.meta.url);
-  const fichiers = readdirSync(dossier).sort();
-  assert.deepEqual(fichiers, Object.keys(photos).map((id) => id + '.webp').sort());
-  for (const f of fichiers) assert.ok(statSync(new URL(f, dossier)).size < 130 * 1024, f);
+  for (const nom of ['motos', 'autos']) {
+    const dossier = new URL(`../../public/img/${nom}/`, import.meta.url);
+    const fichiers = readdirSync(dossier).sort();
+    assert.deepEqual(fichiers, Object.keys(photos).filter((id) => (photos[id].dossier || 'motos') === nom).map((id) => id + '.webp').sort());
+    for (const f of fichiers) assert.ok(statSync(new URL(f, dossier)).size < 130 * 1024, f);
+  }
 });
 test('chaque photo est utilisée, dans une section qui existe', () => {
   const placees = new Set([...Object.values(sousTitres), ...Object.values(galeries)].flat());

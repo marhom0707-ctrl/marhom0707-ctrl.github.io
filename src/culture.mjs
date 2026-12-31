@@ -2,6 +2,7 @@
    Une question est { cle, q, choix (4), bonne (indice), exp }. Sources possibles d'un chapitre :
    - dates    : [{ an, fait }]                                  lues dans la frise de la page
    - modeles  : [{ nom, moteur, puissance, poids, selle, permis }]  lus dans le tableau des modèles
+   - voitures : [{ nom, genre, energie, puissance, longueur, coffre }]  lus dans le tableau des modèles (autos)
    - familles : [{ nom, type }]                                 lues dans les vignettes de noms
    - ecrites  : [{ q, bonne, faux (3 ou plus), exp }]           src/culture/<cours>.json
    Une question porte aussi `carte` { q, a } : le fait à revoir si elle est ratée (révisions de l'accueil). */
@@ -34,10 +35,19 @@ const COLONNES = {
   moteur: (m) => ({ q: `${m.nom} : quel est son moteur ?`, a: nomMoteur(m.moteur) }),
   permis: (m) => ({ q: `${m.nom} : quel permis faut-il ?`, a: m.permis }),
 };
+/* autos : un « – » dans le tableau veut dire que la valeur n'est pas connue, elle n'est pas demandée */
+const CONNU = (m, col) => !Number.isNaN(nombre(m[col]));
+const COLONNES_AUTO = {
+  puissance: (m) => ({ q: `${m.nom} : quelle est la puissance de la version la plus puissante ?`, a: m.puissance }),
+  longueur: (m) => ({ q: `${m.nom} : quelle est sa longueur ?`, a: m.longueur }),
+  coffre: (m) => ({ q: `${m.nom} : quel est le volume de son coffre ?`, a: m.coffre }),
+  energie: (m) => ({ q: `${m.nom} : avec quelle énergie roule cette voiture ?`, a: m.energie }),
+};
 export function cartesDe(marque, chapitre) {
   return [
     ...(chapitre.ecrites || []).map(carteEcrite), ...(chapitre.dates || []).map(carteDate), ...(chapitre.familles || []).map((f) => carteNom(marque, f)),
     ...(chapitre.modeles || []).flatMap((m) => Object.values(COLONNES).map((f) => f(m))),
+    ...(chapitre.voitures || []).flatMap((m) => Object.entries(COLONNES_AUTO).filter(([col]) => col === 'energie' || CONNU(m, col)).map(([, f]) => f(m))),
   ];
 }
 
@@ -96,6 +106,27 @@ function surModeles(modeles, r) {
   return out;
 }
 
+function surVoitures(voitures, r) {
+  const x = prendre(voitures, r), out = [];
+  const detail = (L, col) => L.map((m) => `${m.nom} : ${m[col]}`).join('. ') + '.';
+  const connues = (col) => voitures.filter((m) => CONNU(m, col));
+  for (const [col, ecart] of [['puissance', 30], ['longueur', 0.2], ['coffre', 50]]) {
+    if (!CONNU(x, col)) continue;
+    const faux = valeursEloignees(connues(col), x, col, ecart, r), c = COLONNES_AUTO[col](x);
+    if (faux) out.push(() => question(col + ':' + x.nom, c.q, x[col], faux, `${x.nom} : ${x.genre}, ${x.puissance}, ${x.longueur}${CONNU(x, 'coffre') ? `, coffre de ${x.coffre}` : ''}.`, r, c));
+  }
+  for (const [col, sens, texte, ecart] of [['longueur', 1, 'Quelle voiture est la plus longue ?', 0.1], ['longueur', -1, 'Quelle voiture est la plus courte ?', 0.1], ['puissance', 1, 'Quelle voiture existe avec la plus grande puissance ?', 20], ['coffre', 1, 'Quelle voiture a le plus grand coffre ?', 25]]) {
+    const L = extreme(connues(col), col, sens, ecart, r);
+    if (L) out.push(() => question(col + sens + ':' + L[0].nom, texte, L[0].nom, L.slice(1).map((m) => m.nom), detail(L, col), r, COLONNES_AUTO[col](L[0])));
+  }
+  const elec = voitures.filter((m) => m.energie === 'électrique'), autres = melanger(voitures.filter((m) => m.energie !== 'électrique'), r).slice(0, 3);
+  if (elec.length && autres.length === 3) {
+    const y = prendre(elec, r);
+    out.push(() => question('elec:' + y.nom, 'Quelle voiture n’existe qu’en électrique ?', y.nom, autres.map((m) => m.nom), detail([y, ...autres], 'energie'), r, COLONNES_AUTO.energie(y)));
+  }
+  return out;
+}
+
 function surFamilles(marque, familles, r) {
   const L = melanger(familles, r).slice(0, 4);
   if (L.length < 4) return [];
@@ -114,6 +145,7 @@ export function tireur(marque, chapitre, r = Math.random) {
       (chapitre.ecrites || []).map((e) => () => question('e:' + e.q, e.q, e.bonne, melanger(e.faux, r).slice(0, 3), e.exp, r, carteEcrite(e))),
       chapitre.dates ? surDates(chapitre.dates, r) : [],
       chapitre.modeles ? surModeles(chapitre.modeles, r) : [],
+      chapitre.voitures ? surVoitures(chapitre.voitures, r) : [],
       chapitre.familles ? surFamilles(marque, chapitre.familles, r) : [],
     ].filter((g) => g.length);
     return genres;
@@ -126,7 +158,7 @@ export function tireur(marque, chapitre, r = Math.random) {
       if (!recentes.includes(q.cle)) break;
     }
     recentes.push(q.cle);
-    const max = Math.max(1, Math.min(8, Math.floor((chapitre.ecrites || []).length / 2) + (chapitre.modeles || chapitre.dates || chapitre.familles ? 4 : 0)));
+    const max = Math.max(1, Math.min(8, Math.floor((chapitre.ecrites || []).length / 2) + (chapitre.modeles || chapitre.voitures || chapitre.dates || chapitre.familles ? 4 : 0)));
     while (recentes.length > max) recentes.shift();
     return q;
   };

@@ -1,0 +1,17 @@
+{
+ "cours": "marquesauto",
+ "recits": {
+  "ma-renault-histoire": {"1898": "Voiturette", "1899": "trois frères", "1906": "Grand Prix", "1914": "taxis", "1945": "nationalisation", "1972": "R5", "1984": "monospace", "1996": "privatisation", "1999": "Nissan et Dacia", "2005": "Alonso", "2024": "retour électrique"},
+  "ma-peugeot-histoire": {"1810": "acier", "1858": "lion", "1889": "vapeur", "1929": "201", "1976": "PSA", "1983": "205", "1987": "désert", "1992": "Le Mans", "2021": "Stellantis"},
+  "ma-citroen-histoire": {"1919": "Type A", "1925": "tour Eiffel", "1934": "Traction et Michelin", "1948": "2CV", "1955": "DS", "1968": "plastique", "1976": "Peugeot", "2004": "Loeb", "2020": "Ami"},
+  "ma-volkswagen-histoire": {"1937": "voiture du peuple", "1945": "officier britannique", "1950": "Combi", "1972": "record", "1974": "Golf", "1976": "GTI", "2003": "Mexique", "2015": "tricherie", "2019": "ID."},
+  "ma-mercedes-histoire": {"1886": "brevet", "1888": "Bertha", "1901": "prénom", "1926": "fusion", "1954": "portes papillon", "1955": "catastrophe", "1978": "ABS", "1997": "élan", "2014": "huit titres", "2026": "neuvième titre"},
+  "ma-bmw-histoire": {"1916": "avions", "1928": "Dixi", "1955": "bulle", "1959": "Quandt", "1972": "tour", "1978": "M", "1994": "Rover et Mini", "2013": "i3", "2025": "nouvelle classe"},
+  "ma-porsche-histoire": {"1931": "bureau d’études", "1948": "356", "1963": "901", "1970": "917", "1996": "Boxster", "2002": "SUV", "2017": "million", "2019": "électrique", "2025": "fin de la 718"},
+  "ma-fiat-histoire": {"1899": "Turin", "1923": "piste sur le toit", "1936": "petite souris", "1957": "pot de yaourt", "1969": "Ferrari", "1980": "carrée", "2007": "retour", "2014": "Chrysler", "2021": "Stellantis", "2024": "Grande"},
+  "ma-ferrari-histoire": {"1929": "Scuderia", "1947": "V12", "1951": "Silverstone", "1969": "Fiat", "1987": "F40", "1988": "fondateur", "2000": "Schumacher", "2015": "Bourse", "2023": "retour au Mans", "2026": "lumière"},
+  "ma-toyota-histoire": {"1936": "AA", "1937": "huit traits", "1966": "petite couronne", "1968": "indestructible", "1989": "Lexus", "1997": "hybride", "2001": "Valenciennes", "2014": "hydrogène", "2018": "enfin", "2021": "50 millions"},
+  "ma-ford-histoire": {"1903": "douze investisseurs", "1908": "modèle T", "1913": "chaîne", "1927": "15 millions", "1932": "V8", "1948": "pick-up", "1964": "Mustang", "1966": "revanche", "1976": "Fiesta", "2025": "fin de la Focus"},
+  "ma-tesla-histoire": {"2003": "deux ingénieurs", "2008": "Roadster", "2010": "Bourse", "2012": "Superchargeur", "2017": "Model 3", "2020": "SUV", "2022": "Berlin", "2023": "numéro un", "2025": "BYD", "2026": "fin des S et X"}
+ }
+}

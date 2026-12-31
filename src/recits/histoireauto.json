@@ -1,0 +1,10 @@
+{
+ "cours": "histoireauto",
+ "recits": {
+  "ha-origines": {"1769": "vapeur", "1886": "brevet", "1888": "Bertha", "1891": "moteur devant", "1894": "Paris-Rouen", "1899": "100 km/h"},
+  "ha-serie": {"1901": "plus une calèche", "1908": "Ford T", "1911": "fin de la manivelle", "1913": "chaîne", "1914": "taxis", "1934": "Traction", "1938": "Coccinelle"},
+  "ha-populaire": {"1948": "2CV", "1955": "DS", "1957": "Italie", "1959": "Mini et ceinture", "1961": "hayon", "1964": "allure", "1966": "Japon", "1972": "record"},
+  "ha-crises": {"1973": "choc pétrolier et ceinture", "1974": "130, 110, 90", "1978": "ABS", "1984": "monospace", "1992": "points", "1997": "hybride et étoiles"},
+  "ha-electrique": {"2008": "Tesla", "2010": "Leaf", "2015": "Dieselgate", "2023": "numéro un, et 2035", "2025": "BYD", "2026": "une sur deux"}
+ }
+}

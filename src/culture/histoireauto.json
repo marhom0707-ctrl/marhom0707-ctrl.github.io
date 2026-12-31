@@ -1,0 +1,55 @@
+{
+ "cours": "histoireauto",
+ "fiches": [
+  {
+   "nom": "l’histoire de l’automobile",
+   "tout": "Toute l’histoire de l’automobile",
+   "melange": "ha-revision",
+   "chapitres": {
+    "ha-origines": [
+     {"q": "À quoi devait servir le chariot à vapeur de Cugnot ?", "bonne": "À tirer des canons", "faux": ["À livrer du pain", "À transporter le roi", "À labourer"], "exp": "C’était un projet militaire."},
+     {"q": "Combien de roues avait la voiture brevetée par Karl Benz ?", "bonne": "Trois", "faux": ["Deux", "Quatre", "Six"], "exp": "Une devant, deux derrière."},
+     {"q": "Quelle énergie faisait avancer La Jamais Contente ?", "bonne": "L’électricité", "faux": ["La vapeur", "L’essence", "Le gaz"], "exp": "La première voiture à plus de 100 km/h était électrique."},
+     {"q": "Où Bertha Benz a-t-elle trouvé du carburant en 1888 ?", "bonne": "Dans une pharmacie", "faux": ["Dans une station-service", "Dans une ferme", "Dans une gare"], "exp": "Les stations-service n’existaient pas."},
+     {"q": "Où Panhard et Levassor placent-ils le moteur en 1891 ?", "bonne": "À l’avant", "faux": ["À l’arrière", "Sous les sièges", "Sur le toit"], "exp": "Avec les roues motrices à l’arrière."}
+    ],
+    "ha-serie": [
+     {"q": "Que remplace le démarreur électrique ?", "bonne": "La manivelle", "faux": ["Le volant", "La pédale de frein", "Le klaxon"], "exp": "Tourner la manivelle pouvait casser un bras."},
+     {"q": "Vers quelle bataille les taxis parisiens sont-ils partis ?", "bonne": "La Marne", "faux": ["Verdun", "La Somme", "Waterloo"], "exp": "En septembre 1914."},
+     {"q": "Pourquoi la Ford T est-elle devenue si peu chère ?", "bonne": "Une seule voiture, fabriquée à la chaîne", "faux": ["Elle était en bois", "Elle n’avait pas de freins", "L’État en payait la moitié"], "exp": "Le prix baissait chaque année."},
+     {"q": "Quelles roues entraînent la Traction de Citroën ?", "bonne": "Les roues avant", "faux": ["Les roues arrière", "Les quatre roues", "Une seule roue"], "exp": "D’où son nom."},
+     {"q": "À quoi ressemblaient les premières voitures ?", "bonne": "À des calèches sans cheval", "faux": ["À des trains", "À des vélos couverts", "À des bateaux"], "exp": "La Mercedes de 1901 rompt avec cette allure."}
+    ],
+    "ha-populaire": [
+     {"q": "Quelle marque a inventé la ceinture à trois points ?", "bonne": "Volvo", "faux": ["Mercedes", "Renault", "Ford"], "exp": "Avec l’ingénieur Nils Bohlin, en 1959."},
+     {"q": "Comment le moteur de la Mini est-il placé ?", "bonne": "En travers, à l’avant", "faux": ["En long, à l’arrière", "Au milieu", "Sous le coffre"], "exp": "Il laisse beaucoup de place aux passagers."},
+     {"q": "Quelle crise a poussé à créer la Mini ?", "bonne": "La crise de Suez", "faux": ["La crise de Cuba", "Le krach de 1929", "La crise de 2008"], "exp": "L’essence manquait en Angleterre."},
+     {"q": "Qui a dessiné la Mini ?", "bonne": "Alec Issigonis", "faux": ["Dante Giacosa", "Giorgetto Giugiaro", "Ferdinand Porsche"], "exp": "Giacosa, c’est la Fiat 500."},
+     {"q": "Qu’a fait Volvo de son brevet de ceinture ?", "bonne": "Elle l’a ouvert à tous", "faux": ["Elle l’a gardé secret", "Elle l’a vendu à Ford", "Elle l’a perdu"], "exp": "Les autres marques ont pu l’utiliser gratuitement."}
+    ],
+    "ha-crises": [
+     {"q": "Quelle vitesse maximale la France fixe-t-elle en 1974 sur autoroute ?", "bonne": "130 km/h", "faux": ["100 km/h", "110 km/h", "150 km/h"], "exp": "Elle n’a pas changé depuis."},
+     {"q": "Que mesurent les étoiles Euro NCAP ?", "bonne": "La sécurité", "faux": ["Le confort", "La pollution", "Le prix"], "exp": "Elles viennent de crash-tests."},
+     {"q": "Quel genre de voiture l’Espace a-t-il lancé en Europe ?", "bonne": "Le monospace", "faux": ["Le SUV", "Le coupé", "Le break"], "exp": "La voiture des familles des années 1990."},
+     {"q": "Où la ceinture devient-elle d’abord obligatoire en France ?", "bonne": "À l’avant, hors des villes", "faux": ["Partout, à toutes les places", "À l’arrière seulement", "Sur autoroute seulement"], "exp": "En 1973."},
+     {"q": "Quel moteur se répand en France après les chocs pétroliers ?", "bonne": "Le diesel", "faux": ["Le moteur à vapeur", "Le moteur rotatif", "Le deux-temps"], "exp": "Il consomme moins."}
+    ],
+    "ha-electrique": [
+     {"q": "Qu’est-ce qui a rendu l’électrique de nouveau possible ?", "bonne": "Les progrès des batteries", "faux": ["Le prix du caoutchouc", "Les autoroutes", "Les satellites"], "exp": "Ceux des téléphones et des ordinateurs."},
+     {"q": "De quel pays vient BYD ?", "bonne": "De Chine", "faux": ["Du Japon", "De Corée du Sud", "D’Inde"], "exp": "Il a dépassé Tesla en 2025."},
+     {"q": "Quelles voitures la règle européenne de 2035 concerne-t-elle ?", "bonne": "Les voitures neuves", "faux": ["Toutes les voitures", "Les voitures de plus de dix ans", "Les camions seulement"], "exp": "Celles qui roulent déjà pourront continuer."},
+     {"q": "Pourquoi l’électrique avait-elle disparu vers 1910 ?", "bonne": "Elle manquait d’autonomie", "faux": ["Elle était interdite", "Elle faisait trop de bruit", "Elle était trop rapide"], "exp": "L’essence permettait d’aller plus loin."},
+     {"q": "Quelle marque a sorti la Leaf ?", "bonne": "Nissan", "faux": ["Toyota", "Renault", "Honda"], "exp": "En 2010."}
+    ],
+    "ha-savoir": [
+     {"q": "Que veut dire « automobile » ?", "bonne": "Qui avance tout seul", "faux": ["Qui roule vite", "Qui a quatre roues", "Qui transporte"], "exp": "Du grec et du latin."},
+     {"q": "Pourquoi Michelin a-t-il créé son guide ?", "bonne": "Pour faire rouler les gens et user des pneus", "faux": ["Pour vendre des casseroles", "Pour noter les garages", "Pour aider l’armée"], "exp": "En 1900."},
+     {"q": "Que devait faire une personne devant les véhicules à moteur anglais, d’après la loi de 1865 ?", "bonne": "Marcher devant", "faux": ["Sonner du clairon", "Balayer la route", "Payer un péage"], "exp": "La loi a freiné l’automobile anglaise."},
+     {"q": "Dans quel pays roule-t-on à gauche ?", "bonne": "Le Japon", "faux": ["L’Allemagne", "Le Brésil", "La Chine"], "exp": "Comme au Royaume-Uni, en Inde et en Australie."},
+     {"q": "Quelle limite la Thrust SSC a-t-elle dépassée en 1997 ?", "bonne": "La vitesse du son", "faux": ["100 km/h", "La vitesse d’un guépard", "500 km/h"], "exp": "1 228 km/h, avec des réacteurs d’avion."},
+     {"q": "Quelle course a rendu le rétroviseur célèbre ?", "bonne": "Les 500 miles d’Indianapolis", "faux": ["Les 24 Heures du Mans", "Paris-Rouen", "Le rallye Monte-Carlo"], "exp": "En 1911."}
+    ]
+   }
+  }
+ ]
+}

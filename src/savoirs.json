@@ -5,6 +5,9 @@
     "mq-yamaha-histoire": "raconter fait", "mq-honda-histoire": "raconter fait", "mq-kawasaki-histoire": "raconter fait", "mq-suzuki-histoire": "raconter fait",
     "mq-bmw-histoire": "raconter fait", "mq-ducati-histoire": "raconter fait", "mq-triumph-histoire": "raconter fait", "mq-ktm-histoire": "raconter fait", "mq-harley-histoire": "raconter fait" } },
   "histoiremoto": { "defaut": "raconter fait", "chapitres": { "hm-savoir": "fait" } },
+  "marquesauto": { "defaut": "fait", "chapitres": {
+    "ma-renault-histoire": "raconter fait", "ma-peugeot-histoire": "raconter fait", "ma-citroen-histoire": "raconter fait", "ma-volkswagen-histoire": "raconter fait", "ma-mercedes-histoire": "raconter fait", "ma-bmw-histoire": "raconter fait", "ma-porsche-histoire": "raconter fait", "ma-fiat-histoire": "raconter fait", "ma-ferrari-histoire": "raconter fait", "ma-toyota-histoire": "raconter fait", "ma-ford-histoire": "raconter fait", "ma-tesla-histoire": "raconter fait" } },
+  "histoireauto": { "defaut": "raconter fait", "chapitres": { "ha-savoir": "fait" } },
   "cryptographie": { "defaut": "comprendre", "chapitres": { "c-enigma": "raconter fait" } },
   "mathematiques": { "defaut": "comprendre" },
   "mythologie": { "defaut": "raconter", "chapitres": { "my-titans": "fait", "my-olympe": "fait", "my-enfers": "raconter fait", "my-romains": "coeur" } },

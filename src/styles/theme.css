@@ -6,6 +6,8 @@
 [data-k="accueil"],:root[data-page="accueil"]{--acc-l:#3B4FD8;--acc-d:#9DB0FF}
 [data-k="mecanique"],[data-f="mecanique"],:root[data-page="mecanique"]{--acc-l:#334E7A;--acc-d:#A9C1EA}
 [data-k="automobile"],:root[data-page="automobile"]{--acc-l:#1D5FBF;--acc-d:#7DB2F5}
+[data-k="marquesauto"],:root[data-page="marquesauto"]{--acc-l:#A61E3A;--acc-d:#F29BAB}
+[data-k="histoireauto"],:root[data-page="histoireauto"]{--acc-l:#5B4B8A;--acc-d:#C3B5EE}
 [data-k="moto"],:root[data-page="moto"]{--acc-l:#0F766E;--acc-d:#5FD3C6}
 [data-k="marques"],:root[data-page="marques"]{--acc-l:#9A3412;--acc-d:#F0A585}
 [data-k="histoiremoto"],:root[data-page="histoiremoto"]{--acc-l:#6B4F1D;--acc-d:#DCC188}
