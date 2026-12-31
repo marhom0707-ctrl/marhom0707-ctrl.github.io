@@ -22,6 +22,7 @@
 [data-k="echecs"],:root[data-page="echecs"]{--acc-l:#6B4A2E;--acc-d:#D2B48C}
 [data-k="pokemon"],:root[data-page="pokemon"]{--acc-l:#B91C1C;--acc-d:#FF8F8A}
 [data-k="glossaire"],[data-g="glossaire"],:root[data-page="glossaire"]{--acc-l:#3A4A5E;--acc-d:#C5D0DE}
+[data-k="chronologie"],[data-g="chronologie"],:root[data-page="chronologie"]{--acc-l:#2F4858;--acc-d:#A9CBDD}
 [data-k],:root{--acc:var(--acc-l,#3B4FD8);--acc-on:#fff}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) [data-k],:root:not([data-theme="light"]){--acc:var(--acc-d,#9DB0FF);--acc-on:#0E1013}

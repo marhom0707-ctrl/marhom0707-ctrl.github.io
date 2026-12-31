@@ -16,5 +16,6 @@
     });
     Array.prototype.forEach.call(secs, function (s) { s.hidden = !s.querySelector('.gl-t:not([hidden])'); });
     if (vide) vide.hidden = shown > 0;
+    document.dispatchEvent(new CustomEvent('cours:filtre'));
   });
 })();

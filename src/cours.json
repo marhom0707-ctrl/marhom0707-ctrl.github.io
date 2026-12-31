@@ -261,6 +261,20 @@
   "hors": true,
   "groupes": [
     ["De A à Z",["gl-*"]]
-  ]
+  ],
+  "compte": ["dt","mots"]
+ },
+ {
+  "id": "chronologie",
+  "label": "Chronologie",
+  "icone": "frise",
+  "tag": "Toutes les dates des cours, sur une frise, un calendrier et d’autres vues, avec une couleur par matière.",
+  "hors": true,
+  "groupes": [
+    ["Avant 1900",["ch-avant-1850","ch-1850","ch-1890"]],
+    ["XXe siècle",["ch-19*"]],
+    ["XXIe siècle",["ch-20*"]]
+  ],
+  "compte": ["li.ch-e","dates"]
  }
 ]
