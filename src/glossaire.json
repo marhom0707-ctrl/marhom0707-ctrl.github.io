@@ -970,5 +970,125 @@
   "cours": "moto",
   "section": "mt-securites",
   "def": "la roue arrière tourne plus vite que l’avant"
+ },
+ {
+  "terme": "Prométhée",
+  "cours": "mythologie",
+  "section": "my-promethee",
+  "def": "Prométhée est le fils du Titan Japet."
+ },
+ {
+  "terme": "Pandore",
+  "cours": "mythologie",
+  "section": "my-pandore",
+  "def": "Son arme est un cadeau : Pandore, la première femme."
+ },
+ {
+  "terme": "Hellènes",
+  "cours": "mythologie",
+  "section": "my-deluge",
+  "def": "C’est de lui que les Grecs tirent leur nom : les Hellènes."
+ },
+ {
+  "terme": "Hybris",
+  "cours": "mythologie",
+  "section": "my-arachne",
+  "def": "Vouloir égaler les dieux, les Grecs appellent cela l’hybris, la démesure."
+ },
+ {
+  "terme": "Ménades",
+  "cours": "mythologie",
+  "section": "my-orphee",
+  "def": "Les Ménades, les suivantes de Dionysos, le mettent en pièces."
+ },
+ {
+  "terme": "Chimère",
+  "cours": "mythologie",
+  "section": "my-bellerophon",
+  "def": "Il l’envoie combattre la Chimère, un monstre qui crache du feu : lion devant, chèvre au milieu, serpent derrière."
+ },
+ {
+  "terme": "Tunique de Nessus",
+  "cours": "mythologie",
+  "section": "my-nessos",
+  "def": "La tunique de Nessus désigne un cadeau empoisonné, ou une souffrance dont on ne peut plus se défaire."
+ },
+ {
+  "terme": "Toison d’or",
+  "cours": "mythologie",
+  "section": "my-argo",
+  "def": "C’est la peau d’un bélier volant en or, gardée au bout de la mer Noire, en Colchide, l’actuelle Géorgie."
+ },
+ {
+  "terme": "Argonautes",
+  "cours": "mythologie",
+  "section": "my-argo",
+  "def": "Une cinquantaine de héros embarquent, les Argonautes : Orphée, Castor et Pollux, et même Héraclès, qui est laissé en route."
+ },
+ {
+  "terme": "Harpyies",
+  "cours": "mythologie",
+  "section": "my-argo",
+  "def": "Phinée, un devin aveugle, est affamé par les Harpyies, des femmes-oiseaux qui volent ou salissent sa nourriture."
+ },
+ {
+  "terme": "Iliade",
+  "cours": "mythologie",
+  "section": "my-achille",
+  "def": "L’Iliade d’Homère n’en raconte que quelques semaines, la dernière année."
+ },
+ {
+  "terme": "Odyssée",
+  "cours": "mythologie",
+  "section": "my-cyclope",
+  "def": "C’est l’Odyssée d’Homère."
+ },
+ {
+  "terme": "Atrides",
+  "cours": "mythologie",
+  "section": "my-atrides",
+  "def": "Sa famille, les Atrides, est maudite depuis des générations : on s’y venge de père en fils."
+ },
+ {
+  "terme": "Érinyes",
+  "cours": "mythologie",
+  "section": "my-atrides",
+  "def": "Les déesses de la vengeance, les Érinyes, poursuivent Oreste et le rendent fou."
+ },
+ {
+  "terme": "Sirènes",
+  "cours": "mythologie",
+  "section": "my-sirenes",
+  "def": "Les Sirènes grecques ont un corps d’oiseau et une tête de femme."
+ },
+ {
+  "terme": "Moly",
+  "cours": "mythologie",
+  "section": "my-circe",
+  "def": "Hermès donne à Ulysse une plante qui le protège, le moly."
+ },
+ {
+  "terme": "Mentor",
+  "cours": "mythologie",
+  "section": "my-ithaque",
+  "def": "Et un mentor, c’est un guide : Mentor est l’ami d’Ulysse dont Athéna prend l’apparence pour conseiller Télémaque."
+ },
+ {
+  "terme": "Énéide",
+  "cours": "mythologie",
+  "section": "my-enee",
+  "def": "Entre 29 et 19 avant J.-C., le poète Virgile écrit l’Énéide."
+ },
+ {
+  "terme": "Sibylle",
+  "cours": "mythologie",
+  "section": "my-latium",
+  "def": "À Cumes, près de Naples, une prophétesse, la Sibylle, le guide aux Enfers."
+ },
+ {
+  "terme": "Vestale",
+  "cours": "mythologie",
+  "section": "my-romulus",
+  "def": "Pour qu’aucun héritier ne le menace, il oblige la fille de Numitor, Rhéa Silvia, à devenir vestale, une prêtresse qui ne doit pas avoir d’enfants."
  }
 ]

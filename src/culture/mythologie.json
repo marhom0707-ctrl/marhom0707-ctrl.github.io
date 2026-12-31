@@ -37,6 +37,50 @@
      {"q": "Où finit la grande majorité des morts ?", "bonne": "Dans les Prairies d’Asphodèles", "faux": ["Au Tartare", "Aux Champs Élysées", "Dans le Styx"], "exp": "Sans récompense ni punition."},
      {"q": "Quel est le supplice de Sisyphe ?", "bonne": "Rouler un rocher sans fin", "faux": ["Ne jamais boire ni manger", "Porter le ciel", "Être changé en pierre"], "exp": "Ne jamais boire ni manger, c’est celui de Tantale."},
      {"q": "Quel est le supplice de Tantale ?", "bonne": "Ne jamais pouvoir ni boire ni manger", "faux": ["Rouler un rocher sans fin", "Porter le ciel", "Garder l’entrée des Enfers"], "exp": "Le rocher, c’est Sisyphe."}
+    ],
+    "my-travaux": [
+     {"q": "Quel animal a une peau que rien ne perce ?", "bonne": "Le lion de Némée", "faux": ["Le sanglier d’Érymanthe", "Le taureau de Crète", "La biche de Cérynie"], "exp": "Héraclès l’étouffe, puis porte sa peau."},
+     {"q": "Que se passe-t-il quand on coupe une tête de l’hydre ?", "bonne": "Il en pousse deux", "faux": ["Elle devient de la pierre", "Elle crache du feu", "Elle se change en oiseau"], "exp": "Iolaos brûle les cous pour l’empêcher."},
+     {"q": "À quelle déesse appartient la biche de Cérynie ?", "bonne": "Artémis", "faux": ["Athéna", "Héra", "Déméter"], "exp": "Il doit donc la prendre vivante."},
+     {"q": "Où se cache Eurysthée quand il voit le sanglier ?", "bonne": "Dans une jarre", "faux": ["Sous son trône", "Dans une grotte", "Dans un arbre"], "exp": "C’est une scène très aimée des peintres de vases."},
+     {"q": "Comment les écuries d’Augias sont-elles nettoyées ?", "bonne": "En détournant deux fleuves", "faux": ["Avec l’aide de cent hommes", "Par le feu", "Avec le trident de Poséidon"], "exp": "Le travail est fini en un jour."},
+     {"q": "Qui donne à Héraclès les castagnettes contre les oiseaux de Stymphale ?", "bonne": "Athéna", "faux": ["Apollon", "Artémis", "Hermès"], "exp": "Elles sont en bronze et font s’envoler les oiseaux."},
+     {"q": "De qui le taureau de Crète est-il le père ?", "bonne": "Du Minotaure", "faux": ["De Minos", "De Pégase", "De Géryon"], "exp": "C’est le septième travail."},
+     {"q": "Que mangent les juments de Diomède ?", "bonne": "De la chair humaine", "faux": ["Du feu", "De l’or", "Des serpents"], "exp": "Elles vivent en Thrace."},
+     {"q": "De quel peuple Hippolyte est-elle la reine ?", "bonne": "Des Amazones", "faux": ["Des Troyens", "Des Phéaciens", "Des Sabins"], "exp": "Héraclès vient chercher sa ceinture."},
+     {"q": "Combien de corps a Géryon ?", "bonne": "Trois", "faux": ["Un", "Deux", "Cent"], "exp": "Héraclès lui prend ses bœufs."},
+     {"q": "Qui va chercher les pommes d’or pendant qu’Héraclès porte le ciel ?", "bonne": "Atlas", "faux": ["Prométhée", "Iolaos", "Hermès"], "exp": "Héraclès lui rend ensuite le ciel par ruse."},
+     {"q": "Quel est le premier travail d’Héraclès ?", "bonne": "Le lion de Némée", "faux": ["Cerbère", "L’hydre de Lerne", "Les écuries d’Augias"], "exp": "L’hydre vient juste après."},
+     {"q": "Quel est le douzième travail ?", "bonne": "Cerbère", "faux": ["Les pommes des Hespérides", "Le lion de Némée", "Les bœufs de Géryon"], "exp": "Il doit descendre aux Enfers."}
+    ],
+    "my-troie-vraie": [
+     {"q": "Dans quel pays se trouve le site de Troie ?", "bonne": "En Turquie", "faux": ["En Grèce", "En Italie", "En Égypte"], "exp": "Le lieu s’appelle Hisarlik."},
+     {"q": "Qui lance de grandes fouilles à Troie à partir de 1870 ?", "bonne": "Heinrich Schliemann", "faux": ["Arthur Evans", "Howard Carter", "Jean-François Champollion"], "exp": "Frank Calvert croyait déjà à ce site avant lui."},
+     {"q": "Combien de villes principales sont superposées à Troie ?", "bonne": "Neuf", "faux": ["Deux", "Cinq", "Vingt"], "exp": "Elles sont construites les unes sur les autres."},
+     {"q": "Quelle couche rapproche-t-on le plus souvent de la guerre ?", "bonne": "Troie VIIa", "faux": ["Troie I", "Troie II", "Troie IX"], "exp": "Elle a été détruite vers 1180 avant J.-C."},
+     {"q": "Quel est le problème du « trésor de Priam » ?", "bonne": "Il est beaucoup trop ancien", "faux": ["C’est un faux moderne", "Il vient d’Égypte", "Il a fondu"], "exp": "Il est plus vieux de mille ans que la guerre supposée."},
+     {"q": "Vers quand l’Iliade a-t-elle été composée ?", "bonne": "Vers le VIIIe siècle avant J.-C.", "faux": ["Pendant la guerre", "Au Ier siècle", "Au Moyen Âge"], "exp": "Donc plusieurs siècles après les faits supposés."}
+    ],
+    "my-creatures": [
+     {"q": "Quelle créature a un corps de lion et un visage de femme ?", "bonne": "La Sphinx", "faux": ["La Chimère", "La Harpyie", "La Gorgone"], "exp": "Œdipe résout son énigme."},
+     {"q": "Qui tue la Chimère ?", "bonne": "Bellérophon", "faux": ["Persée", "Héraclès", "Thésée"], "exp": "Il monte Pégase."},
+     {"q": "De qui Pégase naît-il ?", "bonne": "De Méduse", "faux": ["De la Chimère", "D’Échidna", "De Scylla"], "exp": "Il jaillit de son cou quand Persée lui coupe la tête."},
+     {"q": "À quoi ressemblent les Sirènes grecques ?", "bonne": "À des oiseaux à tête de femme", "faux": ["À des femmes à queue de poisson", "À des serpents", "À des dauphins"], "exp": "La queue de poisson est venue au Moyen Âge."},
+     {"q": "Quel dieu les satyres accompagnent-ils ?", "bonne": "Dionysos", "faux": ["Apollon", "Hadès", "Arès"], "exp": "Ils aiment le vin et la fête."},
+     {"q": "Quel centaure élève les héros ?", "bonne": "Chiron", "faux": ["Nessos", "Silène", "Pan"], "exp": "Jason et Actéon ont été ses élèves."},
+     {"q": "Combien de têtes a Scylla ?", "bonne": "Six", "faux": ["Trois", "Neuf", "Cent"], "exp": "Elle prend six hommes à Ulysse."},
+     {"q": "Qui sont les parents de Cerbère et de l’hydre ?", "bonne": "Échidna et Typhon", "faux": ["Hadès et Perséphone", "Poséidon et Méduse", "Cronos et Rhéa"], "exp": "Ce sont aussi ceux de la Chimère."},
+     {"q": "Qui affame le devin Phinée ?", "bonne": "Les Harpyies", "faux": ["Les Sirènes", "Les Gorgones", "Les satyres"], "exp": "Les Argonautes les chassent."}
+    ],
+    "my-expressions": [
+     {"q": "Que veut dire « tomber de Charybde en Scylla » ?", "bonne": "Aller de mal en pis", "faux": ["Voyager très loin", "Changer d’avis", "Perdre au jeu"], "exp": "Ce sont les deux monstres du détroit."},
+     {"q": "Que veut dire « jouer les Cassandre » ?", "bonne": "Annoncer des malheurs sans être cru", "faux": ["Mentir tout le temps", "Se vanter", "Se cacher"], "exp": "Apollon l’avait condamnée à ne jamais être crue."},
+     {"q": "Que veut dire « se croire sorti de la cuisse de Jupiter » ?", "bonne": "Se croire supérieur", "faux": ["Être né riche", "Être très fort", "Avoir de la chance"], "exp": "Dionysos est né de la cuisse de Zeus."},
+     {"q": "Que veut dire « toucher le pactole » ?", "bonne": "Gagner beaucoup d’argent", "faux": ["Se laver", "Tomber malade", "Gagner une course"], "exp": "Le Pactole est le fleuve où Midas s’est lavé."},
+     {"q": "Qu’est-ce qu’un « talon d’Achille » ?", "bonne": "Un point faible", "faux": ["Une blessure au pied", "Une grande force", "Un coup de chance"], "exp": "Il n’était vulnérable qu’à cet endroit."},
+     {"q": "De quelle histoire vient « une pomme de discorde » ?", "bonne": "Du mariage de Thétis et Pélée", "faux": ["Des travaux d’Héraclès", "De l’enlèvement de Perséphone", "Du voyage de Jason"], "exp": "Éris lance une pomme « à la plus belle »."},
+     {"q": "Que veut dire « nettoyer les écuries d’Augias » ?", "bonne": "Remettre de l’ordre dans une situation très sale", "faux": ["S’occuper d’animaux", "Partir à la campagne", "Finir un travail facile"], "exp": "C’est le cinquième travail d’Héraclès."},
+     {"q": "Qu’est-ce que « le rocher de Sisyphe » ?", "bonne": "Un travail à toujours recommencer", "faux": ["Un trésor caché", "Un secret lourd à porter", "Un obstacle qu’on contourne"], "exp": "Le rocher retombe à chaque fois."}
     ]
    }
   }

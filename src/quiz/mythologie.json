@@ -292,6 +292,755 @@
           "source": "my-romains"
         }
       ]
+    },
+    {
+      "id": "myth-5",
+      "titre": "Prométhée et les premiers humains",
+      "apres": "my-deluge",
+      "questions": [
+        {
+          "q": "Que vole Prométhée aux dieux ?",
+          "choix": [
+            "La foudre",
+            "Le feu",
+            "Le blé",
+            "L’eau du Styx"
+          ],
+          "bonne": 1,
+          "explication": "Il le cache dans la tige creuse d’un fenouil.",
+          "source": "my-promethee"
+        },
+        {
+          "q": "Quel est le supplice de Prométhée ?",
+          "choix": [
+            "Il pousse un rocher sans fin",
+            "Un aigle lui mange le foie chaque jour",
+            "Il porte le ciel",
+            "Il ne peut ni boire ni manger"
+          ],
+          "bonne": 1,
+          "explication": "Le foie repousse chaque nuit. Le rocher, c’est Sisyphe, et le ciel, c’est Atlas.",
+          "source": "my-promethee"
+        },
+        {
+          "q": "Que reste-t-il dans la jarre de Pandore ?",
+          "choix": [
+            "La Mort",
+            "Le Feu",
+            "L’Espoir",
+            "La Discorde"
+          ],
+          "bonne": 2,
+          "explication": "Tous les malheurs s’échappent, et seul l’Espoir reste au fond.",
+          "source": "my-pandore"
+        },
+        {
+          "q": "Pourquoi parle-t-on d’une « boîte » de Pandore ?",
+          "choix": [
+            "Parce qu’Hésiode parle d’une boîte",
+            "Parce que Pandore voyageait beaucoup",
+            "Parce qu’un peintre l’a dessinée ainsi",
+            "À cause d’une erreur de traduction"
+          ],
+          "bonne": 3,
+          "explication": "En grec, c’est une jarre. Érasme a confondu deux mots au XVIe siècle.",
+          "source": "my-pandore"
+        },
+        {
+          "q": "Que sont « les os de la grande mère » dans l’énigme de Deucalion ?",
+          "choix": [
+            "Les pierres de la Terre",
+            "Les os de Pandore",
+            "Les racines des arbres",
+            "Les restes du bateau"
+          ],
+          "bonne": 0,
+          "explication": "La grande mère, c’est la Terre. Les pierres jetées deviennent des humains.",
+          "source": "my-deluge"
+        }
+      ]
+    },
+    {
+      "id": "myth-6",
+      "titre": "Histoires de dieux",
+      "apres": "my-filet",
+      "questions": [
+        {
+          "q": "Quel cadeau Athéna offre-t-elle à Athènes ?",
+          "choix": [
+            "L’olivier",
+            "Le cheval",
+            "La vigne",
+            "Une source d’eau douce"
+          ],
+          "bonne": 0,
+          "explication": "Poséidon n’avait fait jaillir que de l’eau de mer.",
+          "source": "my-athenes"
+        },
+        {
+          "q": "Que fabrique Hermès le jour de sa naissance ?",
+          "choix": [
+            "Des sandales ailées",
+            "Un filet invisible",
+            "Le trident de Poséidon",
+            "La première lyre"
+          ],
+          "bonne": 3,
+          "explication": "Il utilise la carapace d’une tortue.",
+          "source": "my-hermes"
+        },
+        {
+          "q": "Où Zeus cache-t-il Dionysos avant sa naissance ?",
+          "choix": [
+            "Dans sa tête",
+            "Dans une grotte de Crète",
+            "Dans sa cuisse",
+            "Dans une jarre"
+          ],
+          "bonne": 2,
+          "explication": "La tête, c’est pour Athéna. La grotte de Crète, c’est Zeus lui-même.",
+          "source": "my-dionysos"
+        },
+        {
+          "q": "En quoi les pirates de Dionysos sont-ils changés ?",
+          "choix": [
+            "En cochons",
+            "En dauphins",
+            "En pierres",
+            "En oiseaux"
+          ],
+          "bonne": 1,
+          "explication": "Les cochons, c’est la magie de Circé, dans l’Odyssée.",
+          "source": "my-dionysos"
+        },
+        {
+          "q": "Qui prévient Héphaïstos que sa femme le trompe ?",
+          "choix": [
+            "Hermès",
+            "Hélios, le Soleil",
+            "Héra",
+            "Poséidon"
+          ],
+          "bonne": 1,
+          "explication": "Il voit tout de là-haut.",
+          "source": "my-filet"
+        }
+      ]
+    },
+    {
+      "id": "myth-7",
+      "titre": "Les métamorphoses",
+      "apres": "my-midas",
+      "questions": [
+        {
+          "q": "Quel poète a écrit Les Métamorphoses ?",
+          "choix": [
+            "Homère",
+            "Virgile",
+            "Hésiode",
+            "Ovide"
+          ],
+          "bonne": 3,
+          "explication": "C’est un poète romain. Son livre date de l’an 8 environ.",
+          "source": "my-daphne"
+        },
+        {
+          "q": "Quel arbre Daphné devient-elle ?",
+          "choix": [
+            "Un olivier",
+            "Un pin",
+            "Un peuplier",
+            "Un laurier"
+          ],
+          "bonne": 3,
+          "explication": "Apollon en fait son arbre et la couronne des vainqueurs.",
+          "source": "my-daphne"
+        },
+        {
+          "q": "Qui tue Actéon ?",
+          "choix": [
+            "Apollon",
+            "Un sanglier",
+            "Le centaure Chiron",
+            "Ses propres chiens"
+          ],
+          "bonne": 3,
+          "explication": "Artémis l’a changé en cerf, et sa meute ne le reconnaît pas.",
+          "source": "my-acteon"
+        },
+        {
+          "q": "Pourquoi Athéna déchire-t-elle la toile d’Arachné ?",
+          "choix": [
+            "Parce qu’elle est mal tissée",
+            "Parce qu’elle est parfaite et qu’elle se moque des dieux",
+            "Parce qu’Arachné a triché",
+            "Parce que Zeus le lui demande"
+          ],
+          "bonne": 1,
+          "explication": "La toile montre les tromperies des dieux, et Athéna n’y trouve aucun défaut.",
+          "source": "my-arachne"
+        },
+        {
+          "q": "Que devient Écho après le refus de Narcisse ?",
+          "choix": [
+            "Une fleur",
+            "Il ne reste d’elle que sa voix",
+            "Une source",
+            "Une étoile"
+          ],
+          "bonne": 1,
+          "explication": "La fleur, c’est Narcisse.",
+          "source": "my-narcisse"
+        },
+        {
+          "q": "Où Midas perd-il son don de tout changer en or ?",
+          "choix": [
+            "Dans le Styx",
+            "Dans le fleuve Pactole",
+            "Dans la mer Égée",
+            "Dans le Tibre"
+          ],
+          "bonne": 1,
+          "explication": "D’où l’expression « toucher le pactole ».",
+          "source": "my-midas"
+        }
+      ]
+    },
+    {
+      "id": "myth-8",
+      "titre": "Deux histoires d’amour",
+      "apres": "my-psyche",
+      "questions": [
+        {
+          "q": "Qu’est-ce qu’Orphée n’a pas le droit de faire en quittant les Enfers ?",
+          "choix": [
+            "Chanter",
+            "Boire",
+            "Parler à Charon",
+            "Se retourner"
+          ],
+          "bonne": 3,
+          "explication": "Il se retourne trop tôt, et Eurydice disparaît.",
+          "source": "my-orphee"
+        },
+        {
+          "q": "Comment Orphée réussit-il à entrer aux Enfers ?",
+          "choix": [
+            "Grâce à son chant",
+            "Grâce à un rameau d’or",
+            "En se battant contre Cerbère",
+            "En se cachant sous une peau"
+          ],
+          "bonne": 0,
+          "explication": "Le rameau d’or, c’est pour Énée. Le combat avec Cerbère, c’est Héraclès.",
+          "source": "my-orphee"
+        },
+        {
+          "q": "Qui est le mari mystérieux de Psyché ?",
+          "choix": [
+            "Éros",
+            "Apollon",
+            "Hadès",
+            "Un serpent"
+          ],
+          "bonne": 0,
+          "explication": "Elle le découvre en allumant une lampe.",
+          "source": "my-psyche"
+        },
+        {
+          "q": "Que veut dire « psychê » en grec ?",
+          "choix": [
+            "Lampe",
+            "Âme, et aussi papillon",
+            "Beauté",
+            "Amour"
+          ],
+          "bonne": 1,
+          "explication": "C’est pour cela qu’elle a souvent des ailes de papillon.",
+          "source": "my-psyche"
+        }
+      ]
+    },
+    {
+      "id": "myth-9",
+      "titre": "Dédale et Bellérophon",
+      "apres": "my-bellerophon",
+      "questions": [
+        {
+          "q": "De quoi sont faites les ailes de Dédale ?",
+          "choix": [
+            "De plumes et de cire",
+            "De bronze",
+            "De toile et de bois",
+            "De cuir"
+          ],
+          "bonne": 0,
+          "explication": "La cire fond quand Icare s’approche trop du soleil.",
+          "source": "my-icare"
+        },
+        {
+          "q": "Comment Dédale passe-t-il un fil dans un coquillage en spirale ?",
+          "choix": [
+            "Avec une aiguille d’or",
+            "Avec de l’eau",
+            "Avec une fourmi",
+            "Avec le vent"
+          ],
+          "bonne": 2,
+          "explication": "Il attache le fil à l’insecte. C’est ainsi que Minos le retrouve.",
+          "source": "my-icare"
+        },
+        {
+          "q": "Que contient la lettre que porte Bellérophon ?",
+          "choix": [
+            "L’ordre de le tuer",
+            "Une déclaration d’amour",
+            "Une carte",
+            "La recette d’un poison"
+          ],
+          "bonne": 0,
+          "explication": "Il la transmet sans savoir ce qu’elle dit.",
+          "source": "my-bellerophon"
+        },
+        {
+          "q": "Quel monstre Bellérophon tue-t-il ?",
+          "choix": [
+            "L’hydre",
+            "Le Minotaure",
+            "La Chimère",
+            "Méduse"
+          ],
+          "bonne": 2,
+          "explication": "Il l’attaque du haut du ciel, sur Pégase.",
+          "source": "my-bellerophon"
+        }
+      ]
+    },
+    {
+      "id": "myth-10",
+      "titre": "Héraclès",
+      "apres": "my-nessos",
+      "questions": [
+        {
+          "q": "Pourquoi Héraclès sert-il Eurysthée ?",
+          "choix": [
+            "Pour gagner une princesse",
+            "Parce qu’il a perdu un pari",
+            "Pour devenir roi d’Athènes",
+            "Pour se racheter du meurtre de ses enfants"
+          ],
+          "bonne": 3,
+          "explication": "Héra l’avait rendu fou.",
+          "source": "my-heracles"
+        },
+        {
+          "q": "Comment vient-il à bout du lion de Némée ?",
+          "choix": [
+            "Il le noie",
+            "Il l’empoisonne",
+            "Il lui tire une flèche",
+            "Il l’étouffe"
+          ],
+          "bonne": 3,
+          "explication": "Sa peau résiste à toutes les armes.",
+          "source": "my-travaux"
+        },
+        {
+          "q": "Qui aide Héraclès contre l’hydre ?",
+          "choix": [
+            "Athéna",
+            "Thésée",
+            "Atlas",
+            "Son neveu Iolaos"
+          ],
+          "bonne": 3,
+          "explication": "Il brûle les cous. C’est pour cela qu’Eurysthée refuse de compter ce travail.",
+          "source": "my-travaux"
+        },
+        {
+          "q": "Quel est le dernier des douze travaux ?",
+          "choix": [
+            "Tuer l’hydre",
+            "Nettoyer les écuries",
+            "Prendre la ceinture d’Hippolyte",
+            "Ramener Cerbère des Enfers"
+          ],
+          "bonne": 3,
+          "explication": "Il le montre à Eurysthée, puis le ramène à Hadès.",
+          "source": "my-travaux"
+        },
+        {
+          "q": "Qu’y a-t-il sur la tunique que Déjanire envoie à Héraclès ?",
+          "choix": [
+            "Le venin de Méduse",
+            "De l’eau du Styx",
+            "Un vrai philtre d’amour",
+            "Le sang empoisonné de Nessos"
+          ],
+          "bonne": 3,
+          "explication": "Elle croit que c’est un philtre d’amour. Il contient le poison de l’hydre.",
+          "source": "my-nessos"
+        }
+      ]
+    },
+    {
+      "id": "myth-11",
+      "titre": "Jason et Médée",
+      "apres": "my-medee",
+      "questions": [
+        {
+          "q": "À quoi Pélias reconnaît-il l’homme annoncé par l’oracle ?",
+          "choix": [
+            "Il porte une peau de lion",
+            "Il n’a qu’une sandale",
+            "Il a une cicatrice",
+            "Il parle à l’envers"
+          ],
+          "bonne": 1,
+          "explication": "Jason a perdu l’autre en traversant un fleuve.",
+          "source": "my-argo"
+        },
+        {
+          "q": "Comment s’appelle le navire de Jason ?",
+          "choix": [
+            "Le Pégase",
+            "L’Ithaque",
+            "L’Argo",
+            "Le Colchide"
+          ],
+          "bonne": 2,
+          "explication": "Ses marins sont les Argonautes.",
+          "source": "my-argo"
+        },
+        {
+          "q": "Que lâchent les Argonautes avant de passer les roches ?",
+          "choix": [
+            "Une colombe",
+            "Un serpent",
+            "Une flèche",
+            "Un bélier"
+          ],
+          "bonne": 0,
+          "explication": "Elle passe, et le navire passe derrière elle.",
+          "source": "my-argo"
+        },
+        {
+          "q": "Comment Jason bat-il les guerriers nés des dents de dragon ?",
+          "choix": [
+            "Il jette une pierre au milieu d’eux",
+            "Il les endort",
+            "Il les noie",
+            "Il les achète"
+          ],
+          "bonne": 0,
+          "explication": "Ils se battent entre eux. Le conseil vient de Médée.",
+          "source": "my-toison"
+        },
+        {
+          "q": "Pourquoi Médée se venge-t-elle de Jason ?",
+          "choix": [
+            "Il a perdu la Toison",
+            "Il la quitte pour une autre princesse",
+            "Il a tué son père",
+            "Il a révélé son secret"
+          ],
+          "bonne": 1,
+          "explication": "Elle avait tout quitté pour lui.",
+          "source": "my-medee"
+        }
+      ]
+    },
+    {
+      "id": "myth-12",
+      "titre": "Œdipe et Thèbes",
+      "apres": "my-antigone",
+      "questions": [
+        {
+          "q": "Que répond Œdipe à l’énigme de la Sphinx ?",
+          "choix": [
+            "Le lion",
+            "Le temps",
+            "Le cheval",
+            "L’homme"
+          ],
+          "bonne": 3,
+          "explication": "Quatre pattes bébé, deux jambes adulte, une canne quand il est vieux.",
+          "source": "my-oedipe"
+        },
+        {
+          "q": "Qui est l’homme tué par Œdipe au carrefour ?",
+          "choix": [
+            "Créon",
+            "Laïos, son père",
+            "Le roi de Corinthe",
+            "Tirésias"
+          ],
+          "bonne": 1,
+          "explication": "Œdipe ne le sait pas.",
+          "source": "my-oedipe"
+        },
+        {
+          "q": "Qui est Jocaste pour Œdipe ?",
+          "choix": [
+            "Sa sœur",
+            "Sa fille",
+            "Sa mère, puis sa femme",
+            "Sa mère adoptive"
+          ],
+          "bonne": 2,
+          "explication": "C’est ce qu’annonçait l’oracle.",
+          "source": "my-oedipe"
+        },
+        {
+          "q": "Que se fait Œdipe quand il apprend la vérité ?",
+          "choix": [
+            "Il se jette dans la mer",
+            "Il boit du poison",
+            "Il monte sur un bûcher",
+            "Il se crève les yeux"
+          ],
+          "bonne": 3,
+          "explication": "Il part ensuite en exil avec Antigone.",
+          "source": "my-oedipe-roi"
+        },
+        {
+          "q": "Pourquoi Antigone est-elle condamnée ?",
+          "choix": [
+            "Elle a ouvert les portes de la ville",
+            "Elle a tué Créon",
+            "Elle a enterré son frère malgré l’interdiction",
+            "Elle a refusé de se marier"
+          ],
+          "bonne": 2,
+          "explication": "Pour elle, la loi des dieux passe avant celle du roi.",
+          "source": "my-antigone"
+        }
+      ]
+    },
+    {
+      "id": "myth-13",
+      "titre": "La guerre de Troie",
+      "apres": "my-troie-vraie",
+      "questions": [
+        {
+          "q": "Que promet Aphrodite à Pâris ?",
+          "choix": [
+            "Le pouvoir",
+            "La victoire à la guerre",
+            "L’immortalité",
+            "La plus belle femme du monde"
+          ],
+          "bonne": 3,
+          "explication": "Héra promettait le pouvoir et Athéna la victoire.",
+          "source": "my-pomme"
+        },
+        {
+          "q": "Pourquoi la flotte grecque reste-t-elle bloquée à Aulis ?",
+          "choix": [
+            "Les navires ne sont pas finis",
+            "Achille refuse de venir",
+            "Poséidon protège Troie",
+            "Artémis est en colère contre Agamemnon"
+          ],
+          "bonne": 3,
+          "explication": "Le prix demandé est la vie d’Iphigénie.",
+          "source": "my-aulis"
+        },
+        {
+          "q": "Qui tue Patrocle ?",
+          "choix": [
+            "Pâris",
+            "Achille",
+            "Hector",
+            "Énée"
+          ],
+          "bonne": 2,
+          "explication": "C’est pour le venger qu’Achille reprend le combat.",
+          "source": "my-achille"
+        },
+        {
+          "q": "Où s’arrête l’Iliade ?",
+          "choix": [
+            "À la mort d’Achille",
+            "À l’entrée du cheval",
+            "Au retour d’Hélène",
+            "Aux funérailles d’Hector"
+          ],
+          "bonne": 3,
+          "explication": "Le cheval et la chute de Troie sont racontés ailleurs.",
+          "source": "my-achille"
+        },
+        {
+          "q": "Quel prêtre troyen se méfie du cheval ?",
+          "choix": [
+            "Calchas",
+            "Laocoon",
+            "Sinon",
+            "Tirésias"
+          ],
+          "bonne": 1,
+          "explication": "Deux serpents sortis de la mer le tuent avec ses fils.",
+          "source": "my-cheval"
+        },
+        {
+          "q": "Qui venge la mort d’Agamemnon ?",
+          "choix": [
+            "Son frère Ménélas",
+            "Ulysse",
+            "Son fils Oreste",
+            "Sa fille Iphigénie"
+          ],
+          "bonne": 2,
+          "explication": "Il tue Égisthe et sa propre mère, Clytemnestre.",
+          "source": "my-atrides"
+        }
+      ]
+    },
+    {
+      "id": "myth-14",
+      "titre": "L’Odyssée",
+      "apres": "my-ithaque",
+      "questions": [
+        {
+          "q": "Quel nom Ulysse donne-t-il au Cyclope ?",
+          "choix": [
+            "Personne",
+            "Achille",
+            "Mentor",
+            "Ithaque"
+          ],
+          "bonne": 0,
+          "explication": "Polyphème crie donc que « Personne » l’attaque.",
+          "source": "my-cyclope"
+        },
+        {
+          "q": "Pourquoi Poséidon poursuit-il Ulysse ?",
+          "choix": [
+            "Il a volé son trident",
+            "Il a tué ses vaches",
+            "Il a crevé l’œil de son fils",
+            "Il a refusé un sacrifice"
+          ],
+          "bonne": 2,
+          "explication": "Polyphème est le fils de Poséidon. Les vaches, c’est Hélios.",
+          "source": "my-cyclope"
+        },
+        {
+          "q": "En quoi Circé change-t-elle les marins ?",
+          "choix": [
+            "En dauphins",
+            "En cochons",
+            "En pierres",
+            "En oiseaux"
+          ],
+          "bonne": 1,
+          "explication": "Ulysse est protégé par une plante donnée par Hermès.",
+          "source": "my-circe"
+        },
+        {
+          "q": "Comment Ulysse écoute-t-il les Sirènes sans danger ?",
+          "choix": [
+            "Avec de la cire dans les oreilles",
+            "En chantant plus fort",
+            "Attaché au mât",
+            "De très loin"
+          ],
+          "bonne": 2,
+          "explication": "La cire, c’est pour ses hommes.",
+          "source": "my-sirenes"
+        },
+        {
+          "q": "Combien de temps Calypso garde-t-elle Ulysse, chez Homère ?",
+          "choix": [
+            "Sept ans",
+            "Un an",
+            "Trois mois",
+            "Vingt ans"
+          ],
+          "bonne": 0,
+          "explication": "Un an, c’est chez Circé.",
+          "source": "my-calypso"
+        },
+        {
+          "q": "Quel secret convainc Pénélope qu’il s’agit bien d’Ulysse ?",
+          "choix": [
+            "Son arc est en or",
+            "Leur lit est taillé dans un olivier",
+            "Son chien a un nom secret",
+            "Il a une cicatrice"
+          ],
+          "bonne": 1,
+          "explication": "La cicatrice, c’est ce qui le trahit devant sa nourrice.",
+          "source": "my-ithaque"
+        }
+      ]
+    },
+    {
+      "id": "myth-15",
+      "titre": "La naissance de Rome",
+      "apres": "my-romulus",
+      "questions": [
+        {
+          "q": "Qui a écrit l’Énéide ?",
+          "choix": [
+            "Homère",
+            "Ovide",
+            "Virgile",
+            "Tite-Live"
+          ],
+          "bonne": 2,
+          "explication": "Entre 29 et 19 avant J.-C.",
+          "source": "my-enee"
+        },
+        {
+          "q": "Qui Énée porte-t-il sur son dos ?",
+          "choix": [
+            "Son fils Ascagne",
+            "Sa femme Créüse",
+            "Son père Anchise",
+            "Le roi Priam"
+          ],
+          "bonne": 2,
+          "explication": "Il tient son fils par la main.",
+          "source": "my-enee"
+        },
+        {
+          "q": "De quelle ville Didon est-elle la reine ?",
+          "choix": [
+            "Carthage",
+            "Troie",
+            "Albe la Longue",
+            "Corinthe"
+          ],
+          "bonne": 0,
+          "explication": "Elle est dans l’actuelle Tunisie.",
+          "source": "my-didon"
+        },
+        {
+          "q": "Qui guide Énée aux Enfers ?",
+          "choix": [
+            "La Sibylle",
+            "Hermès",
+            "Orphée",
+            "Didon"
+          ],
+          "bonne": 0,
+          "explication": "Il lui faut un rameau d’or pour entrer.",
+          "source": "my-latium"
+        },
+        {
+          "q": "Pourquoi Romulus tue-t-il Rémus ?",
+          "choix": [
+            "Il a tué la louve",
+            "Il a volé des vautours",
+            "Il a trahi leur grand-père",
+            "Il a sauté par-dessus la limite de la ville"
+          ],
+          "bonne": 3,
+          "explication": "C’était pour se moquer de lui.",
+          "source": "my-romulus"
+        }
+      ]
     }
   ]
 }

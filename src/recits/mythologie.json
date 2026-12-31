@@ -63,6 +63,288 @@
    { "mot": "Andromède", "texte": "Sur le chemin du retour, il sauve Andromède et l’épouse." },
    { "mot": "vengeance", "texte": "À Sériphos, il change Polydectès en pierre." },
    { "mot": "disque", "texte": "Lors de jeux, un disque lancé par Persée tue Acrisios par accident." }
+  ],
+  "my-promethee": [
+   { "mot": "deux tas", "texte": "Prométhée trompe Zeus au partage du bœuf : il lui laisse les os sous la graisse." },
+   { "mot": "feu caché", "texte": "Zeus, furieux, retire le feu aux hommes." },
+   { "mot": "fenouil", "texte": "Prométhée vole le feu et le cache dans une tige creuse." },
+   { "mot": "aigle", "texte": "Zeus l’enchaîne, et un aigle lui mange le foie chaque jour." },
+   { "mot": "libération", "texte": "Héraclès tue l’aigle et délivre Prométhée." }
+  ],
+  "my-pandore": [
+   { "mot": "terre et eau", "texte": "Héphaïstos modèle la première femme sur l’ordre de Zeus." },
+   { "mot": "tous les dons", "texte": "Chaque dieu lui donne quelque chose, et on l’appelle Pandore." },
+   { "mot": "Épiméthée", "texte": "Il accepte ce cadeau de Zeus malgré l’avertissement de son frère." },
+   { "mot": "couvercle", "texte": "Pandore ouvre la jarre, et tous les malheurs s’en échappent." },
+   { "mot": "Espoir", "texte": "Il reste seul au fond de la jarre." }
+  ],
+  "my-deluge": [
+   { "mot": "noyer", "texte": "Zeus décide de supprimer les hommes par un déluge." },
+   { "mot": "coffre", "texte": "Prévenu par Prométhée, Deucalion construit un grand coffre." },
+   { "mot": "Parnasse", "texte": "Après neuf jours et neuf nuits, le coffre s’arrête sur une montagne." },
+   { "mot": "os de la mère", "texte": "Un oracle leur parle par énigme : il s’agit des pierres de la Terre." },
+   { "mot": "par-dessus l’épaule", "texte": "Les pierres jetées deviennent des hommes et des femmes." }
+  ],
+  "my-athenes": [
+   { "mot": "concours", "texte": "Athéna et Poséidon veulent la même ville, et chacun offre un cadeau." },
+   { "mot": "trident", "texte": "Poséidon fait jaillir de l’eau, mais elle est salée." },
+   { "mot": "olivier", "texte": "Athéna plante le premier olivier." },
+   { "mot": "nom", "texte": "La ville est donnée à Athéna et s’appelle Athènes." },
+   { "mot": "inondation", "texte": "Poséidon, vexé, noie la plaine voisine." }
+  ],
+  "my-hermes": [
+   { "mot": "tortue", "texte": "Le jour de sa naissance, Hermès fabrique la première lyre." },
+   { "mot": "à reculons", "texte": "Le soir, il vole cinquante vaches à Apollon et brouille leurs traces." },
+   { "mot": "langes", "texte": "Il se recouche et joue l’innocent." },
+   { "mot": "rire de Zeus", "texte": "Zeus s’amuse de ses mensonges et lui ordonne de rendre les vaches." },
+   { "mot": "échange", "texte": "Apollon garde la lyre et lui laisse le troupeau." }
+  ],
+  "my-dionysos": [
+   { "mot": "promesse", "texte": "Héra pousse Sémélé à demander à voir Zeus dans toute sa gloire." },
+   { "mot": "foudroyée", "texte": "Sémélé meurt en voyant Zeus, alors qu’elle est enceinte." },
+   { "mot": "cuisse", "texte": "Zeus y coud le bébé, qui naît une deuxième fois." },
+   { "mot": "pirates", "texte": "Des pirates enlèvent Dionysos pour le vendre." },
+   { "mot": "dauphins", "texte": "Le dieu se révèle, et les pirates sautent à la mer." }
+  ],
+  "my-filet": [
+   { "mot": "Soleil", "texte": "Hélios voit Aphrodite et Arès ensemble et prévient le mari." },
+   { "mot": "invisible", "texte": "Héphaïstos forge un filet que personne ne peut voir ni briser." },
+   { "mot": "faux départ", "texte": "Il annonce un voyage, et le filet tombe sur les amants." },
+   { "mot": "rire des dieux", "texte": "Il appelle tous les dieux pour qu’ils voient la scène." },
+   { "mot": "garant", "texte": "Poséidon s’engage pour Arès, et le couple est libéré." }
+  ],
+  "my-daphne": [
+   { "mot": "petit arc", "texte": "Apollon se moque d’Éros." },
+   { "mot": "or et plomb", "texte": "Éros tire deux flèches : l’une fait aimer, l’autre fait fuir." },
+   { "mot": "course", "texte": "Apollon poursuit la nymphe Daphné, qui s’enfuit." },
+   { "mot": "écorce", "texte": "Elle appelle son père et devient un laurier." },
+   { "mot": "couronne", "texte": "Apollon fait du laurier son arbre, celui des vainqueurs." }
+  ],
+  "my-acteon": [
+   { "mot": "par hasard", "texte": "Actéon arrive près d’une source pendant une promenade." },
+   { "mot": "bain", "texte": "Il voit Artémis nue avec ses nymphes." },
+   { "mot": "eau", "texte": "La déesse lui en jette au visage." },
+   { "mot": "cerf", "texte": "Il se transforme et ne peut plus parler." },
+   { "mot": "meute", "texte": "Ses propres chiens le dévorent." }
+  ],
+  "my-arachne": [
+   { "mot": "défi", "texte": "Arachné prétend tisser mieux qu’Athéna." },
+   { "mot": "vieille femme", "texte": "Athéna déguisée lui conseille de s’excuser, sans succès." },
+   { "mot": "deux toiles", "texte": "Athéna tisse la gloire des dieux, Arachné leurs tromperies." },
+   { "mot": "déchirée", "texte": "La toile d’Arachné est parfaite, et Athéna la détruit." },
+   { "mot": "araignée", "texte": "Arachné se pend, et la déesse la transforme." }
+  ],
+  "my-narcisse": [
+   { "mot": "répéter", "texte": "Héra punit Écho : elle ne peut plus que répéter la fin des phrases." },
+   { "mot": "prédiction", "texte": "Tirésias annonce que Narcisse vivra vieux s’il ne se connaît pas." },
+   { "mot": "seule la voix", "texte": "Repoussée par Narcisse, Écho dépérit." },
+   { "mot": "source", "texte": "Narcisse tombe amoureux de son propre reflet." },
+   { "mot": "fleur", "texte": "Il meurt au bord de l’eau, et un narcisse pousse à sa place." }
+  ],
+  "my-midas": [
+   { "mot": "vœu", "texte": "Dionysos remercie Midas, qui demande à tout changer en or." },
+   { "mot": "pain et vin", "texte": "Sa nourriture aussi devient de l’or." },
+   { "mot": "Pactole", "texte": "Il se lave dans le fleuve, et le don passe dans l’eau." },
+   { "mot": "Pan ou Apollon", "texte": "Midas préfère la musique de Pan et le dit." },
+   { "mot": "oreilles d’âne", "texte": "Apollon le punit, et les roseaux répètent son secret." }
+  ],
+  "my-orphee": [
+   { "mot": "morsure", "texte": "Eurydice meurt, mordue par un serpent." },
+   { "mot": "chant", "texte": "Orphée descend aux Enfers et charme Charon et Cerbère." },
+   { "mot": "condition", "texte": "Il ne doit pas se retourner avant la sortie." },
+   { "mot": "regard", "texte": "Il se retourne trop tôt, et Eurydice disparaît." },
+   { "mot": "Ménades", "texte": "Elles mettent Orphée en pièces." },
+   { "mot": "constellation", "texte": "Sa lyre est placée dans le ciel." }
+  ],
+  "my-psyche": [
+   { "mot": "jalousie", "texte": "Aphrodite envoie Éros contre Psyché, mais il tombe amoureux d’elle." },
+   { "mot": "dans le noir", "texte": "Elle vit dans un palais avec un mari qu’elle n’a pas le droit de voir." },
+   { "mot": "goutte d’huile", "texte": "Elle allume une lampe, reconnaît Éros, et il s’envole." },
+   { "mot": "quatre épreuves", "texte": "Aphrodite lui impose des tâches impossibles, jusqu’aux Enfers." },
+   { "mot": "boîte", "texte": "Elle l’ouvre et tombe dans un sommeil de mort." },
+   { "mot": "immortelle", "texte": "Éros la réveille, et Zeus permet leur mariage." }
+  ],
+  "my-icare": [
+   { "mot": "enfermés", "texte": "Minos retient Dédale et son fils après la fuite de Thésée." },
+   { "mot": "plumes et cire", "texte": "Dédale fabrique des ailes pour s’échapper." },
+   { "mot": "ni trop haut ni trop bas", "texte": "Il donne un conseil à son fils avant l’envol." },
+   { "mot": "chute", "texte": "Icare s’approche du soleil, la cire fond, et il se noie." },
+   { "mot": "fourmi", "texte": "Dédale résout l’énigme du coquillage, et Minos le retrouve." },
+   { "mot": "bain", "texte": "Minos meurt en Sicile." }
+  ],
+  "my-bellerophon": [
+   { "mot": "lettre", "texte": "Bellérophon porte sans le savoir l’ordre de le tuer." },
+   { "mot": "trois animaux", "texte": "Le roi de Lycie l’envoie combattre la Chimère." },
+   { "mot": "bride d’or", "texte": "Athéna l’aide à dompter Pégase." },
+   { "mot": "du haut du ciel", "texte": "Il tue la Chimère, puis épouse la fille du roi." },
+   { "mot": "Olympe", "texte": "Il veut monter chez les dieux, et Pégase le fait tomber." }
+  ],
+  "my-heracles": [
+   { "mot": "faux mari", "texte": "Zeus prend l’apparence d’Amphitryon pour séduire Alcmène." },
+   { "mot": "naissance retardée", "texte": "Héra s’arrange pour qu’Eurysthée naisse en premier et devienne roi." },
+   { "mot": "berceau", "texte": "Héraclès bébé étrangle deux serpents." },
+   { "mot": "folie", "texte": "Héra le rend fou, et il tue ses enfants." },
+   { "mot": "Delphes", "texte": "L’oracle l’envoie servir Eurysthée." }
+  ],
+  "my-nessos": [
+   { "mot": "fleuve", "texte": "Le centaure Nessos agresse Déjanire, et Héraclès le tue." },
+   { "mot": "hydre", "texte": "La flèche était empoisonnée, le sang du centaure aussi." },
+   { "mot": "faux philtre", "texte": "Nessos fait croire à Déjanire que son sang rend amoureux." },
+   { "mot": "tunique", "texte": "Jalouse, elle l’enduit de ce sang et l’envoie à Héraclès." },
+   { "mot": "bûcher", "texte": "Héraclès, brûlé par le poison, se couche sur le feu." },
+   { "mot": "immortel", "texte": "Il monte sur l’Olympe et épouse Hébé." }
+  ],
+  "my-argo": [
+   { "mot": "une sandale", "texte": "Pélias reconnaît l’homme annoncé par l’oracle." },
+   { "mot": "Toison d’or", "texte": "Il envoie Jason la chercher en Colchide." },
+   { "mot": "cinquante héros", "texte": "Jason réunit les Argonautes sur le navire Argo." },
+   { "mot": "Harpyies", "texte": "Les héros délivrent le devin Phinée, qui leur explique la route." },
+   { "mot": "colombe", "texte": "Elle passe entre les roches, et le navire passe après elle." }
+  ],
+  "my-toison": [
+   { "mot": "taureaux de feu", "texte": "Éétès impose à Jason une épreuve impossible." },
+   { "mot": "onguent", "texte": "Médée, amoureuse, le protège par magie." },
+   { "mot": "pierre", "texte": "Jason la jette au milieu des guerriers, qui se battent entre eux." },
+   { "mot": "dragon endormi", "texte": "Médée l’endort, et Jason prend la Toison." },
+   { "mot": "Apsyrtos", "texte": "Pendant la fuite, Médée tue son frère pour ralentir son père." },
+   { "mot": "clou", "texte": "Elle fait tomber Talos, le géant de bronze." }
+  ],
+  "my-medee": [
+   { "mot": "bélier rajeuni", "texte": "Médée trompe les filles de Pélias, qui tuent leur père." },
+   { "mot": "Corinthe", "texte": "Chassé d’Iolcos, le couple s’y installe avec deux fils." },
+   { "mot": "autre mariage", "texte": "Jason quitte Médée pour la fille du roi." },
+   { "mot": "robe empoisonnée", "texte": "Médée tue la princesse et son père." },
+   { "mot": "fils", "texte": "Elle tue ses propres enfants pour tout prendre à Jason." },
+   { "mot": "char du Soleil", "texte": "Elle s’enfuit à Athènes." }
+  ],
+  "my-oedipe": [
+   { "mot": "chevilles percées", "texte": "Laïos abandonne son fils à cause d’un oracle." },
+   { "mot": "Corinthe", "texte": "L’enfant est élevé par un autre roi, qu’il croit son père." },
+   { "mot": "Delphes", "texte": "Il apprend qu’il tuera son père et épousera sa mère, et il s’enfuit." },
+   { "mot": "carrefour", "texte": "Il tue un inconnu, qui est Laïos." },
+   { "mot": "énigme", "texte": "Il répond à la Sphinx et sauve Thèbes." },
+   { "mot": "reine veuve", "texte": "Il devient roi et épouse Jocaste, sa mère." }
+  ],
+  "my-oedipe-roi": [
+   { "mot": "peste", "texte": "L’oracle ordonne de trouver le meurtrier de Laïos." },
+   { "mot": "Tirésias", "texte": "Le devin aveugle accuse Œdipe, qui refuse de le croire." },
+   { "mot": "berger", "texte": "Les témoins prouvent qu’il est le fils de Laïos et de Jocaste." },
+   { "mot": "broches", "texte": "Jocaste se pend, et Œdipe se crève les yeux." },
+   { "mot": "Colone", "texte": "Guidé par Antigone, il meurt près d’Athènes." }
+  ],
+  "my-antigone": [
+   { "mot": "un an chacun", "texte": "Étéocle refuse de rendre le trône à Polynice." },
+   { "mot": "sept portes", "texte": "Polynice attaque Thèbes, et les frères s’entretuent." },
+   { "mot": "sans tombe", "texte": "Créon interdit d’enterrer Polynice." },
+   { "mot": "terre", "texte": "Antigone recouvre le corps de son frère." },
+   { "mot": "tombeau", "texte": "Créon la fait enfermer vivante." },
+   { "mot": "trop tard", "texte": "Antigone, Hémon et la femme de Créon se tuent." }
+  ],
+  "my-pomme": [
+   { "mot": "Discorde", "texte": "Éris, qui n’est pas invitée au mariage, lance une pomme d’or." },
+   { "mot": "trois déesses", "texte": "Héra, Athéna et Aphrodite veulent toutes la pomme." },
+   { "mot": "Pâris", "texte": "Il choisit Aphrodite, qui lui promet la plus belle femme du monde." },
+   { "mot": "Sparte", "texte": "Pâris emmène Hélène, la femme de Ménélas." },
+   { "mot": "serment", "texte": "Les rois grecs ont juré de défendre le mari d’Hélène." }
+  ],
+  "my-aulis": [
+   { "mot": "charrue", "texte": "Ulysse fait semblant d’être fou pour ne pas partir, mais il est démasqué." },
+   { "mot": "robe", "texte": "Achille, caché parmi des filles, se trahit en prenant les armes." },
+   { "mot": "pas de vent", "texte": "La flotte est bloquée à Aulis par la colère d’Artémis." },
+   { "mot": "faux mariage", "texte": "Agamemnon attire sa fille Iphigénie pour la sacrifier." },
+   { "mot": "biche", "texte": "Selon plusieurs auteurs, Artémis la remplace par un animal." },
+   { "mot": "départ", "texte": "Le vent se lève, et la flotte part pour Troie." }
+  ],
+  "my-achille": [
+   { "mot": "Briséis", "texte": "Agamemnon la prend à Achille, qui refuse de se battre." },
+   { "mot": "armure prêtée", "texte": "Patrocle combat à sa place, et Hector le tue." },
+   { "mot": "char", "texte": "Achille tue Hector et traîne son corps." },
+   { "mot": "Priam", "texte": "Le vieux roi vient réclamer le corps de son fils." },
+   { "mot": "funérailles", "texte": "L’Iliade s’arrête à celles d’Hector." },
+   { "mot": "talon", "texte": "Une flèche de Pâris tue Achille." }
+  ],
+  "my-cheval": [
+   { "mot": "bois creux", "texte": "Les Grecs construisent un cheval et s’y cachent." },
+   { "mot": "faux départ", "texte": "L’armée fait semblant de rentrer chez elle." },
+   { "mot": "Sinon", "texte": "Il persuade les Troyens de faire entrer le cheval." },
+   { "mot": "serpents", "texte": "Laocoon, qui se méfiait, est tué avec ses fils." },
+   { "mot": "nuit", "texte": "Les guerriers sortent et ouvrent les portes de la ville." },
+   { "mot": "incendie", "texte": "Troie tombe, et Énée s’enfuit avec son père." }
+  ],
+  "my-atrides": [
+   { "mot": "Iphigénie", "texte": "Clytemnestre n’a pas pardonné le sacrifice de sa fille." },
+   { "mot": "bain", "texte": "Agamemnon est tué à son retour de la guerre." },
+   { "mot": "Oreste", "texte": "Le fils revient, poussé par Apollon à venger son père." },
+   { "mot": "sa mère", "texte": "Oreste tue Égisthe et Clytemnestre." },
+   { "mot": "Érinyes", "texte": "Les déesses de la vengeance le poursuivent." },
+   { "mot": "tribunal", "texte": "Athéna fait juger Oreste, qui est acquitté." }
+  ],
+  "my-cyclope": [
+   { "mot": "grotte", "texte": "Ulysse et ses hommes sont enfermés chez Polyphème." },
+   { "mot": "deux par deux", "texte": "Le Cyclope dévore les compagnons d’Ulysse." },
+   { "mot": "« Personne »", "texte": "Ulysse donne un faux nom et le fait boire." },
+   { "mot": "pieu", "texte": "Les Grecs crèvent l’œil du Cyclope endormi." },
+   { "mot": "sous les moutons", "texte": "Ils sortent accrochés aux bêtes." },
+   { "mot": "vrai nom", "texte": "Ulysse le crie par orgueil, et Poséidon devient son ennemi." }
+  ],
+  "my-circe": [
+   { "mot": "sac", "texte": "Les hommes ouvrent le sac des vents, et la tempête les éloigne d’Ithaque." },
+   { "mot": "onze navires", "texte": "Les Lestrygons les détruisent, il n’en reste qu’un." },
+   { "mot": "cochons", "texte": "Circé transforme les marins." },
+   { "mot": "moly", "texte": "Une plante donnée par Hermès protège Ulysse." },
+   { "mot": "un an", "texte": "Ulysse reste chez Circé." },
+   { "mot": "Tirésias", "texte": "Aux Enfers, le devin le met en garde contre les vaches du Soleil." }
+  ],
+  "my-sirenes": [
+   { "mot": "cire et mât", "texte": "Ulysse écoute les Sirènes sans danger." },
+   { "mot": "détroit", "texte": "Il passe entre Charybde et Scylla." },
+   { "mot": "six hommes", "texte": "Scylla les attrape, mais le navire est sauvé." },
+   { "mot": "vaches", "texte": "Ses compagnons affamés mangent celles du Soleil." },
+   { "mot": "foudre", "texte": "Zeus détruit le navire, et Ulysse est le seul survivant." }
+  ],
+  "my-calypso": [
+   { "mot": "sept ans", "texte": "Calypso garde Ulysse sur son île." },
+   { "mot": "immortalité", "texte": "Il refuse l’offre de Calypso, car il veut rentrer." },
+   { "mot": "radeau", "texte": "Zeus ordonne de le laisser partir." },
+   { "mot": "balle", "texte": "Nausicaa le trouve sur la plage et l’aide." },
+   { "mot": "banquet", "texte": "Il raconte ses aventures aux Phéaciens." },
+   { "mot": "endormi", "texte": "Ils le ramènent à Ithaque." }
+  ],
+  "my-ithaque": [
+   { "mot": "toile", "texte": "Pénélope défait la nuit ce qu’elle tisse le jour." },
+   { "mot": "mendiant", "texte": "Athéna déguise Ulysse, qui retrouve Télémaque." },
+   { "mot": "chien", "texte": "Argos reconnaît son maître et meurt." },
+   { "mot": "douze haches", "texte": "Ulysse réussit l’épreuve de l’arc." },
+   { "mot": "prétendants", "texte": "Il les tue tous, avec son fils." },
+   { "mot": "lit", "texte": "Il connaît son secret, et Pénélope le reconnaît." }
+  ],
+  "my-enee": [
+   { "mot": "père sur le dos", "texte": "Énée fuit Troie en flammes avec Anchise et son fils Ascagne." },
+   { "mot": "fantôme", "texte": "Sa femme Créüse, morte, lui annonce une nouvelle patrie." },
+   { "mot": "Sicile", "texte": "Après des années d’errance, son père y meurt." },
+   { "mot": "tempête", "texte": "Junon le jette sur la côte d’Afrique." }
+  ],
+  "my-didon": [
+   { "mot": "reine", "texte": "Didon accueille Énée à Carthage." },
+   { "mot": "grotte", "texte": "Un orage les réunit, et Didon se croit mariée." },
+   { "mot": "Mercure", "texte": "Il rappelle à Énée que son devoir est en Italie." },
+   { "mot": "épée", "texte": "Didon se tue quand il part." },
+   { "mot": "silence", "texte": "Aux Enfers, elle se détourne de lui." }
+  ],
+  "my-latium": [
+   { "mot": "rameau d’or", "texte": "Énée descend aux Enfers avec la Sibylle." },
+   { "mot": "futurs Romains", "texte": "Anchise lui montre l’avenir de Rome." },
+   { "mot": "Lavinia", "texte": "Latinus promet sa fille à Énée, au lieu de Turnus." },
+   { "mot": "duel", "texte": "Énée tue Turnus." },
+   { "mot": "Albe la Longue", "texte": "Son fils Ascagne fonde la ville d’où viendra Romulus." }
+  ],
+  "my-romulus": [
+   { "mot": "vestale", "texte": "Amulius empêche Rhéa Silvia d’avoir des héritiers, sans succès." },
+   { "mot": "panier", "texte": "Les jumeaux sont abandonnés sur le Tibre." },
+   { "mot": "louve", "texte": "Elle les allaite, puis un berger les recueille." },
+   { "mot": "vautours", "texte": "Rémus en voit six, Romulus douze." },
+   { "mot": "saut", "texte": "Rémus se moque de la limite, et Romulus le tue." },
+   { "mot": "Sabines", "texte": "Elles sont enlevées, puis réconcilient les deux peuples." }
   ]
  }
 }

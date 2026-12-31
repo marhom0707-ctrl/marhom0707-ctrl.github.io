@@ -20,7 +20,7 @@ function serviceWorkerHorsLigne() {
             else fichiers.push(chemin);
           }
         })(racine);
-        const estPhoto = (u) => /^\/img\/(motos|autos)\//.test(u);
+        const estPhoto = (u) => /^\/img\/(motos|autos|mythologie)\//.test(u);
         const tous = fichiers
           .map((f) => '/' + relative(racine, f).split('\\').join('/'))
           .filter((u) => u !== '/sw.js' && !u.endsWith('.woff'))

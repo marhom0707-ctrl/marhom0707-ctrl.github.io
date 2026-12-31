@@ -15,6 +15,7 @@ test('chaque cours a ses étiquettes, et un seul entraînement de chaque sorte p
 
 test('raconter : ordre, mots-clés, note, puis retour dans les révisions', async ({ page }) => {
   await ouvrir(page, 'mythologie');
+  await voir(page, '#my-cronos');
   const b = page.locator('#my-cronos .rc'), ordre = ['prédisent', 'avale', 'accoucher', 'emmaillotée'];
   await b.locator('.rc-go').click();
   await b.locator('.qz-c').filter({ hasNotText: ordre[0] }).first().click();

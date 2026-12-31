@@ -336,6 +336,104 @@
    "fausse": 2,
    "cours": "Elle est la seule des trois à être mortelle.",
    "source": "my-persee"
+  },
+  {
+   "id": "mytho-muet-thebes",
+   "type": "muet",
+   "section": "my-oedipe-roi",
+   "titre": "La famille d’Œdipe",
+   "schema": "my-thebes-svg",
+   "source": "my-oedipe-roi",
+   "pieces": [
+    {
+     "texte": "Laïos",
+     "nom": "Laïos"
+    },
+    {
+     "texte": "Jocaste",
+     "nom": "Jocaste"
+    },
+    {
+     "texte": "Créon",
+     "nom": "Créon"
+    },
+    {
+     "texte": "Œdipe",
+     "nom": "Œdipe"
+    },
+    {
+     "texte": "Étéocle",
+     "nom": "Étéocle"
+    },
+    {
+     "texte": "Polynice",
+     "nom": "Polynice"
+    },
+    {
+     "texte": "Antigone",
+     "nom": "Antigone"
+    },
+    {
+     "texte": "Ismène",
+     "nom": "Ismène"
+    }
+   ],
+   "masquer": [
+    "Jocaste est la mère d’Œdipe, puis sa femme",
+    "frère de Jocaste"
+   ]
+  },
+  {
+   "id": "mytho-ordre-travaux1",
+   "type": "ordre",
+   "section": "my-travaux",
+   "titre": "Les six premiers travaux",
+   "consigne": "Dans l’ordre d’Apollodore.",
+   "etapes": [
+    "Le lion de Némée",
+    "L’hydre de Lerne",
+    "La biche de Cérynie",
+    "Le sanglier d’Érymanthe",
+    "Les écuries d’Augias",
+    "Les oiseaux du lac Stymphale"
+   ],
+   "source": "my-travaux"
+  },
+  {
+   "id": "mytho-ordre-travaux2",
+   "type": "ordre",
+   "section": "my-travaux",
+   "titre": "Les six derniers travaux",
+   "consigne": "Dans l’ordre d’Apollodore.",
+   "etapes": [
+    "Le taureau de Crète",
+    "Les juments de Diomède",
+    "La ceinture d’Hippolyte",
+    "Les bœufs de Géryon",
+    "Les pommes d’or des Hespérides",
+    "Cerbère"
+   ],
+   "source": "my-travaux"
+  },
+  {
+   "id": "mytho-ordre-ulysse",
+   "type": "ordre",
+   "section": "my-ithaque",
+   "titre": "Le voyage d’Ulysse",
+   "consigne": "De Troie à Ithaque.",
+   "etapes": [
+    "Polyphème, le Cyclope",
+    "Le sac des vents d’Éole",
+    "Les Lestrygons",
+    "Circé",
+    "La descente aux Enfers",
+    "Les Sirènes",
+    "Charybde et Scylla",
+    "Les vaches du Soleil",
+    "Calypso",
+    "Nausicaa et les Phéaciens"
+   ],
+   "source": "my-calypso"
   }
  ]
 }

@@ -40,7 +40,10 @@
   {"cours": "pokemon", "section": "pk-intro", "annee": 2027, "date": "2027, à venir", "fait": "La 10e génération de Pokémon est annoncée", "texte": "La 10ᵉ génération est annoncée pour 2027."},
   {"cours": "echecs", "section": "ec-p-legal", "annee": 1750, "date": "vers 1750", "titre": "Le Mat de Légal", "fait": "Le Mat de Légal est joué à Paris", "texte": "Le nom vient d’une partie attribuée à Légal, jouée à Paris vers 1750."},
   {"cours": "echecs", "section": "ec-p-opera", "annee": 1858, "titre": "La Partie de l’Opéra", "sujet": "La Partie de l’Opéra", "fait": "Morphy joue la Partie de l’Opéra", "texte": "Jouée en 1858 à Paris, dans la loge du duc de Brunswick, pendant une représentation d’opéra."},
-  {"cours": "echecs", "section": "ec-p-reti", "annee": 1910, "titre": "Réti contre Tartakower", "sujet": "Réti contre Tartakower", "fait": "Réti bat Tartakower en 11 coups à Vienne", "texte": "Une miniature célèbre, jouée à Vienne en 1910."}
+  {"cours": "echecs", "section": "ec-p-reti", "annee": 1910, "titre": "Réti contre Tartakower", "sujet": "Réti contre Tartakower", "fait": "Réti bat Tartakower en 11 coups à Vienne", "texte": "Une miniature célèbre, jouée à Vienne en 1910."},
+  {"cours": "mythologie", "section": "my-daphne", "annee": 8, "date": "vers l’an 8", "fait": "Ovide écrit Les Métamorphoses", "texte": "Le poète romain Ovide en a réuni environ deux cent cinquante dans un livre, Les Métamorphoses, écrit vers l’an 8."},
+  {"cours": "mythologie", "section": "my-troie-vraie", "annee": 1870, "fait": "Heinrich Schliemann commence ses fouilles à Troie", "texte": "L’Allemand Heinrich Schliemann y lance de grandes fouilles à partir de 1870."},
+  {"cours": "mythologie", "section": "my-antigone", "annee": 1944, "sujet": "Antigone", "fait": "Jean Anouilh réécrit Antigone pendant l’Occupation", "texte": "Jean Anouilh a réécrit la pièce en 1944, pendant l’Occupation."}
  ],
  "precisions": [
   {"section": "mq-yamaha-histoire", "annee": 1955, "mois": 7, "jour": 1, "dans": "mq-yamaha", "preuve": "1er juillet 1955"},

@@ -10,7 +10,7 @@
   "histoireauto": { "defaut": "raconter fait", "chapitres": { "ha-savoir": "fait" } },
   "cryptographie": { "defaut": "comprendre", "chapitres": { "c-enigma": "raconter fait" } },
   "mathematiques": { "defaut": "comprendre" },
-  "mythologie": { "defaut": "raconter", "chapitres": { "my-titans": "fait", "my-olympe": "fait", "my-enfers": "raconter fait", "my-romains": "coeur" } },
+  "mythologie": { "defaut": "raconter", "chapitres": { "my-titans": "fait", "my-olympe": "fait", "my-enfers": "raconter fait", "my-romains": "coeur", "my-travaux": "fait", "my-troie-vraie": "fait", "my-creatures": "fait", "my-expressions": "fait" } },
   "majorsystem": { "defaut": "coeur" },
   "solfege": { "defaut": "coeur", "chapitres": { "so-gamme": "comprendre", "so-portee": "comprendre", "so-rythme": "comprendre coeur" } },
   "impression3d": { "defaut": "comprendre", "chapitres": { "i3-familles": "fait", "i3-materiaux": "fait", "i3-projets": "" } },

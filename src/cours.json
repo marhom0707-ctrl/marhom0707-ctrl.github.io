@@ -152,12 +152,25 @@
   "label": "Mythologie",
   "icone": "temple",
   "unit": "parties",
-  "tag": "Des origines du monde aux grands héros grecs.",
+  "vue": "seances",
+  "tag": "Des origines du monde à la naissance de Rome, un récit à la fois.",
   "groupes": [
-    ["Les origines",["my-origines","my-titans","my-cronos","my-guerre"]],
-    ["Les dieux et les Enfers",["my-olympe","my-enfers","my-persephone"]],
-    ["Les héros",["my-minos","my-thesee","my-persee"]],
-    ["Pour réviser",["my-romains","my-reviser","my-sources"]]
+    ["Les origines",["my-origines","my-titans","my-cronos","my-guerre"],"Les dieux"],
+    ["Les dieux et les Enfers",["my-olympe","my-enfers","my-persephone"],"Les dieux"],
+    ["Prométhée et les premiers humains",["my-promethee","my-pandore","my-deluge"],"Les dieux"],
+    ["Histoires de dieux",["my-athenes","my-hermes","my-dionysos","my-filet"],"Les dieux"],
+    ["Les métamorphoses",["my-daphne","my-acteon","my-arachne","my-narcisse","my-midas"],"Les dieux"],
+    ["Deux histoires d’amour",["my-orphee","my-psyche"],"Les dieux"],
+    ["Les héros",["my-minos","my-thesee","my-persee"],"Les héros grecs"],
+    ["Dédale et Bellérophon",["my-icare","my-bellerophon"],"Les héros grecs"],
+    ["Héraclès",["my-heracles","my-travaux","my-nessos"],"Les héros grecs"],
+    ["Jason et Médée",["my-argo","my-toison","my-medee"],"Les héros grecs"],
+    ["Œdipe et Thèbes",["my-oedipe","my-oedipe-roi","my-antigone"],"Les héros grecs"],
+    ["La guerre de Troie",["my-pomme","my-aulis","my-achille","my-cheval","my-atrides","my-troie-vraie"],"Troie et les retours"],
+    ["L’Odyssée",["my-cyclope","my-circe","my-sirenes","my-calypso","my-ithaque"],"Troie et les retours"],
+    ["La naissance de Rome",["my-enee","my-didon","my-latium","my-romulus"],"Rome"],
+    ["Créatures et expressions",["my-creatures","my-expressions"],"Repères et révisions"],
+    ["Pour réviser",["my-romains","my-reviser","my-sources"],"Repères et révisions"]
   ]
  },
  {

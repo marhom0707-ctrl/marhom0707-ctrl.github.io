@@ -32,3 +32,11 @@ svg text.my-halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;strok
 .my-keep{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px}
 .my-keep b{font-family:var(--f-head)}
 .my-keep p{margin:0;max-width:none}
+
+/* œuvres d'art (src/photos.json) : une grande image sous le titre, sans flotter ; statues cadrées par le haut */
+#p-mythologie section>.ph{float:none;width:fit-content;max-width:100%;margin:6px auto 18px}
+#p-mythologie section>.ph .ph-b{width:auto;max-width:100%;margin:0 auto}
+#p-mythologie section>.ph img{width:auto;max-width:100%;max-height:min(400px,56vh);object-fit:contain}
+#p-mythologie section>.ph figcaption{max-width:52ch;margin-inline:auto;text-align:center}
+#p-mythologie .ph-g img,.my-card .ph img{aspect-ratio:1;object-position:50% 12%}
+.my-card .ph{margin:4px 0 8px}
