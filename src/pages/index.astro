@@ -22,6 +22,7 @@ import '../styles/quiz.css';
 import '../styles/schemas.css';
 import '../styles/exercices.css';
 import '../styles/glossaire.css';
+import '../styles/chronologie.css';
 import '../styles/seances.css';
 import '../styles/familles.css';
 import '../styles/marques.css';
@@ -32,6 +33,8 @@ import '../styles/photos.css';
 import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
 import { pageGlossaire } from '../glossaire.mjs';
+import chronologieDonnees from '../chronologie.json';
+import { evenements, pageChronologie } from '../chronologie.mjs';
 import photos from '../photos.json';
 import { avecPhotos } from '../photos.mjs';
 import registre from '../cours.json';
@@ -43,16 +46,20 @@ const textes = import.meta.glob('../cours/*.html', { query: '?raw', import: 'def
 const texte = (id) => textes[`../cours/${id}.html`] ?? '';
 const noms = Object.fromEntries(registre.map((c) => [c.id, c.label]));
 const sources = Object.fromEntries(registre.map((c) => [c.id, texte(c.id)]));
-const glossaire = pageGlossaire(glossaireDonnees, sources, noms);
+// Pages fabriquées au build à partir des cours (« hors » dans cours.json).
+const fabriquees = {
+  glossaire: pageGlossaire(glossaireDonnees, sources, noms),
+  chronologie: pageChronologie(evenements(chronologieDonnees, sources, registre), registre, ico),
+};
 
 // Ordre des pages : celui de src/cours.json. Le solfège, le glossaire et l'accueil sont remplis par leurs scripts ou au build.
 const pages = [
   ...familles.map((f) => ({ id: f.id, html: '', cache: true })),
   { id: 'accueil', html: '', cache: true },
-  ...registre.map((c) => ({ id: c.id, html: c.id === 'glossaire' ? glossaire : avecPhotos(texte(c.id), photos), cache: c.id !== 'automobile' })),
+  ...registre.map((c) => ({ id: c.id, html: fabriquees[c.id] ?? avecPhotos(texte(c.id), photos), cache: c.id !== 'automobile' })),
 ];
 
-// Barre latérale : Accueil, un lien par cours, puis le glossaire à part.
+// Barre latérale : Accueil, un lien par cours, puis le glossaire et la chronologie à part.
 const lien = (id, icone, label, sep) =>
   `<a href="#${id}" data-page="${id}" data-k="${id}"${sep ? ' class="side-sep"' : ''}>${ico(icone)}<span>${label}</span></a>`;
 // Famille (src/familles.json) : un lien, puis ses branches et leurs rubriques, à la place du premier de ses cours.
@@ -67,7 +74,7 @@ const arbre = (id) => {
 const onglets =
   lien('accueil', 'home', 'Accueil') +
   registre.filter((c) => !c.hors).map((c) => (familleDe(c.id) ? arbre(c.id) : lien(c.id, c.icone, c.label))).join('') +
-  registre.filter((c) => c.hors).map((c) => lien(c.id, c.icone, c.label, true)).join('');
+  registre.filter((c) => c.hors).map((c, i) => lien(c.id, c.icone, c.label, i === 0)).join('');
 const pagesHtml = pages
   .map((p) => `<div class="wrap page" id="p-${p.id}"${p.cache ? ' hidden' : ''}>${p.html}</div>`)
   .join('\n');
@@ -80,7 +87,7 @@ const enteteHtml = entete
 // Données du site pour les scripts (aiguillage.js, nav.js).
 const site = JSON.stringify({
   familles,
-  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, vue: c.vue ?? null, tag: c.tag, hors: !!c.hors, groupes: c.groupes })),
+  cours: registre.map((c) => ({ id: c.id, label: c.label, icone: c.icone, unit: c.unit ?? null, vue: c.vue ?? null, tag: c.tag, hors: !!c.hors, compte: c.compte ?? null, groupes: c.groupes })),
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -160,6 +167,9 @@ const site = JSON.stringify({
     </script>
     <script>
       import '../scripts/glossaire.js';
+    </script>
+    <script>
+      import '../scripts/chronologie.js';
     </script>
     <script>
       import '../scripts/quiz.js';

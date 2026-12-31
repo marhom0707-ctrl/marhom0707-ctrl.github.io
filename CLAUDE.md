@@ -35,6 +35,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
 | `src/glossaire.json`, `src/glossaire.mjs`, `src/scripts/glossaire.js` | Glossaire (voir « Glossaire » plus bas) : données, construction de la page au build, filtre. |
+| `src/chronologie.json`, `src/chronologie.mjs`, `src/scripts/chronologie.js`, `src/styles/chronologie.css` | Chronologie (voir « Chronologie » plus bas) : dates, construction de la page au build, vues et filtres. |
 | `src/scripts/schemas.js`, `src/styles/schemas.css` | Schémas interactifs ajoutés aux cours (voir « Schémas interactifs » plus bas). |
 | `src/exercices/<cours>.json`, `src/comparaisons.json`, `src/scripts/exercices.js`, `src/styles/exercices.css` | Exercices variés et comparaisons entre cours (voir « Exercices variés » plus bas). |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
@@ -166,6 +167,16 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Les mots sont dans la recherche de l'accueil. La page n'est pas un cours : pas de barre de progression ni de cartes de révision (carte d'accueil marquée `data-g`, et non `data-k`).
 - Pour un nouveau cours : rien à déclarer, le nom vient de `cours.json` ; il suffit d'écrire les entrées avec son `id` de cours.
 
+## Chronologie
+
+- La page `#chronologie` réunit les dates de tous les cours. `src/chronologie.mjs` lit lui-même les lignes de frise (`<tr data-fait>`) et les titres des modèles de légende (`Golf, 1974 : …`) : une date ajoutée dans une frise apparaît sans rien déclarer.
+- `src/chronologie.json`, `dates` : les dates écrites dans le texte des autres cours. `texte` est une phrase du cours copiée telle quelle, `fait` un résumé court (bulle de la frise). Facultatifs : `mois`, `jour`, `date` (ce qui s'affiche à la place de l'année, « vers 1854 »), `sujet` (qui ou quoi, quand la phrase seule ne le dit pas), `titre` (chapitre écrit par un script : parties d'échecs).
+- `precisions` : le mois ou le jour d'une ligne de frise, avec `dans` et `preuve` (la section et les mots du cours qui le disent). Aucun jour n'est ajouté s'il n'est pas dans un cours.
+- Si un texte cité change, le build écrit `[chronologie] …` et `tests/unit/chronologie.test.mjs` échoue.
+- Cinq vues dans `chronologie.js` : frise, fil (les sections `ch-…` de la page), décennies, calendrier, en même temps. Couleur d'une date : celle de sa matière, par `data-k`. Rien n'est enregistré.
+- Un script qui cache des chapitres d'une page envoie `cours:filtre` : `nav.js` recalcule alors le chapitre en cours.
+- Liste de relecture : `docs/chronologie-a-valider.md`.
+
 ## Synchronisation
 
 - Facultative : sans connexion, rien n'est envoyé. Le détail de la mise en place est dans `docs/synchronisation-supabase.md`.
@@ -201,7 +212,7 @@ Exemple : un cours « astronomie ».
 3. **Couleur de la page** : ajouter dans `src/styles/theme.css`, avec les autres, une ligne `[data-k="astronomie"],:root[data-page="astronomie"]{--acc-l:#…;--acc-d:#…}` : la couleur d'accent du cours en thème clair (`--acc-l`) et en thème sombre (`--acc-d`). Tout le reste (icône, onglet, cartes, titres) s'en déduit.
 4. **Si le cours est interactif** : écrire `src/scripts/astronomie.js` (une fonction qui s'exécute tout de suite, qui cherche ses éléments par `id` et ignore les éléments absents), puis l'ajouter en bas de `src/pages/index.astro` dans son propre `<script>import '../scripts/astronomie.js';</script>`. Un script par `<script>` : une erreur dans l'un n'arrête pas les autres.
 5. **Classer les chapitres** dans `src/savoirs.json` (voir « Types de savoir »), avec leurs questions ou leurs récits.
-6. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz »), `src/exercices/astronomie.json` (voir « Exercices variés ») et des entrées dans `src/glossaire.json` (voir « Glossaire »).
+6. **Facultatif** : `src/quiz/astronomie.json` (voir « Quiz »), `src/exercices/astronomie.json` (voir « Exercices variés ») et des entrées dans `src/glossaire.json` (voir « Glossaire ») et `src/chronologie.json` (voir « Chronologie »).
 7. `npm run build` doit passer sans erreur, puis ouvrir la page et regarder la console du navigateur : aucune erreur.
 
 ## Tests

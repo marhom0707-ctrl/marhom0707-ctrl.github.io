@@ -108,7 +108,7 @@
     bas.innerHTML = (av ? lienSec(id, av.secs[0], 'av') + '><small>Avant</small>' + esc(av.label) + '</a>' : '') +
       (ap ? lienSec(id, ap.secs[0], 'ap') + '><small>Ensuite</small>' + esc(ap.label) + '</a>' : '');
   }
-  function visibles(id) { return sectionsOf(id).filter(function (s) { return !s.classList.contains('sc-off'); }); }
+  function visibles(id) { return sectionsOf(id).filter(function (s) { return !s.hidden && !s.classList.contains('sc-off'); }); }
 
   /* couleurs des sections, sommaire dans la page ; idempotent */
   function prepare(id) {
@@ -241,7 +241,7 @@
         return;
       }
       if (!p.hors) { h += carte(p); return; }
-      h += '<a class="hm-card" data-g="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + ic(p.icone) + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + D.querySelectorAll('#p-' + p.id + ' dt').length + ' mots</span></a>';
+      h += '<a class="hm-card" data-g="' + p.id + '" href="#' + p.id + '" data-go="' + p.id + '"><span class="ic">' + ic(p.icone) + '</span><h2>' + esc(p.label) + '</h2><p>' + esc(p.tag) + '</p><span class="meta">' + D.querySelectorAll('#p-' + p.id + ' ' + p.compte[0]).length + ' ' + p.compte[1] + '</span></a>';
     });
     h += '</div>';
     pe.innerHTML = h;
@@ -503,6 +503,8 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     D.addEventListener('cours:page', function (e) { onPage(e.detail); });
+    /* une page a caché ou montré des chapitres elle-même (glossaire.js, chronologie.js) */
+    D.addEventListener('cours:filtre', function () { if (BYID[current]) { secs = visibles(current); idx = -2; update(true); } });
     D.addEventListener('cours:section', function (e) {
       if (!parSeance(e.detail.page) || e.detail.page !== current) return;
       var k = -1;
