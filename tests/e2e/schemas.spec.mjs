@@ -53,12 +53,21 @@ test.describe('schémas ajoutés aux cours', () => {
     await ouvrir(page, 'mythologie');
     const dieux = page.locator('#nd-arbre button[data-k]');
     const n = await dieux.count();
-    expect(n).toBeGreaterThan(5);
+    expect(n).toBeGreaterThan(100);
     for (let i = 0; i < n; i++) {
       await dieux.nth(i).click();
       expect((await page.locator('#nd-arbre .nd-ph').textContent()).trim().length).toBeGreaterThan(10);
     }
+    /* la même personne s'allume à chaque endroit, avec ses parents et ses enfants */
+    const zeus = page.locator('#nd-arbre button[data-k="zeus"]');
+    await zeus.first().click();
+    await expect(page.locator('#nd-arbre button[data-k="zeus"][aria-pressed="true"]')).toHaveCount(await zeus.count());
+    await expect(page.locator('#nd-arbre .fa-pr')).toContainText('Parents : Cronos et Rhéa');
+    await expect(page.locator('#nd-arbre .fa-pr')).toContainText('Avec Léto : Apollon et Artémis');
+    await page.click('.fa-aller');
+    await expect(page.locator('#nd-arbre .nd-t')).toBeInViewport();
     await voir(page, '#my-romains');
+    await expect(page.locator('#nd-arbre')).toBeHidden();
     for (let i = 0; i < 4; i++) { await page.locator('#nd-rc button').first().click(); await page.click('#nd-rs'); }
     await expect(page.locator('#nd-rq')).not.toBeEmpty();
     await voir(page, '#my-persephone');

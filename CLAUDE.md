@@ -196,7 +196,8 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 
 - `src/scripts/schemas.js` ajoute des schémas à des cours existants : pièces du moteur cliquables, vue d'ensemble de la voiture, symptôme → cause (lu dans les tableaux des chapitres refroidissement et électricité), Vigenère pas à pas, frise des dates de cryptographie, arbre des dieux, noms grecs et romains, Perséphone.
 - Aucun texte de cours n'y est recopié : les phrases sont relues dans la page à partir de leur début (fonction `phrase`). Si un début n'est plus trouvé, la phrase est omise et la console avertit (`schemas.js : début introuvable`). Après une modification d'un cours, ouvrir la page et regarder la console.
-- Les blocs sont insérés dans la page au chargement (`.nd`), en fin d'en-tête ou de section. Ils n'ajoutent pas de chapitre.
+- Arbre des dieux et des héros : `N` (les personnes) et `ETAGES` (les familles : parents, enfants, précision) dans `schemas.js`. Les parents et enfants affichés sont déduits des familles. Le bloc est en fin de page, sous le programme, et caché pendant une séance.
+- Les autres blocs sont insérés dans la page au chargement (`.nd`), en fin d'en-tête ou de section. Ils n'ajoutent pas de chapitre.
 
 ## Exercices variés
 
