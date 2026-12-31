@@ -21,7 +21,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/cours.json` | **Le registre des cours** : ordre, nom, icône, accroche, regroupement des chapitres. Lu par `index.astro`, `aiguillage.js` et `nav.js`. |
 | `src/cours/_entete.html` | Squelette de l'application : barre latérale (ordinateur), barre du chapitre en cours, barre du bas (téléphone). Les liens des cours sont fabriqués d'après `cours.json`. |
 | `src/icons.mjs` | Les icônes du site (dessins au trait). Le nom d'un cours dans `cours.json` (`icone`) est un nom de cette liste. |
-| `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie). |
+| `src/scripts/<cours>.js` | Le comportement des schémas et exercices de ce cours (curseurs, boutons, quiz). Absent si le cours n'a rien d'interactif (mythologie, dont les schémas interactifs sont dans `schemas.js`). |
 | `src/scripts/nav.js` | Accueil, sommaire, reprise de lecture, regroupement des chapitres. |
 | `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
 | `src/synchro.mjs`, `src/synchro-ui.mjs` | Synchronisation entre appareils par Supabase (voir « Synchronisation » plus bas) : appels réseau, et bloc du tableau de bord. L'adresse du projet et la clé publique sont dans `synchro.mjs`. |
@@ -57,7 +57,7 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 ## Cours affiché séance par séance
 
-- `"vue": "seances"` dans `cours.json` (moto, marques) : la page montre d'abord le programme, puis une seule séance à la fois. Les autres sections restent dans la page, cachées (`.sc-off`). Tout est dans `nav.js` (`montrerSeance`) et `src/styles/seances.css`.
+- `"vue": "seances"` dans `cours.json` (moto, marques, mythologie…) : la page montre d'abord le programme, puis une seule séance à la fois. Les autres sections restent dans la page, cachées (`.sc-off`). Tout est dans `nav.js` (`montrerSeance`) et `src/styles/seances.css`.
 - Troisième élément d'un groupe : son bloc, `["Séance 3 · …", ["…"], "Le moteur"]`. Les séances d'un même bloc se suivent.
 - Un lien `data-go="moto:<section>"` ouvre la bonne séance (événement `cours:section`, envoyé par `aiguillage.js`). Dans un test, `voir(page, sélecteur)` fait de même.
 - L'ordre des sections dans le fichier HTML suit celui de `cours.json`.
@@ -80,8 +80,8 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 ## Photos de motos et de voitures
 
-- `src/photos.json` : `photos` (nom, note, description, auteur, licence, adresse sur Wikimedia Commons, taille), `sousTitres` (une photo après chaque `h3` d'une section, dans l'ordre) et `galeries` (fin de section). `src/photos.mjs` les place au build : aucun texte de cours n'est modifié. Agrandissement : `src/scripts/photos.js`.
-- Fichiers : `public/img/motos/<id>.webp`, ou `public/img/autos/<id>.webp` si la photo a `"dossier": "autos"` (identifiants en `a-…`). 600 px au plus. Seulement des licences libres (CC0, CC BY, CC BY-SA, domaine public), avec l'auteur sous la photo. Pas de capture d'une vidéo YouTube.
+- `src/photos.json` : `photos` (nom, note, description, auteur, licence, adresse sur Wikimedia Commons, taille), `sousTitres` (une photo après chaque `h3` d'une section, dans l'ordre) `enTete` (une grande image juste sous le titre de la section) et `galeries` (fin de section). `src/photos.mjs` les place au build : aucun texte de cours n'est modifié. Agrandissement : `src/scripts/photos.js`.
+- Fichiers : `public/img/motos/<id>.webp`, ou `public/img/autos/<id>.webp` si la photo a `"dossier": "autos"` (identifiants en `a-…`), ou `public/img/mythologie/<id>.webp` avec `"dossier": "mythologie"` (identifiants en `m-…`). 600 px au plus. Seulement des licences libres (CC0, CC BY, CC BY-SA, domaine public), avec l'auteur sous la photo. Pas de capture d'une vidéo YouTube.
 - Si la moto photographiée n'est pas exactement celle du tableau, `note` le dit.
 - Hors ligne : cache `photos-motos` du service worker, gardé d'une version à l'autre.
 - `tests/unit/photos.test.mjs` vérifie fichiers, crédits et sections.
@@ -145,6 +145,13 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Les valeurs chiffrées d'entretien viennent du manuel de la Yamaha MT-125 de 2015 : toujours nommer le modèle et l'année à côté d'une valeur.
 - Les schémas d'origine sont dans `moto.js`, ceux des chapitres `mt-…` dans `moto2.js`. Aucune progression enregistrée en dehors des quiz et des cartes.
 - Liste de relecture : `docs/moto-complements-a-valider.md`.
+
+## Mythologie
+
+- `src/cours/mythologie.html` (sections `my-…`), 16 parties en cinq blocs : les dieux, les héros grecs, Troie et les retours, Rome, repères et révisions. Le texte d'origine (origines, dieux, Enfers, Minos, Thésée, Persée) n'a pas changé ; les autres chapitres datent de décembre 2026.
+- Un chapitre raconté : une image (`enTete`), deux phrases d'introduction, une liste `flow` de quatre à six épisodes, un encadré, une ou deux questions `<details>`. Un seul récit et peu de personnages par chapitre.
+- Quand deux auteurs racontent autre chose, le texte nomme l'auteur suivi. Une œuvre moderne ou une statue restaurée est signalée dans la légende.
+- Liste de relecture : `docs/mythologie-a-valider.md`.
 
 ## Bricolage maison
 

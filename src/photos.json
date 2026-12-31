@@ -3225,6 +3225,1050 @@
    "l": 600,
    "h": 400,
    "dossier": "autos"
+  },
+  "m-zeus": {
+   "nom": "Zeus",
+   "note": "Jupiter de Smyrne, musée du Louvre. Le bras et la foudre sont une restauration",
+   "alt": "Statue de marbre : un homme barbu lève la foudre dans la main droite",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Jupiter_Smyrna_Louvre_Ma13,_Ausschnitt.jpg",
+   "dossier": "mythologie",
+   "l": 507,
+   "h": 600
+  },
+  "m-hera": {
+   "nom": "Héra",
+   "note": "Héra Campana, statue romaine, IIe siècle, musée du Louvre",
+   "alt": "Statue de marbre : une femme debout, voilée, en longue robe drapée",
+   "auteur": "Romainbehar",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Paris_1er_-_Mus%C3%A9e_du_Louvre_-_D%C3%A9esse_dite_%22H%C3%A9ra_Campana%22.jpg",
+   "dossier": "mythologie",
+   "l": 391,
+   "h": 600
+  },
+  "m-poseidon": {
+   "nom": "Poséidon, ou Zeus",
+   "note": "Bronze de l’Artémision, vers 460 avant J.-C., musée national d’Athènes. Selon qu’il tenait un trident ou la foudre",
+   "alt": "Statue de bronze : un homme barbu, bras tendus, prêt à lancer une arme",
+   "auteur": "Gary Todd",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Bronze_statue_of_Zeus_or_Poseidon%3B_from_the_sea_near_Cape_Artemision,_Northern_Euboea%3B_c._460_BC.jpg",
+   "dossier": "mythologie",
+   "l": 400,
+   "h": 600
+  },
+  "m-demeter": {
+   "nom": "Déméter",
+   "note": "Déméter de Cnide, vers 350 avant J.-C., British Museum, Londres",
+   "alt": "Statue de marbre : une femme voilée assise, le visage calme",
+   "auteur": "Raymond.ellis",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Marble_Statue_of_Demeter.jpg",
+   "dossier": "mythologie",
+   "l": 400,
+   "h": 600
+  },
+  "m-hestia": {
+   "nom": "Hestia",
+   "note": "Hestia Giustiniani, copie romaine, IIe siècle, collection Torlonia, Rome",
+   "alt": "Statue de marbre : une femme voilée, en robe à plis droits, un doigt levé",
+   "auteur": "Sailko",
+   "licence": "CC BY 3.0",
+   "lien": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Statua_di_divinit%C3%A0_con_peplo,_detta_hestia_giustiniani,_120-140_dc_ca.,_da_un_orig._del_470-460_ac_ca,_dalla_coll._giustiniani,_MT_490,_01.jpg",
+   "dossier": "mythologie",
+   "l": 275,
+   "h": 600
+  },
+  "m-athena": {
+   "nom": "Athéna",
+   "note": "Athéna Giustiniani, copie romaine, musées du Vatican. Un serpent est à ses pieds",
+   "alt": "Statue de marbre : une femme casquée tenant une lance",
+   "auteur": "Daderot",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Athena_Giustiniani_-_Braccio_Nuovo,_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00910.jpg",
+   "dossier": "mythologie",
+   "l": 377,
+   "h": 600
+  },
+  "m-apollon": {
+   "nom": "Apollon",
+   "note": "Apollon du Belvédère, copie romaine, musées du Vatican",
+   "alt": "Statue de marbre : un jeune homme au bras tendu, un manteau sur l’épaule",
+   "auteur": "Livioandronico2013",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Apollo_of_the_Belvedere.jpg",
+   "dossier": "mythologie",
+   "l": 352,
+   "h": 600
+  },
+  "m-artemis": {
+   "nom": "Artémis",
+   "note": "Diane de Versailles, copie romaine, musée du Louvre",
+   "alt": "Statue de marbre : une femme en tunique courte prend une flèche, une biche à côté d’elle",
+   "auteur": "Commonists",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Diana_of_Versailles.jpg",
+   "dossier": "mythologie",
+   "l": 315,
+   "h": 600
+  },
+  "m-ares": {
+   "nom": "Arès",
+   "note": "Arès Ludovisi, copie romaine restaurée par Le Bernin, Palazzo Altemps, Rome",
+   "alt": "Statue de marbre : un jeune homme assis, une épée à la main, un bouclier contre la jambe",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Ares_Ludovisi_Altemps_Inv8602_n2.jpg",
+   "dossier": "mythologie",
+   "l": 375,
+   "h": 600
+  },
+  "m-aphrodite": {
+   "nom": "Aphrodite",
+   "note": "Vénus de Milo, IIe siècle avant J.-C., musée du Louvre",
+   "alt": "Statue de marbre sans bras : une femme au buste nu, un drapé sur les hanches",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Venus_de_Milo_Louvre_Ma399_n3.jpg",
+   "dossier": "mythologie",
+   "l": 360,
+   "h": 600
+  },
+  "m-hephaistos": {
+   "nom": "Héphaïstos",
+   "note": "Il remet à Thétis les armes d’Achille. Coupe grecque, vers 490-480 avant J.-C., Berlin",
+   "alt": "Coupe à figures rouges : un forgeron assis tend un casque à une femme qui tient un bouclier",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 598
+  },
+  "m-hermes": {
+   "nom": "Hermès",
+   "note": "Hermès portant Dionysos enfant, attribué à Praxitèle, musée d’Olympie",
+   "alt": "Statue de marbre : un jeune homme porte un petit enfant sur le bras gauche",
+   "auteur": "Pitichinaccio",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hermes_praxiteles_c.jpg",
+   "dossier": "mythologie",
+   "l": 450,
+   "h": 600
+  },
+  "m-ouranos": {
+   "nom": "La mutilation d’Ouranos",
+   "note": "Giorgio Vasari, vers 1560, Palazzo Vecchio, Florence",
+   "alt": "Peinture : Cronos lève une grande faux vers Ouranos, couché au sol, devant une immense sphère céleste",
+   "auteur": "Giorgio Vasari (photo : Sailko)",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Sala_degli_elementi,_crono,_tra_allegorie,_mutila_urano_per_originare_i_4_elementi,_di_vasari,_c._gherardi_e_m._da_faenza_03.JPG",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 465
+  },
+  "m-atlas": {
+   "nom": "L’Atlas Farnèse",
+   "note": "Statue romaine, IIe siècle, musée archéologique de Naples. Il porte la voûte du ciel, couverte de constellations",
+   "alt": "Statue de marbre : un homme barbu, à genoux, porte une grosse sphère sur les épaules",
+   "auteur": "Lalupa",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MAN_Atlante_fronte_1040572.JPG",
+   "dossier": "mythologie",
+   "l": 540,
+   "h": 720
+  },
+  "m-pierre": {
+   "nom": "Rhéa tend la pierre à Cronos",
+   "note": "Vase grec, vers 460-450 avant J.-C., Metropolitan Museum, New York",
+   "alt": "Vase à figures rouges : une femme tend un paquet de langes à un homme debout",
+   "auteur": "Metropolitan Museum of Art, recadré par Michael Aurel",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rhea_handing_a_swaddled_stone_to_Cronus,_Attic_terracotta_pelike,_c._460%E2%80%93450_BC,_Met_06.1021.144.jpg_(cropped).jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 620
+  },
+  "m-charon": {
+   "nom": "Charon traverse le Styx",
+   "note": "Joachim Patinir, vers 1520-1524, musée du Prado. À gauche, le paradis. À droite, l’enfer, gardé par Cerbère",
+   "alt": "Peinture : une barque avec un passeur et une âme au milieu d’un large fleuve bleu, entre deux rives",
+   "auteur": "Joachim Patinir (photo : Tulip Hysteria)",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Joachim_Patinir_(c._1480%E2%80%931524),_Landscape_with_Charon_Crossing_the_Styx,_1520%E2%80%931524.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 446
+  },
+  "m-hades": {
+   "nom": "Perséphone et Hadès",
+   "note": "Coupe grecque, vers 440-430 avant J.-C., British Museum, Londres",
+   "alt": "Coupe à figures rouges : un homme barbu allongé sur un lit de banquet, une femme assise à ses pieds",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "CC BY 2.5",
+   "lien": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Persephone_Hades_BM_Vase_E82.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 720
+  },
+  "m-europe": {
+   "nom": "Europe sur le taureau",
+   "note": "Fresque de Pompéi, musée archéologique de Naples. Le taureau, c’est Zeus",
+   "alt": "Fresque : une femme assise sur un taureau brun, trois amies à côté",
+   "auteur": "ArchaiOptix",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wall_painting_-_Europa_and_the_bull_-_Pompeii_(IX_5_18-21)_-_Napoli_MAN_111475_-_01.jpg",
+   "dossier": "mythologie",
+   "l": 520,
+   "h": 720
+  },
+  "m-minotaure": {
+   "nom": "Thésée traîne le Minotaure hors du Labyrinthe",
+   "note": "Coupe grecque, vers 440-430 avant J.-C., British Museum, Londres",
+   "alt": "Coupe à figures rouges : un jeune homme armé d’une épée tire un être à tête de taureau",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "CC BY 2.5",
+   "lien": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Theseus_Minotaur_BM_Vase_E84.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 720
+  },
+  "m-persee": {
+   "nom": "Persée tenant la tête de Méduse",
+   "note": "Benvenuto Cellini, 1545-1554, Florence",
+   "alt": "Statue de bronze : un jeune homme casqué, épée en main, lève une tête coupée",
+   "auteur": "Dimitris Kamaras",
+   "licence": "CC BY 2.0",
+   "lien": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Perseus_with_the_Head_of_Medusa_(Perseo_con_la_testa_di_Medusa),_Loggia_dei_Lanzi,_Florence_(26072265963).jpg",
+   "dossier": "mythologie",
+   "l": 540,
+   "h": 720
+  },
+  "m-aigle": {
+   "nom": "Prométhée enchaîné",
+   "note": "Pierre Paul Rubens et Frans Snyders pour l’aigle, vers 1611-1618, Philadelphie",
+   "alt": "Peinture : un grand aigle attaque un homme renversé et enchaîné à un rocher",
+   "auteur": "Pierre Paul Rubens et Frans Snyders",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubens_-_Prometheus_Bound.jpg",
+   "dossier": "mythologie",
+   "l": 623,
+   "h": 720
+  },
+  "m-pandore": {
+   "nom": "Pandore",
+   "note": "John William Waterhouse, 1896. Le peintre a choisi un coffre, et non une jarre",
+   "alt": "Peinture : une jeune femme à genoux entrouvre un coffre doré dans une forêt",
+   "auteur": "John William Waterhouse",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Pandora_-_John_William_Waterhouse.jpg",
+   "dossier": "mythologie",
+   "l": 409,
+   "h": 720
+  },
+  "m-deluge": {
+   "nom": "Deucalion et Pyrrha",
+   "note": "Pierre Paul Rubens, vers 1636, musée du Prado. À droite, les pierres deviennent des humains",
+   "alt": "Peinture : un vieux couple jette des pierres derrière lui, des corps se forment au sol",
+   "auteur": "Pierre Paul Rubens",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Deucalion_and_Pyrrha,_1636.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 460
+  },
+  "m-parthenon": {
+   "nom": "Le Parthénon",
+   "note": "Temple d’Athéna sur l’Acropole d’Athènes, Ve siècle avant J.-C.",
+   "alt": "Grand temple de marbre à colonnes, sur un rocher, sous un ciel bleu",
+   "auteur": "Steve Swayne",
+   "licence": "CC BY 2.0",
+   "lien": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 506
+  },
+  "m-vaches": {
+   "nom": "Apollon et Mercure",
+   "note": "Claude Lorrain, XVIIe siècle. Pendant qu’Apollon joue de la musique, Mercure (Hermès) emmène le troupeau",
+   "alt": "Peinture : un grand paysage avec un musicien assis et des vaches qui s’éloignent",
+   "auteur": "Claude Lorrain (image : Maltaper)",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lorrain_-_Landscape_with_Apollo_guarding_the_Cattle_of_Admetus_and_Mercury_stealing_them.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 249
+  },
+  "m-dionysos": {
+   "nom": "Dionysos et les dauphins",
+   "note": "Coupe d’Exékias, vers 530 avant J.-C., Munich. La vigne pousse sur le mât",
+   "alt": "Coupe peinte : un dieu allongé dans un bateau à voile blanche, entouré de dauphins, sous des grappes de raisin",
+   "auteur": "Zde",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kylix_Dionysus_on_a_ship_between_dolphins_530_BC,_Staatliche_Antikensammlungen_Munich_120639.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 479
+  },
+  "m-filet": {
+   "nom": "Mars et Vénus surpris par Vulcain",
+   "note": "Alexandre-Charles Guillemot, 1827, Indianapolis. Ce sont les noms romains d’Arès, Aphrodite et Héphaïstos",
+   "alt": "Peinture : un couple enlacé sur un lit, un homme barbu tire un filet, des dieux regardent depuis les nuages",
+   "auteur": "Alexandre-Charles Guillemot",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Guillemot,_Alexandre_Charles_-_Mars_and_Venus_Surprised_by_Vulcan_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 563,
+   "h": 720
+  },
+  "m-daphne": {
+   "nom": "Apollon et Daphné",
+   "note": "Le Bernin, 1622-1625, galerie Borghèse, Rome. Les doigts de Daphné deviennent des feuilles",
+   "alt": "Sculpture de marbre : un jeune homme rattrape une femme dont les mains se changent en branches",
+   "auteur": "Architas",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg",
+   "dossier": "mythologie",
+   "l": 428,
+   "h": 720
+  },
+  "m-acteon": {
+   "nom": "Actéon surprend Artémis",
+   "note": "Titien, 1556-1559, National Gallery, Londres, et galeries nationales d’Écosse",
+   "alt": "Peinture : un chasseur écarte un rideau rouge et découvre des femmes au bain",
+   "auteur": "Titien",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Titian_-_Diana_and_Actaeon_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 660
+  },
+  "m-arachne": {
+   "nom": "Les Fileuses, ou la fable d’Arachné",
+   "note": "Diego Vélasquez, vers 1655-1660, musée du Prado. Au fond, Athéna casquée face à Arachné",
+   "alt": "Peinture : des femmes filent la laine au premier plan, une tapisserie éclairée au fond",
+   "auteur": "Diego Vélasquez",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Velazquez-las_hilanderas.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 497
+  },
+  "m-echo": {
+   "nom": "Écho et Narcisse",
+   "note": "John William Waterhouse, 1903, Liverpool",
+   "alt": "Peinture : une jeune femme regarde un garçon couché, penché sur son reflet dans un ruisseau",
+   "auteur": "John William Waterhouse",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Echo_and_Narcissus_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 411
+  },
+  "m-midas": {
+   "nom": "Midas se lave dans le Pactole",
+   "note": "Bartolomeo Manfredi, vers 1617-1619, Metropolitan Museum, New York",
+   "alt": "Peinture : un roi torse nu, couronné, se penche pour plonger la main dans l’eau",
+   "auteur": "Bartolomeo Manfredi",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Midas_Washing_at_the_Source_of_the_Pactolus_by_Bartolomeo_Manfredi,_c._1617-19.JPG",
+   "dossier": "mythologie",
+   "l": 507,
+   "h": 720
+  },
+  "m-orphee": {
+   "nom": "Orphée charme les animaux",
+   "note": "Mosaïque romaine, 194, région d’Édesse",
+   "alt": "Mosaïque : un homme joue de la lyre au milieu d’animaux sauvages",
+   "auteur": "Dallas Museum of Art",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Roman_Orpheus_Taming_Wild_Animals.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 307
+  },
+  "m-psyche": {
+   "nom": "Psyché ranimée par le baiser de l’Amour",
+   "note": "Antonio Canova, 1787-1793, musée du Louvre",
+   "alt": "Sculpture de marbre : un jeune homme ailé se penche et enlace une femme couchée",
+   "auteur": "Wilfredo Rodríguez",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Psych%C3%A9_ranim%C3%A9e_par_le_baiser_de_l%27Amour,_Louvre.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 534
+  },
+  "m-icare": {
+   "nom": "La Chute d’Icare",
+   "note": "D’après Pieter Bruegel l’Ancien, vers 1558, Bruxelles. Cherche les jambes d’Icare, en bas à droite : personne ne les remarque",
+   "alt": "Peinture : un laboureur au premier plan, la mer et des bateaux ; deux petites jambes sortent de l’eau",
+   "auteur": "D’après Pieter Bruegel l’Ancien",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels,_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 470
+  },
+  "m-bellerophon": {
+   "nom": "Bellérophon et la Chimère",
+   "note": "Objet grec en terre cuite, vers 425-420 avant J.-C., musée national d’Athènes",
+   "alt": "Peinture sur terre cuite : un cavalier sur un cheval ailé attaque un monstre à tête de lion",
+   "auteur": "Marsyas",
+   "licence": "CC BY-SA 2.5",
+   "lien": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:NAMA_Epinetron_Bell%C3%A9rophon.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 661
+  },
+  "m-serpents": {
+   "nom": "Héraclès enfant étrangle les serpents",
+   "note": "Fresque de la maison des Vettii, Pompéi, Ier siècle",
+   "alt": "Fresque : un petit garçon nu tient deux serpents devant des adultes effrayés",
+   "auteur": "AlMare",
+   "licence": "CC BY-SA 2.5",
+   "lien": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Pompeji_Casa_Dei_Vettii_Hercules_Child_Detail.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 307
+  },
+  "m-travaux": {
+   "nom": "Les douze travaux",
+   "note": "Mosaïque romaine de Llíria, IIIe siècle, musée archéologique national, Madrid",
+   "alt": "Mosaïque : douze petites scènes de combat autour d’un grand carré central",
+   "auteur": "Sgiralt",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hercules-lliria.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 262
+  },
+  "m-nessos": {
+   "nom": "Nessos enlève Déjanire",
+   "note": "Guido Reni, vers 1620, musée du Louvre. Au loin, Héraclès prend son arc",
+   "alt": "Peinture : un centaure emporte une femme en robe orange",
+   "auteur": "Guido Reni",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_The_Rape_of_Deianira_-_WGA19285.jpg",
+   "dossier": "mythologie",
+   "l": 500,
+   "h": 674
+  },
+  "m-toison": {
+   "nom": "Jason rapporte la Toison d’or à Pélias",
+   "note": "Vase d’Italie du Sud, vers 340 avant J.-C., musée du Louvre",
+   "alt": "Vase à figures rouges : un jeune homme tend une peau de bélier à un roi assis, une Victoire ailée au-dessus",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Jason_Pelias_Louvre_K127.jpg",
+   "dossier": "mythologie",
+   "l": 520,
+   "h": 720
+  },
+  "m-argo": {
+   "nom": "La Toison d’or",
+   "note": "Herbert James Draper, 1904, Bradford. Médée fait jeter son frère à la mer pour ralentir leur père",
+   "alt": "Peinture : sur un navire, une femme en blanc lève le bras pendant que des marins tiennent un jeune garçon",
+   "auteur": "Herbert James Draper",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Herbert_James_Draper,_The_Golden_Fleece.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 440
+  },
+  "m-medee": {
+   "nom": "Médée furieuse",
+   "note": "Eugène Delacroix, esquisse, vers 1836, palais des Beaux-Arts de Lille",
+   "alt": "Peinture : une femme, un poignard à la main, serre deux enfants contre elle dans une grotte",
+   "auteur": "Eugène Delacroix",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Lille_PdBA_delacroix_medee_esquisse.JPG",
+   "dossier": "mythologie",
+   "l": 582,
+   "h": 720
+  },
+  "m-oedipe": {
+   "nom": "Œdipe et la Sphinx",
+   "note": "Jean-Auguste-Dominique Ingres, 1808 puis 1827, musée du Louvre",
+   "alt": "Peinture : un homme nu, le pied sur un rocher, parle à un monstre ailé à visage de femme",
+   "auteur": "Jean-Auguste-Dominique Ingres",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:IngresOdipusAndSphinx.jpg",
+   "dossier": "mythologie",
+   "l": 546,
+   "h": 720
+  },
+  "m-antigone": {
+   "nom": "Antigone au chevet de Polynice",
+   "note": "Jean-Joseph Benjamin-Constant, 1868, musée des Augustins, Toulouse",
+   "alt": "Peinture : une femme voilée de blanc est penchée sur un corps, la nuit",
+   "auteur": "Jean-Joseph Benjamin-Constant",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Benjamin-Constant_Antigone_au_chevet_de_Polynice_(2007_6_1).jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 260
+  },
+  "m-paris": {
+   "nom": "Le Jugement de Pâris",
+   "note": "Pierre Paul Rubens, vers 1638, musée du Prado, Madrid",
+   "alt": "Peinture : trois déesses nues devant deux hommes assis, l’un tient une pomme",
+   "auteur": "Pierre Paul Rubens",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_115.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 375
+  },
+  "m-iphigenie": {
+   "nom": "Le sacrifice d’Iphigénie",
+   "note": "Fresque de Pompéi, Ier siècle, Naples. À gauche, Agamemnon se voile la face. En haut, la biche d’Artémis arrive",
+   "alt": "Fresque : deux hommes portent une jeune fille, un homme voilé se détourne, une biche dans le ciel",
+   "auteur": "Carole Raddato",
+   "licence": "CC BY-SA 2.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fourth_Style_fresco_depicting_the_Sacrifice_of_Iphigenia,_from_the_House_of_the_Tragic_Poet_in_Pompeii,_Naples_National_Archaeological_Museum_(17430222481).jpg",
+   "dossier": "mythologie",
+   "l": 704,
+   "h": 720
+  },
+  "m-patrocle": {
+   "nom": "Achille soigne Patrocle",
+   "note": "Coupe grecque, vers 500 avant J.-C., Berlin",
+   "alt": "Coupe à figures rouges : un guerrier casqué bande le bras d’un autre, qui détourne la tête",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Akhilleus_Patroklos_Antikensammlung_Berlin_F2278.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 711
+  },
+  "m-cheval": {
+   "nom": "L’entrée du cheval dans Troie",
+   "note": "Giovanni Domenico Tiepolo, vers 1760, National Gallery, Londres",
+   "alt": "Peinture : une foule tire et pousse un immense cheval de bois vers une ville",
+   "auteur": "Giovanni Domenico Tiepolo",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Domenico_Tiepolo_-_The_Procession_of_the_Trojan_Horse_in_Troy_-_WGA22382.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 420
+  },
+  "m-clytemnestre": {
+   "nom": "Clytemnestre après le meurtre",
+   "note": "John Collier, 1882, Londres",
+   "alt": "Peinture : une femme debout, une grande hache à la main, devant un rideau",
+   "auteur": "John Collier",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Collier-Clytemnestra_after_the_murder.jpg",
+   "dossier": "mythologie",
+   "l": 440,
+   "h": 720
+  },
+  "m-murs": {
+   "nom": "Les murs de Troie",
+   "note": "Hisarlik, en Turquie",
+   "alt": "Ruines d’un mur de pierre en pente, dans l’herbe sèche",
+   "auteur": "CherryX",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Walls_of_Troy_(2).jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 540
+  },
+  "m-polypheme": {
+   "nom": "Ulysse dans la grotte de Polyphème",
+   "note": "Jacob Jordaens, vers 1635, Moscou. Les hommes se cachent sous les moutons",
+   "alt": "Peinture : un géant tâte ses moutons, des hommes sont à quatre pattes parmi les bêtes",
+   "auteur": "Jacob Jordaens",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Jakob_Jordaens_009.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 454
+  },
+  "m-circe": {
+   "nom": "Circé tend la coupe à Ulysse",
+   "note": "John William Waterhouse, 1891. Dans le miroir derrière elle, on voit Ulysse. À ses pieds, un porc",
+   "alt": "Peinture : une femme sur un trône lève une coupe et une baguette, un grand miroir rond derrière elle",
+   "auteur": "John William Waterhouse",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Circe_Offering_the_Cup_to_Odysseus_(2457_x_4023px_ed.).jpg",
+   "dossier": "mythologie",
+   "l": 440,
+   "h": 720
+  },
+  "m-sirenes": {
+   "nom": "Ulysse et les Sirènes",
+   "note": "Vase grec, vers 480-470 avant J.-C., British Museum, Londres",
+   "alt": "Vase à figures rouges : un homme attaché au mât d’un navire, des oiseaux à tête de femme autour",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Odysseus_Sirens_BM_E440_n2.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 504
+  },
+  "m-calypso": {
+   "nom": "Ulysse et Calypso",
+   "note": "Jan Brueghel l’Ancien, vers 1616",
+   "alt": "Peinture : un couple minuscule dans une grotte pleine de fleurs, avec la mer au fond",
+   "auteur": "Jan Brueghel l’Ancien",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Odysseus_and_Calypso.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 241
+  },
+  "m-pretendants": {
+   "nom": "Le massacre des prétendants",
+   "note": "Vase d’Italie du Sud, vers 330 avant J.-C., musée du Louvre",
+   "alt": "Vase à figures rouges : des hommes se protègent avec des tables, à droite trois attaquants",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Mnesterophonia_Louvre_CA7124.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 579
+  },
+  "m-enee": {
+   "nom": "Énée fuit Troie",
+   "note": "Le Bernin, vers 1619, galerie Borghèse, Rome. Énée porte son père Anchise, qui tient les dieux de la maison. Son fils suit",
+   "alt": "Groupe de marbre : un homme porte un vieillard sur l’épaule, un enfant marche derrière",
+   "auteur": "Daderot",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Aeneas,_Anchises,_and_Ascanius_by_Bernini,_1618-1620,_marble,_view_2_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04799.jpg",
+   "dossier": "mythologie",
+   "l": 480,
+   "h": 720
+  },
+  "m-didon": {
+   "nom": "La mort de Didon",
+   "note": "Joseph Stallaert, vers 1872, Bruxelles",
+   "alt": "Peinture : une reine mourante sur un lit, entourée de femmes en pleurs",
+   "auteur": "Joseph Stallaert",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Joseph_Stallaert_-_La_mort_de_Didon.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 456
+  },
+  "m-sibylle": {
+   "nom": "Énée et la Sibylle aux enfers",
+   "note": "Jan Brueghel le Jeune, années 1630, Metropolitan Museum, New York",
+   "alt": "Peinture sombre : une femme guide un guerrier parmi les ombres et les monstres",
+   "auteur": "Jan Brueghel le Jeune",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Aeneas_and_the_Sibyl_in_the_Underworld_by_Jan_Brueghel_the_Younger.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 553
+  },
+  "m-louve": {
+   "nom": "La Louve du Capitole",
+   "note": "Musées du Capitole, Rome. Les jumeaux ont été ajoutés au XVe siècle, et l’âge de la louve est discuté",
+   "alt": "Statue de bronze : une louve debout, deux petits enfants tètent sous elle",
+   "auteur": "Wilfredo Rodríguez",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lupa_Capitolina,_Rome.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 469
+  },
+  "m-titans": {
+   "nom": "La chute des Titans",
+   "note": "Cornelis van Haarlem, vers 1588-1590, Statens Museum for Kunst, Copenhague",
+   "alt": "Peinture : des géants tombent pêle-mêle dans un gouffre",
+   "auteur": "Cornelis van Haarlem",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Cornelis_Cornelisz._van_Haarlem_-_The_Fall_of_the_Titans_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 720,
+   "h": 559
+  },
+  "m-cronos": {
+   "nom": "Saturne dévorant un de ses fils",
+   "note": "Pierre Paul Rubens, vers 1636, musée du Prado, Madrid",
+   "alt": "Peinture : un vieillard à la barbe blanche, appuyé sur une faux, mord la poitrine d’un enfant",
+   "auteur": "Pierre Paul Rubens",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Rubens_saturn.jpg",
+   "dossier": "mythologie",
+   "l": 288,
+   "h": 600
+  },
+  "m-cerbere": {
+   "nom": "Héraclès amène Cerbère à Eurysthée",
+   "note": "Le roi, terrifié, se cache dans une jarre. Vase, vers 525 avant J.-C., musée du Louvre",
+   "alt": "Vase peint : un homme tient en laisse un chien à trois têtes couvert de serpents, un autre lève les bras dans une jarre",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Herakles_Kerberos_Eurystheus_Louvre_E701.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 456
+  },
+  "m-sisyphe": {
+   "nom": "Sisyphe et son rocher",
+   "note": "Perséphone le surveille. Vase grec, vers 530 avant J.-C., Munich",
+   "alt": "Vase à figures noires : un homme pousse un gros rocher blanc devant une femme",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Nekyia_Staatliche_Antikensammlungen_1494_n2.jpg",
+   "dossier": "mythologie",
+   "l": 583,
+   "h": 600
+  },
+  "m-persephone": {
+   "nom": "Hadès enlève Perséphone",
+   "note": "Le Bernin, 1621-1622, galerie Borghèse, Rome. En latin : Pluton et Proserpine",
+   "alt": "Groupe de marbre : un homme barbu soulève une jeune femme qui se débat",
+   "auteur": "Mariordo",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:04_2024_Rape_of_Proserpina_by_Bernini_Galleria_Borghese_Rome_7500.jpg",
+   "dossier": "mythologie",
+   "l": 400,
+   "h": 600
+  },
+  "m-labyrinthe": {
+   "nom": "Thésée au centre du Labyrinthe",
+   "note": "Mosaïque romaine trouvée près de Salzbourg, IVe siècle, Vienne",
+   "alt": "Mosaïque : un combat entre un homme et le Minotaure, entouré d’un labyrinthe géométrique",
+   "auteur": "Carole Raddato",
+   "licence": "CC BY-SA 2.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Theseus_Mosaic,_discovered_in_the_floor_of_a_Roman_villa_at_the_Loigerfelder_near_Salzburg_(Austria)_in_1815,_4th_century_AD,_Kunsthistorisches_Museum_Vienna,_Austria_(20443491553).jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 401
+  },
+  "m-ariane": {
+   "nom": "Bacchus et Ariane",
+   "note": "Titien, 1520-1523, National Gallery, Londres. Dionysos saute de son char ; au loin, à gauche, le navire de Thésée s’en va",
+   "alt": "Peinture : un jeune dieu en cape rose bondit d’un char vers une femme en bleu",
+   "auteur": "Titien",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Titian_-_Bacchus_and_Ariadne_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 543
+  },
+  "m-meduse": {
+   "nom": "Méduse",
+   "note": "Le Caravage, vers 1597, musée des Offices, Florence. Elle est peinte sur un vrai bouclier",
+   "alt": "Peinture ronde : une tête coupée qui hurle, avec des serpents à la place des cheveux",
+   "auteur": "Yair Haklai",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Medusa_by_Caravaggio-Uffizi.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 599
+  },
+  "m-andromede": {
+   "nom": "Persée délivre Andromède",
+   "note": "Francesco Maffei, XVIIe siècle, Venise",
+   "alt": "Peinture ovale : un héros volant attaque un monstre marin, une femme est attachée au rocher",
+   "auteur": "Didier Descouens",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:(Venice)_Perseus_Frees_Andromeda_by_Francesco_Maffei.jpg",
+   "dossier": "mythologie",
+   "l": 471,
+   "h": 600
+  },
+  "m-promethee": {
+   "nom": "Atlas et Prométhée",
+   "note": "Atlas porte le ciel. L’aigle attaque Prométhée, attaché à une colonne. Coupe de Sparte, vers 560-550 avant J.-C., Vatican",
+   "alt": "Coupe peinte : un homme courbé porte un rocher, un autre est attaché, un oiseau devant lui",
+   "auteur": "Daderot",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Prometheus_and_Atlas,_Laconian_black-figure_kylix,_by_the_Arkesilas_Painter,_560-550_BC,_inv._16592_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01069.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 479
+  },
+  "m-narcisse": {
+   "nom": "Narcisse",
+   "note": "Le Caravage, vers 1597-1599, Rome",
+   "alt": "Peinture : un jeune homme à genoux se penche sur son reflet dans l’eau noire",
+   "auteur": "Le Caravage (photo : Carole Raddato)",
+   "licence": "CC BY-SA 2.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Narcissus_by_Caravaggio,_1597%E2%80%931599,_Galleria_Nazionale_d%27Arte_Antica_(21836123485).jpg",
+   "dossier": "mythologie",
+   "l": 514,
+   "h": 600
+  },
+  "m-eurydice": {
+   "nom": "Orphée ramène Eurydice",
+   "note": "Camille Corot, 1861, musée des Beaux-Arts de Houston. Il ne s’est pas encore retourné",
+   "alt": "Peinture : un homme avance dans un bois brumeux, la lyre levée, et tient une femme par la main",
+   "auteur": "Camille Corot",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 492
+  },
+  "m-dedale": {
+   "nom": "Dédale fabrique les ailes",
+   "note": "Dessin de 1890, d’après un relief romain de la Villa Albani, Rome",
+   "alt": "Gravure : un homme assis travaille sur une grande aile, un garçon ailé debout devant lui",
+   "auteur": "Meyers Konversations-Lexikon",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Daedalus_and_Icarus_MKL_Bd._4_1890_(132198258).jpg",
+   "dossier": "mythologie",
+   "l": 461,
+   "h": 600
+  },
+  "m-chimere": {
+   "nom": "La Chimère d’Arezzo",
+   "note": "Bronze étrusque, vers 400 avant J.-C., Florence. La queue-serpent est une restauration",
+   "alt": "Statue de bronze : un lion rugissant avec une tête de chèvre sur le dos et un serpent pour queue",
+   "auteur": "Sailko",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chimera_d%27arezzo,_fi,_04.JPG",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 434
+  },
+  "m-heracles": {
+   "nom": "L’Hercule Farnèse",
+   "note": "Copie romaine, musée archéologique de Naples. Il se repose, les pommes d’or cachées derrière le dos",
+   "alt": "Statue de marbre : un homme très musclé et barbu, appuyé sur une massue couverte d’une peau de lion",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "CC BY 2.5",
+   "lien": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Herakles_Farnese_MAN_Napoli_Inv6001_n01.jpg",
+   "dossier": "mythologie",
+   "l": 343,
+   "h": 600
+  },
+  "m-hydre": {
+   "nom": "L’hydre de Lerne",
+   "note": "Iolaos aide Héraclès. Vase grec, vers 540-530 avant J.-C., musée du Louvre",
+   "alt": "Vase à figures noires : deux hommes attaquent un monstre fait de nombreux serpents",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Lernaean_Hydra_Louvre_CA7318.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 483
+  },
+  "m-sanglier": {
+   "nom": "Le sanglier d’Érymanthe",
+   "note": "Eurysthée se cache dans la jarre. Vase grec, vers 515-500 avant J.-C.",
+   "alt": "Vase à figures noires : un homme porte un sanglier au-dessus d’une jarre d’où dépasse un roi",
+   "auteur": "Luis García (Zaqarbal)",
+   "licence": "CC BY-SA 3.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Attic_amphora_Heracles_Erymanthian_Boar_(Rycroft_Painter_MAN)_01.jpg",
+   "dossier": "mythologie",
+   "l": 432,
+   "h": 600
+  },
+  "m-dragon": {
+   "nom": "Une autre version : le dragon recrache Jason",
+   "note": "Athéna le regarde. Coupe grecque, vers 480-470 avant J.-C., Vatican",
+   "alt": "Coupe à figures rouges : un homme sort de la gueule d’un grand serpent, une déesse casquée devant lui",
+   "auteur": "Daderot",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Jason_being_saved_by_Athena_from_the_dragon,_Attic_red-figured_kylix,_attributed_to_Douris,_480-470_BC,_inv._16545_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01046_(cropped).jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 598
+  },
+  "m-talos": {
+   "nom": "Talos, le géant de bronze",
+   "note": "Monnaie d’argent de Phaïstos, en Crète, vers 300-270 avant J.-C.",
+   "alt": "Pièce d’argent : un jeune homme ailé s’apprête à lancer une pierre",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Didrachm_Phaistos_obverse_CdM.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 600
+  },
+  "m-priam": {
+   "nom": "Priam réclame le corps d’Hector à Achille",
+   "note": "Alexandre Ivanov, 1824, galerie Tretiakov, Moscou",
+   "alt": "Peinture : un vieux roi à genoux supplie un jeune guerrier assis sous une tente",
+   "auteur": "Alexandre Ivanov",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexandr_Ivanov_005.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 489
+  },
+  "m-mykonos": {
+   "nom": "L’un des plus vieux chevaux de Troie connus",
+   "note": "Jarre de Mykonos, vers 670 avant J.-C. On voit les guerriers par des petites fenêtres",
+   "alt": "Relief en terre cuite : un cheval sur roues, avec des têtes dans des ouvertures carrées",
+   "auteur": "AbelDionis",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mykonos_Pithos_2240_(Trojan_Horse_detail).jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 536
+  },
+  "m-laocoon": {
+   "nom": "Laocoon et ses fils",
+   "note": "Musées du Vatican. La statue a été retrouvée à Rome en 1506",
+   "alt": "Sculpture de marbre : un homme et deux garçons luttent contre des serpents enroulés autour d’eux",
+   "auteur": "Wilfredo Rodríguez",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",
+   "dossier": "mythologie",
+   "l": 552,
+   "h": 600
+  },
+  "m-oreste": {
+   "nom": "Oreste purifié par Apollon",
+   "note": "Les Érinyes dorment à côté. Vase d’Italie du Sud, vers 380-370 avant J.-C., musée du Louvre",
+   "alt": "Vase à figures rouges : un jeune homme assis avec une épée, un dieu tient un petit cochon au-dessus de lui",
+   "auteur": "Bibi Saint-Pol",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Orestes_Apollo_Louvre_Cp710.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 546
+  },
+  "m-agamemnon": {
+   "nom": "Le masque dit d’Agamemnon",
+   "note": "Or, XVIe siècle avant J.-C., musée national d’Athènes. Trouvé à Mycènes en 1876 par Schliemann. Il est plus ancien que la guerre supposée : ce n’est donc pas celui d’Agamemnon",
+   "alt": "Masque d’or : un visage d’homme barbu, les yeux fermés",
+   "auteur": "Jebulon",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Agamemnon_mask_NAMA_Athens_Greece.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 600
+  },
+  "m-homere": {
+   "nom": "Homère",
+   "note": "Buste de la collection Farnèse, Naples. Le visage est imaginé : personne ne sait à quoi il ressemblait",
+   "alt": "Buste de marbre : un vieil homme barbu",
+   "auteur": "NikonZ7II",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Homer_bust,_Farnese_collection_(Naples).jpg",
+   "dossier": "mythologie",
+   "l": 318,
+   "h": 600
+  },
+  "m-waterhouse": {
+   "nom": "Ulysse et les Sirènes",
+   "note": "John William Waterhouse, 1891, Melbourne. Le peintre a gardé leur corps d’oiseau",
+   "alt": "Peinture : de grands oiseaux à visage de femme entourent un navire, un homme est attaché au mât",
+   "auteur": "John William Waterhouse",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:WATERHOUSE_-_Ulises_y_las_Sirenas_(National_Gallery_of_Victoria,_Melbourne,_1891._%C3%93leo_sobre_lienzo,_100.6_x_202_cm).jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 294
+  },
+  "m-scylla": {
+   "nom": "Scylla",
+   "note": "Vase grec, vers 450-425 avant J.-C., musée du Louvre. Les peintres la montrent souvent en femme à queue de monstre",
+   "alt": "Vase à figures rouges : une femme à queue de serpent de mer brandit une épée",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Scylla_Louvre_CA1341.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 498
+  },
+  "m-nausicaa": {
+   "nom": "Ulysse rencontre Nausicaa",
+   "note": "Jacob Jordaens, vers 1630-1640, Rijksmuseum, Amsterdam",
+   "alt": "Peinture : un groupe de jeunes femmes autour d’un char, un homme presque nu devant elles",
+   "auteur": "Jacob Jordaens",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacob_Jordaens_-_The_Meeting_of_Odysseus_and_Nausicaa.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 221
+  },
+  "m-penelope": {
+   "nom": "Pénélope et les prétendants",
+   "note": "John William Waterhouse, 1911-1912, Aberdeen",
+   "alt": "Peinture : une femme en rouge tisse, le dos tourné aux hommes qui lui tendent des fleurs",
+   "auteur": "John William Waterhouse",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Penelope_and_the_Suitors_-_John_William_Waterhouse_-_ABDAG003035.jpg",
+   "dossier": "mythologie",
+   "l": 330,
+   "h": 227
+  },
+  "m-sabines": {
+   "nom": "Les Sabines arrêtent le combat",
+   "note": "Jacques-Louis David, 1799, musée du Louvre. Hersilie se place entre son père (à gauche) et son mari Romulus (à droite)",
+   "alt": "Peinture : une femme en blanc écarte les bras entre deux guerriers, des enfants à ses pieds",
+   "auteur": "Jacques-Louis David (photo : Wilfredo Rodríguez)",
+   "licence": "CC BY-SA 4.0",
+   "lien": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Intervention_of_the_Sabine_Women-_Les_Sabines.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 424
+  },
+  "m-centaure": {
+   "nom": "Un Lapithe contre un centaure",
+   "note": "Sculpture du Parthénon, vers 445 avant J.-C., British Museum, Londres",
+   "alt": "Relief de marbre : un homme retient un centaure",
+   "auteur": "Marie-Lan Nguyen",
+   "licence": "CC BY 2.5",
+   "lien": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:South_metope_27_Parthenon_BM.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 571
+  },
+  "m-sphinx": {
+   "nom": "La Sphinx et Œdipe",
+   "note": "Coupe grecque, vers 470-460 avant J.-C., musées du Vatican",
+   "alt": "Coupe à figures rouges : un voyageur assis écoute un lion ailé à tête de femme, perché sur une colonne",
+   "auteur": "Daderot",
+   "licence": "CC0",
+   "lien": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Oedipus_being_questioned_by_the_Sphinx,_Attic_red-figured_kylix,_by_the_Oedipus_Painter,_470-460_BC,_inv._16541_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01041.jpg",
+   "dossier": "mythologie",
+   "l": 600,
+   "h": 454
   }
  },
  "sousTitres": {
@@ -3353,6 +4397,20 @@
    "a-models12",
    "a-modely",
    "a-cyber"
+  ],
+  "my-olympe": [
+   "m-zeus",
+   "m-hera",
+   "m-poseidon",
+   "m-demeter",
+   "m-hestia",
+   "m-athena",
+   "m-apollon",
+   "m-artemis",
+   "m-ares",
+   "m-aphrodite",
+   "m-hephaistos",
+   "m-hermes"
   ]
  },
  "galeries": {
@@ -3658,6 +4716,129 @@
    "a-roadster",
    "a-hleaf",
    "a-hbyd"
+  ],
+  "my-cronos": [
+   "m-cronos"
+  ],
+  "my-enfers": [
+   "m-cerbere",
+   "m-sisyphe"
+  ],
+  "my-persephone": [
+   "m-persephone"
+  ],
+  "my-thesee": [
+   "m-labyrinthe",
+   "m-ariane"
+  ],
+  "my-persee": [
+   "m-meduse",
+   "m-andromede"
+  ],
+  "my-promethee": [
+   "m-promethee"
+  ],
+  "my-narcisse": [
+   "m-narcisse"
+  ],
+  "my-orphee": [
+   "m-eurydice"
+  ],
+  "my-icare": [
+   "m-dedale"
+  ],
+  "my-bellerophon": [
+   "m-chimere"
+  ],
+  "my-travaux": [
+   "m-heracles",
+   "m-hydre",
+   "m-sanglier"
+  ],
+  "my-toison": [
+   "m-dragon",
+   "m-talos"
+  ],
+  "my-achille": [
+   "m-priam"
+  ],
+  "my-cheval": [
+   "m-mykonos",
+   "m-laocoon"
+  ],
+  "my-atrides": [
+   "m-oreste"
+  ],
+  "my-troie-vraie": [
+   "m-agamemnon",
+   "m-homere"
+  ],
+  "my-sirenes": [
+   "m-waterhouse",
+   "m-scylla"
+  ],
+  "my-calypso": [
+   "m-nausicaa"
+  ],
+  "my-ithaque": [
+   "m-penelope"
+  ],
+  "my-romulus": [
+   "m-sabines"
+  ],
+  "my-creatures": [
+   "m-centaure",
+   "m-sphinx"
   ]
+ },
+ "enTete": {
+  "my-origines": "m-ouranos",
+  "my-titans": "m-atlas",
+  "my-cronos": "m-pierre",
+  "my-enfers": "m-charon",
+  "my-persephone": "m-hades",
+  "my-minos": "m-europe",
+  "my-thesee": "m-minotaure",
+  "my-persee": "m-persee",
+  "my-promethee": "m-aigle",
+  "my-pandore": "m-pandore",
+  "my-deluge": "m-deluge",
+  "my-athenes": "m-parthenon",
+  "my-hermes": "m-vaches",
+  "my-dionysos": "m-dionysos",
+  "my-filet": "m-filet",
+  "my-daphne": "m-daphne",
+  "my-acteon": "m-acteon",
+  "my-arachne": "m-arachne",
+  "my-narcisse": "m-echo",
+  "my-midas": "m-midas",
+  "my-orphee": "m-orphee",
+  "my-psyche": "m-psyche",
+  "my-icare": "m-icare",
+  "my-bellerophon": "m-bellerophon",
+  "my-heracles": "m-serpents",
+  "my-travaux": "m-travaux",
+  "my-nessos": "m-nessos",
+  "my-argo": "m-toison",
+  "my-toison": "m-argo",
+  "my-medee": "m-medee",
+  "my-oedipe": "m-oedipe",
+  "my-antigone": "m-antigone",
+  "my-pomme": "m-paris",
+  "my-aulis": "m-iphigenie",
+  "my-achille": "m-patrocle",
+  "my-cheval": "m-cheval",
+  "my-atrides": "m-clytemnestre",
+  "my-troie-vraie": "m-murs",
+  "my-cyclope": "m-polypheme",
+  "my-circe": "m-circe",
+  "my-sirenes": "m-sirenes",
+  "my-calypso": "m-calypso",
+  "my-ithaque": "m-pretendants",
+  "my-enee": "m-enee",
+  "my-didon": "m-didon",
+  "my-latium": "m-sibylle",
+  "my-romulus": "m-louve",
+  "my-guerre": "m-titans"
  }
 }

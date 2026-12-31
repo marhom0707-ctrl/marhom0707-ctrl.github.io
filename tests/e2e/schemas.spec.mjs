@@ -1,4 +1,4 @@
-import { test, expect, ouvrir } from './base.mjs';
+import { test, expect, ouvrir, voir } from './base.mjs';
 
 test.use({ viewport: { width: 420, height: 900 } });
 
@@ -58,8 +58,10 @@ test.describe('schémas ajoutés aux cours', () => {
       await dieux.nth(i).click();
       expect((await page.locator('#nd-arbre .nd-ph').textContent()).trim().length).toBeGreaterThan(10);
     }
+    await voir(page, '#my-romains');
     for (let i = 0; i < 4; i++) { await page.locator('#nd-rc button').first().click(); await page.click('#nd-rs'); }
     await expect(page.locator('#nd-rq')).not.toBeEmpty();
+    await voir(page, '#my-persephone');
     await page.click('#nd-persephone button[data-k="4"]');
     await expect(page.locator('#nd-an .nd-h')).toHaveCount(4);
   });
