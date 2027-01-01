@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { suites, souvenir, stabilite, memoire, choisirNouvelles, ordonner, plusJours, ecart, MAXIMUM } from '../../src/memoire.mjs';
+import { suites, souvenir, stabilite, memoire, choisirNouvelles, ordonner, limiter, faiblesse, plusJours, ecart, MAXIMUM } from '../../src/memoire.mjs';
 
 const T = '2026-12-29';
 const jours = (st, t = T, id = 'x', r) => suites(st, t, id, r).map((s) => s.i);
@@ -69,4 +69,26 @@ test('ordre : par thème, un cours après l’autre ; aléatoire, tout mélangé
   const al = ordonner(dues, neuves, 'hasard');
   assert.deepEqual(al.map((x) => x.id).sort(), [...dues, ...neuves].map((x) => x.id).sort());
   assert.ok(croissant(rangs(al, 'n')));
+});
+
+test('séance à durée choisie : le temps est respecté, ce qui s’oublie passe d’abord', () => {
+  const dues = [{ id: 'a', d: 20, r: 0.9 }, { id: 'b', d: 20, r: 0.5 }, { id: 'long', d: 180, r: 0.6 }], neuves = [{ id: 'n', d: 20 }];
+  const ids = (min) => { const x = limiter(dues, neuves, min, (c) => c.d, (c) => c.r); return [x.dues.map((c) => c.id), x.nouvelles.map((c) => c.id)]; };
+  assert.deepEqual(ids(0), [['a', 'b', 'long'], ['n']]);
+  assert.deepEqual(ids(1), [['b', 'a'], ['n']]);
+  assert.deepEqual(ids(5), [['b', 'long', 'a'], ['n']]);
+  assert.deepEqual(limiter([dues[2]], [], 1, (c) => c.d, (c) => c.r).dues.length, 1, 'au moins une carte');
+});
+test('points faibles : oublis comptés, et une carte redevenue solide n’en fait plus partie', () => {
+  assert.equal(faiblesse(undefined), '');
+  let st = suites(null, T, 'x')[2];
+  assert.equal(st.o, undefined);
+  assert.equal(faiblesse(st), '');
+  st = suites(st, plusJours(T, 2), 'x')[0];
+  assert.equal(st.o, 1);
+  assert.equal(faiblesse(st), 'Ratée la dernière fois');
+  st = suites(suites(st, plusJours(T, 3), 'x')[0], plusJours(T, 4), 'x')[2];
+  assert.equal(st.o, 2);
+  assert.equal(faiblesse(st), 'Ratée 2 fois');
+  assert.equal(faiblesse({ ...st, s: 40 }), '');
 });

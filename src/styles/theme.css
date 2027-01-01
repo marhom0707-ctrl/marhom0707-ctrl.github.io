@@ -4,6 +4,7 @@
 
 /* ---------- Accent par cours (clair / sombre) ---------- */
 [data-k="accueil"],:root[data-page="accueil"]{--acc-l:#3B4FD8;--acc-d:#9DB0FF}
+[data-k="revisions"],:root[data-page="revisions"]{--acc-l:#0B6B57;--acc-d:#7ADBC0}
 [data-k="mecanique"],[data-f="mecanique"],:root[data-page="mecanique"]{--acc-l:#334E7A;--acc-d:#A9C1EA}
 [data-k="automobile"],:root[data-page="automobile"]{--acc-l:#1D5FBF;--acc-d:#7DB2F5}
 [data-k="marquesauto"],:root[data-page="marquesauto"]{--acc-l:#A61E3A;--acc-d:#F29BAB}
@@ -321,7 +322,7 @@ html.sh-open{overflow:hidden}
 /* barre du bas pleine */
 .tabbar{background:var(--acc);border-top:0}
 .tabbar a,.tabbar button{color:var(--acc-on);opacity:.8}
-.tabbar [aria-current=page],.tabbar [aria-pressed=true]{opacity:1}
+.tabbar [aria-current=page],.tabbar [aria-pressed=true]{opacity:1;color:var(--acc-on)}
 .tabbar [aria-current=page] .ico{background:color-mix(in srgb,var(--acc-on) 25%,transparent)}
 /* résultats de recherche */
 .hm-res a,.srch-out a{background:color-mix(in srgb,var(--acc) 7%,var(--surface))}

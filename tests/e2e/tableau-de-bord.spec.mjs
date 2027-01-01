@@ -7,11 +7,11 @@ const section = (page, titre) => page.locator('.db-det', { has: page.locator('su
 test.beforeEach(({ page }) => { page.on('dialog', (d) => d.accept()); });
 
 test('séance de révision : cartes, dates de la suite, plafond du jour', async ({ page }) => {
-  await ouvrir(page);
-  await expect(page.locator('.db-jour')).toContainText('Aucune carte active');
+  await ouvrir(page, 'revisions');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText('Aucune carte active');
   await section(page, 'Activer un cours').locator('summary').click();
   await page.locator('.db-cours input[data-c="automobile"]').check();
-  await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/10\s*cartes/);
 
   await page.click('#db-go');
   /* « à revoir » pour la 3e carte (elle revient en fin de séance), « bien » pour les autres */
@@ -30,7 +30,7 @@ test('séance de révision : cartes, dates de la suite, plafond du jour', async 
   expect(Object.values(cartes).filter((c) => c.d === ymd(apresDemain))).toHaveLength(9);
 
   await page.click('#db-ferme');
-  await expect(page.locator('.db-jour')).toContainText('Rien à réviser');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText('Rien à réviser');
 
   /* le lendemain : les cartes sont dues */
   await page.evaluate(() => {
@@ -39,8 +39,8 @@ test('séance de révision : cartes, dates de la suite, plafond du jour', async 
     localStorage.setItem('mes-cours-cartes', JSON.stringify(s));
   });
   await page.reload();
-  await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
-  await expect(page.locator('.db-jour')).toContainText('10 à revoir');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/10\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText('10 à revoir');
 });
 
 test('lecture suivie : le bas d’un chapitre le marque comme parcouru', async ({ page }) => {

@@ -1,8 +1,9 @@
 /* Calcul des dates de révision (FSRS-6, bibliothèque ts-fsrs) et composition d'une séance. Aucun accès à la page : testé dans tests/unit.
-   Une carte travaillée est { s, df, i, d, l, n, ef } :
+   Une carte travaillée est { s, df, i, d, l, n, ef, o } :
      s  : stabilité, le nombre de jours après lequel il reste 90 % de chances de se souvenir
      df : difficulté de la carte pour cette personne, de 1 (facile) à 10
      i  : intervalle donné la dernière fois, en jours ; d : date de la prochaine révision ; l : date de la dernière
+     o  : nombre de fois où la réponse a été « à revoir » (absent tant qu'il n'y en a pas) ;
      n  : bonnes réponses de suite ; ef : ancien réglage, gardé pour qu'une page encore en cache sache lire la carte
    Une carte de l'ancien calcul n'a ni s ni df : ils sont déduits de i et de ef, et sa date de révision ne bouge pas. */
 import { FSRSAlgorithm, get_fuzz_range } from 'ts-fsrs';
@@ -68,6 +69,7 @@ export function suites(st, t, id = '', retention = RETENTION) {
     return {
       n: note === 1 ? 0 : ((st && st.n) || 0) + 1, ef: st && estNombre(st.ef) ? st.ef : 2.5, i, d: plusJours(t, i), l: t,
       s: Math.round(x.stability * 1000) / 1000, df: Math.round(x.difficulty * 1000) / 1000,
+      ...((st && st.o) || note === 1 ? { o: ((st && st.o) || 0) + (note === 1 ? 1 : 0) } : {}),
     };
   });
 }
@@ -88,6 +90,24 @@ export function choisirNouvelles(cartes, combien, hasard = Math.random) {
   const files = melanger([...parCours(cartes).values()], hasard).map((f) => f.slice()), sortie = [];
   while (sortie.length < combien && files.some((f) => f.length)) files.forEach((f) => { if (f.length && sortie.length < combien) sortie.push(f.shift()); });
   return sortie;
+}
+/* séance à durée choisie : les cartes à revoir d'abord, en commençant par celles qui s'oublient le plus, puis les nouvelles.
+   `duree(carte)` en secondes, `risque(carte)` : chances de s'en souvenir. Rend au moins une carte s'il y en a. minutes = 0 : tout. */
+export function limiter(dues, nouvelles, minutes, duree, risque) {
+  if (!minutes) return { dues, nouvelles };
+  let reste = minutes * 60, n = 0;
+  const prendre = (l) => l.filter((c) => { const d = duree(c); if (d > reste && n) return false; reste -= d; n++; return true; });
+  const urgentes = prendre(dues.map((c) => [risque(c), c]).sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+  return { dues: urgentes, nouvelles: prendre(nouvelles) };
+}
+/* une carte qui coince : ratée la dernière fois, ratée plusieurs fois, ou toujours difficile. Rend la raison, ou '' */
+export function faiblesse(st) {
+  if (!st || !st.l) return '';
+  if (st.n === 0) return st.o > 1 ? 'Ratée ' + st.o + ' fois' : 'Ratée la dernière fois';
+  const m = memoire(st);
+  if (m.stability >= 21) return '';
+  if (st.o > 1) return 'Ratée ' + st.o + ' fois';
+  return m.difficulty >= 8 ? 'Difficile pour toi' : '';
 }
 /* ordre de passage. 'theme' : un cours après l'autre, dans l'ordre du site ; sinon tout est mélangé.
    Les nouvelles cartes d'un même cours restent toujours dans l'ordre du cours. */

@@ -168,10 +168,11 @@ test.describe('téléphone', () => {
     await expect(page.locator('#srch.on')).toHaveCount(0);
   });
 
-  test('Réviser ramène au tableau de bord de l’accueil', async ({ page }) => {
+  test('Réviser ouvre l’onglet Révisions', async ({ page }) => {
     await ouvrir(page, 'automobile');
-    await page.locator('#tabbar [data-tab=revise]').tap();
-    await expect(page.locator('#p-accueil')).toBeVisible();
-    await expect(page.locator('#db')).toBeInViewport();
+    await page.locator('#tabbar [data-tab=revisions]').tap();
+    await expect(page.locator('#p-revisions')).toBeVisible();
+    await expect(page.locator('#tabbar [data-tab=revisions]')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#rv-jour .db-jour')).toBeInViewport();
   });
 });

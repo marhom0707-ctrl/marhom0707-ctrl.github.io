@@ -26,11 +26,14 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/fusion.mjs` | Fusion de deux progressions (appareil + fichier, plus tard appareil + serveur) : une règle par clé `localStorage`, on garde le plus avancé. Toute nouvelle clé de progression a sa règle ici (sans règle : la valeur de l'appareil est gardée). |
 | `src/synchro.mjs`, `src/synchro-ui.mjs` | Synchronisation entre appareils par Supabase (voir « Synchronisation » plus bas) : appels réseau, et bloc du tableau de bord. L'adresse du projet et la clé publique sont dans `synchro.mjs`. |
 | `src/memoire.mjs` | Calcul des dates de révision (FSRS) et composition d'une séance. Sans accès à la page, testé dans `tests/unit/memoire.test.mjs`. |
+| `src/scripts/revisions.js`, `src/revisions/`, `src/styles/revisions.css` | Onglet « Révisions » (voir « Onglet Révisions » plus bas) : ses panneaux, un fichier chacun. |
+| `src/cartes-page.mjs`, `src/quiz-page.mjs`, `src/dates-page.mjs`, `src/chapitres.mjs` | Ce que les révisions lisent dans la page : cartes, questions de quiz, dates de la chronologie, chapitres avec leur type et leur mesure. |
+| `src/niveaux.mjs`, `src/grand-quiz.mjs` | Calcul des niveaux et composition du grand quiz. Sans accès à la page, testés dans `tests/unit/niveaux.test.mjs`. |
 | `src/revisions-commun.mjs` | Stockage, dates et libellés partagés par le tableau de bord et `explique.js`. |
 | `src/savoirs.json`, `src/savoirs.mjs`, `src/scripts/savoir.js`, `src/recits/`, `src/recit.mjs`, `src/scripts/recit.js`, `src/culture/`, `src/serie.mjs`, `src/scripts/series.js` | Entraînement adapté à chaque chapitre (voir « Types de savoir » plus bas). |
 | `src/scripts/explique.js`, `src/explication.mjs` | « Explique avec tes mots » : bloc en bas des chapitres, points de comparaison tirés du chapitre. |
 | `src/major.mjs` | Mots et images du Major System, partagés par la page et les révisions. |
-| `src/scripts/tableau-de-bord.js` | Tableau de bord de l'accueil : chapitres parcourus, révisions du jour, sauvegarde (export / import). |
+| `src/scripts/tableau-de-bord.js` | Accueil : nombre de cartes du jour, progression par cours, sauvegarde (export / import). Onglet Révisions : séance du jour (`#rv-jour`). |
 | `src/pokemon.json`, `outils/pokemon-donnees.mjs` | Données du cours Pokémon et le programme qui les fabrique (voir « Pokémon » plus bas). |
 | `src/quiz/<cours>.json` | Les quiz de fin de partie d'un cours (voir « Quiz » plus bas). |
 | `src/scripts/quiz.js` | Insère chaque quiz dans la page, juste après la section qu'il suit, et enregistre les scores. Doit s'exécuter avant `nav.js`. |
@@ -67,7 +70,7 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - `src/cours/marques.html` : une marque = un groupe de `cours.json`, rangé par pays. Sections `mq-<marque>` (en bref), `-histoire`, `-modeles`, `-legendes`, `-savoir`, `-revision`. Sources par marque dans `mq-sources`.
 - Tableau des modèles : gamme routière de l'année, avec le millésime écrit. Poids tous pleins faits. Les prix ne sont pas notés, ils changent trop vite.
 
-- **Questions au hasard** (`.cg`, à la place de « Explique avec tes mots », voir « Types de savoir ») : en bas de chaque chapitre d'une fiche, et tous chapitres mélangés dans `-revision`. `src/culture.mjs` fabrique les questions, `src/scripts/culture.js` les affiche. Seules les questions ratées sont enregistrées.
+- **Questions au hasard** (`.cg`, à la place de « Explique avec tes mots », voir « Types de savoir ») : en bas de chaque chapitre d'une fiche, et tous chapitres mélangés dans `-revision`. `src/culture.mjs` fabrique les questions, `src/scripts/culture.js` les affiche. Une question ratée devient une carte ; la dernière réponse à chaque question est gardée (`noterFait`) pour mesurer le chapitre.
 - **Histoire de la moto** : `src/cours/histoiremoto.html` (sections `hm-…`), une période = un groupe, même frise `data-fait` et mêmes questions au hasard (`src/culture/histoiremoto.json`).
 - Ducati : poids sans essence (c'est écrit sous le tableau), car la marque n'en annonce pas d'autre.
 - Pour une nouvelle marque : une fiche dans `src/culture/marques.json` (`chapitres` : les questions écrites par section, tirées du texte, avec au moins trois `faux`). Les questions sur les dates, les modèles et les noms sont lues dans la page : `data-fait` sur chaque ligne de la frise (le fait en une phrase, sans l'année), tableau `.mq-mod`, `data-type` sur les vignettes de noms.
@@ -92,7 +95,7 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - **Comprendre** : « Explique avec tes mots » (`explique.js`), plus les exercices variés.
 - **Raconter** : « Raconte de mémoire » (`recit.js`). `src/recits/<cours>.json` : par section, une liste `{ mot, texte }`, ou `{ "<année>": "mot-clé" }` si la page a une frise `data-fait`. La note utilise la même carte que « Explique » (`exp:<section>`).
 - **Faits** : questions au hasard, `src/culture/<cours>.json` (`melange` facultatif : section où tout est mélangé). Une question ratée crée la carte `cg:<section>:<empreinte de la question>`. Changer la question en fait une nouvelle carte.
-- **Par cœur** : série rapide chronométrée (`serie()` dans `serie.mjs`), branchée par `series.js` ou par le script du cours. Progression dans `mes-cours-series` ; ne change ni les dates de révision ni les suivis des cours.
+- **Par cœur** : série rapide chronométrée (`serie()` dans `serie.mjs`), branchée par `series.js` ou par le script du cours. Progression dans `mes-cours-series` (les clés `f:<section>` y gardent les réponses aux questions de faits) ; ne change ni les dates de révision ni les suivis des cours.
 - Un nouveau cours doit être dans `savoirs.json`. `tests/unit/savoirs.test.mjs` échoue si un chapitre `fait` n'a pas de questions ou un chapitre `raconter` pas de récit.
 - Liste de relecture : `docs/classement-a-valider.md`.
 
@@ -114,6 +117,16 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - **Major System** : cartes `ms:47`, `ms:c3`, `ms:k3`, actives dès que la page a été travaillée. Une note compte aussi dans le compteur de la page (oubli 0, hésitation ½, su 1), par l'événement `major:note`. Les exercices de la page, eux, ne changent pas les dates de révision.
 - La **sauvegarde** exporte les clés listées dans `CLES` (haut de `tableau-de-bord.js`). Toute nouvelle clé `localStorage` qui contient de la progression doit y être ajoutée.
 - Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre d'exercices de solfège est écrit en dur (`SOLFEGE_LECONS`, égal au nombre d'éléments de `LESSONS` dans `solfege.js`).
+
+## Onglet Révisions
+
+- Page `#revisions` (pas un cours : absente de `cours.json`), demandée par Marine le 1er janvier 2027. L'accueil garde le nombre de cartes du jour et un bouton. Six panneaux ; lien direct : `data-go="revisions:rv-quiz"`.
+- **Aujourd'hui** (`tableau-de-bord.js`) : durée choisie (`temps` dans `mes-cours-reglages`, 0 = tout), thèmes, ordre. `limiter()` prend d'abord les cartes qui s'oublient le plus ; temps par carte dans `duree()` (`cartes-page.mjs`).
+- **S'entraîner** : les exercices des cours par type de savoir. Un bloc (`.xp`, `.rc`, `.cg`, `.sr`, `.ex`) est déplacé dans le panneau, puis remis à sa place : ne pas le cloner. Un nouvel exercice placé directement dans une section est repris tout seul.
+- **Points faibles** : `faiblesse()` (une carte compte ses « à revoir » dans `o`), séries lentes, quiz sous 80 %, chapitres classés C ou D. Une question de quiz ratée crée la carte `qz:<quiz>:<empreinte>`, une date mal placée `cg:…` ou `dt:<section>:<empreinte>`.
+- **Mes niveaux** : tier list S à D sur deux axes, apprentissage (`m`) et compréhension (`c`, seulement pour les chapitres à comprendre ou à raconter). Choix de Marine dans `mes-cours-niveaux` ; ils ne changent aucune date. Un palier proposé (pointillé) est calculé à l'affichage, jamais enregistré. La carte de la mémoire utilise la même mesure.
+- **Dates et noms** : frise à remplir (dates de la page Chronologie), photos à relier (`photos.json`, par les pages). **Grand quiz** : records dans `mes-cours-quiz`, clés `grand-5` à `grand-40`.
+- Marine ne veut pas d'examen blanc. Le calendrier des révisions lui a été proposé, elle n'a pas répondu.
 
 ## Solfège
 
@@ -242,4 +255,4 @@ npm test            # les deux
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-niveaux`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

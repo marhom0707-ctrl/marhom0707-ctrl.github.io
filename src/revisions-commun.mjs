@@ -2,8 +2,10 @@
 import { ecart } from './memoire.mjs';
 
 export const K_CARTES = 'mes-cours-cartes';    /* { idCarte: carte } : voir memoire.mjs */
-export const K_REGL = 'mes-cours-reglages';    /* { nouvelles, retention, ordre, choix, tout: { cours: true }, intro: { d, n } } */
+export const K_REGL = 'mes-cours-reglages';    /* { nouvelles, retention, temps (minutes, 0 : tout), ordre, choix, tout: { cours: true }, intro: { d, n } } */
 export const K_SERIES = 'mes-cours-series';   /* { série: { élément: { t, v } } } : voir serie.mjs */
+export const K_NIVEAUX = 'mes-cours-niveaux'; /* { chapitre ou cours: { m: { p, t }, c: { p, t } } } : voir niveaux.mjs */
+export const K_QUIZ = 'mes-cours-quiz';       /* { quiz: { best, last, total, essais, d } } ; grand quiz : clé grand-<nombre de questions> */
 export const NOTES = ['À revoir', 'Difficile', 'Moyen', 'Facile'];
 
 export function lire(cle, defaut) {

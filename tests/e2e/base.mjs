@@ -30,8 +30,8 @@ export { expect };
 /* ouvre une page du site et attend que la navigation soit montée */
 export async function ouvrir(page, hash = 'accueil') {
   await page.goto('/#' + hash);
-  await page.locator('.hm-grid, #p-' + hash + ':not([hidden])').first().waitFor();
-  if (hash === 'accueil') await page.locator('#db').waitFor();
+  await page.locator(hash === 'accueil' ? '#db' : '#p-' + hash + ':not([hidden])').waitFor();
+  if (hash === 'revisions') await page.locator('#rv-jour .db-jour').waitFor();
 }
 
 /* cours affiché séance par séance : ouvre la séance qui contient l'élément */

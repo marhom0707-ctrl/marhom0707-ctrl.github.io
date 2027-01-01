@@ -309,7 +309,6 @@
       var k = b.getAttribute('data-tab');
       if (k === 'cours') openSheet('cours');
       else if (k === 'search') openSearch();
-      else if (k === 'revise') revise();
     });
   }
   function openSearch() {
@@ -325,15 +324,6 @@
     sov.classList.remove('on'); spanel.classList.remove('on'); spanel.hidden = true; sov.hidden = true;
     D.documentElement.classList.remove('sh-open');
     if (noFocus !== true && sopener && sopener.focus) { try { sopener.focus(); } catch (e) { /* ignore */ } }
-  }
-  function revise() {
-    if (current !== 'accueil') { pendingDb = true; location.hash = '#accueil'; return; }
-    scrollDb();
-  }
-  var pendingDb = false;
-  function scrollDb() {
-    var d = $('db') || $('hm-res');
-    if (d) { try { d.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); } catch (e) { d.scrollIntoView(); } }
   }
   function fillSheet() {
     var h = '';
@@ -471,21 +461,21 @@
   function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; update(false); }); }
 
   function onPage(name) {
-    if (name !== 'accueil' && !BYID[name] && !FAMID[name]) name = 'accueil';
+    if (name !== 'accueil' && name !== 'revisions' && !BYID[name] && !FAMID[name]) name = 'accueil';
     current = name;
     if (sheet && sheet.classList.contains('on')) closeSheet(true);
     var sb = $('subbar');
     if (sb) sb.hidden = !BYID[name];
     if (name === 'accueil') { buildHome(); secs = []; }
-    else if (FAMID[name]) secs = [];
+    else if (FAMID[name] || name === 'revisions') secs = [];
     else { filAriane(name); prepare(name); if (parSeance(name)) montrerSeance(name, -1); secs = visibles(name); }
     var crs = $('sb-crs'); if (crs) crs.textContent = BYID[name] ? BYID[name].label : '';
-    var tb = $('tabbar'), ta = tb && tb.querySelector('[data-tab="accueil"]');
-    if (ta) { if (name === 'accueil') ta.setAttribute('aria-current', 'page'); else ta.removeAttribute('aria-current'); }
+    Array.prototype.forEach.call(D.querySelectorAll('#tabbar a[data-tab]'), function (a) {
+      if (a.getAttribute('data-tab') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     buildSide(name);
     idx = -2;
     update(true);
-    if (name === 'accueil' && pendingDb) { pendingDb = false; setTimeout(scrollDb, 0); }
   }
 
   function init() {

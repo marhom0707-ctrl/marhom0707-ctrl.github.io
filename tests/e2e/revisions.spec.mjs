@@ -4,10 +4,10 @@ const lireCle = (page, k) => page.evaluate((c) => JSON.parse(localStorage.getIte
 const jourDans = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const puce = (page, nom) => page.locator('.db-puce', { hasText: nom });
 async function preparer(page, reglages, cartes) {
-  await ouvrir(page);
+  await ouvrir(page, 'revisions');
   await page.evaluate(([r, c]) => { localStorage.setItem('mes-cours-reglages', JSON.stringify(r)); if (c) localStorage.setItem('mes-cours-cartes', JSON.stringify(c)); }, [reglages, cartes]);
   await page.reload();
-  await page.locator('#db').waitFor();
+  await page.locator('#rv-jour .db-jour').waitFor();
 }
 /* cours des cartes d'une séance, dans l'ordre de passage */
 async function faireSeance(page, note = 2) {
@@ -36,9 +36,9 @@ test('thèmes : seules les cartes des cours choisis passent, et le choix est gar
 test('parties d’un cours : une seule séance du cours peut être révisée', async ({ page }) => {
   await preparer(page, { tout: { moto: true } });
   await puce(page, 'Mécanique moto').click();
-  await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/10\s*cartes/);
   await page.locator('.db-parties .db-puce', { hasText: 'Séance 2' }).click();
-  await expect(page.locator('.db-jour')).toContainText(/8\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/8\s*cartes/);
   await page.locator('.db-parties .db-puce', { hasText: 'Tout le cours' }).click();
   await puce(page, 'Tous').click();
   await expect(page.locator('.db-parties')).toHaveCount(0);
@@ -55,7 +55,7 @@ test('aléatoire par défaut : les nouvelles cartes viennent de tous les cours',
 test('thème sans carte active : on peut l’activer sur place', async ({ page }) => {
   await preparer(page, { choix: { moto: [] } });
   await page.click('#db-activer');
-  await expect(page.locator('.db-jour')).toContainText(/10\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/10\s*cartes/);
 });
 
 test('ancienne progression : mêmes dates, puis passage au nouveau calcul', async ({ page }) => {
@@ -69,8 +69,8 @@ test('ancienne progression : mêmes dates, puis passage au nouveau calcul', asyn
     localStorage.setItem('mes-cours-cartes', JSON.stringify(s));
   }, [jourDans(-61), jourDans(-1), jourDans(12)]);
   await page.reload();
-  await expect(page.locator('.db-jour')).toContainText('2 à revoir');
-  await expect(page.locator('.hm-card[data-k="moto"]')).toContainText('maîtrisées : 5/');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText('2 à revoir');
+  await expect(page.locator('.db-cours', { has: page.locator('[data-c="moto"]') })).toContainText('5 maîtrisées');
   await page.click('#db-go');
   await faireSeance(page);
   const c = Object.values(await lireCle(page, 'mes-cours-cartes'));
@@ -86,7 +86,7 @@ test('réglages : mémoire visée et nouvelles cartes par jour', async ({ page }
   await preparer(page, { tout: { moto: true } });
   await page.locator('.db-det summary', { hasText: 'Régler les révisions' }).click();
   await page.selectOption('#db-nouv', '5');
-  await expect(page.locator('.db-jour')).toContainText(/5\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/5\s*cartes/);
   await page.selectOption('#db-ret', '0.95');
   expect(await lireCle(page, 'mes-cours-reglages')).toMatchObject({ nouvelles: 5, retention: 0.95 });
 });
@@ -105,7 +105,7 @@ test('explique avec tes mots : dans le chapitre, puis dans les révisions', asyn
   expect(JSON.stringify(await page.evaluate(() => ({ ...localStorage })))).not.toContain('graisse');
 
   await page.evaluate((h) => { const s = JSON.parse(localStorage.getItem('mes-cours-cartes')); s['exp:huile'].d = h; localStorage.setItem('mes-cours-cartes', JSON.stringify(s)); }, jourDans(0));
-  await ouvrir(page);
+  await ouvrir(page, 'revisions');
   await page.click('#db-go');
   await expect(page.locator('#db-seance')).toContainText('Explique avec tes mots');
   await page.fill('#db-brouillon', 'mon essai');
@@ -127,10 +127,10 @@ test('explique avec tes mots : pas sous les sources, exercices et questions de r
 
 test('Major System : les nombres reviennent dans les révisions et comptent dans le compteur', async ({ page }) => {
   await preparer(page, { nouvelles: 3 });
-  await expect(page.locator('.db-jour')).toContainText('Aucune carte active');      /* jamais commencé : rien ne s'ajoute tout seul */
+  await expect(page.locator('#rv-jour .db-jour')).toContainText('Aucune carte active');      /* jamais commencé : rien ne s'ajoute tout seul */
   await page.evaluate(() => localStorage.setItem('ms-progress-v2', JSON.stringify({ 47: { c: 5, v: 6 } })));
   await page.reload();
-  await expect(page.locator('.db-jour')).toContainText(/3\s*cartes/);
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/3\s*cartes/);
   await page.click('#db-go');
   await expect(page.locator('#db-seance .db-nb')).toHaveText('47');                   /* d'abord ce qui a déjà été travaillé */
   await page.click('#db-show');

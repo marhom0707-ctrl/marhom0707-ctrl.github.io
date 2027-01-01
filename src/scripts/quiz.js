@@ -1,14 +1,14 @@
 /* Quiz de fin de partie. Les questions sont dans src/quiz/<cours>.json.
    Chaque quiz devient une section de la page, insérée juste après la section « apres ».
    Ce script doit s'exécuter avant nav.js (qui range les sections en chapitres). */
-/* Tous les fichiers de src/quiz/ sont pris : rien à déclarer pour un nouveau cours. */
-var FICHIERS = import.meta.glob('../quiz/*.json', { eager: true, import: 'default' });
+import { QUIZ, idCarteQuiz } from '../quiz-page.mjs';
+import { rater } from '../culture-page.mjs';
 
 (function () {
   'use strict';
   var D = document;
   var K = 'mes-cours-quiz'; /* { idQuiz: { best, last, total, essais, d } } */
-  var COURS = Object.keys(FICHIERS).sort().map(function (k) { return FICHIERS[k]; });
+  var COURS = QUIZ;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function lire() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
@@ -71,7 +71,7 @@ var FICHIERS = import.meta.glob('../quiz/*.json', { eager: true, import: 'defaul
       });
       var dernier = etat.i === N - 1;
       boite.querySelector('.qz-fb').innerHTML =
-        '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.explication) + '</p>' +
+        '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.explication) + '</p>' + (juste ? '' : '<p class="cg-r">Cette question reviendra ' + rater(idCarteQuiz(quiz.id, q.q)) + ' dans tes révisions.</p>') +
         '<button type="button" class="btn qz-suite">' + (dernier ? 'Voir le score' : 'Question suivante') + '</button>';
       var s = boite.querySelector('.qz-suite');
       s.addEventListener('click', function () { if (dernier) fin(); else { etat.i++; question(); boite.scrollIntoView({ block: 'nearest' }); } });
