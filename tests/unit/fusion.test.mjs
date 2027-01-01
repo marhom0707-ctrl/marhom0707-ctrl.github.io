@@ -51,6 +51,11 @@ test('séries rapides : par élément, le plus travaillé', () => {
 test('réglages : ceux de l’appareil, plus les cours cochés ailleurs', () => {
   assert.deepEqual(f('mes-cours-reglages', { nouvelles: 5, tout: { moto: true } }, { nouvelles: 10, tout: { echecs: true } }), { nouvelles: 5, tout: { moto: true, echecs: true } });
 });
+test('pauses : le dernier changement gagne, même venu d’ailleurs', () => {
+  const vieux = { nouvelles: 5, repos: [6], pauseMaj: 1 }, neuf = { nouvelles: 10, pauses: [{ d: '2027-01-02', f: '2027-01-03' }], pauseMaj: 2 }, tout = {};
+  assert.deepEqual(f('mes-cours-reglages', vieux, neuf), { nouvelles: 5, pauses: neuf.pauses, pauseMaj: 2, tout });
+  assert.deepEqual(f('mes-cours-reglages', neuf, vieux), { ...neuf, repos: [6], tout });
+});
 test('journal : par jour et par cours, le compte le plus haut', () => {
   assert.deepEqual(f('mes-cours-journal', { '2027-01-01': { moto: { v: 3, s: 2 } } }, { '2027-01-01': { moto: { v: 5, s: 1 }, echecs: { v: 1, s: 1 } }, '2027-01-02': { moto: { v: 1, s: 0 } } }),
     { '2027-01-01': { moto: { v: 5, s: 1 }, echecs: { v: 1, s: 1 } }, '2027-01-02': { moto: { v: 1, s: 0 } } });

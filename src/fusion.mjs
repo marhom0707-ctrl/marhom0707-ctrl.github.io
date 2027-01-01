@@ -37,7 +37,12 @@ const REGLES = {
     return { ...recent, best: max(x && x.best, y && y.best), essais: max(x && x.essais, y && y.essais) };
   }),
   /* réglages : ceux de cet appareil, plus les cours cochés ailleurs */
-  'mes-cours-reglages': (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}), tout: union(a && a.tout, b && b.tout) }),
+  'mes-cours-reglages': (a, b) => {
+    const x = estObjet(a) ? a : {}, y = estObjet(b) ? b : {}, sortie = { ...y, ...x, tout: union(x.tout, y.tout) };
+    /* pauses : le dernier changement gagne, sur tous les appareils */
+    if (num(y.pauseMaj) > num(x.pauseMaj)) ['repos', 'pauses', 'pauseMaj'].forEach((k) => { if (y[k] === undefined) delete sortie[k]; else sortie[k] = y[k]; });
+    return sortie;
+  },
   /* révisions faites : { date: { cours: { v: vues, s: sues } } } ; par jour et par cours, l'appareil qui en a compté le plus */
   'mes-cours-journal': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, plusVue)),
   /* séries rapides : { série: { élément: { t: temps en ms ou 0, v: vues } } } ; par élément, le plus travaillé */

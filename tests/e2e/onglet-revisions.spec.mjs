@@ -186,3 +186,36 @@ test('calendrier : révisions faites, révisions à venir, filtre et détail du 
   await page.click('#db-go'); await page.click('#db-show'); await page.click('.db-r2');
   expect(await lire(page, 'mes-cours-journal')).toEqual({ '2027-01-15': { automobile: { v: 1, s: 1 } } });
 });
+
+test('pause : un jour, chaque semaine, entre deux dates ; les dates des cartes ne bougent pas', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T10:00:00'));      /* un vendredi */
+  await ouvrir(page, 'revisions');
+  const cartes = { 'exp:huile': { s: 10, df: 5, i: 5, d: '2027-01-15', l: '2027-01-05', n: 2, ef: 2.5 } };
+  await page.evaluate((c) => localStorage.setItem('mes-cours-cartes', JSON.stringify(c)), cartes);
+  await page.reload();
+  await onglet(page, 'Calendrier');
+  const jour = (j) => page.locator(`[data-jour="2027-01-${j}"]`);
+  await page.click('[data-pauser]');
+  await expect(jour('15')).toHaveText(/pause/);
+  await expect(jour('16').locator('b')).toHaveText('1');
+  await page.click('[data-repos="5"]'); await page.click('[data-repos="6"]');
+  await expect(jour('18').locator('b')).toHaveText('1');
+  await onglet(page, 'Aujourd’hui');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/En pause\s*Reprise dans 3 jours. 1 carte à revoir t’attend/);
+  await onglet(page, 'Calendrier');
+  await page.fill('#rv-du', '2027-01-18'); await page.fill('#rv-au', '2027-01-17');
+  await page.click('[data-pause-dates]');
+  await expect(page.locator('#rv-pause-msg')).not.toBeEmpty();
+  await page.fill('#rv-au', '2027-01-22'); await page.click('[data-pause-dates]');
+  await expect(jour('25').locator('b')).toHaveText('1');
+  await expect(page.locator('.rv-lp li')).toHaveCount(2);
+  await page.locator('.rv-lp button').last().click();
+  await expect(jour('18').locator('b')).toHaveText('1');
+  expect(await lire(page, 'mes-cours-cartes')).toEqual(cartes);
+  /* réviser quand même */
+  await onglet(page, 'Aujourd’hui');
+  await page.click('#db-go'); await page.click('#db-show'); await page.click('.db-r2');
+  await expect(page.locator('#db-seance')).toContainText('Séance terminée');
+  await ouvrir(page);
+  await expect(page.locator('#db')).toContainText('En pause');
+});

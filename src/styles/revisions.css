@@ -116,6 +116,16 @@ button.rv-jr:hover{border-color:var(--ink)}
 .rv-jr[aria-current=date] span{padding:0 6px;border-radius:8px;background:var(--ink);color:var(--surface)}
 .rv-jr[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
 .rv-jr.fait{background:var(--surface2);border-color:var(--metal-edge)}
+.rv-jr.pause,.rv-cle.pause{background:repeating-linear-gradient(135deg,var(--surface2) 0 5px,var(--surface) 5px 10px);border-style:dashed;border-color:var(--metal-edge)}
+.rv-jr small{min-height:22px;font:500 12px/22px var(--f-body);color:var(--muted)}
+.rv-pauses .db-lab{margin:12px 0 6px}
+.rv-pauses .rv-puce[disabled]{opacity:.45;cursor:default}
+.rv-du{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rv-du label{display:inline-flex;align-items:center;gap:8px}
+.rv-du input{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body);color-scheme:light dark}
+#rv-pause-msg:empty{display:none}
+.rv-lp{margin:12px 0 0;padding:0;list-style:none}
+.rv-lp li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-top:1px solid var(--line)}
 .rv-cle{width:18px;height:18px;border-radius:5px;background:color-mix(in srgb,var(--acc) 32%,var(--surface));border:1px solid var(--line)}
 .rv-cle.fait{background:var(--surface2);border-color:var(--metal-edge)}
 .rv-cal+.rv-leg{margin-top:8px}

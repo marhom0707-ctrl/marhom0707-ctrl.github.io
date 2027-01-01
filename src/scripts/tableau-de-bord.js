@@ -3,7 +3,7 @@
    Sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
 import { fusionnerTout } from '../fusion.mjs';
 import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
-import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter } from '../memoire.mjs';
+import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, estPause, reprise, jourDe, plusJours } from '../memoire.mjs';
 import { texteChapitre, pointsChapitre } from '../explication.mjs';
 import { compter } from '../major.mjs';
 import { toutesCartes, cartesAvec, eligible, ordreCours, nomCours, duree } from '../cartes-page.mjs';
@@ -81,7 +81,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     var aInserer = choisirNouvelles(nouvelles, resteNouvelles(regl, t));
     return { lus: lus, regl: regl, store: store, rang: rang, dues: dues, nouvelles: aInserer, reste: nouvelles.length - aInserer.length,
       seance: limiter(dues, aInserer, regl.temps || 0, duree, function (c) { return souvenir(store[c.id], t); }),
-      avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine };
+      avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine && jourDe(prochaine, t, regl),
+      pause: estPause(regl, t) ? reprise(regl, plusJours(t, 1)) : '' };      /* en pause aujourd'hui : le jour de reprise */
   }
 
   /* ---------- séance de révision ---------- */
@@ -341,6 +342,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   /* combien de cartes aujourd'hui, et pourquoi : la même phrase sur l'accueil et dans l'onglet */
   function htmlCompte(e, nb, accueil) {
     var aFaire = e.dues.length + e.nouvelles.length, filtre = Object.keys(e.regl.choix || {}).length > 0;
+    if (e.pause) return '<p class="eyebrow">Révisions du jour</p><p class="db-n">En pause</p><p class="db-mut">Reprise ' + quand(e.pause) + '.' +
+      (e.dues.length ? ' ' + e.dues.length + ' carte' + (e.dues.length > 1 ? 's' : '') + ' à revoir t’attend' + (e.dues.length > 1 ? 'ent' : '') + ', rien n’est perdu.' : '') + '</p>';
     var h = '<p class="eyebrow">Révisions du jour</p><p class="db-n"><b>' + nb + '</b> carte' + (nb > 1 ? 's' : '') + '</p><p class="db-mut">';
     if (aFaire) {
       var d = accueil ? e.dues : e.seance.dues, n = accueil ? e.nouvelles : e.seance.nouvelles;
@@ -379,7 +382,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       pe.insertBefore(bloc, ancre || pe.querySelector('.hm-grid'));
     }
     var rouvrir = garderOuverts(bloc), nb = e.dues.length + e.nouvelles.length;
-    bloc.innerHTML = '<div class="db-jour"><div>' + htmlCompte(e, nb, true) + '</div><a class="btn" id="db-vers" href="#revisions" data-go="revisions">' + (nb ? 'Réviser' : 'Ouvrir les révisions') + '</a></div>' +
+    bloc.innerHTML = '<div class="db-jour"><div>' + htmlCompte(e, nb, true) + '</div><a class="btn" id="db-vers" href="#revisions" data-go="revisions">' + (nb && !e.pause ? 'Réviser' : 'Ouvrir les révisions') + '</a></div>' +
       htmlSynchro() +
       '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
       '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
@@ -401,7 +404,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     var h = '<div class="db-jour"><div>' + htmlCompte(e, nb, false) + '</div>';
     if (!nb && e.avance.length) h += '<button type="button" class="btn" id="db-avance">Réviser en avance</button>';
     else if (!e.actives && filtre) h += '<button type="button" class="btn" id="db-activer">Activer ces cartes</button>';
-    else h += '<button type="button" class="btn" id="db-go"' + (nb ? '' : ' disabled') + '>' + (nb ? 'Commencer' : 'Terminé') + '</button>';
+    else h += '<button type="button" class="btn" id="db-go"' + (nb ? '' : ' disabled') + '>' + (!nb ? 'Terminé' : e.pause ? 'Réviser quand même' : 'Commencer') + '</button>';
     h += '</div><div id="db-seance" class="db-seance" hidden></div>' +
       '<div class="db-choix"><p class="db-lab" id="db-l0">J’ai combien de temps ?</p><div class="db-puces" role="group" aria-labelledby="db-l0">' +
       [5, 10, 20, 0].map(function (m) { return puce('data-temps="' + m + '"', temps === m, m ? m + ' min' : 'Tout faire'); }).join('') + '</div></div>' + htmlThemes(e, choix);
@@ -419,7 +422,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     });
     h += '<details class="db-det"><summary>Activer un cours sans l’avoir parcouru</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup.</p>' + lignes + '</details>';
 
-    h += '<p class="db-mut">Nombre de nouvelles cartes par jour, mémoire visée, jours à venir : <a class="xlink" href="#revisions" data-go="revisions:rv-calendrier">ouvrir le calendrier</a>.</p>';
+    h += '<p class="db-mut">Nombre de nouvelles cartes par jour, mémoire visée, pauses, jours à venir : <a class="xlink" href="#revisions" data-go="revisions:rv-calendrier">ouvrir le calendrier</a>.</p>';
     bloc.innerHTML = h;
     rouvrir();
 
