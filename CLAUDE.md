@@ -215,6 +215,8 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - La session de connexion est dans la clé `mes-cours-sync`, qui n'est volontairement **pas** dans `CLES` (elle ne doit pas être sauvegardée ni envoyée).
 - La clé publique du projet peut être dans le code : la sécurité vient des règles d'accès de la table. Ne jamais mettre la clé `service_role` ni un mot de passe dans le dépôt.
 - Page restée ouverte : au retour dessus après 30 secondes, `reprendre()` (`synchro-ui.mjs`) relit le service et recharge la page, seulement à l'accueil ou sur la séance du jour pas commencée. Un effacement doit laisser une date, sinon la fusion le défait : `toutMaj` (cours désactivé), `raz` (solfège remis à zéro).
+- Remise à zéro (accueil, demandée par Marine le 1er janvier 2027) : tous les cours sauf Major System et Pokémon. `vider()` dans `fusion.mjs` dit quoi effacer par clé, `mes-cours-raz` garde la date ; à la fusion, le côté dont la date est plus ancienne est vidé d'abord. En ligne, les clés portent alors cette date (`mes-cours-lus@…`), pour qu'un appareil resté sur une ancienne version ne fasse rien revenir. Copie pour annuler : `mes-cours-avant-raz`, sur l'appareil seulement (hors de `CLES`).
+- Une nouvelle clé de progression : l'ajouter aussi à `VIDER` si elle doit être remise à zéro.
 - Une nouvelle clé de progression : l'ajouter à `CLES` et lui écrire une règle dans `fusion.mjs`.
 
 ## Schémas interactifs
@@ -267,4 +269,4 @@ npm test            # les deux
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-journal`, `mes-cours-coches`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-journal`, `mes-cours-coches`, `mes-cours-raz`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

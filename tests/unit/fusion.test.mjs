@@ -66,6 +66,27 @@ test('solfège : une remise à zéro ne revient pas, puis la fusion reprend', ()
   const suite = f(k, neuf, { completed: { rythme: true }, xp: 10, raz: 7 });
   assert.deepEqual([suite.completed, suite.xp, suite.raz], [{ rythme: true }, 10, 7]);
 });
+test('remise à zéro : l’autre côté est vidé, sauf Major System et Pokémon', () => {
+  const t = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
+  const vieux = t({
+    'mes-cours-lus': { moto: { a: '2026-12-01' }, pokemon: { 'pk-noms': '2026-12-01' } },
+    'mes-cours-cartes': { 'moto:x1': { n: 1 }, 'exp:mt-freins': { n: 1 }, 'cg:mt-pk:1': { n: 1 }, 'ms:47': { n: 2 }, 'pokemon:z': { n: 3 }, 'cg:pk-types:9': { n: 4 } },
+    'mes-cours-series': { 'f:mt-freins': { a: { v: 1 } }, 'so-clavier': { a: { v: 1 } }, 'f:pk-types': { a: { v: 1 } }, 'pk-noms': { a: { v: 1 } }, 'major-sons': { a: { v: 1 } } },
+    'mes-cours-quiz': { 'moto-1': { best: 3 }, 'grand-5': { best: 4 } },
+    'mes-cours-journal': { '2026-12-01': { moto: { v: 1, s: 1 } }, '2026-12-02': { moto: { v: 1, s: 1 }, majorsystem: { v: 2, s: 2 } } },
+    'mes-cours-reglages': { nouvelles: 5, intro: { d: 'x', n: 3 } },
+    'solfege-progress-v1': { xp: 50 }, 'ec-progress-v1': { a4: { c: 1, v: 1 } }, 'ms-progress-v2': { 47: { c: 1, v: 1 } }, 'pk-progress-v1': { g: 2 },
+  });
+  const neuf = t({ 'mes-cours-raz': { t: 9 }, 'mes-cours-lus': { echecs: { z: '2027-01-02' } } }), cles = [...Object.keys(vieux), 'mes-cours-raz'];
+  for (const r of [fusionnerTout(vieux, neuf, cles), fusionnerTout(neuf, vieux, cles)]) assert.deepEqual(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, JSON.parse(v)])), {
+    'mes-cours-raz': { t: 9 },
+    'mes-cours-lus': { echecs: { z: '2027-01-02' }, pokemon: { 'pk-noms': '2026-12-01' } },
+    'mes-cours-cartes': { 'ms:47': { n: 2 }, 'pokemon:z': { n: 3 }, 'cg:pk-types:9': { n: 4 } },
+    'mes-cours-series': { 'f:pk-types': { a: { v: 1 } }, 'pk-noms': { a: { v: 1 } }, 'major-sons': { a: { v: 1 } } },
+    'mes-cours-quiz': {}, 'mes-cours-journal': { '2026-12-02': { majorsystem: { v: 2, s: 2 } } }, 'mes-cours-reglages': { nouvelles: 5 },
+    'solfege-progress-v1': {}, 'ec-progress-v1': {}, 'ms-progress-v2': { 47: { c: 1, v: 1 } }, 'pk-progress-v1': { g: 2 },
+  });
+});
 test('pauses : le dernier changement gagne, même venu d’ailleurs', () => {
   const vieux = { nouvelles: 5, repos: [6], pauseMaj: 1 }, neuf = { nouvelles: 10, pauses: [{ d: '2027-01-02', f: '2027-01-03' }], pauseMaj: 2 }, tout = {};
   assert.deepEqual(f('mes-cours-reglages', vieux, neuf), { nouvelles: 5, pauses: neuf.pauses, pauseMaj: 2, tout });

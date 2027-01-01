@@ -23,6 +23,7 @@ const union = (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}) 
 const plusVue = (x, y) => (num(y && y.v) > num(x && x.v) ? y : x);            /* {c, v} : le plus travaillé */
 
 const REGLES = {
+  'mes-cours-raz': (a, b) => (num(b && b.t) > num(a && a.t) ? b : a),
   /* { cours: { idSection: 'AAAA-MM-JJ' } } : tout ce qui a été lu, avec la date la plus ancienne */
   'mes-cours-lus': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, (d1, d2) => (texte(d2) && texte(d2) < texte(d1) ? d2 : d1))),
   /* cases « Lu » : { cours: { clé: { l: 1 ou 0, t } } } ; par case, le dernier changement gagne (décocher compte aussi) */
@@ -97,10 +98,40 @@ export function fusionnerCle(cle, locale, distante) {
   return regle ? regle(locale, distante) : locale;
 }
 
-/* deux ensembles { cle: 'texte JSON' } -> un ensemble { cle: 'texte JSON' } ; une valeur illisible est ignorée */
+/* ---------- remise à zéro de tous les cours, sauf Major System et Pokémon ---------- */
+export const K_RAZ = 'mes-cours-raz';        /* { t } : date de la dernière remise à zéro */
+const lire = (t) => { try { return typeof t === 'string' ? JSON.parse(t) : undefined; } catch (e) { return undefined; } };
+export const dateRaz = (ensemble) => { const r = lire(ensemble[K_RAZ]); return num(r && r.t); };
+const GARDES = ['majorsystem', 'pokemon'];
+/* carte, série ou question qui appartient à un cours gardé : ms:47, pokemon:…, exp:pk-types, cg:pk-…, f:pk-…, major-sons */
+const gardee = (id) => /^(ms:|major-|(majorsystem|pokemon):)|(^|:)(ms|pk)-/.test(id);
+const filtrer = (o, garder) => Object.fromEntries(Object.entries(estObjet(o) ? o : {}).filter(([k]) => garder(k)));
+const coursGarde = (c) => GARDES.includes(c);
+const VIDER = {
+  'mes-cours-lus': (o) => filtrer(o, coursGarde),
+  'mes-cours-coches': (o) => filtrer(o, coursGarde),
+  'mes-cours-cartes': (o) => filtrer(o, gardee),
+  'mes-cours-series': (o) => filtrer(o, gardee),
+  'mes-cours-quiz': (o) => filtrer(o, gardee),
+  'mes-cours-journal': (o) => Object.fromEntries(Object.entries(estObjet(o) ? o : {}).map(([j, c]) => [j, filtrer(c, coursGarde)]).filter(([, c]) => Object.keys(c).length)),
+  'mes-cours-reglages': (o) => filtrer(o, (k) => k !== 'intro'),      /* les réglages restent ; intro : nouvelles cartes déjà vues aujourd'hui */
+  'mes-cours-reprise': (o) => (o && coursGarde(o.p) ? o : {}),
+  'ec-progress-v1': () => ({}),
+  'ec-parties-v1': () => ({}),
+  'solfege-progress-v1': () => ({}),
+};
+/* un ensemble { cle: 'texte JSON' } sans la progression des cours remis à zéro (une clé vidée reste, pour remplacer l'ancienne valeur) */
+export function vider(ensemble) {
+  const sortie = { ...ensemble };
+  Object.keys(VIDER).forEach((k) => { if (k in sortie) sortie[k] = JSON.stringify(VIDER[k](lire(sortie[k]))); });
+  return sortie;
+}
+
+/* deux ensembles { cle: 'texte JSON' } -> un ensemble { cle: 'texte JSON' } ; une valeur illisible est ignorée.
+   Le côté qui n'a pas encore connu la dernière remise à zéro est d'abord vidé : ses anciennes données ne reviennent pas. */
 export function fusionnerTout(locales, distantes, cles) {
-  const sortie = {};
-  const lire = (t) => { try { return typeof t === 'string' ? JSON.parse(t) : undefined; } catch (e) { return undefined; } };
+  const sortie = {}, rl = dateRaz(locales), rd = dateRaz(distantes);
+  if (rl < rd) locales = vider(locales); else if (rd < rl) distantes = vider(distantes);
   cles.forEach((k) => {
     const v = fusionnerCle(k, lire(locales[k]), lire(distantes[k]));
     if (v !== undefined) sortie[k] = JSON.stringify(v);
