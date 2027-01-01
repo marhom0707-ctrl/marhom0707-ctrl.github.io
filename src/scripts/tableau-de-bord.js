@@ -7,7 +7,7 @@ import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, RETEN
 import { texteChapitre, pointsChapitre } from '../explication.mjs';
 import { compter } from '../major.mjs';
 import { toutesCartes, cartesAvec, ordreCours, nomCours, duree } from '../cartes-page.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES, K_NIVEAUX } from '../revisions-commun.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -18,7 +18,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_NIVEAUX];
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES];
   var NOUVELLES_PAR_JOUR = 10;
   var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */

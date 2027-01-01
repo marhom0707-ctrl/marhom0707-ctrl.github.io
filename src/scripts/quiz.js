@@ -1,8 +1,7 @@
 /* Quiz de fin de partie. Les questions sont dans src/quiz/<cours>.json.
    Chaque quiz devient une section de la page, insérée juste après la section « apres ».
    Ce script doit s'exécuter avant nav.js (qui range les sections en chapitres). */
-import { QUIZ, idCarteQuiz } from '../quiz-page.mjs';
-import { rater } from '../culture-page.mjs';
+import { QUIZ, noterQuiz } from '../quiz-page.mjs';
 
 (function () {
   'use strict';
@@ -61,7 +60,7 @@ import { rater } from '../culture-page.mjs';
       });
     }
     function repondre(q, k) {
-      var juste = k === q.bonne;
+      var juste = k === q.bonne, retour = noterQuiz(quiz.id, q, juste);
       if (juste) etat.bonnes++; else etat.rates.push(q.source);
       Array.prototype.forEach.call(boite.querySelectorAll('.qz-c'), function (b) {
         var m = +b.getAttribute('data-k');
@@ -71,7 +70,7 @@ import { rater } from '../culture-page.mjs';
       });
       var dernier = etat.i === N - 1;
       boite.querySelector('.qz-fb').innerHTML =
-        '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.explication) + '</p>' + (juste ? '' : '<p class="cg-r">Cette question reviendra ' + rater(idCarteQuiz(quiz.id, q.q)) + ' dans tes révisions.</p>') +
+        '<p><b>' + (juste ? 'Exact.' : 'Ce n’est pas la bonne réponse.') + '</b> ' + esc(q.explication) + '</p>' + (juste ? '' : '<p class="cg-r">Cette question reviendra ' + retour + ' dans tes révisions.</p>') +
         '<button type="button" class="btn qz-suite">' + (dernier ? 'Voir le score' : 'Question suivante') + '</button>';
       var s = boite.querySelector('.qz-suite');
       s.addEventListener('click', function () { if (dernier) fin(); else { etat.i++; question(); boite.scrollIntoView({ block: 'nearest' }); } });

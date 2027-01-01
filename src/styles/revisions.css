@@ -8,7 +8,6 @@
 .rv-p[hidden]{display:none}
 .rv-p section,.rv-p>details{margin:0}
 .rv-p .btn{justify-self:start}
-.rv-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rv-carte,.rv-scene{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .rv-carte h2{font-size:20px}.rv-carte h2 small{font:500 14px var(--f-mono);color:var(--muted)}
 .rv-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -64,39 +63,30 @@ a#db-vers{display:inline-flex;align-items:center;justify-content:center;text-dec
 .rv-l{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--pal);color:var(--pal-on);font:600 13px/1 var(--f-head)}
 .rv-expl{margin:0;max-width:none;font-size:16px}
 .rv-note{max-width:70ch}
-.rv-sel{display:flex;align-items:center;gap:10px;font-weight:500}
-.rv-sel select{flex:1;min-width:0;max-width:420px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--f-body)}
 .rv-tier{display:grid;gap:4px}
 .rv-rang{display:grid;grid-template-columns:56px minmax(0,1fr);min-height:64px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
 .rv-rang>b{display:flex;align-items:center;justify-content:center;background:var(--pal);color:var(--pal-on);font:600 26px/1 var(--f-head)}
 .rv-rang>div{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:6px;padding:8px}
-.rv-rang.vise{outline:3px solid var(--acc);outline-offset:-1px}
 .rv-vide{color:var(--muted);font-size:14px}
 .rv-ch{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:40px;padding:4px 10px;border:2px solid var(--acc);border-radius:8px;background:var(--acc);color:var(--acc-on);font:500 13.5px/1.25 var(--f-body);text-align:left;cursor:pointer}
 .rv-ch .ico{width:17px;height:17px}
-.rv-prop{border-style:dashed;background:color-mix(in srgb,var(--acc) 8%,var(--surface));color:var(--ink)}
-.rv-prop .ico{color:var(--acc)}
+.rv-ch small{font:500 11.5px var(--f-mono);opacity:.85}
+.rv-sans{border-width:1px;background:color-mix(in srgb,var(--acc) 8%,var(--surface));color:var(--ink)}
+.rv-sans .ico{color:var(--acc)}
+.rv-sans-t{margin:4px 0 -6px}
+.rv-titre{margin:0 0 2px;font-size:20px}
 @media (max-width:640px){.rv-rang{grid-template-columns:42px minmax(0,1fr)}}
 
-/* fiche de classement */
+/* fiche d'un chapitre : pourquoi ce palier */
 .rv-dlg{width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:0 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);overflow-y:auto}
 .rv-dlg::backdrop{background:rgba(10,14,20,.5)}
 .rv-dlg-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding-top:14px}
 .rv-dlg-h h2{grid-column:1/-1;margin:2px 0 8px;font-size:21px}
-.rv-axe{min-width:0;margin:0 0 12px;padding:10px 0 0;border:0;border-top:1px solid var(--line)}
-.rv-axe legend{float:left;width:100%;padding:0;font:600 17px/1.3 var(--f-head)}
-.rv-axe>p{clear:both;margin:0 0 8px;max-width:none;font-size:14.5px;color:var(--muted)}
-.rv-axe>div{display:grid;gap:5px}
-.rv-pal{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:10px;min-height:44px;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 14.5px/1.3 var(--f-body);text-align:left;cursor:pointer}
-.rv-pal b{display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:36px;border-radius:7px;background:var(--pal);color:var(--pal-on);font:600 18px/1 var(--f-head)}
-.rv-pal:hover{background:var(--surface2)}
-.rv-pal[aria-pressed=true]{border-color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--pal) 20%,var(--surface))}
-.rv-axe>.rv-avis{margin:8px 0 0}
-.rv-axe>.rv-avis b{color:var(--ink)}
-.rv-axe>.rv-avis.loin{padding:8px 10px;border-left:4px solid var(--compress);background:var(--surface2);color:var(--ink)}
-.rv-dlg-l{margin:0 0 10px;font-size:15px}
-.rv-dlg-b{position:sticky;bottom:0;padding:10px 0 14px;background:var(--surface);border-top:1px solid var(--line)}
-.rv-dlg-b .btn{width:100%}
+.rv-dlg .rv-axe{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.rv-axe p{margin:4px 0 0;max-width:none}
+.rv-axe .rv-verdict{display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:500}
+.rv-verdict .rv-l{flex:none;width:40px;height:40px;border-radius:9px;font-size:21px}
+.rv-dlg-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 16px;border-top:1px solid var(--line)}
 
 /* carte de la mémoire */
 .rv-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none;font-size:14px}

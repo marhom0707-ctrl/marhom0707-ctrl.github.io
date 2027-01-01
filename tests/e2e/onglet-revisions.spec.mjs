@@ -70,7 +70,7 @@ test('points faibles : une question de quiz ratée y arrive et se retravaille', 
   expect(Object.keys((await lire(page, 'mes-cours-cartes')) || {})).toHaveLength(ratees);
   test.skip(!ratees, 'cinq bonnes réponses au hasard');
   await onglet(page, 'Points faibles');
-  await expect(page.locator('#rv-faibles .rv-f li')).toHaveCount(ratees);
+  await expect(page.locator('#rv-faibles section', { hasText: 'Ce que tu oublies' }).locator('li')).toHaveCount(ratees);
   await expect(page.locator('#rv-faibles')).toContainText('Ratée la dernière fois');
   const avant = await lire(page, 'mes-cours-cartes');
   await page.click('[data-seance]');
@@ -79,33 +79,31 @@ test('points faibles : une question de quiz ratée y arrive et se retravaille', 
   expect(await lire(page, 'mes-cours-cartes')).toEqual(avant);      /* déjà vue aujourd'hui : la date ne bouge pas */
 });
 
-test('tier list : classer par la fiche, en glissant, puis retirer', async ({ page }) => {
+test('tier lists : toutes les matières, puis une par matière, calculées d’après les réponses', async ({ page }) => {
   await ouvrir(page, 'revisions');
   await onglet(page, 'Mes niveaux');
   const rang = (p) => page.locator(`.rv-rang[data-p="${p}"]`);
-  await rang('').locator('[data-id=cryptographie]').click();
-  await page.locator('.rv-pal[data-a=m][data-p=A]').click();
-  await page.locator('.rv-pal[data-a=c][data-p=S]').click();
-  await page.keyboard.press('Escape');
-  await expect(rang('A').locator('[data-id=cryptographie]')).not.toHaveClass(/rv-prop/);
-  await page.locator('[data-id=pokemon]').dragTo(rang('D'));
-  await expect(rang('D')).toContainText('Pokémon');
+  await expect(rang('').locator('.rv-ch')).toHaveCount(16);            /* rien d'évalué : aucune matière n'est mal classée */
+  await expect(page.locator('.rv-rang:not([data-p=""]) .rv-ch')).toHaveCount(0);
+  /* quatre explications en cryptographie : trois bonnes, une ratée */
+  await page.evaluate(() => {
+    const l = new Date().toISOString().slice(0, 10), c = (s, n) => ({ s, df: 5, i: 1, d: '2099-01-01', l, n, ef: 2.5 });
+    localStorage.setItem('mes-cours-cartes', JSON.stringify({ 'exp:c-rsa': c(40, 3), 'exp:c-cesar': c(40, 3), 'exp:c-vigenere': c(40, 3), 'exp:huile': c(0.2, 0) }));
+  });
+  await onglet(page, 'Aujourd’hui'); await onglet(page, 'Mes niveaux');
   await page.locator('[data-axe=c]').click();
-  await expect(rang('S')).toContainText('Cryptographie');
-  await expect(page.locator('.rv-tier')).not.toContainText('Major System');      /* que du par cœur : rien à comprendre */
-  await rang('S').locator('[data-id=cryptographie]').click();
-  await page.locator('[data-retirer=c]').click();
-  await page.locator('[data-voir]').click();
-  await expect(rang('').locator('.rv-ch')).toHaveCount(6);
-  const n = await lire(page, 'mes-cours-niveaux');
-  expect([n.cryptographie.m.p, n.cryptographie.c.p, n.pokemon.m.p]).toEqual(['A', null, 'D']);
-  /* un par un */
-  await page.click('#rv-niveaux [data-suite]');
-  await expect(page.locator('.rv-dlg')).toContainText('1 sur 6');
-  await page.locator('.rv-pal[data-a=c][data-p=D]').click();
-  await page.click('[data-suivant]');
-  await expect(page.locator('.rv-dlg')).toContainText('2 sur 6');
-  await page.keyboard.press('Escape');
+  await expect(rang('S').locator('.rv-ch')).toHaveText(/Cryptographie\s*3\/6/);
+  await expect(rang('').locator('[data-cours=automobile]')).toContainText('1/');      /* un seul chapitre : pas assez pour juger la matière */
+  await expect(page.locator('.rv-tier')).not.toContainText(['Major System']);
+  await rang('S').locator('.rv-ch').click();
+  await expect(page.locator('.rv-titre')).toHaveText('Cryptographie · compréhension');
+  await expect(rang('S').locator('.rv-ch')).toHaveCount(3);
+  await expect(rang('').locator('.rv-ch')).toHaveCount(3);
+  await page.locator('.rv-mats [data-cours=automobile]').click();
+  await rang('D').locator('[data-id=huile]').click();
+  await expect(page.locator('.rv-dlg')).toContainText('D’après : ta dernière explication.');
+  await page.locator('.rv-dlg [data-ex]').click();
+  await expect(page.locator('#rv-entrainer .rv-bloc .xp')).toBeVisible();
   await onglet(page, 'Points faibles');
   await expect(page.locator('#rv-faibles')).toContainText('Compréhension D');
 });
@@ -131,7 +129,7 @@ test('frise : huit dates à placer, une date ratée devient une carte', async ({
   expect(cartes).toHaveLength(an.filter(Boolean).length);
   /* les cartes créées se retrouvent toutes dans les points faibles */
   await onglet(page, 'Points faibles');
-  if (cartes.length) await expect(page.locator('#rv-faibles .rv-f li')).toHaveCount(cartes.length);
+  if (cartes.length) await expect(page.locator('#rv-faibles section', { hasText: 'Ce que tu oublies' }).locator('li')).toHaveCount(cartes.length);
 });
 
 test('photos : étiquette puis case, et correction', async ({ page }) => {

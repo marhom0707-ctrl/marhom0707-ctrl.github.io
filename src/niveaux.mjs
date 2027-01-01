@@ -1,31 +1,32 @@
-/* Niveaux de connaissance : ce que Marine se donne (paliers S à D, sur deux axes) et ce que ses révisions montrent.
-   Sans accès à la page : testé dans tests/unit/niveaux.test.mjs.
-   Enregistré dans mes-cours-niveaux : { <section ou cours>: { m: { p, t }, c: { p, t } } } (m : apprentissage, c : compréhension ;
-   p : palier, null quand il est retiré ; t : moment du choix, pour la fusion entre appareils). */
+/* Niveaux de connaissance, calculés d'après les réponses de Marine : paliers S à D, pour l'apprentissage et la compréhension.
+   Sans accès à la page : testé dans tests/unit/niveaux.test.mjs. Rien n'est enregistré : tout est recalculé à l'affichage. */
 import { stabilite, souvenir, ecart } from './memoire.mjs';
 
 export const PALIERS = ['S', 'A', 'B', 'C', 'D'];
 export const AXES = {
-  m: { nom: 'Apprentissage', question: 'Sans regarder le cours, qu’est-ce qui te revient ?', sens: {
-    S: 'Tout me revient, tout de suite, même après des semaines.',
-    A: 'Tout me revient, avec un petit effort.',
-    B: 'L’essentiel me revient, il manque des détails.',
-    C: 'Il me faut un indice pour retrouver.',
-    D: 'Rien ne me revient.' } },
-  c: { nom: 'Compréhension', question: 'Si quelqu’un te demandait « pourquoi ? », que saurais-tu répondre ?', sens: {
-    S: 'Je réponds même à une question imprévue.',
-    A: 'J’explique tout avec mes mots, sans le cours.',
-    B: 'J’explique l’idée générale, avec des trous.',
-    C: 'Je comprends en relisant, mais je ne saurais pas l’expliquer.',
-    D: 'Ce n’est pas encore clair, même en relisant.' } },
+  m: { nom: 'Apprentissage', but: 'Ce qui te revient sans regarder le cours.', sens: {
+    S: 'Tu t’en souviens tout de suite, même après des semaines.',
+    A: 'Tu t’en souviens bien.',
+    B: 'L’essentiel est là, il manque des détails.',
+    C: 'C’est encore fragile.',
+    D: 'Ça ne revient presque pas.' } },
+  c: { nom: 'Compréhension', but: 'Ce que tu saurais expliquer, et le pourquoi.', sens: {
+    S: 'Tu l’expliques sans hésiter, et dans la durée.',
+    A: 'Tu l’expliques bien.',
+    B: 'L’idée générale est là, avec des trous.',
+    C: 'Tu as du mal à l’expliquer.',
+    D: 'Ce n’est pas encore clair.' } },
 };
-/* la compréhension se juge sur un fonctionnement ou une histoire, pas sur un fait isolé ni sur du par cœur */
-export const seComprend = (types) => types.includes('comprendre') || types.includes('raconter');
 
 const palier = (score) => PALIERS[4 - Math.max(0, Math.min(4, Math.round(score)))];
-export const scoreDe = (p) => 4 - PALIERS.indexOf(p);
 const moyenne = (l) => l.reduce((a, b) => a + b, 0) / l.length;
 const rang = (v, seuils) => seuils.filter((s) => v >= s).length;      /* seuils croissants : 0 à 4 */
+
+/* part de bonnes réponses, de 0 à 4 ; sans nouvelle question depuis un ou trois mois, la mesure vaut moins */
+const usure = (d, t) => { const j = d ? ecart(d, t) : 0; return j > 90 ? 2 : j > 30 ? 1 : 0; };
+const noteDe = (part, d, t) => Math.max(0, rang(part, [0.4, 0.6, 0.8, 0.95]) - usure(d, t));
+const bilan = (reponses) => { const L = Object.values(reponses || {}); return { n: L.length, justes: L.filter((f) => f.t > 0).length, d: L.map((f) => f.d || '').sort().pop() }; };
+const bonnes = (n, sur, quoi) => n + ' bonne' + (n > 1 ? 's' : '') + ' réponse' + (n > 1 ? 's' : '') + ' sur ' + sur + quoi;
 
 /* cartes : états enregistrés des cartes du chapitre (sans ceux jamais vus) ; total : nombre de cartes du chapitre
    faits : { empreinte: { t, v, d } } ; serie : { n (automatiques), total, vus }
@@ -38,24 +39,29 @@ export function mesurerMemoire({ cartes = [], total = 0, faits = {}, serie = nul
     rappel = moyenne(cartes.map((st) => souvenir(st, t)));
     sur.push(cartes.length + ' carte' + (cartes.length > 1 ? 's' : '') + ' révisée' + (cartes.length > 1 ? 's' : ''));
   }
-  const F = Object.values(faits);
-  if (F.length >= 4) {
-    const justes = F.filter((f) => f.t > 0).length, age = Math.min(...F.map((f) => (f.d ? ecart(f.d, t) : 0)));
-    /* sans nouvelle question depuis un mois ou trois, la mesure vaut moins */
-    notes.push(Math.max(0, rang(justes / F.length, [0.4, 0.6, 0.8, 0.95]) - (age > 90 ? 2 : age > 30 ? 1 : 0)));
-    if (rappel === null && age > 30) rappel = 0.7;
-    sur.push(justes + ' bonne' + (justes > 1 ? 's' : '') + ' réponse' + (justes > 1 ? 's' : '') + ' sur ' + F.length + ' faits');
+  const F = bilan(faits);
+  if (F.n >= 4) {
+    notes.push(noteDe(F.justes / F.n, F.d, t));
+    if (rappel === null && usure(F.d, t)) rappel = 0.7;
+    sur.push(bonnes(F.justes, F.n, ' aux questions de faits'));
   }
   if (serie && serie.total && serie.vus >= Math.min(8, serie.total)) {
     notes.push(rang(serie.n / serie.total, [0.15, 0.4, 0.7, 0.95]));
-    sur.push(serie.n + ' automatique' + (serie.n > 1 ? 's' : '') + ' sur ' + serie.total);
+    sur.push(serie.n + ' réponse' + (serie.n > 1 ? 's' : '') + ' automatique' + (serie.n > 1 ? 's' : '') + ' sur ' + serie.total);
   }
-  return notes.length ? { p: palier(moyenne(notes)), rappel, sur } : null;
+  return notes.length ? { p: palier(moyenne(notes)), score: moyenne(notes), rappel, sur } : null;
 }
-/* st : la carte « Explique avec tes mots » du chapitre */
-export function mesurerComprehension(st) {
-  if (!st || !st.l) return null;
-  return { p: st.n === 0 ? 'D' : palier(rang(stabilite(st), [1, 2, 8, 30])), rappel: null, sur: ['ta dernière explication'] };
+/* explication : la carte « Explique avec tes mots » du chapitre ; reponses : ses questions de quiz ;
+   partie : { juste, total, d }, le dernier score du quiz de la partie, qui sert quand le chapitre a moins de deux questions à lui */
+export function mesurerComprehension({ explication = null, reponses = {}, partie = null }, t) {
+  const notes = [], sur = [], Q = bilan(reponses);
+  if (explication && explication.l) {
+    notes.push(explication.n === 0 ? 0 : rang(stabilite(explication), [1, 2, 8, 30]));
+    sur.push('ta dernière explication');
+  }
+  if (Q.n >= 2) { notes.push(noteDe(Q.justes / Q.n, Q.d, t)); sur.push(bonnes(Q.justes, Q.n, ' au quiz')); }
+  else if (partie && partie.total) { notes.push(noteDe(partie.juste / partie.total, partie.d, t)); sur.push('le quiz de la partie (' + partie.juste + ' sur ' + partie.total + ')'); }
+  return notes.length ? { p: palier(moyenne(notes)), score: moyenne(notes), rappel: null, sur } : null;
 }
 /* couleur d'un chapitre sur la carte de la mémoire */
 export const ETATS = {
@@ -67,11 +73,9 @@ export function etatMemoire(mesure) {
   if (mesure.rappel !== null && mesure.rappel < 0.8) return 'efface';
   return { S: 'solide', A: 'solide', B: 'encours', C: 'fragile', D: 'fragile' }[mesure.p];
 }
-/* moyenne des paliers d'un cours ; null si rien n'est classé */
-export function palierMoyen(paliers) { const l = paliers.filter(Boolean); return l.length ? palier(moyenne(l.map(scoreDe))) : null; }
-
-/* un choix : rend une nouvelle progression */
-export function choisir(niveaux, id, axe, p, t = Date.now()) {
-  return { ...niveaux, [id]: { ...(niveaux[id] || {}), [axe]: { p: p || null, t } } };
+/* une matière : la moyenne de ses chapitres évalués. En dessous d'un chapitre sur cinq (deux au moins), pas de palier : ce serait trompeur */
+export function mesurerCours(mesures) {
+  const L = mesures.filter(Boolean), n = L.length, total = mesures.length;
+  const assez = n >= Math.min(2, total) && n >= total / 5, score = n ? moyenne(L.map((m) => m.score)) : 0;
+  return { n, total, p: n && assez ? palier(score) : null, score };
 }
-export const choisi = (niveaux, id, axe) => (niveaux[id] && niveaux[id][axe] && niveaux[id][axe].p) || null;

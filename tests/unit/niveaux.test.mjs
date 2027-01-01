@@ -1,7 +1,7 @@
 /* Onglet Révisions : niveaux, grand quiz et frise. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mesurerMemoire, mesurerComprehension, etatMemoire, palierMoyen, choisir, choisi } from '../../src/niveaux.mjs';
+import { mesurerMemoire, mesurerComprehension, etatMemoire, mesurerCours } from '../../src/niveaux.mjs';
 import { composerQuiz, sansChoix, bienPlacee, tirerDates } from '../../src/grand-quiz.mjs';
 
 const T = '2027-01-01';
@@ -28,16 +28,23 @@ test('faits et séries : part de bonnes réponses, moins sûre avec le temps', (
   assert.equal(mesurerMemoire({ faits: faits(3, 10) }, T).p, 'D');
   assert.equal(mesurerMemoire({ serie: { n: 8, total: 10, vus: 10 } }, T).p, 'A');
 });
-test('compréhension : d’après la dernière explication', () => {
-  assert.equal(mesurerComprehension(undefined), null);
-  assert.deepEqual([carte(0.2, 0), carte(1.3), carte(2.3), carte(8.3), carte(40)].map((c) => mesurerComprehension(c).p), ['D', 'C', 'B', 'A', 'S']);
+test('compréhension : la dernière explication et les questions de quiz', () => {
+  const p = (x) => (mesurerComprehension(x, T) || {}).p, q = (ok, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, { t: i < ok ? 1 : 0, v: 1, d: T }]));
+  assert.equal(p({}), undefined);
+  assert.deepEqual([carte(0.2, 0), carte(1.3), carte(2.3), carte(8.3), carte(40)].map((c) => p({ explication: c })), ['D', 'C', 'B', 'A', 'S']);
+  assert.deepEqual([p({ reponses: q(1, 1) }), p({ reponses: q(2, 2) }), p({ reponses: q(0, 3) })], [undefined, 'S', 'D']);
+  /* le quiz de la partie ne sert que si le chapitre n'a pas assez de questions à lui */
+  const partie = { juste: 2, total: 8, d: T };
+  assert.deepEqual([p({ reponses: q(1, 1), partie }), p({ reponses: q(2, 2), partie })], ['D', 'S']);
+  assert.equal(p({ explication: carte(40), partie }), 'B');
 });
-test('choix : un axe ne touche pas l’autre, un choix se retire', () => {
-  let n = choisir({}, 'x', 'm', 'A', 1);
-  n = choisir(n, 'x', 'c', 'D', 2);
-  assert.deepEqual([choisi(n, 'x', 'm'), choisi(n, 'x', 'c'), choisi(n, 'y', 'm')], ['A', 'D', null]);
-  assert.equal(choisi(choisir(n, 'x', 'm', null, 3), 'x', 'm'), null);
-  assert.deepEqual([palierMoyen([]), palierMoyen([null, 'S', 'B'])], [null, 'A']);
+test('matière : moyenne des chapitres évalués, sans palier quand il y en a trop peu', () => {
+  const m = (score) => ({ score }), vide = (n) => Array(n).fill(null);
+  assert.equal(mesurerCours(vide(5)).p, null);
+  assert.deepEqual(mesurerCours([m(4), ...vide(39)]), { n: 1, total: 40, p: null, score: 4 });
+  assert.equal(mesurerCours([m(4), m(2), ...vide(4)]).p, 'A');
+  assert.equal(mesurerCours([m(4), m(4), ...vide(20)]).p, null);
+  assert.equal(mesurerCours([m(1)]).p, 'C');
 });
 test('grand quiz : le bon nombre, sans doublon, matières équilibrées, et il s’arrête s’il en manque', () => {
   let k = 0;

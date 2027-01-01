@@ -17,11 +17,6 @@ test('quiz : meilleur score, dernier essai le plus récent', () => {
     f('mes-cours-quiz', { q: { best: 4, last: 4, total: 5, essais: 2, d: '2026-12-01' } }, { q: { best: 3, last: 3, total: 5, essais: 3, d: '2026-12-05' } }),
     { q: { best: 4, last: 3, total: 5, essais: 3, d: '2026-12-05' } });
 });
-test('niveaux : par chapitre et par axe, le choix le plus récent, y compris un choix retiré', () => {
-  assert.deepEqual(
-    f('mes-cours-niveaux', { a: { m: { p: 'A', t: 5 }, c: { p: 'D', t: 9 } } }, { a: { m: { p: null, t: 8 }, c: { p: 'S', t: 2 } }, b: { m: { p: 'B', t: 1 } } }),
-    { a: { m: { p: null, t: 8 }, c: { p: 'D', t: 9 } }, b: { m: { p: 'B', t: 1 } } });
-});
 test('Major System : le plus travaillé, sans mélanger bonnes et vues', () => {
   assert.deepEqual(
     f('ms-progress-v2', { 47: { c: 5, v: 6 }, 3: { c: 1, v: 1 } }, { 47: { c: 3, v: 9 }, 4: { c: 2, v: 2 } }),

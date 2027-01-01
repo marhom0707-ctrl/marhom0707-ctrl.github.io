@@ -3,8 +3,8 @@
 import { GENRES, composerQuiz, sansChoix } from '../grand-quiz.mjs';
 import { melanger } from '../memoire.mjs';
 import { tireur } from '../culture.mjs';
-import { fiches, noterFait, rater } from '../culture-page.mjs';
-import { QUIZ, idCarteQuiz } from '../quiz-page.mjs';
+import { fiches, noterFait } from '../culture-page.mjs';
+import { QUIZ, idCarteQuiz, noterQuiz } from '../quiz-page.mjs';
 import { COURS, nomCours } from '../cartes-page.mjs';
 import { lire, ecrire, esc, aujourdhui, K_QUIZ } from '../revisions-commun.mjs';
 import { htmlMatieres, cliquerMatiere, redessiner, garder, puce, lienCours } from './commun.mjs';
@@ -18,7 +18,7 @@ function lireSources() {
   const S = [];
   QUIZ.forEach((f) => f.quiz.forEach((z) => S.push({ c: f.cours, genre: 'comprendre', questions: z.questions.map((q) => ({
     id: idCarteQuiz(z.id, q.q), q: q.q, choix: q.choix, bonne: q.bonne, exp: q.explication, sid: q.source, mem: sansChoix(q.q) ? { q: q.q, a: q.choix[q.bonne] } : null,
-    noter: (juste) => { if (!juste) rater(idCarteQuiz(z.id, q.q)); },
+    noter: (juste) => noterQuiz(z.id, q, juste),
   })) })));
   fiches().forEach((fiche) => fiche.chapitres.forEach(({ section, ch }) => PARTS.forEach(([genre, parts]) => {
     const t = tireur(fiche.nom, Object.fromEntries(parts.filter((p) => ch[p] && ch[p].length).map((p) => [p, ch[p]])));

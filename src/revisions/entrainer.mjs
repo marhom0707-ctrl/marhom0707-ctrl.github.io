@@ -1,11 +1,11 @@
 /* Panneau « S'entraîner » : tous les exercices du site, rangés par type de savoir.
    L'exercice n'est pas recopié : son bloc est emprunté à la page du cours, puis il y retourne (rendre). */
 import { TYPES } from '../savoirs.mjs';
-import { chapitres } from '../chapitres.mjs';
+import { chapitres, mesures } from '../chapitres.mjs';
 import { titreChapitre } from '../explication.mjs';
 import { COURS, nomCours, groupeDe } from '../cartes-page.mjs';
-import { choisi } from '../niveaux.mjs';
-import { lire, esc, K_NIVEAUX } from '../revisions-commun.mjs';
+import { AXES } from '../niveaux.mjs';
+import { esc } from '../revisions-commun.mjs';
 import { htmlMatieres, cliquerMatiere, redessiner, garder, icoCours, lienCours, pl } from './commun.mjs';
 
 const BLOCS = { comprendre: ':scope > .xp:not(.rc), :scope > .ex', raconter: ':scope > .rc', fait: ':scope > .cg', coeur: ':scope > .sr' };
@@ -41,8 +41,8 @@ export default function monter(zone, ctx) {
   function rendre() { empruntes.forEach(({ bloc, place }) => { place.replaceWith(bloc); }); empruntes = []; enCours = null; }
   function dessiner() {
     mats.forEach((c) => { if (!INV[type].some((x) => x.c === c)) mats.delete(c); });      /* matière sans exercice de ce type : le filtre ne resterait pas visible */
-    const L = INV[type].filter((x) => garder(mats, x.c)), niv = lire(K_NIVEAUX, {}), parCours = COURS.filter((c) => L.some((x) => x.c === c.id));
-    const note = (sid) => ['m', 'c'].map((a) => choisi(niv, sid, a)).map((p, i) => (p ? `<i class="rv-l" data-p="${p}" title="${i ? 'Compréhension' : 'Apprentissage'} : ${p}">${p}</i>` : '')).join('');
+    const L = INV[type].filter((x) => garder(mats, x.c)), M = mesures(), parCours = COURS.filter((c) => L.some((x) => x.c === c.id));
+    const note = (sid) => ['m', 'c'].map((a) => (M[sid] && M[sid][a] ? `<i class="rv-l" data-p="${M[sid][a].p}" title="${AXES[a].nom} : ${M[sid][a].p}">${M[sid][a].p}</i>` : '')).join('');
     redessiner(zone, '<div class="rv-portes" role="group" aria-label="Type de savoir">' + Object.keys(TYPES).map((t) =>
       `<button type="button" class="rv-porte" data-type-sv="${t}" data-sv="${t}" aria-pressed="${t === type}"><b>${TYPES[t].nom}</b><span>${COMMENT[t]}</span><small>${pl(INV[t].filter((x) => garder(mats, x.c)).length, 'exercice')}</small></button>`).join('') + '</div>' +
       htmlMatieres(mats, COURS.filter((c) => INV[type].some((x) => x.c === c.id)).map((c) => c.id)) +

@@ -43,10 +43,14 @@ export function rater(id) {
 /* dernière réponse donnée à chaque fait (juste ou non) : mes-cours-series, { 'f:<section>': { empreinte: { t: 1 ou 0, v: vues, d: date } } }.
    Sert à mesurer un chapitre de faits ; ne change aucune date de révision */
 export const cleFaits = (sid) => 'f:' + sid;
-export function noterFait(sid, q, juste) {
-  const tout = lire(K_SERIES, {}), k = cleFaits(sid), p = tout[k] = tout[k] || {}, e = empreinte(q);
+export const cleQuiz = (sid) => 'q:' + sid;      /* la même chose pour les questions de quiz, rangées par chapitre à relire */
+export function garderReponse(k, q, juste) {
+  const tout = lire(K_SERIES, {}), p = tout[k] = tout[k] || {}, e = empreinte(q);
   p[e] = { t: juste ? 1 : 0, v: ((p[e] && p[e].v) || 0) + 1, d: aujourdhui() };
   ecrire(K_SERIES, tout);
+}
+export function noterFait(sid, q, juste) {
+  garderReponse(cleFaits(sid), q, juste);
   return juste ? '' : rater(idCarte(sid, q));
 }
 export const idCarte = (sid, q) => 'cg:' + sid + ':' + empreinte(q);
