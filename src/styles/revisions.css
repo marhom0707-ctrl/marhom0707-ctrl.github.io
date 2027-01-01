@@ -1,9 +1,9 @@
 /* Onglet « Révisions » (src/scripts/revisions.js, src/revisions/) ; la séance du jour garde les styles de tableau.css */
-.rv-onglets{display:grid;grid-template-columns:repeat(6,auto);gap:4px;margin:10px 0 16px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.rv-onglets{display:grid;grid-template-columns:repeat(7,auto);gap:4px;margin:10px 0 16px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .rv-onglets button{min-height:44px;padding:4px 8px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 14px/1.2 var(--f-body);cursor:pointer}
 .rv-onglets button:hover{background:var(--surface2)}
 .rv-onglets button[aria-selected=true]{background:var(--acc);color:var(--acc-on);font-weight:600}
-@media (max-width:640px){.rv-onglets{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.rv-onglets{grid-template-columns:repeat(3,1fr)}.rv-onglets button:first-child{grid-column:1/-1}}
 .rv-p{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .rv-p[hidden]{display:none}
 .rv-p section,.rv-p>details{margin:0}
@@ -101,6 +101,38 @@ button.rv-case:hover{outline:2px solid var(--ink)}
 .rv-leg .rv-case{width:20px;height:20px;border-radius:5px}
 .rv-case i{display:block;width:100%;background:var(--et)}
 [data-etat="solide"]{--et:#1F8A5B}[data-etat="encours"]{--et:#F0CB46}[data-etat="fragile"]{--et:#EE9440}[data-etat="efface"]{--et:#C8432F}
+
+/* calendrier : jours passés en gris, jours à venir dans la couleur de la page, plus foncés quand ils sont chargés */
+.rv-cal{width:100%;margin:0;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.rv-cal th{padding:0;border:0;background:none;color:var(--muted);font:500 13px var(--f-body);text-align:center;text-transform:none;letter-spacing:0}
+.rv-cal td{padding:0;border:0;background:none}
+.rv-jr{--f:0%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:60px;padding:2px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--acc) var(--f),var(--surface));color:var(--ink);font:500 13px/1.2 var(--f-body)}
+button.rv-jr{cursor:pointer}
+button.rv-jr:hover{border-color:var(--ink)}
+.rv-jr b{min-height:22px;font:600 18px/22px var(--f-head)}
+.rv-jr[data-f="1"]{--f:14%}.rv-jr[data-f="2"]{--f:32%}
+.rv-jr[data-f="3"]{--f:100%;color:var(--acc-on)}
+.rv-jr.passe{border-color:transparent;background:none;color:var(--muted)}
+.rv-jr[aria-current=date] span{padding:0 6px;border-radius:8px;background:var(--ink);color:var(--surface)}
+.rv-jr[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
+.rv-jr.fait{background:var(--surface2);border-color:var(--metal-edge)}
+.rv-cle{width:18px;height:18px;border-radius:5px;background:color-mix(in srgb,var(--acc) 32%,var(--surface));border:1px solid var(--line)}
+.rv-cle.fait{background:var(--surface2);border-color:var(--metal-edge)}
+.rv-cal+.rv-leg{margin-top:8px}
+.rv-faits{margin:0;padding:0;list-style:none}
+.rv-faits li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-left:5px solid var(--acc);border-bottom:1px solid var(--line);background:var(--surface)}
+.rv-faits .ico{color:var(--acc)}.rv-faits b{flex:1;font-weight:500}.rv-faits small{font-size:14px;color:var(--muted)}
+.rv-mois{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rv-mois h2{margin:0;font-size:20px}
+.rv-mois button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.rv-mois button[disabled]{opacity:.35;cursor:default}
+.rv-mois .ico{width:20px;height:20px}
+.rv-jour-d{display:grid;gap:8px}
+.rv-jour-d h2{margin:0;font-size:20px}
+.rv-jour-d p{margin:0}
+.rv-liste .rv-q{padding:10px 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.rv-prev{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:var(--surface2);max-width:none}
+@media (max-width:640px){.rv-cal{border-spacing:2px}.rv-jr{height:54px}.rv-jr b{font-size:17px}}
 
 /* frise à remplir */
 .rv-jeu{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}

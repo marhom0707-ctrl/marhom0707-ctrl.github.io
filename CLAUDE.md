@@ -120,13 +120,14 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 ## Onglet Révisions
 
-- Page `#revisions` (pas un cours : absente de `cours.json`), demandée par Marine le 1er janvier 2027. L'accueil garde le nombre de cartes du jour et un bouton. Six panneaux ; lien direct : `data-go="revisions:rv-quiz"`.
+- Page `#revisions` (pas un cours : absente de `cours.json`), demandée par Marine le 1er janvier 2027. L'accueil garde le nombre de cartes du jour et un bouton. Sept panneaux ; lien direct : `data-go="revisions:rv-quiz"`.
 - **Aujourd'hui** (`tableau-de-bord.js`) : durée choisie (`temps` dans `mes-cours-reglages`, 0 = tout), thèmes, ordre. `limiter()` prend d'abord les cartes qui s'oublient le plus ; temps par carte dans `duree()` (`cartes-page.mjs`).
+- **Calendrier** (`src/revisions/calendrier.mjs`, demandé par Marine le 1er janvier 2027) : révisions faites, cartes à venir par jour, et les réglages du rythme (`nouvelles`, `retention`), avec une estimation du nombre de cartes par jour (`prevoir()` dans `memoire.mjs`). Les dates sont seulement lues. Révisions faites : `mes-cours-journal`, rempli par `noterJournal()` ; avant ce journal, la dernière révision de chaque carte donne un minimum (`faites()`).
 - **S'entraîner** : les exercices des cours par type de savoir. Un bloc (`.xp`, `.rc`, `.cg`, `.sr`, `.ex`) est déplacé dans le panneau, puis remis à sa place : ne pas le cloner. Un nouvel exercice placé directement dans une section est repris tout seul.
 - **Points faibles** : `faiblesse()` (une carte compte ses « à revoir » dans `o`), séries lentes, quiz sous 80 %, chapitres classés C ou D. Une question de quiz ratée crée la carte `qz:<quiz>:<empreinte>`, une date mal placée `cg:…` ou `dt:<section>:<empreinte>`.
 - **Mes niveaux** : des tier lists S à D, une pour toutes les matières et une par matière, pour l'apprentissage (`m`) et la compréhension (`c`, chapitres à comprendre, ou à raconter si le cours a des quiz). Choix de Marine : c'est le site qui classe, elle ne se note pas. Tout est recalculé à l'affichage (`mesures()` dans `chapitres.mjs`, seuils dans `niveaux.mjs`), rien n'est enregistré. Sources : cartes, questions de faits (`f:<section>`), séries rapides, explications, questions de quiz (`q:<section>` dans `mes-cours-series`, sinon le score du quiz de la partie). Sans assez de réponses : « Pas encore évalué », jamais un mauvais palier. La carte de la mémoire utilise la même mesure.
 - **Dates et noms** : frise à remplir (dates de la page Chronologie), photos à relier (`photos.json`, par les pages). **Grand quiz** : records dans `mes-cours-quiz`, clés `grand-5` à `grand-40`.
-- Marine ne veut pas d'examen blanc. Le calendrier des révisions lui a été proposé, elle n'a pas répondu.
+- Marine ne veut pas d'examen blanc.
 
 ## Solfège
 
@@ -255,4 +256,4 @@ npm test            # les deux
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-journal`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

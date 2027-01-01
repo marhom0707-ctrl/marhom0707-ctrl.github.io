@@ -3,7 +3,7 @@
 import { seExplique, pointsChapitre, titreChapitre, idExplication } from '../explication.mjs';
 import { estType } from '../savoirs.mjs';
 import { suites } from '../memoire.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTES, K_REGL } from '../revisions-commun.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, noterJournal, K_CARTES, K_REGL } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -44,6 +44,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, K_CARTE
       Array.prototype.forEach.call(z.querySelectorAll('.db-r'), function (b) {
         b.addEventListener('click', function () {
           var r = +b.getAttribute('data-r'), store = lire(K_CARTES, {});
+          if (!store[id] || store[id].l !== aujourdhui()) noterJournal(section.closest('.page').id.slice(2), r);
           store[id] = suites(store[id], aujourdhui(), id, lire(K_REGL, {}).retention)[r];
           ecrire(K_CARTES, store);
           brouillon = '';

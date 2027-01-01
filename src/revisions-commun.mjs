@@ -5,6 +5,17 @@ export const K_CARTES = 'mes-cours-cartes';    /* { idCarte: carte } : voir memo
 export const K_REGL = 'mes-cours-reglages';    /* { nouvelles, retention, temps (minutes, 0 : tout), ordre, choix, tout: { cours: true }, intro: { d, n } } */
 export const K_SERIES = 'mes-cours-series';   /* { série: { élément: { t, v } } } : voir serie.mjs */
 export const K_QUIZ = 'mes-cours-quiz';       /* { quiz: { best, last, total, essais, d } } ; grand quiz : clé grand-<nombre de questions> */
+export const K_LUS = 'mes-cours-lus';          /* { cours: { idSection: 'AAAA-MM-JJ' } } */
+export const NOUVELLES_PAR_JOUR = 10;
+export const K_JOURNAL = 'mes-cours-journal';  /* révisions faites : { 'AAAA-MM-JJ': { cours: { v: cartes vues, s: sues } } } */
+/* une carte révisée aujourd'hui ; r : 0 à revoir, 1 à 3 sue. À appeler une fois par carte et par jour */
+export function noterJournal(c, r) {
+  const J = lire(K_JOURNAL, {}), t = aujourdhui(), j = J[t] = J[t] || {}, x = j[c] = j[c] || { v: 0, s: 0 };
+  x.v++; if (r) x.s++;
+  ecrire(K_JOURNAL, J);
+}
+/* combien de nouvelles cartes il reste à voir aujourd'hui */
+export const resteNouvelles = (regl, t) => Math.max(0, (regl.nouvelles || NOUVELLES_PAR_JOUR) - (regl.intro && regl.intro.d === t ? regl.intro.n : 0));
 export const NOTES = ['À revoir', 'Difficile', 'Moyen', 'Facile'];
 
 export function lire(cle, defaut) {

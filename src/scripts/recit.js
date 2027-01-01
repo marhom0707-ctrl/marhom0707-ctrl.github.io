@@ -4,7 +4,7 @@ import { episodes } from '../recit.mjs';
 import { estType } from '../savoirs.mjs';
 import { titreChapitre, idExplication } from '../explication.mjs';
 import { suites, melanger } from '../memoire.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, K_CARTES, K_REGL } from '../revisions-commun.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, noterJournal, K_CARTES, K_REGL } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -76,6 +76,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       Array.prototype.forEach.call(z.querySelectorAll('.db-r'), function (b) {
         b.addEventListener('click', function () {
           var r = +b.getAttribute('data-r'), store = lire(K_CARTES, {});
+          if (!store[id] || store[id].l !== aujourdhui()) noterJournal(section.closest('.page').id.slice(2), r);
           store[id] = suites(store[id], aujourdhui(), id, lire(K_REGL, {}).retention)[r];
           ecrire(K_CARTES, store);
           brouillon = '';

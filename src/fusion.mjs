@@ -38,6 +38,8 @@ const REGLES = {
   }),
   /* réglages : ceux de cet appareil, plus les cours cochés ailleurs */
   'mes-cours-reglages': (a, b) => ({ ...(estObjet(b) ? b : {}), ...(estObjet(a) ? a : {}), tout: union(a && a.tout, b && b.tout) }),
+  /* révisions faites : { date: { cours: { v: vues, s: sues } } } ; par jour et par cours, l'appareil qui en a compté le plus */
+  'mes-cours-journal': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, plusVue)),
   /* séries rapides : { série: { élément: { t: temps en ms ou 0, v: vues } } } ; par élément, le plus travaillé */
   'mes-cours-series': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, plusVue)),
   /* Major System, centaines et milliers, échiquier : {c: bonnes, v: vues} par élément */
