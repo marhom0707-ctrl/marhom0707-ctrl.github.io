@@ -290,7 +290,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   function remettreAZero() {
     if (!window.confirm('Remettre à zéro la progression de tous les cours, sauf Major System et Pokémon ? Tes autres appareils connectés seront remis à zéro aussi.')) return;
     var avant = lireTout();
-    try { localStorage.setItem(K_AVANT, JSON.stringify({ date: new Date().toISOString(), donnees: avant })); }
+    /* deuxième remise à zéro : la copie garde aussi ce que contenait la première */
+    var copie = Object.assign({}, avant), c = lire(K_AVANT, null);
+    delete copie[K_RAZ];
+    if (c && c.donnees) copie = Object.assign(copie, fusionnerTout(copie, c.donnees, CLES));
+    try { localStorage.setItem(K_AVANT, JSON.stringify({ date: new Date().toISOString(), donnees: copie })); }
     catch (e) { messageRaz('Pas assez de place pour garder une copie : rien n’a été effacé. Enregistre d’abord un fichier de sauvegarde.', true); return; }
     var apres = vider(avant);
     apres[K_RAZ] = JSON.stringify({ t: Date.now() });

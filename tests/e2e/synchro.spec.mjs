@@ -175,7 +175,8 @@ test('remise à zéro : rien ne revient d’un appareil en retard, même sur une
   await p.locator('#db-raz summary').click();
   await Promise.all([p.waitForEvent('load'), p.click('#db-raz-ok')]);
   await p.locator('#db').waitFor();
-  const raz = (await local(p, 'mes-cours-raz')).t, L = () => serveur.rows[UTILISATEUR.id];
+  let raz = (await local(p, 'mes-cours-raz')).t;
+  const L = () => serveur.rows[UTILISATEUR.id];
   await expect.poll(() => L()['mes-cours-lus@' + raz]).toBe('{}');
   expect(L()['mes-cours-lus']).toBeUndefined();
   expect(Object.keys(await local(p, 'mes-cours-cartes'))).toEqual(['ms:47']);
@@ -192,6 +193,11 @@ test('remise à zéro : rien ne revient d’un appareil en retard, même sur une
   await p.waitForTimeout(800);
   expect(await local(p, 'mes-cours-lus')).toEqual({});
 
+  /* une deuxième remise à zéro ne perd pas la copie de la première */
+  await p.locator('#db-raz summary').click();
+  await Promise.all([p.waitForEvent('load'), p.click('#db-raz-ok')]);
+  await p.locator('#db').waitFor();
+  raz = (await local(p, 'mes-cours-raz')).t;
   await p.locator('#db-raz summary').click();
   await Promise.all([p.waitForEvent('load'), p.click('#db-raz-non')]);
   await p.locator('#db').waitFor();
