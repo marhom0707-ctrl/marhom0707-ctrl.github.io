@@ -5,6 +5,7 @@ test.use({ viewport: { width: 420, height: 900 } });
 test.describe('schémas ajoutés aux cours', () => {
   test('moteur : une pièce cliquée s’allume avec sa ligne de la liste', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#eng');
     await page.click('#eng #piston', { force: true });
     await expect(page.locator('#piston')).toHaveClass(/nd-sel/);
     await expect(page.locator('#cycle dl.parts dt').first()).toHaveClass(/nd-on/);
@@ -26,8 +27,10 @@ test.describe('schémas ajoutés aux cours', () => {
 
   test('symptôme → cause : une ligne du tableau est mise en évidence', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#nd-sym-refroidissement');
     await page.click('#nd-sym-refroidissement button[data-k="2"]');
     await expect(page.locator('#refroidissement tr.nd-hl')).toHaveCount(1);
+    await voir(page, '#nd-sym-electricite');
     await page.click('#nd-sym-electricite button[data-k="4"]');
     await expect(page.locator('#electricite tr.nd-hl')).toHaveCount(1);
   });

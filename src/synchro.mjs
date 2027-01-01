@@ -130,7 +130,8 @@ function lireLocal(cles) {
 }
 
 /* Fusionne cet appareil et le service.
-   appliquer : écrit aussi le résultat sur cet appareil (au chargement de la page) ;
+   appliquer : écrit aussi le résultat sur cet appareil (au chargement de la page) ; une fonction est consultée après la réponse
+   du service : la personne a pu commencer un exercice entre-temps ;
    sinon on ne fait qu'envoyer la fusion (la page n'est pas touchée). */
 export async function synchroniser(cles, { appliquer = false } = {}) {
   const s = await jeton();
@@ -143,7 +144,11 @@ export async function synchroniser(cles, { appliquer = false } = {}) {
   const change = Object.keys(fusion).some((k) => !(k in locales) || !memes(locales[k], fusion[k]));
   const pousse = Object.keys(aEnvoyer).some((k) => !(k in distantes) || !memes(distantes[k], aEnvoyer[k]));
   if (pousse) await ecrireEnLigne(s, aEnvoyer);
-  if (appliquer && change) Object.keys(fusion).forEach((k) => { try { localStorage.setItem(k, fusion[k]); } catch (e) { /* ignore */ } });
+  const ecrit = change && (typeof appliquer === 'function' ? appliquer() : appliquer);
+  if (ecrit) {
+    const f = fusionnerTout(lireLocal(cles), distantes, cles);      /* l'appareil a pu changer pendant l'échange */
+    Object.keys(f).forEach((k) => { try { localStorage.setItem(k, f[k]); } catch (e) { /* ignore */ } });
+  }
   marquerSynchro();
-  return { connecte: true, change: appliquer && change, pousse };
+  return { connecte: true, change: !!ecrit, attend: change && !ecrit, pousse };
 }

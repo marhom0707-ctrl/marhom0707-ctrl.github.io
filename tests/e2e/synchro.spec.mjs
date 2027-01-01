@@ -136,6 +136,34 @@ test('envoi quand la page passe en arrière-plan, jeton expiré rafraîchi', asy
   await expect.poll(() => serveur.appels.filter((x) => x.includes('/auth/v1/token')).length).toBeGreaterThan(avant);
 });
 
+test('page restée ouverte : au retour, l’accueil reprend l’autre appareil, un cours ouvert n’est pas rechargé', async () => {
+  const p = A.page;
+  const voirPage = (v) => p.evaluate((x) => { Object.defineProperty(document, 'visibilityState', { value: x, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+  const absence = async () => {
+    await voirPage('hidden');
+    await p.waitForTimeout(500);
+    const l = JSON.parse(serveur.rows[UTILISATEUR.id]['mes-cours-lus'] || '{}'), n = 'x' + serveur.appels.length;
+    l.echecs = { ...l.echecs, [n]: '2026-12-20' };
+    serveur.rows[UTILISATEUR.id]['mes-cours-lus'] = JSON.stringify(l);
+    await p.evaluate(() => { const d = Date.now; Date.now = () => d() + 40000; });
+    return n;
+  };
+  await p.waitForTimeout(500);
+  let n = await absence();
+  await Promise.all([p.waitForEvent('load'), voirPage('visible')]);
+  await expect.poll(async () => (await local(p, 'mes-cours-lus'))?.echecs?.[n]).toBeTruthy();
+
+  await p.evaluate(() => { location.hash = 'moto'; window.temoin = 1; });
+  await p.locator('#p-moto:not([hidden])').waitFor();
+  n = await absence();
+  await voirPage('visible');
+  await p.waitForTimeout(800);
+  expect(await p.evaluate(() => window.temoin)).toBe(1);
+  await p.evaluate(() => { location.hash = 'accueil'; });
+  await expect.poll(async () => (await local(p, 'mes-cours-lus'))?.echecs?.[n]).toBeTruthy();
+  await p.locator('#db').waitFor();
+});
+
 test('effacer la copie en ligne, se déconnecter : la progression de l’appareil reste', async () => {
   const p = A.page;
   await ouvrirSync(p);

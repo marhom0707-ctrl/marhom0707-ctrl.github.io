@@ -1102,6 +1102,7 @@ function updateSuivi() {
     if (confirm('Réinitialiser toute ta progression de solfège ?')) {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
       progress = loadProgress();
+      progress.raz = Date.now();      /* la synchronisation ne reprend pas ce qui date d'avant (fusion.mjs) */
       saveProgress(progress);
       updateSound();
       updateSuivi();

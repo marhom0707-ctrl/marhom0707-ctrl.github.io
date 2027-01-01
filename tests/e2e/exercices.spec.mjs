@@ -13,6 +13,7 @@ test.describe('exercices variés', () => {
     await ouvrir(page, 'automobile');
     for (const sid of [...new Set(auto.filter((x) => x.type === 'muet').map((x) => x.section))]) {
       const L = auto.filter((x) => x.type === 'muet' && x.section === sid), b = page.locator('#ex-' + sid);
+      await voir(page, '#ex-' + sid);
       await b.locator('[data-t="muet"]').click();
       const x = L[0];
       await expect(b.locator('.ex-mk')).toHaveCount(x.pieces.length);
@@ -75,6 +76,7 @@ test.describe('exercices variés', () => {
 
   test('schéma muet de mémoire : accents, article et faute de frappe acceptés, résultat final', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#ex-revision3');
     const b = page.locator('#ex-revision3'), x = parId('muet-huile');
     await b.locator('[data-t="muet"]').click();
     await b.getByRole('button', { name: 'De mémoire' }).click();
@@ -93,6 +95,7 @@ test.describe('exercices variés', () => {
 
   test('remise en ordre : erreur signalée, correction, puis réussite', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#ex-revision4');
     const b = page.locator('#ex-revision4'), x = parId('ordre-eau');
     await b.locator('[data-t="ordre"]').click();
     const poser = (t) => b.locator('.ex-pool').getByRole('button', { name: t, exact: true }).click();
@@ -107,6 +110,7 @@ test.describe('exercices variés', () => {
 
   test('panne : indices à la demande, conclusion, phrase du cours', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#ex-revision4');
     const b = page.locator('#ex-revision4');
     await b.locator('[data-t="panne"]').click();
     const cas = await b.locator('.ex-z .nd-q').first().textContent(), x = auto.find((e) => e.cas === cas);
@@ -121,6 +125,7 @@ test.describe('exercices variés', () => {
 
   test('trouver l’erreur : phrase juste, phrase fausse, correction', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#ex-revision5');
     const b = page.locator('#ex-revision5');
     await b.locator('[data-t="erreur"]').click();
     const titre = await b.locator('.ex-z .nd-n').textContent(), x = auto.find((e) => e.type === 'erreur' && e.titre === titre);
@@ -183,6 +188,7 @@ test.describe('exercices variés', () => {
 
   test('les exercices ne sortent pas dans la recherche', async ({ page }) => {
     await ouvrir(page, 'automobile');
+    await voir(page, '#ex-revision7');
     await page.locator('#ex-revision7 [data-t="erreur"]').click();
     await ouvrir(page, 'accueil');
     await page.fill('#hm-q', 'S’entraîner autrement');

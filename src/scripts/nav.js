@@ -29,7 +29,17 @@
 
   function ic(n) { return '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'"); }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’]/g, "'"); }
+  /* mot déjà passé par norm() → expression qui le retrouve dans le texte d'origine, avec ses accents et ses œ */
+  var VARIANTES = { a: 'aàâä', c: 'cç', e: 'eéèêë', i: 'iîï', n: 'nñ', o: 'oôö', u: 'uùûü', y: 'yÿ' };
+  function motif(t) {
+    return t.replace(/oe|ae|[\s\S]/g, function (x) {
+      if (x === 'oe') return '(?:œ|[oôö][eéèêë])';
+      if (x === 'ae') return '(?:æ|[aàâä][eéèêë])';
+      if (x === "'") return "['’]";
+      return VARIANTES[x] ? '[' + VARIANTES[x] + ']' : x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    });
+  }
   function isRev(sec) { return /revis|reviser|^quiz-/.test(sec.id || ''); }
   function titleOf(sec) {
     var h = sec.querySelector('h2');
@@ -174,22 +184,19 @@
     if (!IDX) buildIdx();
     var toks = norm(q).split(/\s+/).filter(Boolean), res = [];
     IDX.forEach(function (e) {
-      var ok = true, score = 0, first = -1;
+      var ok = true, score = 0;
       toks.forEach(function (t) {
-        var k = e.n.indexOf(t);
-        if (k < 0) ok = false; else { if (first < 0 || k < first) first = k; if (e.tn.indexOf(t) >= 0) score += 10; }
+        if (e.n.indexOf(t) < 0) ok = false; else if (e.tn.indexOf(t) >= 0) score += 10;
       });
-      if (ok) res.push({ e: e, score: score, first: first });
+      if (ok) res.push({ e: e, score: score });
     });
     res.sort(function (a, b) { return b.score - a.score; });
     return { toks: toks, list: res.slice(0, 30), total: res.length };
   }
   function snippet(r, toks) {
-    var t = r.e.txt, a = Math.max(0, r.first - 50), s = t.slice(a, r.first + 110);
-    s = esc(s);
-    toks.forEach(function (tk) {
-      try { s = s.replace(new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); } catch (e) { /* ignore */ }
-    });
+    var re = new RegExp('(' + toks.slice().sort(function (x, y) { return y.length - x.length; }).map(motif).join('|') + ')', 'i');
+    var t = r.e.txt, first = Math.max(0, t.search(re)), a = Math.max(0, first - 50);
+    var s = t.slice(a, first + 110).split(new RegExp(re.source, 'ig')).map(function (x, i) { return i % 2 ? '<mark>' + esc(x) + '</mark>' : esc(x); }).join('');
     return (a > 0 ? '… ' : '') + s + ' …';
   }
   function resHtml(r, v) {
@@ -455,9 +462,12 @@
       if (r.top < sr.top + 60 || r.bottom > sr.bottom - 20) side.scrollTop += r.top - sr.top - sr.height / 3;
     }
   }
-  /* change de séance (-1 : le programme) et remonte en haut */
-  function allerSeance(k) {
+  /* change de séance (-1 : le programme) et remonte en haut. La séance est notée dans l'adresse (#moto/mt-freins, son premier chapitre) :
+     le retour arrière et le rechargement la retrouvent (aiguillage.js). remplacer : sans ajouter d'étape à l'historique */
+  function allerSeance(k, remplacer) {
     montrerSeance(current, k);
+    var g = groupsOf(current)[seance], h = '#' + current + (g ? '/' + g.secs[0].id : '');
+    if (location.hash !== h) { try { history[remplacer ? 'replaceState' : 'pushState'](null, '', h); } catch (e) { /* ignore */ } }
     secs = visibles(current);
     buildSide(current);
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
@@ -505,7 +515,7 @@
       if (!parSeance(e.detail.page) || e.detail.page !== current) return;
       var k = -1;
       groupsOf(current).forEach(function (g, i) { if (g.secs.some(function (s) { return s.id === e.detail.id; })) k = i; });
-      if (k !== seance || k < 0) allerSeance(k);
+      if (k !== seance || k < 0) allerSeance(k, e.detail.remplacer);
     });
     /* le nom du cours déjà ouvert, dans la barre latérale, ramène au programme */
     var side = $('side');

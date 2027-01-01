@@ -48,7 +48,7 @@ test.describe('ordinateur', () => {
   });
 
   test('la barre latérale liste les chapitres du cours ouvert et mène au chapitre', async ({ page }) => {
-    await ouvrir(page, 'automobile');
+    await ouvrir(page, 'electronique');
     const liens = page.locator('#side-chap a');
     expect(await liens.count()).toBeGreaterThanOrEqual(10);
     const cible = liens.nth(3);
@@ -109,6 +109,55 @@ test.describe('ordinateur', () => {
     await page.fill('#hm-q', 'zzzzqqq');
     await expect(page.locator('#hm-res')).toContainText('Rien trouvé');
   });
+
+  test('la recherche accepte « oe » pour « œ » et surligne les mots accentués', async ({ page }) => {
+    await ouvrir(page);
+    for (const [q, mot] of [['oedipe', 'Œdipe'], ['soeur', 'sœur'], ['meduse', 'Méduse'], ['héra', 'Héra']]) {
+      await page.fill('#hm-q', q);
+      await expect(page.locator('#hm-res mark', { hasText: mot }).first()).toBeVisible();
+    }
+    await page.fill('#hm-q', 'mark & <b');
+    await expect(page.locator('#hm-res b b')).toHaveCount(0);
+  });
+
+  test('cours par séance : rechargement et retour arrière gardent la séance et la hauteur de lecture', async ({ page }) => {
+    await ouvrir(page, 'automobile');
+    await page.locator('#p-automobile .pr a', { hasText: 'Séance 2' }).click();
+    await expect(page).toHaveURL(/#automobile\/distribution$/);
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await page.waitForTimeout(400);
+    await page.reload();
+    await expect(page.locator('#distribution')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => Math.abs(window.scrollY - 900))).toBeLessThan(5);
+    await page.locator('#p-automobile .sc-bas a').last().click();
+    await expect(page.locator('#huile')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('#distribution')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await page.goBack();
+    await expect(page.locator('#p-automobile > section:visible')).toHaveCount(0);
+    await page.goBack();
+    await page.goForward();
+    await expect(page.locator('#p-automobile .pr a').first()).toBeVisible();
+    await page.goForward();
+    await expect(page.locator('#distribution')).toBeVisible();
+  });
+
+  for (const theme of ['light', 'dark'])
+    test(`en-têtes des cours lisibles (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      for (const [c, sel] of [['mathematiques', '.note'], ['automobile', '.nd-t'], ['cryptographie', '.nd-t'], ['solfege', '.lvl']]) {
+        await ouvrir(page, c);
+        const r = await page.locator(`#p-${c} > header ${sel}`).first().evaluate((e) => {
+          const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+          const lum = (coul) => { cv.fillStyle = coul; cv.fillRect(0, 0, 1, 1); const v = Array.from(cv.getImageData(0, 0, 1, 1).data).slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+          let f = e; while (getComputedStyle(f).backgroundColor === 'rgba(0, 0, 0, 0)') f = f.parentElement;
+          const a = lum(getComputedStyle(e).color), b = lum(getComputedStyle(f).backgroundColor);
+          return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+        });
+        expect(r, `${c} ${sel}`).toBeGreaterThan(4.5);
+      }
+    });
 
   test('la barre du chapitre suit la lecture et passe d’un chapitre à l’autre', async ({ page }) => {
     await ouvrir(page, 'automobile');

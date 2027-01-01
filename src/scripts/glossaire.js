@@ -4,7 +4,7 @@
   var q = document.getElementById('gl-q');
   var pe = document.getElementById('p-glossaire');
   if (!q || !pe) return;
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'"); }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’]/g, "'"); }
   var items = Array.prototype.map.call(pe.querySelectorAll('.gl-t'), function (el) { return { el: el, n: norm(el.textContent) }; });
   var secs = pe.querySelectorAll('section');
   var vide = pe.querySelector('.gl-vide');

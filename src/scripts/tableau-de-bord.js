@@ -26,7 +26,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   var POKEMON = 1025;                   /* nombre de Pokémon dans src/pokemon.json */
 
   /* ---------- chapitres parcourus ---------- */
-  /* Un chapitre compte comme parcouru quand son bas est passé à l'écran. */
+  /* Un chapitre compte comme parcouru quand la page s'arrête sur son bas, dans les trois quarts inférieurs de l'écran :
+     les chapitres traversés par un saut ou un défilement rapide ne comptent pas, ni celui dont la fin dépasse à peine en haut. */
   function suivreLecture() {
     var page = D.documentElement.getAttribute('data-page');
     if (!page || page === 'accueil' || page === 'revisions') return;
@@ -37,19 +38,15 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       var s = pe.children[i];
       if (s.tagName !== 'SECTION' || !s.id || s.classList.contains('quiz')) continue;
       var r = s.getBoundingClientRect();
-      if (r.bottom > 0 && r.bottom <= H + 40 && r.top < H) {
+      if (r.bottom > H / 4 && r.bottom <= H + 40 && r.top < H) {
         if (!lus[page]) lus[page] = {};
         if (!lus[page][s.id]) { lus[page][s.id] = t; change = true; }
       }
     }
     if (change) ecrire(K_LUS, lus);
   }
-  var attente = false;
-  function surDefilement() {
-    if (attente) return;
-    attente = true;
-    requestAnimationFrame(function () { attente = false; suivreLecture(); });
-  }
+  var PAUSE = 600, attente = null;      /* millisecondes sans défiler */
+  function surDefilement() { clearTimeout(attente); attente = setTimeout(suivreLecture, PAUSE); }
 
   /* ---------- thèmes choisis ---------- */
   /* regl.choix : { cours: [] (tout le cours) ou [parties choisies] } ; vide ou absent = tous les cours */
@@ -323,6 +320,12 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     return h + '<p class="db-lab" id="db-l2">Ordre des cartes</p><div class="db-puces" role="group" aria-labelledby="db-l2">' +
       puce('data-ordre="hasard"', alea, 'Aléatoire') + puce('data-ordre="theme"', !alea, 'Thème par thème') + '</div></div>';
   }
+  /* active ou désactive toutes les cartes d'un cours ; la date du changement sert à la synchronisation (fusion.mjs) */
+  function activer(r, c, oui) {
+    r.tout = r.tout || {}; r.toutMaj = r.toutMaj || {};
+    if (oui) r.tout[c] = true; else delete r.tout[c];
+    r.toutMaj[c] = Date.now();
+  }
   function regler(modif) { var r = lire(K_REGL, {}); modif(r); ecrire(K_REGL, r); S = null; rendre(); }
   function basculer(liste, x) { var i = liste.indexOf(x); if (i >= 0) liste.splice(i, 1); else liste.push(x); return liste; }
   function brancherThemes(bloc) {
@@ -368,8 +371,10 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     var ouverts = Array.prototype.map.call(bloc.querySelectorAll('.db-det'), function (d) { return d.open; });
     return function () { Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; }); };
   }
+  var jourAffiche = '';
   function rendre() {
     var e = etat();
+    jourAffiche = aujourdhui();
     rendreAccueil(e);
     rendreJour(e);
   }
@@ -432,16 +437,32 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     var clic = function (id, f) { if ($(id)) $(id).addEventListener('click', f); };
     clic('db-go', function () { demarrer(false); });
     clic('db-avance', function () { demarrer(true); });
-    clic('db-activer', function () { regler(function (r) { r.tout = r.tout || {}; Object.keys(r.choix).forEach(function (c) { r.tout[c] = true; }); }); });
+    clic('db-activer', function () { regler(function (r) { Object.keys(r.choix).forEach(function (c) { activer(r, c, true); }); }); });
     brancherThemes(bloc);
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-cours input'), function (i) {
       i.addEventListener('change', function () {
-        var r = lire(K_REGL, {}); r.tout = r.tout || {};
-        if (i.checked) r.tout[i.getAttribute('data-c')] = true; else delete r.tout[i.getAttribute('data-c')];
+        var r = lire(K_REGL, {});
+        activer(r, i.getAttribute('data-c'), i.checked);
         ecrire(K_REGL, r); rendre();
       });
     });
     if (S) afficherSeance();
+  }
+
+  /* page restée ouverte : au changement de jour, les cartes du jour sont recalculées (une séance en cours va à son terme) */
+  function nouveauJour() {
+    if (S || D.visibilityState === 'hidden' || jourAffiche === aujourdhui()) return;
+    rendre();
+    D.dispatchEvent(new CustomEvent('revisions:nouveau-jour'));
+  }
+  D.addEventListener('visibilitychange', nouveauJour);
+  window.addEventListener('pageshow', nouveauJour);
+  setInterval(nouveauJour, 60000);
+  /* recharger la page ne fait rien perdre : accueil, ou séance du jour pas commencée (synchro-ui.mjs) */
+  function calme() {
+    var page = D.documentElement.getAttribute('data-page'), a = D.activeElement;
+    if (S || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || D.documentElement.classList.contains('sh-open')) return false;
+    return page === 'accueil' || (page === 'revisions' && !$('rv-aujourdhui').hidden);
   }
 
   function surFamille(id) { return ((window.SITE && window.SITE.familles) || []).some(function (f) { return f.id === id; }); }
@@ -450,10 +471,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   D.addEventListener('cours:page', function (ev) {
     if (ev.detail === 'accueil' || ev.detail === 'revisions') apresAccueil();
     else if (surFamille(ev.detail)) enrichirCartesCours(etat());
-    else setTimeout(suivreLecture, 400);
+    else surDefilement();
   });
+  D.addEventListener('cours:section', surDefilement);
   window.addEventListener('scroll', surDefilement, { passive: true });
   /* nav.js construit l'accueil au chargement : on complète juste après */
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', demarrage); else demarrage();
-  demarrerSynchro(CLES, function () { rendre(); });
+  demarrerSynchro(CLES, function () { rendre(); }, calme);
 })();

@@ -38,9 +38,16 @@ const REGLES = {
     const recent = texte(y && y.d) > texte(x && x.d) ? y : x;
     return { ...recent, best: max(x && x.best, y && y.best), essais: max(x && x.essais, y && y.essais) };
   }),
-  /* réglages : ceux de cet appareil, plus les cours cochés ailleurs */
+  /* réglages : ceux de cet appareil, plus les cours activés ailleurs ; toutMaj : pour chaque cours, le dernier changement gagne */
   'mes-cours-reglages': (a, b) => {
     const x = estObjet(a) ? a : {}, y = estObjet(b) ? b : {}, sortie = { ...y, ...x, tout: union(x.tout, y.tout) };
+    const xm = estObjet(x.toutMaj) ? x.toutMaj : {}, ym = estObjet(y.toutMaj) ? y.toutMaj : {};
+    Object.keys({ ...xm, ...ym }).forEach((c) => {
+      if (num(xm[c]) === num(ym[c])) return;
+      const cote = num(ym[c]) > num(xm[c]) ? y : x;
+      if (cote.tout && cote.tout[c]) sortie.tout[c] = true; else delete sortie.tout[c];
+    });
+    if (x.toutMaj || y.toutMaj) sortie.toutMaj = parEntree(xm, ym, max);
     /* pauses : le dernier changement gagne, sur tous les appareils */
     if (num(y.pauseMaj) > num(x.pauseMaj)) ['repos', 'pauses', 'pauseMaj'].forEach((k) => { if (y[k] === undefined) delete sortie[k]; else sortie[k] = y[k]; });
     return sortie;
@@ -64,9 +71,11 @@ const REGLES = {
     if (num(y && y.n) !== num(x && x.n)) return num(y && y.n) > num(x && x.n) ? y : x;
     return num(y && y.t) > num(x && x.t) ? y : x;
   }),
-  /* solfège : leçons terminées et badges réunis, meilleurs scores, plus de points */
+  /* solfège : leçons terminées et badges réunis, meilleurs scores, plus de points.
+     raz : date de la dernière remise à zéro ; ce qui vient d'avant elle n'est pas repris */
   'solfege-progress-v1': (a, b) => {
     const x = estObjet(a) ? a : {}, y = estObjet(b) ? b : {};
+    if (num(x.raz) !== num(y.raz)) return num(y.raz) > num(x.raz) ? y : x;
     const plusRepondu = num(y.stats && y.stats.answered) > num(x.stats && x.stats.answered) ? y : x;
     return {
       ...y, ...x,

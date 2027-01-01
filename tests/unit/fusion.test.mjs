@@ -51,6 +51,21 @@ test('séries rapides : par élément, le plus travaillé', () => {
 test('réglages : ceux de l’appareil, plus les cours cochés ailleurs', () => {
   assert.deepEqual(f('mes-cours-reglages', { nouvelles: 5, tout: { moto: true } }, { nouvelles: 10, tout: { echecs: true } }), { nouvelles: 5, tout: { moto: true, echecs: true } });
 });
+test('réglages : un cours désactivé le reste, par cours, le dernier changement gagne', () => {
+  const ici = { tout: { echecs: true }, toutMaj: { moto: 20, echecs: 5 } }, ailleurs = { tout: { moto: true, solfege: true }, toutMaj: { moto: 10, echecs: 9 } };
+  const attendu = { tout: { solfege: true }, toutMaj: { moto: 20, echecs: 9 } };
+  assert.deepEqual(f('mes-cours-reglages', ici, ailleurs), attendu);
+  assert.deepEqual(f('mes-cours-reglages', ailleurs, ici), attendu);
+  /* l'autre appareil n'a pas encore de dates : le changement daté gagne */
+  assert.deepEqual(f('mes-cours-reglages', { tout: {}, toutMaj: { moto: 1 } }, { tout: { moto: true } }).tout, {});
+});
+test('solfège : une remise à zéro ne revient pas, puis la fusion reprend', () => {
+  const vieux = { completed: { gamme: true }, xp: 100 }, neuf = { completed: {}, xp: 0, raz: 7 }, k = 'solfege-progress-v1';
+  assert.deepEqual(f(k, neuf, vieux), neuf);
+  assert.deepEqual(f(k, vieux, neuf), neuf);
+  const suite = f(k, neuf, { completed: { rythme: true }, xp: 10, raz: 7 });
+  assert.deepEqual([suite.completed, suite.xp, suite.raz], [{ rythme: true }, 10, 7]);
+});
 test('pauses : le dernier changement gagne, même venu d’ailleurs', () => {
   const vieux = { nouvelles: 5, repos: [6], pauseMaj: 1 }, neuf = { nouvelles: 10, pauses: [{ d: '2027-01-02', f: '2027-01-03' }], pauseMaj: 2 }, tout = {};
   assert.deepEqual(f('mes-cours-reglages', vieux, neuf), { nouvelles: 5, pauses: neuf.pauses, pauseMaj: 2, tout });

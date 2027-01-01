@@ -286,6 +286,8 @@ html.sh-open{overflow:hidden}
 .page>header{background:var(--acc);border:0;color:var(--acc-on)}
 .page>header h1,.page>header .lede{color:var(--acc-on)}
 .page>header .lede{opacity:.9}
+/* un encadré clair (ou sombre) posé dans l'en-tête garde la couleur de texte normale */
+.page>header :is(.note,.nd,.xp-widget){color:var(--ink)}
 .page>header .eyebrow{background:var(--acc-on);color:var(--acc)}
 #p-accueil>header h1{color:var(--ink)}
 #p-accueil>header .lede{color:var(--muted)}

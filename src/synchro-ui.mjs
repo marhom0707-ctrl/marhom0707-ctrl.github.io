@@ -104,7 +104,7 @@ export function brancherSynchro(racine, cles) {
 }
 
 /* au chargement : retour d'un lien de connexion, reprise de ce qui vient d'un autre appareil, puis envoi automatique */
-export async function demarrerSynchro(cles, surMessage) {
+export async function demarrerSynchro(cles, surMessage, calme = () => false) {
   const retour = await sessionDepuisAdresse();
   if (retour && retour.erreur) dire('La connexion a échoué : ' + retour.erreur, true);
   if (retour && retour.session) dire('Connecté.', false);
@@ -117,6 +117,30 @@ export async function demarrerSynchro(cles, surMessage) {
   } catch (e) { dire(e.message, true); }
   if (surMessage) surMessage();
   surveiller(cles);
+  reprendre(cles, calme);
+}
+
+/* page restée ouverte : au retour dessus, on reprend ce que les autres appareils ont envoyé. La page doit alors être rechargée
+   (ses scripts gardent la progression en mémoire) : seulement quand `calme()` le permet, sinon au prochain passage à l'accueil ou aux révisions. */
+const ABSENCE = 30000;
+function reprendre(cles, calme) {
+  let partie = 0, attend = false, enCours = false;
+  const essayer = async () => {
+    if (enCours || !lireSession()) return;
+    enCours = true;
+    try {
+      const r = await synchroniser(cles, { appliquer: calme });
+      attend = !!r.attend;
+      if (r.change) location.reload();
+    } catch (e) { attend = true; }
+    enCours = false;
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { partie = Date.now(); return; }
+    if (partie && Date.now() - partie >= ABSENCE) essayer();
+    partie = 0;
+  });
+  document.addEventListener('cours:page', () => { if (attend) setTimeout(() => { if (calme()) essayer(); }, 0); });
 }
 
 /* envoi automatique : 20 secondes après un changement, quand la page est cachée, quand le réseau revient */

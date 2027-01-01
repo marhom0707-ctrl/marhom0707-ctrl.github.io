@@ -23,6 +23,7 @@ export default function monter(zone, ctx) {
   function charger() {
     const t = aujourdhui(), store = lire(K_CARTES, {}), regl = lire(K_REGL, {}), lus = lire(K_LUS, {}), vues = [], neuves = [];
     cartesAvec(store).forEach((c) => { if (store[c.id]) vues.push({ ...c, st: store[c.id], j: jourDe(store[c.id].d, t, regl), duree: duree(c) }); else if (eligible(c, lus, regl)) neuves.push({ id: c.id, c: c.c, duree: duree(c) }); });
+    if (E && E.t !== t) jour = '';      /* nouveau jour : on revient à aujourd'hui */
     E = { t, regl, vues, neuves, faites: faites(lire(K_JOURNAL, {}), vues.map((c) => ({ c: c.c, l: c.st.l })), t) };
     if (!jour) { jour = t; M = mois(t); }
   }
