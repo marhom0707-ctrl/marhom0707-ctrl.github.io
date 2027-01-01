@@ -2,7 +2,7 @@
    Les deux valeurs ci-dessous sont publiques par construction : la sécurité vient des règles d'accès de la
    table (chaque personne connectée ne lit et n'écrit que sa propre ligne), voir docs/synchronisation-supabase.md.
    Sans connexion, rien n'est envoyé : le site marche comme avant. */
-import { fusionnerTout } from './fusion.mjs';
+import { fusionnerTout, dateRaz, K_RAZ } from './fusion.mjs';
 
 export const CONFIG = {
   url: 'https://ivufxyyddpptdwllblfk.supabase.co',
@@ -129,6 +129,21 @@ function lireLocal(cles) {
   return o;
 }
 
+/* Après une remise à zéro, les clés en ligne portent sa date (mes-cours-lus@1767300000000) : un appareil resté sur une ancienne version
+   du site, qui ne connaît pas la remise à zéro, écrit sous l'ancien nom et ne peut pas faire revenir les anciennes données. */
+const nomEnLigne = (k, raz) => (raz && k !== K_RAZ ? k + '@' + raz : k);
+function depuisLigne(ligne, cles) {
+  const raz = dateRaz(ligne), o = {};
+  cles.forEach((k) => { const n = nomEnLigne(k, raz); if (n in ligne) o[k] = ligne[n]; });
+  return o;
+}
+function versLigne(ligne, fusion, cles) {
+  const raz = dateRaz(fusion), o = {};
+  Object.keys(ligne).forEach((n) => { if (!raz || cles.indexOf(n.split('@')[0]) < 0 || n.endsWith('@' + raz)) o[n] = ligne[n]; });
+  Object.keys(fusion).forEach((k) => { o[nomEnLigne(k, raz)] = fusion[k]; });
+  return o;
+}
+
 /* Fusionne cet appareil et le service.
    appliquer : écrit aussi le résultat sur cet appareil (au chargement de la page) ; une fonction est consultée après la réponse
    du service : la personne a pu commencer un exercice entre-temps ;
@@ -137,12 +152,12 @@ export async function synchroniser(cles, { appliquer = false } = {}) {
   const s = await jeton();
   if (!s) return { connecte: false };
   const locales = lireLocal(cles);
-  const distantes = (await lireEnLigne(s)) || {};
+  const ligne = (await lireEnLigne(s)) || {}, distantes = depuisLigne(ligne, cles);
   const fusion = fusionnerTout(locales, distantes, cles);
   /* ce qui est à envoyer : toute clé fusionnée ; ce qui n'était pas lisible en ligne est conservé tel quel */
-  const aEnvoyer = { ...distantes, ...fusion };
+  const aEnvoyer = versLigne(ligne, fusion, cles);
   const change = Object.keys(fusion).some((k) => !(k in locales) || !memes(locales[k], fusion[k]));
-  const pousse = Object.keys(aEnvoyer).some((k) => !(k in distantes) || !memes(distantes[k], aEnvoyer[k]));
+  const pousse = Object.keys(aEnvoyer).some((k) => !(k in ligne) || !memes(ligne[k], aEnvoyer[k]));
   if (pousse) await ecrireEnLigne(s, aEnvoyer);
   const ecrit = change && (typeof appliquer === 'function' ? appliquer() : appliquer);
   if (ecrit) {

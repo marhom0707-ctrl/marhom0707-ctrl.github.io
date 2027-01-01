@@ -1,7 +1,7 @@
 /* Tableau de bord : sur l'accueil, le nombre de cartes du jour, la synchronisation et la sauvegarde ; dans l'onglet Révisions,
    la séance du jour en répétition espacée (#rv-jour) ; et le suivi des chapitres parcourus.
    Sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
-import { fusionnerTout } from '../fusion.mjs';
+import { fusionnerTout, vider, K_RAZ } from '../fusion.mjs';
 import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
 import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, estPause, reprise, jourDe, plusJours } from '../memoire.mjs';
 import { texteChapitre, pointsChapitre } from '../explication.mjs';
@@ -18,7 +18,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_JOURNAL, K_COCHES];
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_JOURNAL, K_COCHES, K_RAZ];
+  var K_AVANT = 'mes-cours-avant-raz';  /* { date, donnees } : copie gardée sur cet appareil avant une remise à zéro, pour l'annuler. Ni sauvegardée ni envoyée */
   var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
@@ -272,6 +273,50 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     if (!m) return;
     m.textContent = t; m.className = 'db-msg' + (erreur ? ' err' : '');
   }
+  function lireTout() {
+    var o = {};
+    CLES.forEach(function (k) { try { var v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) { /* ignore */ } });
+    return o;
+  }
+  /* ajoute des données à celles de l'appareil. Une remise à zéro faite entre-temps ne les vide pas : c'est une restauration voulue */
+  function ajouter(donnees) {
+    var locales = lireTout(), d = Object.assign({}, donnees);
+    delete d[K_RAZ];
+    if (locales[K_RAZ]) d[K_RAZ] = locales[K_RAZ];
+    var fusion = fusionnerTout(locales, d, CLES);
+    Object.keys(fusion).forEach(function (k) { try { localStorage.setItem(k, fusion[k]); } catch (e) { /* ignore */ } });
+  }
+  /* ---------- remise à zéro de tous les cours, sauf Major System et Pokémon ---------- */
+  function remettreAZero() {
+    if (!window.confirm('Remettre à zéro la progression de tous les cours, sauf Major System et Pokémon ? Tes autres appareils connectés seront remis à zéro aussi.')) return;
+    var avant = lireTout();
+    /* deuxième remise à zéro : la copie garde aussi ce que contenait la première */
+    var copie = Object.assign({}, avant), c = lire(K_AVANT, null);
+    delete copie[K_RAZ];
+    if (c && c.donnees) copie = Object.assign(copie, fusionnerTout(copie, c.donnees, CLES));
+    try { localStorage.setItem(K_AVANT, JSON.stringify({ date: new Date().toISOString(), donnees: copie })); }
+    catch (e) { messageRaz('Pas assez de place pour garder une copie : rien n’a été effacé. Enregistre d’abord un fichier de sauvegarde.', true); return; }
+    var apres = vider(avant);
+    apres[K_RAZ] = JSON.stringify({ t: Date.now() });
+    Object.keys(apres).forEach(function (k) { if (apres[k] !== avant[k]) localStorage.setItem(k, apres[k]); });
+    window.location.reload();
+  }
+  function annulerRaz() {
+    var c = lire(K_AVANT, null);
+    if (!c || !c.donnees || !window.confirm('Remettre la progression d’avant la remise à zéro ? Ce que tu as fait depuis est gardé.')) return;
+    ajouter(c.donnees);
+    try { localStorage.removeItem(K_AVANT); } catch (e) { /* ignore */ }
+    window.location.reload();
+  }
+  function messageRaz(t, erreur) { var m = $('db-raz-msg'); m.textContent = t; m.className = 'db-msg' + (erreur ? ' err' : ''); }
+  function htmlRaz() {
+    var c = lire(K_AVANT, null);
+    return '<details class="db-det" id="db-raz"><summary>Remettre à zéro</summary>' +
+      '<p class="db-mut">Efface le suivi de tous les cours : chapitres parcourus et cochés, cartes de révision, quiz, séries, échecs, solfège. Major System, Pokémon et les réglages ne changent pas. Une copie est gardée sur cet appareil pour pouvoir annuler.</p>' +
+      '<div class="db-actions"><button type="button" class="btn ghost" id="db-raz-ok">Tout remettre à zéro sauf Major System et Pokémon</button>' +
+      (c ? '<button type="button" class="btn ghost" id="db-raz-non">Annuler la remise à zéro du ' + new Date(c.date).toLocaleDateString('fr-FR') + '</button>' : '') + '</div>' +
+      '<p id="db-raz-msg" class="db-msg" role="status"></p></details>';
+  }
   function importer(fichier) {
     var lect = new FileReader();
     lect.onerror = function () { message('Le fichier n’a pas pu être lu.', true); };
@@ -291,10 +336,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       if (!n) { message('La sauvegarde ne contient aucune donnée reconnue.', true); return; }
       var quand_ = obj.date ? new Date(obj.date).toLocaleDateString('fr-FR') : 'date inconnue';
       if (!window.confirm('Ajouter la progression de la sauvegarde du ' + quand_ + ' (' + n + ' éléments) à celle de cet appareil ? Rien n’est effacé : pour chaque élément, on garde ce qui est le plus avancé.')) return;
-      var locales = {};
-      CLES.forEach(function (k) { try { var v = localStorage.getItem(k); if (v !== null) locales[k] = v; } catch (e) { /* ignore */ } });
-      var fusion = fusionnerTout(locales, retenues, CLES);
-      Object.keys(fusion).forEach(function (k) { try { localStorage.setItem(k, fusion[k]); } catch (e) { /* ignore */ } });
+      ajouter(retenues);
       message('Progression fusionnée. Rechargement…', false);
       setTimeout(function () { window.location.reload(); }, 600);
     };
@@ -396,9 +438,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
       '<div class="db-actions"><button type="button" class="btn ghost" id="db-exp">Enregistrer un fichier</button>' +
       '<label class="btn ghost db-imp">Fusionner un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
-      '<p id="db-msg" class="db-msg" role="status"></p></details>';
+      '<p id="db-msg" class="db-msg" role="status"></p></details>' + htmlRaz();
     brancherSynchro(bloc, CLES);
     rouvrir();
+    $('db-raz-ok').addEventListener('click', remettreAZero);
+    if ($('db-raz-non')) $('db-raz-non').addEventListener('click', annulerRaz);
     $('db-exp').addEventListener('click', exporter);
     $('db-imp').addEventListener('change', function (ev) { if (ev.target.files && ev.target.files[0]) importer(ev.target.files[0]); ev.target.value = ''; });
     enrichirCartesCours(e);

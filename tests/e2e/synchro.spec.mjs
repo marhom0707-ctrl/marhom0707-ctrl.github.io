@@ -164,6 +164,48 @@ test('page restée ouverte : au retour, l’accueil reprend l’autre appareil, 
   await p.locator('#db').waitFor();
 });
 
+test('remise à zéro : rien ne revient d’un appareil en retard, même sur une ancienne version ; annulable', async ({ browser, baseURL }) => {
+  const p = A.page, B = await appareil(browser, baseURL);
+  const session = await p.evaluate(() => localStorage.getItem('mes-cours-sync'));
+  await p.evaluate(() => {
+    localStorage.setItem('solfege-progress-v1', JSON.stringify({ xp: 80, completed: { gamme: true } }));
+    localStorage.setItem('mes-cours-cartes', JSON.stringify({ 'ms:47': { n: 1, i: 3, l: '2026-12-10', d: '2026-12-13' }, 'exp:huile': { n: 1, i: 3, l: '2026-12-10', d: '2026-12-13' } }));
+  });
+  const ancien = await p.evaluate(() => localStorage.getItem('mes-cours-lus'));
+  await p.locator('#db-raz summary').click();
+  await Promise.all([p.waitForEvent('load'), p.click('#db-raz-ok')]);
+  await p.locator('#db').waitFor();
+  let raz = (await local(p, 'mes-cours-raz')).t;
+  const L = () => serveur.rows[UTILISATEUR.id];
+  await expect.poll(() => L()['mes-cours-lus@' + raz]).toBe('{}');
+  expect(L()['mes-cours-lus']).toBeUndefined();
+  expect(Object.keys(await local(p, 'mes-cours-cartes'))).toEqual(['ms:47']);
+  expect((await local(p, 'ms-progress-v2'))[47].v).toBe(9);
+
+  L()['mes-cours-lus'] = ancien;      /* un appareil sur l'ancienne version renvoie ses données */
+  await B.page.evaluate(([s, l]) => { localStorage.setItem('mes-cours-sync', s); localStorage.setItem('mes-cours-lus', l); localStorage.setItem('solfege-progress-v1', '{"xp":80}'); }, [session, ancien]);
+  await B.page.reload();
+  await expect.poll(async () => (await local(B.page, 'mes-cours-raz'))?.t).toBe(raz);
+  expect(await local(B.page, 'mes-cours-lus')).toEqual({});
+  expect((await local(B.page, 'solfege-progress-v1')).xp || 0).toBe(0);
+  await B.ctx.close();
+  await Promise.all([p.waitForEvent('load'), p.reload()]);
+  await p.waitForTimeout(800);
+  expect(await local(p, 'mes-cours-lus')).toEqual({});
+
+  /* une deuxième remise à zéro ne perd pas la copie de la première */
+  await p.locator('#db-raz summary').click();
+  await Promise.all([p.waitForEvent('load'), p.click('#db-raz-ok')]);
+  await p.locator('#db').waitFor();
+  raz = (await local(p, 'mes-cours-raz')).t;
+  await p.locator('#db-raz summary').click();
+  await Promise.all([p.waitForEvent('load'), p.click('#db-raz-non')]);
+  await p.locator('#db').waitFor();
+  expect((await local(p, 'mes-cours-lus')).moto).toBeTruthy();
+  expect((await local(p, 'solfege-progress-v1')).xp).toBe(80);
+  await expect.poll(() => L()['mes-cours-lus@' + raz]).toContain('moto');
+});
+
 test('effacer la copie en ligne, se déconnecter : la progression de l’appareil reste', async () => {
   const p = A.page;
   await ouvrirSync(p);
