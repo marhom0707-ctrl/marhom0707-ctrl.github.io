@@ -3,23 +3,21 @@
    Sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
 import { fusionnerTout } from '../fusion.mjs';
 import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
-import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, RETENTION, RETENTIONS } from '../memoire.mjs';
+import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, estPause, reprise, jourDe, plusJours } from '../memoire.mjs';
 import { texteChapitre, pointsChapitre } from '../explication.mjs';
 import { compter } from '../major.mjs';
-import { toutesCartes, cartesAvec, ordreCours, nomCours, duree } from '../cartes-page.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
+import { toutesCartes, cartesAvec, eligible, ordreCours, nomCours, duree } from '../cartes-page.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, resteNouvelles, noterJournal, K_JOURNAL, K_LUS, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
   var D = document;
   var $ = function (id) { return D.getElementById(id); };
 
-  var K_LUS = 'mes-cours-lus';          /* { cours: { idSection: 'AAAA-MM-JJ' } } */
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES];
-  var NOUVELLES_PAR_JOUR = 10;
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_JOURNAL];
   var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
@@ -52,12 +50,6 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     requestAnimationFrame(function () { attente = false; suivreLecture(); });
   }
 
-  /* ---------- cartes actives ---------- */
-  function eligible(carte, lus, regl) {
-    if (carte.commence || (regl.tout && regl.tout[carte.c])) return true;
-    return !!(lus[carte.c] && carte.sec && lus[carte.c][carte.sec]);
-  }
-
   /* ---------- thèmes choisis ---------- */
   /* regl.choix : { cours: [] (tout le cours) ou [parties choisies] } ; vide ou absent = tous les cours */
   function choisie(carte, choix) {
@@ -86,11 +78,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       } else nouvelles.push(c);
     });
     avance.sort(function (a, b) { return souvenir(store[a.id], t) - souvenir(store[b.id], t); });
-    var plafond = (regl.nouvelles || NOUVELLES_PAR_JOUR) - (regl.intro && regl.intro.d === t ? regl.intro.n : 0);
-    var aInserer = choisirNouvelles(nouvelles, Math.max(0, plafond));
+    var aInserer = choisirNouvelles(nouvelles, resteNouvelles(regl, t));
     return { lus: lus, regl: regl, store: store, rang: rang, dues: dues, nouvelles: aInserer, reste: nouvelles.length - aInserer.length,
       seance: limiter(dues, aInserer, regl.temps || 0, duree, function (c) { return souvenir(store[c.id], t); }),
-      avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine };
+      avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine && jourDe(prochaine, t, regl),
+      pause: estPause(regl, t) ? reprise(regl, plusJours(t, 1)) : '' };      /* en pause aujourd'hui : le jour de reprise */
   }
 
   /* ---------- séance de révision ---------- */
@@ -102,6 +94,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       var neuve = !store[carte.id];
       store[carte.id] = suites(store[carte.id], t, carte.id, regl.retention)[r];
       ecrire(K_CARTES, store);
+      noterJournal(carte.c, r);
       if (carte.ms) compter(carte.ms, r);
       if (neuve) {
         regl.intro = (regl.intro && regl.intro.d === t) ? { d: t, n: regl.intro.n + 1 } : { d: t, n: 1 };
@@ -190,6 +183,10 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     file.forEach(function (c, i) { if (store[c.id] && store[c.id].l === t) libres[i] = 'libre'; });
     lancer(file, libres);
   });
+  /* un réglage a changé dans le calendrier */
+  /* retour sur « Aujourd'hui » : les cartes ont pu changer dans un autre panneau ; une séance en cours continue */
+  D.addEventListener('revisions:jour', rendre);
+  D.addEventListener('revisions:reglages', function () { S = null; rendre(); });
   D.addEventListener('keydown', function (e) {
     if (!S || S.pos >= S.file.length || !$('db-seance') || !$('db-seance').offsetParent) return;
     var tg = e.target && e.target.tagName;
@@ -345,6 +342,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   /* combien de cartes aujourd'hui, et pourquoi : la même phrase sur l'accueil et dans l'onglet */
   function htmlCompte(e, nb, accueil) {
     var aFaire = e.dues.length + e.nouvelles.length, filtre = Object.keys(e.regl.choix || {}).length > 0;
+    if (e.pause) return '<p class="eyebrow">Révisions du jour</p><p class="db-n">En pause</p><p class="db-mut">Reprise ' + quand(e.pause) + '.' +
+      (e.dues.length ? ' ' + e.dues.length + ' carte' + (e.dues.length > 1 ? 's' : '') + ' à revoir t’attend' + (e.dues.length > 1 ? 'ent' : '') + ', rien n’est perdu.' : '') + '</p>';
     var h = '<p class="eyebrow">Révisions du jour</p><p class="db-n"><b>' + nb + '</b> carte' + (nb > 1 ? 's' : '') + '</p><p class="db-mut">';
     if (aFaire) {
       var d = accueil ? e.dues : e.seance.dues, n = accueil ? e.nouvelles : e.seance.nouvelles;
@@ -383,7 +382,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       pe.insertBefore(bloc, ancre || pe.querySelector('.hm-grid'));
     }
     var rouvrir = garderOuverts(bloc), nb = e.dues.length + e.nouvelles.length;
-    bloc.innerHTML = '<div class="db-jour"><div>' + htmlCompte(e, nb, true) + '</div><a class="btn" id="db-vers" href="#revisions" data-go="revisions">' + (nb ? 'Réviser' : 'Ouvrir les révisions') + '</a></div>' +
+    bloc.innerHTML = '<div class="db-jour"><div>' + htmlCompte(e, nb, true) + '</div><a class="btn" id="db-vers" href="#revisions" data-go="revisions">' + (nb && !e.pause ? 'Réviser' : 'Ouvrir les révisions') + '</a></div>' +
       htmlSynchro() +
       '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
       '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
@@ -405,7 +404,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     var h = '<div class="db-jour"><div>' + htmlCompte(e, nb, false) + '</div>';
     if (!nb && e.avance.length) h += '<button type="button" class="btn" id="db-avance">Réviser en avance</button>';
     else if (!e.actives && filtre) h += '<button type="button" class="btn" id="db-activer">Activer ces cartes</button>';
-    else h += '<button type="button" class="btn" id="db-go"' + (nb ? '' : ' disabled') + '>' + (nb ? 'Commencer' : 'Terminé') + '</button>';
+    else h += '<button type="button" class="btn" id="db-go"' + (nb ? '' : ' disabled') + '>' + (!nb ? 'Terminé' : e.pause ? 'Réviser quand même' : 'Commencer') + '</button>';
     h += '</div><div id="db-seance" class="db-seance" hidden></div>' +
       '<div class="db-choix"><p class="db-lab" id="db-l0">J’ai combien de temps ?</p><div class="db-puces" role="group" aria-labelledby="db-l0">' +
       [5, 10, 20, 0].map(function (m) { return puce('data-temps="' + m + '"', temps === m, m ? m + ' min' : 'Tout faire'); }).join('') + '</div></div>' + htmlThemes(e, choix);
@@ -423,13 +422,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     });
     h += '<details class="db-det"><summary>Activer un cours sans l’avoir parcouru</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup.</p>' + lignes + '</details>';
 
-    var ret = RETENTIONS.indexOf(e.regl.retention) >= 0 ? e.regl.retention : RETENTION, nv = e.regl.nouvelles || NOUVELLES_PAR_JOUR;
-    var option = function (v, actuel, t) { return '<option value="' + v + '"' + (v === actuel ? ' selected' : '') + '>' + t + '</option>'; };
-    h += '<details class="db-det"><summary>Régler les révisions</summary>' +
-      '<label class="db-regl"><span><b>Mémoire visée</b><small>Part des cartes dont tu veux te souvenir le jour où elles reviennent. Plus c’est haut, plus elles reviennent souvent. S’applique aux prochaines réponses.</small></span>' +
-      '<select id="db-ret">' + option(0.85, ret, '85 % · moins de cartes') + option(0.9, ret, '90 % · équilibré') + option(0.95, ret, '95 % · plus de cartes') + '</select></label>' +
-      '<label class="db-regl"><span><b>Nouvelles cartes par jour</b><small>Au plus, tous cours confondus.</small></span>' +
-      '<select id="db-nouv">' + [5, 10, 15, 20, 30].concat([5, 10, 15, 20, 30].indexOf(nv) < 0 ? [nv] : []).map(function (n) { return option(n, nv, n); }).join('') + '</select></label></details>';
+    h += '<p class="db-mut">Nombre de nouvelles cartes par jour, mémoire visée, pauses, jours à venir : <a class="xlink" href="#revisions" data-go="revisions:rv-calendrier">ouvrir le calendrier</a>.</p>';
     bloc.innerHTML = h;
     rouvrir();
 
@@ -438,8 +431,6 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
     clic('db-avance', function () { demarrer(true); });
     clic('db-activer', function () { regler(function (r) { r.tout = r.tout || {}; Object.keys(r.choix).forEach(function (c) { r.tout[c] = true; }); }); });
     brancherThemes(bloc);
-    $('db-ret').addEventListener('change', function (ev) { var v = +ev.target.value; regler(function (r) { r.retention = v; }); });
-    $('db-nouv').addEventListener('change', function (ev) { var v = +ev.target.value; regler(function (r) { r.nouvelles = v; }); });
     Array.prototype.forEach.call(bloc.querySelectorAll('.db-cours input'), function (i) {
       i.addEventListener('change', function () {
         var r = lire(K_REGL, {}); r.tout = r.tout || {};

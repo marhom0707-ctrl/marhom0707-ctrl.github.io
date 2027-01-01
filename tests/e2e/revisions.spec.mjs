@@ -84,10 +84,12 @@ test('ancienne progression : mêmes dates, puis passage au nouveau calcul', asyn
 
 test('réglages : mémoire visée et nouvelles cartes par jour', async ({ page }) => {
   await preparer(page, { tout: { moto: true } });
-  await page.locator('.db-det summary', { hasText: 'Régler les révisions' }).click();
+  await page.locator('#rv-jour a', { hasText: 'ouvrir le calendrier' }).click();
   await page.selectOption('#db-nouv', '5');
   await expect(page.locator('#rv-jour .db-jour')).toContainText(/5\s*cartes/);
+  const prev = page.locator('.rv-prev'), avant = await prev.textContent();
   await page.selectOption('#db-ret', '0.95');
+  await expect(prev).not.toHaveText(avant);      /* l'estimation suit le réglage */
   expect(await lireCle(page, 'mes-cours-reglages')).toMatchObject({ nouvelles: 5, retention: 0.95 });
 });
 

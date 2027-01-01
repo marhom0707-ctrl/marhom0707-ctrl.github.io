@@ -109,6 +109,62 @@ export function faiblesse(st) {
   if (st.o > 1) return 'Ratée ' + st.o + ' fois';
   return m.difficulty >= 8 ? 'Difficile pour toi' : '';
 }
+/* ---------- pauses ---------- */
+/* reglages.repos : jours de pause chaque semaine, de 0 (lundi) à 6 ; reglages.pauses : [{ d, f }], du jour d au jour f compris.
+   Une pause ne change aucune date de carte : ce qui tombe pendant la pause attend le jour de reprise. */
+const jourSemaine = (j) => (new Date(j + 'T12:00:00Z').getUTCDay() + 6) % 7;
+export const pauseHebdo = (r, j) => { const R = (r && r.repos) || []; return R.length < 7 && R.includes(jourSemaine(j)); };
+export const pauseDatee = (r, j) => ((r && r.pauses) || []).find((p) => p.d <= j && j <= p.f) || null;
+export const estPause = (r, j) => pauseHebdo(r, j) || !!pauseDatee(r, j);
+/* le premier jour sans pause, à partir de j compris */
+export function reprise(r, j) {
+  for (;;) { const p = pauseDatee(r, j); if (p) j = plusJours(p.f, 1); else if (pauseHebdo(r, j)) j = plusJours(j, 1); else return j; }
+}
+/* ajoute une pause ; celles qui se touchent n'en font qu'une, celles qui sont finies partent */
+export function ajouterPause(pauses, d, f, t) {
+  const out = [];
+  (pauses || []).concat({ d, f }).filter((p) => p.f >= t).sort((a, b) => (a.d < b.d ? -1 : 1)).forEach((p) => {
+    const q = out[out.length - 1];
+    if (q && p.d <= plusJours(q.f, 1)) { if (p.f > q.f) q.f = p.f; } else out.push({ d: p.d, f: p.f });
+  });
+  return out;
+}
+/* Ce qui attend, jour par jour, à partir de t. dates : les dates de révision ; une date passée compte aujourd'hui,
+   une date en pause compte le jour de reprise (jourDe).
+   Rend { jours: { date: nombre }, retard } */
+export const jourDe = (d, t, reglages) => reprise(reglages, d < t ? t : d);
+export function calendrier(dates, t, reglages) {
+  const jours = {};
+  let retard = 0;
+  dates.forEach((d) => { if (d < t) retard++; const j = jourDe(d, t, reglages); jours[j] = (jours[j] || 0) + 1; });
+  return { jours, retard };
+}
+/* Ce qui a été fait, jour par jour : { date: { cours: { v, s } } }. Le journal compte juste depuis son premier jour ;
+   avant, il ne reste que la dernière révision de chaque carte ({ c, l }) : un minimum, sans savoir si elle était sue. */
+export function faites(journal, cartes, t) {
+  const debut = Object.keys(journal).sort()[0] || '9999', anciennes = {}, out = {};
+  cartes.forEach((x) => { if (x.l && x.l <= t && x.l <= debut) { const j = anciennes[x.l] = anciennes[x.l] || {}; j[x.c] = (j[x.c] || 0) + 1; } });
+  Object.entries(journal).forEach(([j, x]) => { out[j] = { ...x }; });
+  Object.entries(anciennes).forEach(([j, x]) => Object.entries(x).forEach(([c, n]) => { const o = out[j] = out[j] || {}; if (!o[c] || o[c].v < n) o[c] = { v: n }; }));
+  return out;
+}
+/* Estimation sur `n` jours : chaque carte est révisée le jour prévu et sue (« moyen »), les nouvelles arrivent au rythme choisi.
+   cartes : [{ id, st, duree }] déjà travaillées ; neuves : [{ id, duree }] pas encore vues. Rend, par jour, { cartes, secondes }.
+   Une carte oubliée revient plus vite : le nombre réel est un peu plus haut. */
+export function prevoir(cartes, neuves, t, n, { retention = RETENTION, nouvelles = 10, aujourdhui = nouvelles, reglages } = {}) {
+  const jours = Array.from({ length: n }, () => ({ cartes: 0, secondes: 0 })), files = jours.map(() => []), stock = neuves.slice();
+  cartes.forEach((c) => { const k = Math.max(0, ecart(t, c.st.d)); if (k < n) files[k].push(c); });
+  for (let k = 0; k < n; k++) {
+    const jour = plusJours(t, k);
+    if (estPause(reglages, jour)) { if (k + 1 < n) files[k + 1].push(...files[k]); continue; }
+    files[k].concat(stock.splice(0, k ? nouvelles : aujourdhui)).forEach((c) => {
+      jours[k].cartes++; jours[k].secondes += c.duree;
+      const st = suites(c.st, jour, c.id, retention)[2], suite = k + st.i;
+      if (suite < n) files[suite].push({ id: c.id, duree: c.duree, st });
+    });
+  }
+  return jours;
+}
 /* ordre de passage. 'theme' : un cours après l'autre, dans l'ordre du site ; sinon tout est mélangé.
    Les nouvelles cartes d'un même cours restent toujours dans l'ordre du cours. */
 export function ordonner(dues, nouvelles, ordre, rang = {}, hasard = Math.random) {

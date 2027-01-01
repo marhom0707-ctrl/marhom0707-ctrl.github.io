@@ -83,5 +83,9 @@ export function nomCours(c) {
 }
 /* les cartes des cours et celles nées de la pratique */
 export const cartesAvec = (store) => toutesCartes().concat(explications(store));
+/* une carte jamais vue est active quand son chapitre a été parcouru, ou son cours coché (ou commencé, pour le Major System) */
+export function eligible(carte, lus, regl) {
+  return !!(carte.commence || (regl.tout && regl.tout[carte.c]) || (lus[carte.c] && carte.sec && lus[carte.c][carte.sec]));
+}
 /* temps moyen pour répondre, en secondes */
 export const duree = (c) => (c.rec ? 180 : c.exp ? 150 : c.ms ? 10 : 20);

@@ -4,6 +4,7 @@ import entrainer from '../revisions/entrainer.mjs';
 import faibles from '../revisions/faibles.mjs';
 import niveaux from '../revisions/niveaux.mjs';
 import frise from '../revisions/frise.mjs';
+import calendrier from '../revisions/calendrier.mjs';
 import quiz from '../revisions/quiz.mjs';
 
 (function () {
@@ -11,6 +12,7 @@ import quiz from '../revisions/quiz.mjs';
   if (!pe) return;
   const PANNEAUX = [
     { id: 'rv-aujourdhui', nom: 'Aujourd’hui' },
+    { id: 'rv-calendrier', nom: 'Calendrier', monter: calendrier },
     { id: 'rv-entrainer', nom: 'S’entraîner', monter: entrainer },
     { id: 'rv-faibles', nom: 'Points faibles', monter: faibles },
     { id: 'rv-niveaux', nom: 'Mes niveaux', monter: niveaux },
@@ -35,6 +37,7 @@ import quiz from '../revisions/quiz.mjs';
     });
     if (p.monter && !p.api) { try { p.api = p.monter($(p.id), ctx); } catch (e) { console.error('revisions.js [' + p.id + ']', e); } }
     sur(p, 'ouvrir', arg);
+    if (!p.monter) document.dispatchEvent(new CustomEvent('revisions:jour'));
   }
   pe.querySelector('.rv-onglets').addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) aller(b.getAttribute('aria-controls')); });
   pe.querySelector('.rv-onglets').addEventListener('keydown', (e) => {

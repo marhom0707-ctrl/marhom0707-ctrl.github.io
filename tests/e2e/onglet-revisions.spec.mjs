@@ -10,7 +10,7 @@ test('accueil : le nombre de cartes et un bouton vers l’onglet', async ({ page
   await page.click('#db-vers');
   await expect(page.locator('#p-revisions')).toBeVisible();
   await expect(page.locator('.sitebar a[aria-current=page]')).toHaveAttribute('data-page', 'revisions');
-  await expect(page.getByRole('tab')).toHaveCount(6);
+  await expect(page.getByRole('tab')).toHaveCount(7);
 });
 
 test('séance selon le temps : 5 minutes font 15 cartes de cours', async ({ page }) => {
@@ -154,4 +154,68 @@ test('grand quiz de mémoire : on se juge soi-même', async ({ page }) => {
   for (let i = 0; i < 5; i++) { await expect(page.locator('#rv-quiz .eyebrow')).toContainText('Dates'); await page.click('[data-montrer]'); await page.click('[data-su="1"]'); }
   await expect(page.locator('#rv-quiz .qz-score')).toHaveText('5 sur 5');
   await expect(page.locator('#rv-quiz')).toContainText('Premier score');
+});
+
+test('calendrier : révisions faites, révisions à venir, filtre et détail du jour', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T10:00:00'));
+  await ouvrir(page, 'revisions');
+  await onglet(page, 'Calendrier');
+  await expect(page.locator('#rv-calendrier')).toContainText('Aucune carte pour l’instant');
+  await page.evaluate(() => {
+    const c = (d, l, n = 2) => ({ s: 10, df: 5, i: 5, d, l, n, ef: 2.5 });
+    localStorage.setItem('mes-cours-cartes', JSON.stringify({ 'exp:huile': c('2027-01-13', '2027-01-05'), 'exp:c-rsa': c('2027-01-20', '2027-01-08'), 'exp:c-cesar': c('2027-02-03', '2027-01-08') }));
+  });
+  await onglet(page, 'Aujourd’hui'); await onglet(page, 'Calendrier');
+  const jour = (j) => page.locator(`[data-jour="2027-01-${j}"]`), detail = page.locator('.rv-jour-d');
+  await expect(jour('15').locator('b')).toHaveText('1');
+  await expect(detail).toContainText('1 attendait déjà avant aujourd’hui');
+  await jour('20').click();
+  await expect(detail).toContainText('Mercredi 20 janvier');
+  await expect(detail.locator('details')).toHaveText(/Cryptographie/);
+  await jour('08').click();
+  await expect(detail).toContainText('Au moins 2 cartes vues');
+  await page.locator('#rv-calendrier [data-mat=automobile]').click();
+  await expect(jour('20').locator('b')).toHaveText('');
+  await page.locator('#rv-calendrier [data-mat=""]').click();
+  await page.click('[data-mois="1"]');
+  await expect(page.locator('.rv-mois h2')).toHaveText('Février 2027');
+  await expect(page.locator('[data-jour="2027-02-03"] b')).toHaveText('1');
+  await expect(page.locator('[data-mois="1"]')).toBeDisabled();
+  /* une révision faite entre dans le journal */
+  await onglet(page, 'Aujourd’hui');
+  await page.click('#db-go'); await page.click('#db-show'); await page.click('.db-r2');
+  expect(await lire(page, 'mes-cours-journal')).toEqual({ '2027-01-15': { automobile: { v: 1, s: 1 } } });
+});
+
+test('pause : un jour, chaque semaine, entre deux dates ; les dates des cartes ne bougent pas', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T10:00:00'));      /* un vendredi */
+  await ouvrir(page, 'revisions');
+  const cartes = { 'exp:huile': { s: 10, df: 5, i: 5, d: '2027-01-15', l: '2027-01-05', n: 2, ef: 2.5 } };
+  await page.evaluate((c) => localStorage.setItem('mes-cours-cartes', JSON.stringify(c)), cartes);
+  await page.reload();
+  await onglet(page, 'Calendrier');
+  const jour = (j) => page.locator(`[data-jour="2027-01-${j}"]`);
+  await page.click('[data-pauser]');
+  await expect(jour('15')).toHaveText(/pause/);
+  await expect(jour('16').locator('b')).toHaveText('1');
+  await page.click('[data-repos="5"]'); await page.click('[data-repos="6"]');
+  await expect(jour('18').locator('b')).toHaveText('1');
+  await onglet(page, 'Aujourd’hui');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/En pause\s*Reprise dans 3 jours. 1 carte à revoir t’attend/);
+  await onglet(page, 'Calendrier');
+  await page.fill('#rv-du', '2027-01-18'); await page.fill('#rv-au', '2027-01-17');
+  await page.click('[data-pause-dates]');
+  await expect(page.locator('#rv-pause-msg')).not.toBeEmpty();
+  await page.fill('#rv-au', '2027-01-22'); await page.click('[data-pause-dates]');
+  await expect(jour('25').locator('b')).toHaveText('1');
+  await expect(page.locator('.rv-lp li')).toHaveCount(2);
+  await page.locator('.rv-lp button').last().click();
+  await expect(jour('18').locator('b')).toHaveText('1');
+  expect(await lire(page, 'mes-cours-cartes')).toEqual(cartes);
+  /* réviser quand même */
+  await onglet(page, 'Aujourd’hui');
+  await page.click('#db-go'); await page.click('#db-show'); await page.click('.db-r2');
+  await expect(page.locator('#db-seance')).toContainText('Séance terminée');
+  await ouvrir(page);
+  await expect(page.locator('#db')).toContainText('En pause');
 });
