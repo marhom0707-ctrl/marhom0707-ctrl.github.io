@@ -1,4 +1,4 @@
-import { test, expect, ouvrir } from './base.mjs';
+import { test, expect, ouvrir, voir } from './base.mjs';
 
 const lireCle = (page, k) => page.evaluate((c) => JSON.parse(localStorage.getItem(c)), k);
 const jourDans = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -95,6 +95,7 @@ test('réglages : mémoire visée et nouvelles cartes par jour', async ({ page }
 
 test('explique avec tes mots : dans le chapitre, puis dans les révisions', async ({ page }) => {
   await ouvrir(page, 'automobile');
+  await voir(page, '#huile');
   const bloc = page.locator('#huile .xp');
   await bloc.locator('.xp-go').click();
   await bloc.locator('.xp-in').fill('L’huile graisse <b>et</b> refroidit.');
@@ -155,4 +156,26 @@ test('Major System : centaines et milliers, avec leur propre compteur', async ({
   const p = await lireCle(page, 'ms-ck-progress-v1');
   expect(Object.values(p)).toEqual(Array(5).fill({ c: 1, v: 1 }));
   expect(await lireCle(page, 'ms-progress-v2')).toBeNull();
+});
+
+test('parcouru : un saut ne marque ni les chapitres traversés ni le précédent, une lecture marque', async ({ page }) => {
+  const lus = async () => Object.keys((await lireCle(page, 'mes-cours-lus') || {}).electronique || {});
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await ouvrir(page, 'electronique');
+  const liens = page.locator('#side-chap a'), ids = await liens.evaluateAll((l) => l.map((a) => a.dataset.sec));
+  await liens.nth(6).click();
+  await page.waitForTimeout(1200);
+  expect((await lus()).filter((i) => ids.indexOf(i) < 6)).toEqual([]);
+  await page.evaluate((i) => document.getElementById(i).scrollIntoView({ block: 'end' }), ids[1]);
+  await expect.poll(lus).toContain(ids[1]);
+});
+
+test('page restée ouverte : au changement de jour, les cartes du jour et le calendrier se mettent à jour', async ({ page }) => {
+  await page.clock.install({ time: new Date(2027, 0, 5, 23, 50) });
+  await ouvrir(page, 'revisions');
+  await page.evaluate(() => localStorage.setItem('mes-cours-cartes', JSON.stringify({ 'exp:huile': { n: 1, i: 1, d: '2027-01-06', l: '2027-01-05', s: 1, df: 5 } })));
+  await page.reload();
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/0\s*carte/);
+  await page.clock.fastForward('20:00');
+  await expect(page.locator('#rv-jour .db-jour')).toContainText(/1\s*carte/);
 });

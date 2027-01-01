@@ -61,7 +61,8 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 
 ## Cours affiché séance par séance
 
-- `"vue": "seances"` dans `cours.json` (moto, marques, mythologie…) : la page montre d'abord le programme, puis une seule séance à la fois. Les autres sections restent dans la page, cachées (`.sc-off`). Tout est dans `nav.js` (`montrerSeance`) et `src/styles/seances.css`.
+- `"vue": "seances"` dans `cours.json` (automobile, moto, marques, mythologie…) : la page montre d'abord le programme, puis une seule séance à la fois. Les autres sections restent dans la page, cachées (`.sc-off`). Tout est dans `nav.js` (`montrerSeance`) et `src/styles/seances.css`.
+- La séance ouverte est dans l'adresse (`#moto/mt-freins`, son premier chapitre) : écrite par `allerSeance()` dans `nav.js`, relue par `aiguillage.js`, qui garde aussi la hauteur de lecture de chaque adresse dans `sessionStorage` (`mes-cours-places`). Retour arrière et rechargement retrouvent donc la séance.
 - Troisième élément d'un groupe : son bloc, `["Séance 3 · …", ["…"], "Le moteur"]`. Les séances d'un même bloc se suivent.
 - Un lien `data-go="moto:<section>"` ouvre la bonne séance (événement `cours:section`, envoyé par `aiguillage.js`). Dans un test, `voir(page, sélecteur)` fait de même.
 - L'ordre des sections dans le fichier HTML suit celui de `cours.json`.
@@ -110,7 +111,7 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 ## Révisions et tableau de bord
 
 - Les **cartes de révision** sont les questions `<details><summary>Question</summary><p class="ans">Réponse</p></details>` déjà présentes dans les cours. Le script les lit dans la page : aucun autre fichier à tenir à jour. Une carte est identifiée par son cours et le texte de sa question : changer la question en fait une nouvelle carte.
-- Une carte devient **active** quand son chapitre a été parcouru (le bas du chapitre est passé à l'écran), ou quand le cours est coché dans le tableau de bord. 10 nouvelles cartes par jour au plus.
+- Une carte devient **active** quand son chapitre a été parcouru (la page s'est arrêtée sur le bas du chapitre ; un saut ou un défilement rapide ne compte pas), ou quand le cours est coché dans le tableau de bord. 10 nouvelles cartes par jour au plus.
 - Calcul des dates : FSRS-6 (bibliothèque `ts-fsrs`), par `suites()` dans `memoire.mjs` (4 réponses : à revoir, difficile, moyen, facile). Une carte est `{ s, df, i, d, l, n, ef }` (détail en haut du fichier). Les cartes de l'ancien calcul (sans `s` ni `df`) sont converties à leur prochaine révision, leur date ne bouge pas. Une carte est « maîtrisée » à partir de 21 jours de stabilité (`s`). Intervalle maximal : un an.
 - Seule la première réponse d'une carte dans une séance compte : une carte « à revoir » repasse en fin de séance sans changer sa date.
 - Choix de Marine dans `mes-cours-reglages` : `choix` (thèmes : `{ cours: [] }` pour tout le cours, ou la liste de ses parties ; vide = tous), `ordre` (`hasard` ou `theme`), `retention` (0.85, 0.9 ou 0.95), `nouvelles` (par jour). Renommer une partie dans `cours.json` la décoche dans `choix`.
@@ -213,6 +214,7 @@ Le solfège est un cours comme les autres : le texte est dans `src/cours/solfege
 - Une ligne par personne dans la table `progression` : `donnees` contient, pour chaque clé de `CLES` dont la valeur est du JSON, son texte. Au chargement, `synchroniser(cles, { appliquer: true })` fusionne (`fusion.mjs`), écrit le résultat sur l'appareil et recharge la page si quelque chose a changé ; ensuite les changements sont renvoyés sans toucher la page.
 - La session de connexion est dans la clé `mes-cours-sync`, qui n'est volontairement **pas** dans `CLES` (elle ne doit pas être sauvegardée ni envoyée).
 - La clé publique du projet peut être dans le code : la sécurité vient des règles d'accès de la table. Ne jamais mettre la clé `service_role` ni un mot de passe dans le dépôt.
+- Page restée ouverte : au retour dessus après 30 secondes, `reprendre()` (`synchro-ui.mjs`) relit le service et recharge la page, seulement à l'accueil ou sur la séance du jour pas commencée. Un effacement doit laisser une date, sinon la fusion le défait : `toutMaj` (cours désactivé), `raz` (solfège remis à zéro).
 - Une nouvelle clé de progression : l'ajouter à `CLES` et lui écrire une règle dans `fusion.mjs`.
 
 ## Schémas interactifs

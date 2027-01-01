@@ -1,10 +1,11 @@
 /* Cases « Lu » des chapitres et des sous-parties. */
-import { test, expect, ouvrir, cours } from './base.mjs';
+import { test, expect, ouvrir, voir, cours } from './base.mjs';
 
 const coches = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('mes-cours-coches') || '{}'));
 
 test('sous-parties et chapitre : les cases se répondent, restent après rechargement et se voient dans les sommaires', async ({ page }) => {
   await ouvrir(page, 'automobile');
+  await voir(page, '#distribution');
   const s = page.locator('#distribution'), h2 = s.locator('.lu-h2 input'), fin = s.locator('.lu-fin input'), subs = s.locator('.lu-h3 input');
   const n = await subs.count(), repere = page.locator('#side-chap a[data-sec="distribution"] .lu-m');
   expect(n).toBeGreaterThan(2);
@@ -19,7 +20,9 @@ test('sous-parties et chapitre : les cases se répondent, restent après recharg
 
   await page.reload();
   await expect(h2).toBeChecked();
-  await expect(page.locator('#side-chap h4', { hasText: 'La distribution' })).toContainText(/1\/\d+ lu/);
+  await page.locator('#p-automobile .sc-haut a').click();
+  await expect(page.locator('#p-automobile .pr a', { hasText: 'La distribution' }).locator('.lu-g')).toContainText(/1\/\d+ lu/);
+  await page.goBack();
   await fin.uncheck();
   await expect(subs.first()).not.toBeChecked();
   await expect(repere).toHaveAttribute('data-e', '');

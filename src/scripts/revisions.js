@@ -51,5 +51,7 @@ import quiz from '../revisions/quiz.mjs';
   /* en quittant l'onglet, les exercices empruntés aux cours y retournent */
   document.addEventListener('cours:page', (e) => { if (e.detail === 'revisions') aller('rv-aujourdhui'); else { sur(courant, 'fermer'); courant = null; } });
   document.addEventListener('revisions:seance', () => aller('rv-aujourdhui'));
+  /* la date a changé pendant que la page était ouverte */
+  document.addEventListener('revisions:nouveau-jour', () => { if (courant && courant.id === 'rv-calendrier') sur(courant, 'ouvrir'); });
   aller('rv-aujourdhui');
 })();
