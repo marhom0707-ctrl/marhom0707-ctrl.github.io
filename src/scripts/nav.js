@@ -82,12 +82,16 @@
     });
     return out;
   }
+  /* repères de lecture, remplis par lecture.js : coche d'un chapitre, compte d'un groupe */
+  function luM(s) { return '<i class="lu-m" data-s="' + s.id + '"></i>'; }
+  function luG(g) { return '<i class="lu-g" data-s="' + g.secs.map(function (s) { return s.id; }).join(' ') + '"></i>'; }
+  function sommaireEcrit() { D.dispatchEvent(new CustomEvent('cours:sommaire')); }
   function lienSec(id, s, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="#' + id + '" data-go="' + id + ':' + s.id + '"'; }
   function programme(id, gs) {
     return '<div class="pr">' + blocsOf(gs).map(function (b, bi) {
       return '<div class="pr-b" data-hue="' + (bi % 5) + '">' + (b.label ? '<h2>' + esc(b.label) + '</h2>' : '') + '<ul>' + b.items.map(function (x) {
         var t = x.g.secs.filter(function (s) { return !isRev(s); }).map(titleOf);
-        return '<li>' + lienSec(id, x.g.secs[0]) + '><b>' + esc(x.g.label) + '</b><small>' + t.map(function (y) { return '<span>' + esc(y) + '</span>'; }).join('') + '</small></a></li>';
+        return '<li>' + lienSec(id, x.g.secs[0]) + '><b>' + esc(x.g.label) + '</b><small>' + t.map(function (y) { return '<span>' + esc(y) + '</span>'; }).join('') + '</small>' + luG(x.g) + '</a></li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
@@ -130,9 +134,9 @@
     }
     var h = '<nav class="toc" aria-label="Sommaire de la page"><p class="eyebrow">Au programme</p><div class="toc-grid">';
     gs.forEach(function (g) {
-      h += '<div class="toc-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + '</h3><ul>';
+      h += '<div class="toc-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + luG(g) + '</h3><ul>';
       g.secs.forEach(function (s) {
-        h += '<li><a href="#' + id + '" data-go="' + id + ':' + s.id + '">' + (isRev(s) ? '<span class="rv">' + ic('pencil') + '</span>' : '') + esc(titleOf(s)) + '</a></li>';
+        h += '<li><a href="#' + id + '" data-go="' + id + ':' + s.id + '">' + (isRev(s) ? '<span class="rv">' + ic('pencil') + '</span>' : '') + esc(titleOf(s)) + luM(s) + '</a></li>';
       });
       h += '</ul></div>';
     });
@@ -159,7 +163,7 @@
       sectionsOf(p.id).forEach(function (s) {
         if (s.classList.contains('quiz')) return; /* les choix du quiz ne doivent pas sortir dans la recherche */
         var c = s.cloneNode(true);
-        Array.prototype.forEach.call(c.querySelectorAll('.ex, .xp, .cg, .sr, .savoir'), function (x) { x.remove(); }); /* idem pour les exercices et « Explique avec tes mots » */
+        Array.prototype.forEach.call(c.querySelectorAll('.ex, .xp, .cg, .sr, .savoir, .lu'), function (x) { x.remove(); }); /* idem pour les exercices et « Explique avec tes mots » */
         var t = titleOf(s), txt = c.textContent.replace(/\s+/g, ' ').trim();
         if (txt.indexOf(t) >= 0 && txt.indexOf(t) < 80) txt = txt.slice(txt.indexOf(t) + t.length).trim();
         IDX.push({ p: p, id: s.id, title: t, tn: norm(t), txt: txt, n: norm(txt) });
@@ -350,17 +354,18 @@
     var cur = idx >= 0 && secs[idx] ? secs[idx].id : null;
     groupsOf(current).forEach(function (g, k) {
       if (parSeance(current) && k !== seance) {   /* les autres séances : un seul lien chacune */
-        h += '<div class="sh-g sh-s" data-hue="' + g.hue + '">' + lienSec(current, g.secs[0]) + '>' + esc(g.label) + '</a></div>';
+        h += '<div class="sh-g sh-s" data-hue="' + g.hue + '">' + lienSec(current, g.secs[0]) + '>' + esc(g.label) + luG(g) + '</a></div>';
         return;
       }
-      h += '<div class="sh-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + '</h3>';
+      h += '<div class="sh-g" data-hue="' + g.hue + '"><h3>' + esc(g.label) + luG(g) + '</h3>';
       g.secs.forEach(function (s) {
-        h += '<a href="#' + current + '" data-go="' + current + ':' + s.id + '"' + (s.id === cur ? ' aria-current="true"' : '') + '>' + (isRev(s) ? '<span class="rv">' + ic('pencil') + '</span>' : '') + esc(titleOf(s)) + '</a>';
+        h += '<a href="#' + current + '" data-go="' + current + ':' + s.id + '"' + (s.id === cur ? ' aria-current="true"' : '') + '>' + (isRev(s) ? '<span class="rv">' + ic('pencil') + '</span>' : '') + esc(titleOf(s)) + luM(s) + '</a>';
       });
       h += '</div>';
     });
     if (parSeance(current) && seance >= 0) h = '<div class="sh-g sh-s"><a href="#' + current + '" data-go="' + current + '">‹ Tout le programme</a></div>' + h;
     shBody.innerHTML = h;
+    sommaireEcrit();
   }
   function openSheet(mode) {
     shMode = mode === 'cours' ? 'cours' : 'toc';
@@ -422,19 +427,20 @@
       blocsOf(groupsOf(name)).forEach(function (b) {
         if (b.label) h += '<h4>' + esc(b.label) + '</h4>';
         b.items.forEach(function (x) {
-          h += lienSec(name, x.g.secs[0], x.k === seance ? 'sc on' : 'sc') + '>' + esc(x.g.label) + '</a>';
-          if (x.k === seance) x.g.secs.forEach(function (s) { h += lienSec(name, s, 'ch' + (isRev(s) ? ' rev' : '')) + ' data-sec="' + s.id + '">' + esc(titleOf(s)) + '</a>'; });
+          h += lienSec(name, x.g.secs[0], x.k === seance ? 'sc on' : 'sc') + '>' + esc(x.g.label) + luG(x.g) + '</a>';
+          if (x.k === seance) x.g.secs.forEach(function (s) { h += lienSec(name, s, 'ch' + (isRev(s) ? ' rev' : '')) + ' data-sec="' + s.id + '">' + esc(titleOf(s)) + luM(s) + '</a>'; });
         });
       });
     } else groupsOf(name).forEach(function (g) {
-      h += '<h4>' + esc(g.label) + '</h4>';
+      h += '<h4>' + esc(g.label) + luG(g) + '</h4>';
       g.secs.forEach(function (s) {
-        h += '<a href="#' + name + '" data-go="' + name + ':' + s.id + '" data-sec="' + s.id + '"' + (isRev(s) ? ' class="rev"' : '') + '>' + esc(titleOf(s)) + '</a>';
+        h += '<a href="#' + name + '" data-go="' + name + ':' + s.id + '" data-sec="' + s.id + '"' + (isRev(s) ? ' class="rev"' : '') + '>' + esc(titleOf(s)) + luM(s) + '</a>';
       });
     });
     box.innerHTML = h;
     link.insertAdjacentElement('afterend', box);
     box.hidden = false;
+    sommaireEcrit();
   }
   function markSide(id) {
     var box = $('side-chap'), side = $('side');
