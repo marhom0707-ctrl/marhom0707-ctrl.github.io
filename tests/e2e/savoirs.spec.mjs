@@ -35,7 +35,7 @@ test('raconter : ordre, mots-clés, note, puis retour dans les révisions', asyn
   expect(Object.keys(store)).toEqual(['exp:my-cronos']);
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('mes-cours-cartes')); s['exp:my-cronos'].d = '2026-01-01'; localStorage.setItem('mes-cours-cartes', JSON.stringify(s)); });
   await page.reload();
-  await ouvrir(page);
+  await ouvrir(page, 'revisions');
   await page.click('#db-go');
   const s = page.locator('#db-seance');
   await expect(s).toContainText('Raconte de mémoire');
@@ -60,7 +60,7 @@ test('faits : une question ratée revient dans les révisions, une question just
   expect(ratees).toBeGreaterThan(0);
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('mes-cours-cartes')); for (const k in s) s[k].d = '2026-01-01'; localStorage.setItem('mes-cours-cartes', JSON.stringify(s)); });
   await page.reload();
-  await ouvrir(page);
+  await ouvrir(page, 'revisions');
   await page.click('#db-go');
   await expect(page.locator('#db-seance')).toContainText('Marques de moto');
   await page.click('#db-show');

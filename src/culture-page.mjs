@@ -1,7 +1,8 @@
 /* Questions au hasard : lit dans la page ce qui sert à les fabriquer (frises, modèles, noms) et y joint les questions écrites.
    Partagé par culture.js et par les révisions de l'accueil. */
 import { cartesDe } from './culture.mjs';
-import { empreinte } from './revisions-commun.mjs';
+import { suites } from './memoire.mjs';
+import { empreinte, aujourdhui, quand, lire, ecrire, K_CARTES, K_REGL, K_SERIES } from './revisions-commun.mjs';
 const FICHIERS = import.meta.glob('./culture/*.json', { eager: true, import: 'default' });
 
 const txt = (e) => e.textContent.replace(/\s+/g, ' ').trim();
@@ -32,6 +33,25 @@ export function fiches() {
     chapitres: Object.keys(fiche.chapitres).map((sid) => ({ sid, section: document.getElementById(sid) })).filter((c) => c.section)
       .map((c) => ({ section: c.section, ch: lireChapitre(c.section, fiche.chapitres[c.sid]) })),
   })));
+}
+/* question ratée : à revoir demain ; une seule fois par jour, comme dans les révisions. Rend la date en toutes lettres */
+export function rater(id) {
+  const store = lire(K_CARTES, {}), t = aujourdhui();
+  if (!store[id] || store[id].l !== t) { store[id] = suites(store[id], t, id, lire(K_REGL, {}).retention)[0]; ecrire(K_CARTES, store); }
+  return quand(store[id].d);
+}
+/* dernière réponse donnée à chaque fait (juste ou non) : mes-cours-series, { 'f:<section>': { empreinte: { t: 1 ou 0, v: vues, d: date } } }.
+   Sert à mesurer un chapitre de faits ; ne change aucune date de révision */
+export const cleFaits = (sid) => 'f:' + sid;
+export const cleQuiz = (sid) => 'q:' + sid;      /* la même chose pour les questions de quiz, rangées par chapitre à relire */
+export function garderReponse(k, q, juste) {
+  const tout = lire(K_SERIES, {}), p = tout[k] = tout[k] || {}, e = empreinte(q);
+  p[e] = { t: juste ? 1 : 0, v: ((p[e] && p[e].v) || 0) + 1, d: aujourdhui() };
+  ecrire(K_SERIES, tout);
+}
+export function noterFait(sid, q, juste) {
+  garderReponse(cleFaits(sid), q, juste);
+  return juste ? '' : rater(idCarte(sid, q));
 }
 export const idCarte = (sid, q) => 'cg:' + sid + ':' + empreinte(q);
 

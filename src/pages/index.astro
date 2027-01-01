@@ -29,6 +29,7 @@ import '../styles/marques.css';
 import '../styles/culture.css';
 import '../styles/savoirs.css';
 import '../styles/photos.css';
+import '../styles/revisions.css';
 
 import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
@@ -56,10 +57,11 @@ const fabriquees = {
 const pages = [
   ...familles.map((f) => ({ id: f.id, html: '', cache: true })),
   { id: 'accueil', html: '', cache: true },
+  { id: 'revisions', html: '', cache: true },   // remplie par scripts/revisions.js
   ...registre.map((c) => ({ id: c.id, html: fabriquees[c.id] ?? avecPhotos(texte(c.id), photos), cache: c.id !== 'automobile' })),
 ];
 
-// Barre latérale : Accueil, un lien par cours, puis le glossaire et la chronologie à part.
+// Barre latérale : Accueil, Révisions, un lien par cours, puis le glossaire et la chronologie à part.
 const lien = (id, icone, label, sep) =>
   `<a href="#${id}" data-page="${id}" data-k="${id}"${sep ? ' class="side-sep"' : ''}>${ico(icone)}<span>${label}</span></a>`;
 // Famille (src/familles.json) : un lien, puis ses branches et leurs rubriques, à la place du premier de ses cours.
@@ -72,7 +74,7 @@ const arbre = (id) => {
     b.rubriques.filter((r) => r.cours).map((r) => `<a class="arb-r" href="#${r.cours}" data-page="${r.cours}" data-k="${r.cours}"><span>${r.nom}</span></a>`).join('')).join('') + '</div>';
 };
 const onglets =
-  lien('accueil', 'home', 'Accueil') +
+  lien('accueil', 'home', 'Accueil') + lien('revisions', 'cards', 'Révisions') +
   registre.filter((c) => !c.hors).map((c) => (familleDe(c.id) ? arbre(c.id) : lien(c.id, c.icone, c.label))).join('') +
   registre.filter((c) => c.hors).map((c, i) => lien(c.id, c.icone, c.label, i === 0)).join('');
 const pagesHtml = pages
@@ -194,6 +196,9 @@ const site = JSON.stringify({
     </script>
     <script>
       import '../scripts/nav.js';
+    </script>
+    <script>
+      import '../scripts/revisions.js';
     </script>
     <script>
       import '../scripts/tableau-de-bord.js';

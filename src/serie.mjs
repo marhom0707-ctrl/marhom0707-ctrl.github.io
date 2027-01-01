@@ -12,6 +12,9 @@ const N = 20, PLAFOND = 30000;
 const sec = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
 const secRond = (ms) => String(ms / 1000).replace('.', ',') + ' s';
 
+/* toutes les séries de la page, pour l'onglet Révisions : { section, titre, cle, bilan() → { n, total, rates } } */
+export const SERIES = [];
+
 export function serie(section, o) {
   if (!section) return { zero() {} };
   const z = document.createElement('div');
@@ -19,6 +22,7 @@ export function serie(section, o) {
   section.appendChild(z);
   const prog = () => lire(K_SERIES, {})[o.cle] || {};
   const bilan = () => { const p = prog(), L = o.elements(); return { n: L.filter((e) => automatique(p[e], o.vise)).length, total: L.length }; };
+  SERIES.push({ section, titre: o.titre, cle: o.cle, bilan: () => { const p = prog(), L = o.elements(); return { ...bilan(), vus: L.filter((e) => p[e]).length, rates: L.filter((e) => p[e] && !automatique(p[e], o.vise)).length }; } });
   const tete = (droite) => '<p class="sr-t">Série rapide' + (droite ? '<span>' + droite + '</span>' : '') + '</p>';
   const htmlBilan = () => { const b = bilan(); return '<p class="sr-m">Automatiques : <b>' + b.n + ' sur ' + b.total + '</b> (juste en moins de ' + secRond(o.vise) + ').</p><span class="db-bar"><i style="width:' + (b.total ? Math.round(b.n / b.total * 100) : 0) + '%"></i></span>'; };
   let file = [], i = 0, res = [], t0 = 0, touche = null, tour = 0;

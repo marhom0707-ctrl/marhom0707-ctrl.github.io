@@ -1,14 +1,13 @@
-/* Tableau de bord de l'accueil : chapitres parcourus, révisions du jour en répétition espacée,
-   sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
+/* Tableau de bord : sur l'accueil, le nombre de cartes du jour, la synchronisation et la sauvegarde ; dans l'onglet Révisions,
+   la séance du jour en répétition espacée (#rv-jour) ; et le suivi des chapitres parcourus.
+   Sauvegarde (export / import) de toute la progression. Tout est gardé dans le navigateur (localStorage). */
 import { fusionnerTout } from '../fusion.mjs';
 import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs';
-import { suites, souvenir, stabilite, melanger, choisirNouvelles, ordonner, RETENTION, RETENTIONS } from '../memoire.mjs';
-import { titreChapitre, texteChapitre, pointsChapitre } from '../explication.mjs';
-import { WORDS, NOIMG, CENT, MILL, imageDe, compter } from '../major.mjs';
-import { estType } from '../savoirs.mjs';
-import { episodes } from '../recit.mjs';
-import { cartesRatees } from '../culture-page.mjs';
-import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, empreinte, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
+import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, RETENTION, RETENTIONS } from '../memoire.mjs';
+import { texteChapitre, pointsChapitre } from '../explication.mjs';
+import { compter } from '../major.mjs';
+import { toutesCartes, cartesAvec, ordreCours, nomCours, duree } from '../cartes-page.mjs';
+import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
 
 (function () {
   'use strict';
@@ -31,7 +30,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
   /* Un chapitre compte comme parcouru quand son bas est passé à l'écran. */
   function suivreLecture() {
     var page = D.documentElement.getAttribute('data-page');
-    if (!page || page === 'accueil') return;
+    if (!page || page === 'accueil' || page === 'revisions') return;
     var pe = $('p-' + page);
     if (!pe || pe.hidden) return;
     var lus = lire(K_LUS, {}), H = window.innerHeight, change = false, t = aujourdhui();
@@ -53,69 +52,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     requestAnimationFrame(function () { attente = false; suivreLecture(); });
   }
 
-  /* ---------- cartes de révision : les questions « Questions de révision » des cours ---------- */
-  var cartes = null, ordreCours = [];
-  function listerCartes() {
-    cartes = [];
-    ordreCours = Array.prototype.map.call(D.querySelectorAll('.hm-card[data-k]'), function (a) { return a.getAttribute('data-k'); });
-    ordreCours.forEach(function (c) {
-      var pe = $('p-' + c), vus = {};
-      if (!pe) return;
-      Array.prototype.forEach.call(pe.querySelectorAll('details'), function (d) {
-        var q = d.querySelector(':scope > summary'), a = d.querySelector(':scope > .ans');
-        if (!q || !a) return;
-        var sec = d.closest('section');
-        while (sec && sec.parentElement !== pe) sec = sec.parentElement && sec.parentElement.closest('section');
-        var base = c + ':' + empreinte(q.textContent.trim()), id = base, k = 1;
-        while (vus[id]) id = base + '-' + (++k);
-        vus[id] = 1;
-        cartes.push({ id: id, c: c, sec: sec ? sec.id : '', g: groupeDe(c, sec ? sec.id : ''), q: q.innerHTML, a: a.innerHTML });
-      });
-    });
-    cartes = cartes.concat(cartesMajor());
-  }
-  /* Major System : une carte par nombre (ms:47), centaine (ms:c3) et millier (ms:k3), dans le sens nombre → image.
-     L'ordre est tiré au hasard (0, 1, 2… se devinerait), en commençant par ce qui a déjà été travaillé sur la page. */
-  function cartesMajor() {
-    var vus = { t: lire('ms-progress-v2', {}), ck: lire('ms-ck-progress-v1', {}) }, out = [];
-    function ajouter(cle, sec, titre, question, reponse, prog) {
-      out.push({ id: 'ms:' + cle, c: 'majorsystem', sec: sec, g: groupeDe('majorsystem', sec), ms: cle, commence: Object.keys(prog).length > 0, vu: !!(prog[cle] && prog[cle].v),
-        titre: titre, q: '<span class="db-nb">' + question + '</span>', a: '<div class="db-img">' + reponse + '</div>' });
-    }
-    WORDS.forEach(function (w, n) {
-      ajouter(String(n), 'ms-table', 'Quelle image ?', n, (NOIMG[n] ? '' : '<img src="' + imageDe(n) + '" alt="">') + '<b>' + esc(w) + '</b>', vus.t);
-    });
-    CENT.forEach(function (w, d) { ajouter('c' + d, 'ms-ck-code', 'Centaine : quel personnage ?', d, '<b>' + esc(w) + '</b>', vus.ck); });
-    MILL.forEach(function (m, d) { ajouter('k' + d, 'ms-ck-code', 'Millier : quel lieu ?', d, '<b>' + m.e + ' ' + esc(m.w) + '</b>', vus.ck); });
-    out = melanger(out);
-    return out.filter(function (c) { return c.vu; }).concat(out.filter(function (c) { return !c.vu; }));
-  }
-  /* la partie du cours (séance) où se trouve un chapitre, d'après cours.json */
-  function groupeDe(c, sec) {
-    var p = ((window.SITE && window.SITE.cours) || []).filter(function (x) { return x.id === c; })[0];
-    var g = p && (p.groupes || []).filter(function (x) { return x[1].indexOf(sec) >= 0; })[0];
-    return g ? g[0] : '';
-  }
-  /* chapitres déjà expliqués ou racontés une fois (explique.js, recit.js) : ils reviennent comme des cartes.
-     Un chapitre reclassé en faits ou en par cœur ne revient plus sous cette forme ; sa carte reste dans la progression. */
-  function explications(store) {
-    var out = [];
-    Object.keys(store).forEach(function (id) {
-      if (id.indexOf('exp:') !== 0) return;
-      var sec = $(id.slice(4)), pe = sec && sec.closest('.page');
-      if (!pe) return;
-      var c = pe.id.slice(2), rec = estType(c, sec.id, 'raconter') ? episodes(sec) : null;
-      if (!rec && !estType(c, sec.id, 'comprendre')) return;
-      out.push({ id: id, c: c, sec: sec.id, g: groupeDe(c, sec.id), exp: sec, rec: rec, q: esc(titreChapitre(sec)) });
-    });
-    /* questions au hasard ratées (culture.js) */
-    cartesRatees(store).forEach(function (x) { out.push({ id: x.id, c: x.c, sec: x.sec, g: groupeDe(x.c, x.sec), q: esc(x.q), a: esc(x.a) }); });
-    return out;
-  }
-  function nomCours(c) {
-    var p = ((window.SITE && window.SITE.cours) || []).filter(function (x) { return x.id === c; })[0];
-    return p ? p.label : c;
-  }
+  /* ---------- cartes actives ---------- */
   function eligible(carte, lus, regl) {
     if (carte.commence || (regl.tout && regl.tout[carte.c])) return true;
     return !!(lus[carte.c] && carte.sec && lus[carte.c][carte.sec]);
@@ -130,12 +67,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
   }
 
   function etat() {
-    if (!cartes) listerCartes();
-    var lus = lire(K_LUS, {}), regl = lire(K_REGL, {}), store = lire(K_CARTES, {}), t = aujourdhui();
+    var ordre = ordreCours(), lus = lire(K_LUS, {}), regl = lire(K_REGL, {}), store = lire(K_CARTES, {}), t = aujourdhui();
     var rang = {};
-    ordreCours.forEach(function (c, i) { rang[c] = i; });
+    ordre.forEach(function (c, i) { rang[c] = i; });
     var dues = [], nouvelles = [], avance = [], actives = 0, horsChoix = 0, prochaine = null, themes = {};
-    cartes.concat(explications(store)).forEach(function (c) {
+    cartesAvec(store).forEach(function (c) {
       var st = store[c.id], ok = !!st || eligible(c, lus, regl), due = st && st.d <= t;
       var th = themes[c.c] = themes[c.c] || { actives: 0, dues: 0, g: {} };
       if (ok) { th.actives++; if (c.g) th.g[c.g] = (th.g[c.g] || 0) + (due ? 1 : 0); }
@@ -153,6 +89,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     var plafond = (regl.nouvelles || NOUVELLES_PAR_JOUR) - (regl.intro && regl.intro.d === t ? regl.intro.n : 0);
     var aInserer = choisirNouvelles(nouvelles, Math.max(0, plafond));
     return { lus: lus, regl: regl, store: store, rang: rang, dues: dues, nouvelles: aInserer, reste: nouvelles.length - aInserer.length,
+      seance: limiter(dues, aInserer, regl.temps || 0, duree, function (c) { return souvenir(store[c.id], t); }),
       avance: avance.slice(0, EN_AVANCE), actives: actives, horsChoix: horsChoix, themes: themes, prochaine: prochaine };
   }
 
@@ -183,7 +120,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
       box.innerHTML = '<div class="db-fin"><h3>Séance terminée</h3><p>' + S.revu + ' carte' + (S.revu > 1 ? 's' : '') + ' vue' + (S.revu > 1 ? 's' : '') +
         (S.rep ? ', dont ' + S.rep + ' à revoir bientôt' : '') + '.</p>' +
         '<p class="db-mut">' + (e.prochaine ? 'Prochaine révision : ' + quand(e.prochaine) + '.' : 'Aucune autre révision prévue.') + '</p>' +
-        '<button type="button" class="btn" id="db-ferme">Retour au tableau de bord</button></div>';
+        '<button type="button" class="btn" id="db-ferme">Terminer</button></div>';
       $('db-ferme').addEventListener('click', function () { S = null; rendre(); });
       return;
     }
@@ -226,9 +163,10 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
   function noter(r) {
     var c = S.file[S.pos];
     enregistrer(c, r, S.relance);
-    S.revu = S.relance ? S.revu : S.revu + 1;
+    var encore = S.relances[S.pos] === true;
+    if (!encore) S.revu++;
     if (r === 0) {
-      if (!S.relance) S.rep++;
+      if (!encore) S.rep++;
       S.file.push(c); S.relances[S.file.length - 1] = true;
     }
     S.pos++; S.montre = false; S.brouillon = ''; S.relance = !!S.relances[S.pos];
@@ -236,14 +174,24 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     var s = $('db-show'); if (s) s.focus();
   }
   function demarrer(enAvance) {
-    var e = etat(), file = enAvance ? ordonner(e.avance, [], e.regl.ordre, e.rang) : ordonner(e.dues, e.nouvelles, e.regl.ordre, e.rang);
+    var e = etat();
+    lancer(enAvance ? ordonner(e.avance, [], e.regl.ordre, e.rang) : ordonner(e.seance.dues, e.seance.nouvelles, e.regl.ordre, e.rang), {});
+  }
+  function lancer(file, relances) {
     if (!file.length) return;
-    S = { file: file, pos: 0, montre: false, revu: 0, rep: 0, relances: {}, relance: false, brouillon: '' };
+    S = { file: file, pos: 0, montre: false, revu: 0, rep: 0, relances: relances, relance: !!relances[0], brouillon: '' };
     rendre();
     var b = $('db-seance'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' });
   }
+  /* séance demandée par un autre panneau (points faibles) : une carte déjà vue aujourd'hui se retravaille sans changer sa date */
+  D.addEventListener('revisions:seance', function (ev) {
+    var store = lire(K_CARTES, {}), t = aujourdhui(), ids = ev.detail, file, libres = {};
+    file = cartesAvec(store).filter(function (c) { return ids.indexOf(c.id) >= 0; }).sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+    file.forEach(function (c, i) { if (store[c.id] && store[c.id].l === t) libres[i] = 'libre'; });
+    lancer(file, libres);
+  });
   D.addEventListener('keydown', function (e) {
-    if (!S || S.pos >= S.file.length) return;
+    if (!S || S.pos >= S.file.length || !$('db-seance') || !$('db-seance').offsetParent) return;
     var tg = e.target && e.target.tagName;
     if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
     if (!S.montre && (e.key === ' ' || e.key === 'Enter')) {
@@ -287,7 +235,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
       var s = lire('solfege-progress-v1', {}), l = compte(s.completed || {}, function (v) { return !!v; });
       res.extra = { t: 'Exercices terminés : ' + Math.min(l, SOLFEGE_LECONS) + '/' + SOLFEGE_LECONS, n: Math.min(l, SOLFEGE_LECONS), total: SOLFEGE_LECONS };
     } else {
-      var mine = cartes.filter(function (x) { return x.c === c; });
+      var mine = toutesCartes().filter(function (x) { return x.c === c; });
       if (mine.length) {
         var maitrisees = mine.filter(function (x) { var st = e.store[x.id]; return st && stabilite(st) >= MAITRISEE; }).length;
         res.extra = { t: 'Cartes maîtrisées : ' + maitrisees + '/' + mine.length, n: maitrisees, total: mine.length };
@@ -361,7 +309,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     return '<button type="button" class="db-puce" ' + attr + ' aria-pressed="' + (actif ? 'true' : 'false') + '">' + texte + (n ? ' <small>' + n + '</small>' : '') + '</button>';
   }
   function htmlThemes(e, choix) {
-    var cs = ordreCours.filter(function (c) { return e.themes[c]; }), alea = e.regl.ordre !== 'theme', tous = !Object.keys(choix).length;
+    var cs = ordreCours().filter(function (c) { return e.themes[c]; }), alea = e.regl.ordre !== 'theme', tous = !Object.keys(choix).length;
     var h = '<div class="db-choix"><p class="db-lab" id="db-l1">Thèmes à réviser</p><div class="db-puces" role="group" aria-labelledby="db-l1">' + puce('data-tous', tous, 'Tous');
     cs.forEach(function (c) { h += puce('data-th="' + c + '"', !!choix[c], esc(nomCours(c)), e.themes[c].dues); });
     h += '</div>';
@@ -380,10 +328,11 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
   function brancherThemes(bloc) {
     bloc.querySelectorAll('.db-puce').forEach(function (b) {
       b.addEventListener('click', function () {
-        var d = b.dataset, sel = '.db-puce' + ['tous', 'th', 'pc', 'pa', 'ordre'].map(function (k) { return k in d ? '[data-' + k + '="' + d[k].replace(/"/g, '\\"') + '"]' : ''; }).join('');
+        var d = b.dataset, sel = '.db-puce' + ['tous', 'th', 'pc', 'pa', 'ordre', 'temps'].map(function (k) { return k in d ? '[data-' + k + '="' + d[k].replace(/"/g, '\\"') + '"]' : ''; }).join('');
         regler(function (r) {
           var ch = r.choix = r.choix || {};
           if ('ordre' in d) r.ordre = d.ordre;
+          else if ('temps' in d) r.temps = +d.temps;
           else if ('tous' in d) r.choix = {};
           else if ('th' in d) { if (ch[d.th]) delete ch[d.th]; else ch[d.th] = []; }
           else ch[d.pc] = d.pa ? basculer(ch[d.pc] || [], d.pa) : [];
@@ -393,11 +342,39 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     });
   }
 
+  /* combien de cartes aujourd'hui, et pourquoi : la même phrase sur l'accueil et dans l'onglet */
+  function htmlCompte(e, nb, accueil) {
+    var aFaire = e.dues.length + e.nouvelles.length, filtre = Object.keys(e.regl.choix || {}).length > 0;
+    var h = '<p class="eyebrow">Révisions du jour</p><p class="db-n"><b>' + nb + '</b> carte' + (nb > 1 ? 's' : '') + '</p><p class="db-mut">';
+    if (aFaire) {
+      var d = accueil ? e.dues : e.seance.dues, n = accueil ? e.nouvelles : e.seance.nouvelles;
+      h += d.length + ' à revoir · ' + n.length + ' nouvelle' + (n.length > 1 ? 's' : '') + (accueil ? '' : ' · ' + tempsEstime(d.concat(n))) +
+        (!accueil && nb < aFaire ? ' · ' + (aFaire - nb) + ' autre' + (aFaire - nb > 1 ? 's' : '') + ' ensuite' : '') +
+        (nb === aFaire && e.reste > 0 ? ' · ' + e.reste + ' autre' + (e.reste > 1 ? 's' : '') + ' les jours suivants' : '');
+    } else if (e.actives) h += 'Rien à réviser aujourd’hui.' + (e.prochaine ? ' Prochaine révision : ' + quand(e.prochaine) + '.' : '');
+    else if (filtre) h += 'Les cartes de ce thème ne sont pas encore actives. Parcours ses chapitres, ou active-les tout de suite.';
+    else h += 'Aucune carte active. Parcours les chapitres d’un cours jusqu’à ses questions de révision, ou coche un cours ' + (accueil ? 'dans l’onglet Révisions.' : 'ci-dessous.');
+    h += '</p>';
+    if (e.horsChoix) h += '<p class="db-mut">' + e.horsChoix + ' autre' + (e.horsChoix > 1 ? 's' : '') + ' à revoir dans les thèmes non choisis.</p>';
+    return h;
+  }
+  function tempsEstime(file) {
+    var m = Math.round(file.reduce(function (t, c) { return t + duree(c); }, 0) / 60);
+    return m < 1 ? 'moins d’une minute' : 'environ ' + m + ' min';
+  }
+  function garderOuverts(bloc) {
+    var ouverts = Array.prototype.map.call(bloc.querySelectorAll('.db-det'), function (d) { return d.open; });
+    return function () { Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; }); };
+  }
   function rendre() {
+    var e = etat();
+    rendreAccueil(e);
+    rendreJour(e);
+  }
+
+  function rendreAccueil(e) {
     var pe = $('p-accueil');
     if (!pe || !pe.querySelector('.hm-grid')) return;
-    if (!cartes) listerCartes();
-    var e = etat(), t = aujourdhui();
     var bloc = $('db');
     if (!bloc) {
       bloc = D.createElement('section');
@@ -405,35 +382,39 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
       var ancre = pe.querySelector('#hm-res');
       pe.insertBefore(bloc, ancre || pe.querySelector('.hm-grid'));
     }
-    var ouverts = Array.prototype.map.call(bloc.querySelectorAll('.db-det'), function (d) { return d.open; });
-    var aFaire = e.dues.length + e.nouvelles.length;
-    var choix = e.regl.choix || {}, filtre = Object.keys(choix).length > 0;
-    var h = '<div class="db-jour"><div><p class="eyebrow">Révisions du jour</p>';
-    if (aFaire) {
-      h += '<p class="db-n"><b>' + aFaire + '</b> carte' + (aFaire > 1 ? 's' : '') + '</p><p class="db-mut">' +
-        e.dues.length + ' à revoir · ' + e.nouvelles.length + ' nouvelle' + (e.nouvelles.length > 1 ? 's' : '') +
-        (e.reste > 0 ? ' · ' + e.reste + ' autre' + (e.reste > 1 ? 's' : '') + ' les jours suivants' : '') + '</p>';
-    } else if (e.actives) {
-      h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Rien à réviser aujourd’hui.' +
-        (e.prochaine ? ' Prochaine révision : ' + quand(e.prochaine) + '.' : '') + '</p>';
-    } else if (filtre) {
-      h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Les cartes de ce thème ne sont pas encore actives. Parcours ses chapitres, ou active-les tout de suite.</p>';
-    } else {
-      h += '<p class="db-n"><b>0</b> carte</p><p class="db-mut">Aucune carte active. Parcours les chapitres d’un cours jusqu’à ses questions de révision, ou coche un cours ci-dessous.</p>';
-    }
-    if (e.horsChoix) h += '<p class="db-mut">' + e.horsChoix + ' autre' + (e.horsChoix > 1 ? 's' : '') + ' à revoir dans les thèmes non choisis.</p>';
-    h += '</div>';
-    if (!aFaire && e.avance.length) h += '<button type="button" class="btn" id="db-avance">Réviser en avance</button>';
+    var rouvrir = garderOuverts(bloc), nb = e.dues.length + e.nouvelles.length;
+    bloc.innerHTML = '<div class="db-jour"><div>' + htmlCompte(e, nb, true) + '</div><a class="btn" id="db-vers" href="#revisions" data-go="revisions">' + (nb ? 'Réviser' : 'Ouvrir les révisions') + '</a></div>' +
+      htmlSynchro() +
+      '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
+      '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
+      '<div class="db-actions"><button type="button" class="btn ghost" id="db-exp">Enregistrer un fichier</button>' +
+      '<label class="btn ghost db-imp">Fusionner un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
+      '<p id="db-msg" class="db-msg" role="status"></p></details>';
+    brancherSynchro(bloc, CLES);
+    rouvrir();
+    $('db-exp').addEventListener('click', exporter);
+    $('db-imp').addEventListener('change', function (ev) { if (ev.target.files && ev.target.files[0]) importer(ev.target.files[0]); ev.target.value = ''; });
+    enrichirCartesCours(e);
+  }
+
+  function rendreJour(e) {
+    var bloc = $('rv-jour');
+    if (!bloc) return;
+    var rouvrir = garderOuverts(bloc), nb = e.seance.dues.length + e.seance.nouvelles.length;
+    var choix = e.regl.choix || {}, filtre = Object.keys(choix).length > 0, temps = e.regl.temps || 0;
+    var h = '<div class="db-jour"><div>' + htmlCompte(e, nb, false) + '</div>';
+    if (!nb && e.avance.length) h += '<button type="button" class="btn" id="db-avance">Réviser en avance</button>';
     else if (!e.actives && filtre) h += '<button type="button" class="btn" id="db-activer">Activer ces cartes</button>';
-    else h += '<button type="button" class="btn" id="db-go"' + (aFaire ? '' : ' disabled') + '>' + (aFaire ? 'Commencer' : 'Terminé') + '</button>';
-    h += '</div>' + htmlThemes(e, choix);
-    h += '<div id="db-seance" class="db-seance" hidden></div>';
+    else h += '<button type="button" class="btn" id="db-go"' + (nb ? '' : ' disabled') + '>' + (nb ? 'Commencer' : 'Terminé') + '</button>';
+    h += '</div><div id="db-seance" class="db-seance" hidden></div>' +
+      '<div class="db-choix"><p class="db-lab" id="db-l0">J’ai combien de temps ?</p><div class="db-puces" role="group" aria-labelledby="db-l0">' +
+      [5, 10, 20, 0].map(function (m) { return puce('data-temps="' + m + '"', temps === m, m ? m + ' min' : 'Tout faire'); }).join('') + '</div></div>' + htmlThemes(e, choix);
 
     /* cours qui ont des cartes : choix de les activer d'un coup */
     var parCours = {};
-    cartes.forEach(function (c) { (parCours[c.c] = parCours[c.c] || []).push(c); });
+    toutesCartes().forEach(function (c) { (parCours[c.c] = parCours[c.c] || []).push(c); });
     var lignes = '';
-    ordreCours.forEach(function (c) {
+    ordreCours().forEach(function (c) {
       if (!parCours[c]) return;
       var tot = parCours[c].length, act = parCours[c].filter(function (x) { return e.store[x.id] || eligible(x, e.lus, e.regl); }).length;
       var mai = parCours[c].filter(function (x) { return e.store[x.id] && stabilite(e.store[x.id]) >= MAITRISEE; }).length;
@@ -442,23 +423,15 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
     });
     h += '<details class="db-det"><summary>Activer un cours sans l’avoir parcouru</summary><p class="db-mut">Une carte devient active quand tu as parcouru son chapitre de révision. Cocher un cours active toutes ses cartes d’un coup.</p>' + lignes + '</details>';
 
-    var ret = RETENTIONS.indexOf(e.regl.retention) >= 0 ? e.regl.retention : RETENTION, nb = e.regl.nouvelles || NOUVELLES_PAR_JOUR;
+    var ret = RETENTIONS.indexOf(e.regl.retention) >= 0 ? e.regl.retention : RETENTION, nv = e.regl.nouvelles || NOUVELLES_PAR_JOUR;
     var option = function (v, actuel, t) { return '<option value="' + v + '"' + (v === actuel ? ' selected' : '') + '>' + t + '</option>'; };
     h += '<details class="db-det"><summary>Régler les révisions</summary>' +
       '<label class="db-regl"><span><b>Mémoire visée</b><small>Part des cartes dont tu veux te souvenir le jour où elles reviennent. Plus c’est haut, plus elles reviennent souvent. S’applique aux prochaines réponses.</small></span>' +
       '<select id="db-ret">' + option(0.85, ret, '85 % · moins de cartes') + option(0.9, ret, '90 % · équilibré') + option(0.95, ret, '95 % · plus de cartes') + '</select></label>' +
       '<label class="db-regl"><span><b>Nouvelles cartes par jour</b><small>Au plus, tous cours confondus.</small></span>' +
-      '<select id="db-nouv">' + [5, 10, 15, 20, 30].concat([5, 10, 15, 20, 30].indexOf(nb) < 0 ? [nb] : []).map(function (n) { return option(n, nb, n); }).join('') + '</select></label></details>';
-
-    h += htmlSynchro();
-    h += '<details class="db-det"><summary>Sauvegarde de ma progression</summary>' +
-      '<p class="db-mut">La progression est gardée dans ce navigateur. Le fichier de sauvegarde permet de la copier sur un autre appareil ou de la remettre après un effacement. À la restauration, les deux progressions sont fusionnées : rien n’est effacé, on garde pour chaque élément ce qui est le plus avancé.</p>' +
-      '<div class="db-actions"><button type="button" class="btn ghost" id="db-exp">Enregistrer un fichier</button>' +
-      '<label class="btn ghost db-imp">Fusionner un fichier<input type="file" id="db-imp" accept="application/json,.json" hidden></label></div>' +
-      '<p id="db-msg" class="db-msg" role="status"></p></details>';
+      '<select id="db-nouv">' + [5, 10, 15, 20, 30].concat([5, 10, 15, 20, 30].indexOf(nv) < 0 ? [nv] : []).map(function (n) { return option(n, nv, n); }).join('') + '</select></label></details>';
     bloc.innerHTML = h;
-    brancherSynchro(bloc, CLES);
-    Array.prototype.forEach.call(bloc.querySelectorAll('.db-det'), function (d, i) { if (ouverts[i]) d.open = true; });
+    rouvrir();
 
     var clic = function (id, f) { if ($(id)) $(id).addEventListener('click', f); };
     clic('db-go', function () { demarrer(false); });
@@ -474,17 +447,14 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, emprein
         ecrire(K_REGL, r); rendre();
       });
     });
-    $('db-exp').addEventListener('click', exporter);
-    $('db-imp').addEventListener('change', function (ev) { if (ev.target.files && ev.target.files[0]) importer(ev.target.files[0]); ev.target.value = ''; });
     if (S) afficherSeance();
-    enrichirCartesCours(e);
   }
 
   function surFamille(id) { return ((window.SITE && window.SITE.familles) || []).some(function (f) { return f.id === id; }); }
   function demarrage() { rendre(); if (surFamille(D.documentElement.getAttribute('data-page'))) enrichirCartesCours(etat()); }
   function apresAccueil() { S = null; rendre(); }
   D.addEventListener('cours:page', function (ev) {
-    if (ev.detail === 'accueil') apresAccueil();
+    if (ev.detail === 'accueil' || ev.detail === 'revisions') apresAccueil();
     else if (surFamille(ev.detail)) enrichirCartesCours(etat());
     else setTimeout(suivreLecture, 400);
   });
