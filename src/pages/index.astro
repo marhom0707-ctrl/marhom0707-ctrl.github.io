@@ -30,6 +30,7 @@ import '../styles/culture.css';
 import '../styles/savoirs.css';
 import '../styles/photos.css';
 import '../styles/revisions.css';
+import '../styles/lecture.css';
 
 import entete from '../cours/_entete.html?raw';
 import glossaireDonnees from '../glossaire.json';
@@ -112,6 +113,9 @@ const site = JSON.stringify({
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
       }
+    </script>
+    <script>
+      import '../scripts/lecture.js';
     </script>
     <script>
       import '../scripts/automobile.js';

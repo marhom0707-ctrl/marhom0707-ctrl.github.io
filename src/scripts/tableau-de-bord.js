@@ -6,6 +6,7 @@ import { htmlSynchro, brancherSynchro, demarrerSynchro } from '../synchro-ui.mjs
 import { suites, souvenir, stabilite, choisirNouvelles, ordonner, limiter, estPause, reprise, jourDe, plusJours } from '../memoire.mjs';
 import { texteChapitre, pointsChapitre } from '../explication.mjs';
 import { compter } from '../major.mjs';
+import { K_COCHES } from '../lecture.mjs';
 import { toutesCartes, cartesAvec, eligible, ordreCours, nomCours, duree } from '../cartes-page.mjs';
 import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMots, htmlEpisodes, resteNouvelles, noterJournal, K_JOURNAL, K_LUS, K_CARTES, K_REGL, K_SERIES } from '../revisions-commun.mjs';
 
@@ -17,7 +18,7 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
   var K_QUIZ = 'mes-cours-quiz';        /* { idQuiz: { best, last, total, essais, d } } : écrit par quiz.js */
   /* Toutes les clés qui font partie de la progression : l'export les reprend, l'import n'accepte que celles-ci. */
   var CLES = ['ms-progress-v2', 'ms-ck-progress-v1', 'ec-progress-v1', 'ec-parties-v1', 'ec-notation', 'pk-progress-v1',
-    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_JOURNAL];
+    'mes-cours-reprise', 'solfege-progress-v1', 'solfege-last-page', K_LUS, K_CARTES, K_REGL, K_QUIZ, K_SERIES, K_JOURNAL, K_COCHES];
   var EN_AVANCE = 20;                   /* cartes proposées au plus par « Réviser en avance » */
   var MAITRISEE = 21;                   /* une carte est « maîtrisée » quand sa stabilité atteint 21 jours */
   var SOLFEGE_LECONS = 9;               /* nombre d'exercices de chapitre dans src/scripts/solfege.js (LESSONS) */
@@ -248,6 +249,8 @@ import { NOTES, aujourdhui, quand, libelleIntervalle, lire, ecrire, esc, htmlMot
       if (anc) anc.parentNode.removeChild(anc);
       var s = statsCours(c, e);
       var h = '<span class="db-prog"><span class="db-ligne"><span>Parcouru : ' + s.lu + '/' + s.total + '</span>' + barre(pctDe(s.lu, s.total)) + '</span>';
+      var l = window.LECTURE && window.LECTURE(c);
+      if (l && l.n) h += '<span class="db-ligne"><span>Coché lu : ' + l.n + '/' + l.total + '</span>' + barre(pctDe(l.n, l.total)) + '</span>';
       if (s.extra) h += '<span class="db-ligne"><span>' + esc(s.extra.t) + '</span>' + barre(pctDe(s.extra.n, s.extra.total)) + '</span>';
       if (s.quiz) h += '<span class="db-ligne"><span>' + esc(s.quiz.t) + '</span>' + barre(pctDe(s.quiz.n, s.quiz.total)) + '</span>';
       h += '</span>';

@@ -41,6 +41,7 @@ Le déploiement est automatique : tout ce qui arrive sur la branche `main` est p
 | `src/chronologie.json`, `src/chronologie.mjs`, `src/scripts/chronologie.js`, `src/styles/chronologie.css` | Chronologie (voir « Chronologie » plus bas) : dates, construction de la page au build, vues et filtres. |
 | `src/scripts/schemas.js`, `src/styles/schemas.css` | Schémas interactifs ajoutés aux cours (voir « Schémas interactifs » plus bas). |
 | `src/exercices/<cours>.json`, `src/comparaisons.json`, `src/scripts/exercices.js`, `src/styles/exercices.css` | Exercices variés et comparaisons entre cours (voir « Exercices variés » plus bas). |
+| `src/lecture.mjs`, `src/scripts/lecture.js`, `src/styles/lecture.css` | Cases « Lu » des chapitres et des sous-parties (voir « Cases Lu » plus bas). |
 | `src/scripts/aiguillage.js` | Choix de la page affichée selon le `#` de l'adresse. |
 | `src/styles/` | `base.css` (palette, composants communs), `theme.css` (accent de chaque cours, barre latérale, barre du bas, accueil), un fichier par cours si besoin. |
 | `src/pages/index.astro` | Assemble la page : styles, cours (tous les `src/cours/*.html` listés dans `cours.json`), scripts. |
@@ -117,6 +118,14 @@ Les pages sont dans un seul document : chaque cours est un `<div id="p-<cours>">
 - **Major System** : cartes `ms:47`, `ms:c3`, `ms:k3`, actives dès que la page a été travaillée. Une note compte aussi dans le compteur de la page (oubli 0, hésitation ½, su 1), par l'événement `major:note`. Les exercices de la page, eux, ne changent pas les dates de révision.
 - La **sauvegarde** exporte les clés listées dans `CLES` (haut de `tableau-de-bord.js`). Toute nouvelle clé `localStorage` qui contient de la progression doit y être ajoutée.
 - Pour le Major System, les échecs et le solfège, les barres de l'accueil lisent leurs propres clés (voir `statsCours()`). Le nombre d'exercices de solfège est écrit en dur (`SOLFEGE_LECONS`, égal au nombre d'éléments de `LESSONS` dans `solfege.js`).
+
+## Cases « Lu »
+
+- Demandées par Marine le 1er janvier 2027. Une case par chapitre (`h2`, et « J’ai lu ce chapitre » à la fin du texte) et une par sous-partie (`h3` écrit dans le cours). Rien à déclarer pour un nouveau cours. Pas de case sur les quiz, exercices, suivis et sources (`HORS` dans `lecture.mjs`).
+- `mes-cours-coches` : une entrée par sous-partie, ou par chapitre s’il n’en a pas. L’état d’un chapitre à sous-parties se déduit d’elles. Renommer un `h3` décoche cette sous-partie.
+- `lecture.js` s’exécute avant tous les autres scripts : les `h3` ajoutés ensuite (exercices, schémas) n’ont pas de case. Le libellé placé dans un titre reste vide, car d’autres scripts relisent le texte des titres.
+- Différent de « Parcouru » (`mes-cours-lus`, automatique au défilement) : cocher un chapitre entier le marque aussi comme parcouru, ce qui active ses cartes ; décocher n’y change rien.
+- Les sommaires portent des repères vides (`.lu-m`, `.lu-g`, écrits par `nav.js`), remplis par `lecture.js` après l’événement `cours:sommaire`.
 
 ## Onglet Révisions
 
@@ -256,4 +265,4 @@ npm test            # les deux
 - Ne pas toucher au texte des cours en passant (typographie, reformulation) : modifier seulement ce qui est demandé.
 - Les nouveaux quiz, schémas et glossaires viennent du contenu des cours, et sont montrés à l'auteur avant d'être gardés.
 - Style des textes ajoutés : phrases simples, sans formules de conversation, sans emoji en dehors des icônes déjà utilisées par le site.
-- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-journal`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.
+- Les clés `localStorage` des anciennes pages (`ms-progress-v2`, `ms-ck-progress-v1`, `ec-progress-v1`, `ec-parties-v1`, `ec-notation`, `mes-cours-reprise`, `solfege-progress-v1`, `solfege-last-page`), celle des Pokémon (`pk-progress-v1`) et les clés du tableau de bord (`mes-cours-lus`, `mes-cours-cartes`, `mes-cours-reglages`, `mes-cours-quiz`, `mes-cours-series`, `mes-cours-journal`, `mes-cours-coches`) ne changent pas de nom : la sauvegarde de progression les reprend telles quelles.

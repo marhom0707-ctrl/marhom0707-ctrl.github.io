@@ -25,6 +25,8 @@ const plusVue = (x, y) => (num(y && y.v) > num(x && x.v) ? y : x);            /*
 const REGLES = {
   /* { cours: { idSection: 'AAAA-MM-JJ' } } : tout ce qui a été lu, avec la date la plus ancienne */
   'mes-cours-lus': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, (d1, d2) => (texte(d2) && texte(d2) < texte(d1) ? d2 : d1))),
+  /* cases « Lu » : { cours: { clé: { l: 1 ou 0, t } } } ; par case, le dernier changement gagne (décocher compte aussi) */
+  'mes-cours-coches': (a, b) => parEntree(a, b, (x, y) => parEntree(x, y, (d1, d2) => (num(d2 && d2.t) > num(d1 && d1.t) ? d2 : d1))),
   /* { idCarte: { n, ef, i, d, l } } : l'état le plus récent de chaque carte */
   'mes-cours-cartes': (a, b) => parEntree(a, b, (x, y) => {
     const lx = texte(x && x.l), ly = texte(y && y.l);
